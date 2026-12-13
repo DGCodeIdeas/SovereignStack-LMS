@@ -10,7 +10,7 @@ Status legend: `[ ]` not started · `[~]` in progress · `[x]` complete · `[!]`
 
 ## Current focus
 
-Phase 0 — Baseline and freeze. The architecture is approved as a proposal; the admin-closure working tree is now in PR #11 so the migration can start from a clean `main` once it is reviewed and merged.
+Phase 0 — Baseline and freeze. The architecture is approved as a proposal; the admin-closure working tree is now in PR #11 so the migration can start from a clean `main` once it is reviewed and merged. The docs/baseline PR #12 is stacked on #11 and will be retargeted to `main` after #11 merges; the CI workflow only runs for PRs targeting `main`.
 
 ---
 
@@ -32,7 +32,7 @@ Phase 0 — Baseline and freeze. The architecture is approved as a proposal; the
 - [x] Create the baseline evidence bundle: `docs/migration-baseline/BASELINE.md` and `docs/migration-baseline/routes.csv`.
 - [x] Open the migration docs PR: https://github.com/DGCodeIdeas/SovereignStack-LMS/pull/12 (head `4d3d1f6`).
 - [x] Patch the 2026 Twig/Symfony security advisories in PR #11 (`69f2d20`); `composer audit` is clean and CI is green.
-- [ ] Confirm the admin PR is reviewed/merged and `main` is clean.
+- [ ] Confirm PR #11 is reviewed/merged and `main` is clean; then retarget PR #12 to `main` so its CI runs.
 - [ ] Create the migration branch from clean `main`.
 - [ ] Tag baseline `mvc-baseline-2026-12-13`.
 - [ ] Update the stale README status paragraph (Gate 2C/PR #5 text).
