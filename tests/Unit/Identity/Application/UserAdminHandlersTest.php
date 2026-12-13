@@ -8,6 +8,7 @@ use PHPUnit\Framework\TestCase;
 use SovereignStack\Lms\Identity\Application\Command\AssignRoleCommand;
 use SovereignStack\Lms\Identity\Application\Command\DeactivateUserCommand;
 use SovereignStack\Lms\Identity\Application\Command\SuspendUserCommand;
+use SovereignStack\Lms\Identity\Application\Enum\StatusChangeResult;
 use SovereignStack\Lms\Identity\Application\Handler\AssignRoleHandler;
 use SovereignStack\Lms\Identity\Application\Handler\DeactivateUserHandler;
 use SovereignStack\Lms\Identity\Application\Handler\SuspendUserHandler;
@@ -87,7 +88,7 @@ final class UserAdminHandlersTest extends TestCase
 
         $changed = ($handler)(new SuspendUserCommand(self::ACTOR, self::TARGET));
 
-        self::assertTrue($changed);
+        self::assertSame(StatusChangeResult::CHANGED, $changed);
         $user = $this->users->findById($this->targetId);
         self::assertNotNull($user);
         self::assertSame(UserStatus::SUSPENDED, $user->status());
@@ -123,7 +124,7 @@ final class UserAdminHandlersTest extends TestCase
 
         $changed = ($handler)(new DeactivateUserCommand(self::ACTOR, self::TARGET));
 
-        self::assertTrue($changed);
+        self::assertSame(StatusChangeResult::CHANGED, $changed);
         $user = $this->users->findById($this->targetId);
         self::assertNotNull($user);
         self::assertSame(UserStatus::DEACTIVATED, $user->status());
@@ -225,7 +226,7 @@ final class UserAdminHandlersTest extends TestCase
 
         $changed = ($handler)(new SuspendUserCommand(self::ACTOR, self::TARGET));
 
-        self::assertFalse($changed);
+        self::assertSame(StatusChangeResult::ALREADY_TARGET, $changed);
         self::assertSame([], $this->audit->records);
         self::assertSame(UserStatus::SUSPENDED, $this->users->findById($this->targetId)?->status());
         self::assertSame(1, $transactions->calls);
@@ -250,7 +251,7 @@ final class UserAdminHandlersTest extends TestCase
 
         $changed = ($handler)(new DeactivateUserCommand(self::ACTOR, self::TARGET));
 
-        self::assertFalse($changed);
+        self::assertSame(StatusChangeResult::ALREADY_TARGET, $changed);
         self::assertSame([], $this->audit->records);
         self::assertSame(UserStatus::DEACTIVATED, $this->users->findById($this->targetId)?->status());
         self::assertSame(1, $transactions->calls);
@@ -354,6 +355,25 @@ final class UserAdminHandlersTest extends TestCase
         ));
     }
 
+    public function testAssignRoleLocksRoleRowBeforeAssigning(): void
+    {
+        $roles = new InMemoryRoleRepository();
+        $transactions = new FakeTransactionManager();
+        $handler = new AssignRoleHandler(
+            new FakePermissionChecker(),
+            $this->users,
+            $roles,
+            $this->audit,
+            $this->clock,
+            $transactions,
+        );
+
+        ($handler)(new AssignRoleCommand(self::ACTOR, self::TARGET, 'lms:learner', null));
+
+        self::assertSame(['lms:learner'], $roles->lockRoleCalls);
+        self::assertSame(1, $transactions->calls);
+    }
+
     public function testAssignRoleRequiresPermission(): void
     {
         $roles = new InMemoryRoleRepository();
@@ -388,6 +408,10 @@ final class UserAdminHandlersTest extends TestCase
         ($handler)($command);
 
         self::assertCount(1, $roles->assignments);
+        self::assertCount(1, array_filter(
+            $this->audit->records,
+            static fn (array $record): bool => 'user.role_assigned' === $record['eventType'],
+        ));
         self::assertSame('lms:learner', $roles->assignments[0]['role']);
         self::assertNull($roles->assignments[0]['organisationId']);
         self::assertTrue($this->audit->hasEvent('user.role_assigned'));

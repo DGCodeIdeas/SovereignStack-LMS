@@ -72,6 +72,16 @@ final readonly class DBALUserRepository implements UserRepositoryInterface
         return false === $row ? null : $this->hydrate($row);
     }
 
+    public function findForUpdate(UserId $id): ?User
+    {
+        $row = $this->connection->fetchAssociative(
+            'SELECT * FROM users WHERE id = :value FOR UPDATE',
+            ['value' => $id->value()],
+        );
+
+        return false === $row ? null : $this->hydrate($row);
+    }
+
     public function findByEmail(Email $email): ?User
     {
         $row = $this->connection->fetchAssociative(

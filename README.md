@@ -66,6 +66,11 @@ troubleshooting and port changes.
 | `composer static-analysis` | PHPStan at level max |
 | `composer cs-check` | PHP-CS-Fixer dry run |
 
+The handler-level concurrency integration test requires the `pcntl` extension.
+It is available in the CI PHP runtime and in the local PHP 8.4 installation; on
+platforms without `pcntl`, that test is skipped rather than treated as a
+failure.
+
 ## Database support
 
 Both **MySQL 8.4** and **MariaDB 12.3** are mandatory targets. Integration tests must run against both engines; CI enforces this with a matrix. SQLite is not acceptable.

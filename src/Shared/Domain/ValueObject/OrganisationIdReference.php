@@ -27,6 +27,13 @@ final readonly class OrganisationIdReference implements OrganisationIdInterface
             throw new \InvalidArgumentException('The organisation id cannot be empty.');
         }
 
+        if (1 !== preg_match(
+            '/^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i',
+            $normalized,
+        )) {
+            throw new \InvalidArgumentException('The organisation id must be a UUIDv7.');
+        }
+
         return new self($normalized);
     }
 
