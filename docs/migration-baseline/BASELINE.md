@@ -25,7 +25,8 @@ The migration must start from a clean `main` after PR #11 merges. Do not tag the
 | Item | Value |
 |---|---|
 | PHP | 8.4.27 |
-| Symfony | 7.4.23 |
+| Symfony | 7.4.26 (7.4.23 at `148d3e4`; security patch in PR #11) |
+| Twig | 3.31.1 (security patch in PR #11) |
 | Doctrine DBAL | 4.5.1 |
 | PHPUnit | 11.5.58 |
 | Local database | MariaDB 11.8.6 (Ubuntu package) |
@@ -178,7 +179,7 @@ composer cs-check
 | Baseline tag | Pending clean `main` |
 | Local unit/architecture | Pass |
 | Local integration/functional | Pass (MariaDB 11.8.6) |
-| CI MySQL 8.4 + MariaDB 12.3 | Baseline run #79 pass; PR #11 checks pending |
+| CI MySQL 8.4 + MariaDB 12.3 | Baseline run #79 pass; PR #11 checks pass after the security lockfile update |
 | README status correction | Pending (part of MVC-00) |
 | Owner approval of MVC-00 | Pending |
 

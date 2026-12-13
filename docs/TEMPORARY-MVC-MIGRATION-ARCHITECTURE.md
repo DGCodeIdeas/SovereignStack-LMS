@@ -173,7 +173,7 @@ The DGLab LMS spoke contains 44 PHP files and 7 test files at baseline. It is a 
 
 ## 3.3 SovereignStack-LMS: verified baseline
 
-The LMS is a standalone Symfony 7.4.23 application on PHP 8.4 with Doctrine DBAL 4.5.1, no ORM, Doctrine Migrations, Twig and Bootstrap. The committed baseline is `148d3e4` (merge of PR #10, 21 November 2026). PRs #2–#10 are merged; PR #1 remains open but is superseded by the merged foundation work.
+The LMS is a standalone Symfony 7.4 application (7.4.23 at the committed baseline; 7.4.26 after the security patch in PR #11) on PHP 8.4 with Doctrine DBAL 4.5.1, no ORM, Doctrine Migrations, Twig 3.31.1 and Bootstrap. The committed baseline is `148d3e4` (merge of PR #10, 21 November 2026). PRs #2–#10 are merged; PR #1 remains open but is superseded by the merged foundation work.
 
 The README is stale: it still says Gate 2C is "pending review in PR #5" while PRs #5–#10 are merged. The implementation-state evidence is the PR history and `main`, not the README status paragraph.
 

@@ -31,6 +31,7 @@ Phase 0 — Baseline and freeze. The architecture is approved as a proposal; the
 - [x] Commit the dirty admin-closure tree and push it to a PR: https://github.com/DGCodeIdeas/SovereignStack-LMS/pull/11 (head `6429f26`).
 - [x] Create the baseline evidence bundle: `docs/migration-baseline/BASELINE.md` and `docs/migration-baseline/routes.csv`.
 - [x] Open the migration docs PR: https://github.com/DGCodeIdeas/SovereignStack-LMS/pull/12 (head `4d3d1f6`).
+- [x] Patch the 2026 Twig/Symfony security advisories in PR #11 (`69f2d20`); `composer audit` is clean and CI is green.
 - [ ] Confirm the admin PR is reviewed/merged and `main` is clean.
 - [ ] Create the migration branch from clean `main`.
 - [ ] Tag baseline `mvc-baseline-2026-12-13`.
@@ -179,4 +180,4 @@ Phase 0 — Baseline and freeze. The architecture is approved as a proposal; the
 
 | Date | Update |
 |---|---|
-| 2026-12-13 | Tracker created; architecture v2.0 written; baseline metrics/tests/CI captured; admin-closure tree committed as `6429f26` and opened as PR #11; baseline evidence bundle added and opened as PR #12. |
+| 2026-12-13 | Tracker created; architecture v2.0 written; baseline metrics/tests/CI captured; admin-closure tree committed as `6429f26` and opened as PR #11; baseline evidence bundle added and opened as PR #12; Twig/Symfony security patch added to PR #11 and all CI checks pass. |
