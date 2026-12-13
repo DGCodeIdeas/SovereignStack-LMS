@@ -30,6 +30,7 @@ Phase 0 — Baseline and freeze. The architecture is approved as a proposal; the
 - [x] Record DGLab baseline: `543329e` extraction baseline; main `ec8d065` README-only update; 9 workflows; 3,509 runs.
 - [x] Commit the dirty admin-closure tree and push it to a PR: https://github.com/DGCodeIdeas/SovereignStack-LMS/pull/11 (head `6429f26`).
 - [x] Create the baseline evidence bundle: `docs/migration-baseline/BASELINE.md` and `docs/migration-baseline/routes.csv`.
+- [x] Open the migration docs PR: https://github.com/DGCodeIdeas/SovereignStack-LMS/pull/12 (head `4d3d1f6`).
 - [ ] Confirm the admin PR is reviewed/merged and `main` is clean.
 - [ ] Create the migration branch from clean `main`.
 - [ ] Tag baseline `mvc-baseline-2026-12-13`.
@@ -178,4 +179,4 @@ Phase 0 — Baseline and freeze. The architecture is approved as a proposal; the
 
 | Date | Update |
 |---|---|
-| 2026-12-13 | Tracker created; architecture v2.0 written; baseline metrics/tests/CI captured; admin-closure tree committed as `6429f26` and opened as PR #11; baseline evidence bundle added. |
+| 2026-12-13 | Tracker created; architecture v2.0 written; baseline metrics/tests/CI captured; admin-closure tree committed as `6429f26` and opened as PR #11; baseline evidence bundle added and opened as PR #12. |
