@@ -1,0 +1,184 @@
+# MVC Migration — Progression Tracker
+
+**Architecture source of truth:** [`TEMPORARY-MVC-MIGRATION-ARCHITECTURE.md`](TEMPORARY-MVC-MIGRATION-ARCHITECTURE.md) (SS-LMS-ARCH-MVC-002 v2.0)
+**Committed baseline:** `c8cd087468ccccf1b3506d2f1766e57f1c27cef5` (2026-12-14, merge of PR #11); pre-admin baseline `148d3e4` (2026-11-21, merge of PR #10)
+**Tracker started:** 2026-12-13
+
+Status legend: `[ ]` not started · `[~]` in progress · `[x]` complete · `[!]` blocked
+
+---
+
+## Current focus
+
+Phase 0 — Baseline and freeze. PR #11 is merged as `c8cd087`, so `main` is clean. The docs/baseline PR #12 has been retargeted to `main`; its CI must pass before merge. The baseline tag follows #12.
+
+---
+
+## Phase 0 — Baseline and freeze
+
+- [x] Create this progression tracker.
+- [x] Clone and analyse DGLab, SStack and their PR/Actions history.
+- [x] Write the v2.0 architecture document and correct the v1.0 evidence defects.
+- [x] Record committed baseline SHA and branch state.
+- [x] Capture artifact inventory: 313 PHP files, 16,488 LOC, 16 controllers, 38 handlers, 32 commands, 17 repositories, 95 tests, 5 migrations, 26 tables.
+- [x] Capture route inventory: 49 named routes across 16 controllers.
+- [x] Run local unit + architecture suites: 386 tests / 2,526 assertions.
+- [x] Run local integration + functional suites on MariaDB 11.8.6: 218 tests / 3,189 assertions.
+- [x] Run PHPStan at level max and PHP CS Fixer: clean.
+- [x] Record CI baseline: run #79 success on 2026-11-21, MySQL 8.4 + MariaDB 12.3 matrix.
+- [x] Record SStack baseline: main `bce2f43`, one commit, no merged framework code; CORE-10 only in open PR #3.
+- [x] Record DGLab baseline: `543329e` extraction baseline; main `ec8d065` README-only update; 9 workflows; 3,509 runs.
+- [x] Commit the dirty admin-closure tree and push it to a PR: https://github.com/DGCodeIdeas/SovereignStack-LMS/pull/11 (head `6429f26`).
+- [x] Create the baseline evidence bundle: `docs/migration-baseline/BASELINE.md` and `docs/migration-baseline/routes.csv`.
+- [x] Open the migration docs PR: https://github.com/DGCodeIdeas/SovereignStack-LMS/pull/12 (head `4d3d1f6`).
+- [x] Patch the 2026 Twig/Symfony security advisories in PR #11 (`69f2d20`); `composer audit` is clean and CI is green.
+- [x] Confirm PR #11 is merged (`c8cd087`) and `main` is clean; PR #12 is retargeted to `main`.
+- [ ] Create the migration branch from clean `main`.
+- [ ] Tag baseline `mvc-baseline-2026-12-13`.
+- [ ] Update the stale README status paragraph (Gate 2C/PR #5 text).
+- [ ] Owner approves MVC-00 (scope, constraints, future SStack conditions).
+
+**Exit condition:** reproducible baseline recorded, clean tree, baseline tag, tests green on both supported engines, owner sign-off.
+
+---
+
+## Phase 1 — MVC skeleton
+
+- [ ] Create target folders: `Controller/`, `Model/`, `Service/`, `Repository/`, `Form/`, `Security/`, `Support/`, `Integration/SStack/`.
+- [ ] Define namespace and autoload mapping; keep existing classes where they are until their slice moves.
+- [ ] Add `tests/Architecture/MvcDependencyRulesTest.php`.
+- [ ] Add a smoke controller/route and a wiring test.
+- [ ] Confirm container compiles and health/login smoke paths pass.
+- [ ] No database migration and no behaviour change.
+
+**Exit condition:** container compiles; MVC rules execute; smoke route passes; no schema change.
+
+---
+
+## Phase 2 — Shared support and correctness fixes
+
+- [ ] Consolidate transaction, clock, UUID, audit, outbox, mail, storage and correlation under `Support/`.
+- [ ] Move audit writes inside the service transaction for the 12 post-commit handlers (Appendix E.1).
+- [ ] Wrap write + audit in a transaction for the 10 no-transaction handlers (Appendix E.2).
+- [ ] Preserve the 8 already-correct handlers (Appendix E.3).
+- [ ] Implement the post-commit mail policy: audit inside the transaction, mail after commit, log transport failures, optional outbox event.
+- [ ] Add mail-failure coverage and Mailpit-based local smoke coverage.
+- [ ] Add transaction/audit failure-path tests.
+
+**Exit condition:** support tests pass; audit/outbox atomicity tests pass; mail-failure test passes; no behaviour regression.
+
+---
+
+## Phase 3 — Identity and Organisation
+
+- [ ] Move Identity models, enums, value objects and repositories.
+- [ ] Fold Identity handlers into `AuthService`, `AccountService`, `UserTokenService`.
+- [ ] Move auth/account controllers to `Controller/Identity`.
+- [ ] Move admin controllers to `Controller/Admin`.
+- [ ] Move Organisation models, repositories and handlers into `OrganisationService`.
+- [ ] Consolidate cross-module identity/organisation contracts.
+- [ ] Preserve session, CSRF, throttling, verification and reset behaviour.
+- [ ] Add/extend tenant isolation and auth regression tests.
+
+**Exit condition:** registration, verification, login, logout, reset, password change, organisation/membership and tenant negative tests pass.
+
+---
+
+## Phase 4 — Course and Content
+
+- [ ] Move Course models, enums, value objects and repositories.
+- [ ] Split `CourseAuthoringService` and `CoursePublishingService`.
+- [ ] Move course controllers and forms.
+- [ ] Preserve draft editing, review transitions, version snapshots and archive semantics.
+- [ ] Preserve rich-text sanitisation and file-content rules.
+- [ ] Add concurrent edit/publish and version immutability tests.
+- [ ] Decide the dead `CourseCategoryRepositoryInterface` (delete or fold into `CourseRepository`).
+
+**Exit condition:** authoring/publishing, version immutability, sanitisation and concurrency tests pass on both engines.
+
+---
+
+## Phase 5 — Enrollment and Learning
+
+- [ ] Move Enrollment and Learning models, repositories and workflows.
+- [ ] Fold enrolment handlers into `EnrollmentService`.
+- [ ] Fold progress/completion into `LearningService`/`LessonProgressRecorder`.
+- [ ] Move learner catalogue and course-view controllers to `Controller/Learning`.
+- [ ] Preserve unique active enrolment, version binding, optimistic locking and completion idempotency.
+- [ ] Extend concurrency and cross-learner isolation tests.
+
+**Exit condition:** all enrolment/progress/completion tests pass on MySQL 8.4 and MariaDB 12.3.
+
+---
+
+## Phase 6 — Administration
+
+- [ ] Create `Service/Admin/AdminService` over Identity/Organisation repositories.
+- [ ] Move admin controllers to `Controller/Admin` (already started in Phase 3 if safe).
+- [ ] Preserve last-active-admin guard, role assignment/revocation, suspension, deactivation and reactivation.
+- [ ] Preserve session revocation and audit placement.
+- [ ] Add concurrent admin regression tests.
+
+**Exit condition:** admin workflows and concurrency tests pass; no duplicate audit on no-op; last-admin invariant holds.
+
+---
+
+## Phase 7 — Views and route cutover
+
+- [ ] Reorganise `templates/` by journey.
+- [ ] Repoint controllers, forms and redirects.
+- [ ] Verify all 49 named routes in the route parity checklist.
+- [ ] Remove compatibility wrappers and old layer tree after all callers migrate.
+- [ ] Confirm no old namespace imports remain.
+
+**Exit condition:** all functional tests pass; route parity checklist is complete; old tree removed or documented.
+
+---
+
+## Phase 8 — Cleanup and SStack seam
+
+- [ ] Delete unused abstractions and dead code.
+- [ ] Update README, architecture docs and contributor instructions.
+- [ ] Produce the service/API manifest for a future SStack adapter.
+- [ ] Document data ownership, identity/tenancy mapping and DB compatibility gates.
+- [ ] Confirm no SStack imports or SStack-specific code.
+- [ ] Final architecture tests and full CI matrix pass.
+
+**Exit condition:** final MVC architecture tests pass; no schema churn; SStack adapter seam documented; standalone release deployable.
+
+---
+
+## PR sequence
+
+- [ ] MVC-00 — docs: approve temporary MVC migration baseline
+- [ ] MVC-01 — refactor: add pragmatic MVC skeleton
+- [ ] MVC-02 — refactor: consolidate shared support and fix audit/mail side effects
+- [ ] MVC-03 — refactor: migrate identity and organisation to MVC
+- [ ] MVC-04 — refactor: migrate course authoring and publishing to MVC
+- [ ] MVC-05 — refactor: migrate enrollment and learning to MVC
+- [ ] MVC-06 — refactor: migrate platform administration to MVC
+- [ ] MVC-07 — refactor: cut over views and remove the old layer tree
+- [ ] MVC-08 — ci: enforce MVC boundaries and update architecture docs
+- [ ] MVC-09 — docs: define the SStack LMS integration contract
+
+---
+
+## Open decisions and blockers
+
+| Item | Owner | Status |
+|---|---|---|
+| Merge the admin-closure PR so `main` is clean | Repository owner | Pending |
+| Baseline tag name/date | Repository owner | Pending; proposed `mvc-baseline-2026-12-13` |
+| Keep or delete `CourseCategoryRepositoryInterface` | Engineering | Deferred to Phase 4 |
+| Mail delivery guarantee (post-commit vs outbox worker) | Product/engineering | Deferred to Phase 2; default is post-commit + log + optional outbox |
+| ESPOKE vs ISPOKE classification | SStack architecture authority | Deferred; not part of this migration |
+| SStack host contract acceptance | SStack owner | Deferred; do not import SStack code |
+
+---
+
+## Progress log
+
+| Date | Update |
+|---|---|
+| 2026-12-13 | Tracker created; architecture v2.0 written; baseline metrics/tests/CI captured; admin-closure tree committed as `6429f26` and opened as PR #11; baseline evidence bundle added and opened as PR #12; Twig/Symfony security patch added to PR #11 and all CI checks pass. |
+| 2026-12-14 | PR #11 merged as `c8cd087`; PR #12 retargeted to `main` for its CI run. |
