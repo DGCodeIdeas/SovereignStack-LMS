@@ -50,6 +50,7 @@ Phase 1 — MVC skeleton. Phase 0 is complete: PR #11 and #12 are merged, `main`
 - [x] Confirm health/login smoke paths with the existing functional/integration tests (no new route).
 - [x] Confirm container compiles and health/login smoke paths pass.
 - [x] No database migration and no behaviour change.
+- [x] Open the Phase 1 PR: https://github.com/DGCodeIdeas/SovereignStack-LMS/pull/13 (head `8b5efc0`).
 
 **Exit condition:** container compiles; MVC rules execute; smoke route passes; no schema change.
 
@@ -181,4 +182,4 @@ Phase 1 — MVC skeleton. Phase 0 is complete: PR #11 and #12 are merged, `main`
 | Date | Update |
 |---|---|
 | 2026-12-13 | Tracker created; architecture v2.0 written; baseline metrics/tests/CI captured; admin-closure tree committed as `6429f26` and opened as PR #11; baseline evidence bundle added and opened as PR #12; Twig/Symfony security patch added to PR #11 and all CI checks pass. |
-| 2026-12-14 | PR #11 merged as `c8cd087`; PR #12 retargeted to `main` and merged as `5b7748c`; baseline tag `mvc-baseline-2026-12-13` created; Phase 1 skeleton started on `refactor/mvc-skeleton`. |
+| 2026-12-14 | PR #11 merged as `c8cd087`; PR #12 retargeted to `main` and merged as `5b7748c`; baseline tag `mvc-baseline-2026-12-13` created; Phase 1 skeleton implemented and opened as PR #13. |
