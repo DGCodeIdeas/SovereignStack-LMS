@@ -1,7 +1,7 @@
 # MVC Migration — Progression Tracker
 
 **Architecture source of truth:** [`TEMPORARY-MVC-MIGRATION-ARCHITECTURE.md`](TEMPORARY-MVC-MIGRATION-ARCHITECTURE.md) (SS-LMS-ARCH-MVC-002 v2.0)
-**Committed baseline:** `c8cd087468ccccf1b3506d2f1766e57f1c27cef5` (2026-12-14, merge of PR #11); pre-admin baseline `148d3e4` (2026-11-21, merge of PR #10)
+**Committed baseline:** `mvc-baseline-2026-12-13` = `5b7748cb6b80c528fa0c6383b534826ac4d95671` (2026-12-14, merge of PR #12); pre-admin baseline `148d3e4` (2026-11-21, merge of PR #10)
 **Tracker started:** 2026-12-13
 
 Status legend: `[ ]` not started · `[~]` in progress · `[x]` complete · `[!]` blocked
@@ -10,7 +10,7 @@ Status legend: `[ ]` not started · `[~]` in progress · `[x]` complete · `[!]`
 
 ## Current focus
 
-Phase 0 — Baseline and freeze. PR #11 is merged as `c8cd087`, so `main` is clean. The docs/baseline PR #12 has been retargeted to `main`; its CI must pass before merge. The baseline tag follows #12.
+Phase 1 — MVC skeleton. Phase 0 is complete: PR #11 and #12 are merged, `main` is clean, and the baseline is tagged `mvc-baseline-2026-12-13`. This branch adds the target MVC directories, the executable MVC dependency rules, and the corrected README status.
 
 ---
 
@@ -33,10 +33,10 @@ Phase 0 — Baseline and freeze. PR #11 is merged as `c8cd087`, so `main` is cle
 - [x] Open the migration docs PR: https://github.com/DGCodeIdeas/SovereignStack-LMS/pull/12 (head `4d3d1f6`).
 - [x] Patch the 2026 Twig/Symfony security advisories in PR #11 (`69f2d20`); `composer audit` is clean and CI is green.
 - [x] Confirm PR #11 is merged (`c8cd087`) and `main` is clean; PR #12 is retargeted to `main`.
-- [ ] Create the migration branch from clean `main`.
-- [ ] Tag baseline `mvc-baseline-2026-12-13`.
-- [ ] Update the stale README status paragraph (Gate 2C/PR #5 text).
-- [ ] Owner approves MVC-00 (scope, constraints, future SStack conditions).
+- [x] Create the migration branch (`refactor/mvc-skeleton`) from clean `main`.
+- [x] Tag baseline `mvc-baseline-2026-12-13` at `5b7748c` and push the tag.
+- [x] Update the stale README status paragraph and link the migration docs (Phase 1 PR).
+- [x] Owner approves MVC-00 (instruction on 2026-12-14 to proceed).
 
 **Exit condition:** reproducible baseline recorded, clean tree, baseline tag, tests green on both supported engines, owner sign-off.
 
@@ -44,12 +44,12 @@ Phase 0 — Baseline and freeze. PR #11 is merged as `c8cd087`, so `main` is cle
 
 ## Phase 1 — MVC skeleton
 
-- [ ] Create target folders: `Controller/`, `Model/`, `Service/`, `Repository/`, `Form/`, `Security/`, `Support/`, `Integration/SStack/`.
-- [ ] Define namespace and autoload mapping; keep existing classes where they are until their slice moves.
-- [ ] Add `tests/Architecture/MvcDependencyRulesTest.php`.
-- [ ] Add a smoke controller/route and a wiring test.
-- [ ] Confirm container compiles and health/login smoke paths pass.
-- [ ] No database migration and no behaviour change.
+- [x] Create target folders: `Controller/`, `Model/`, `Service/`, `Repository/`, `Form/`, `Security/`, `Support/`, `Integration/SStack/`.
+- [x] Confirm namespace/autoload mapping: the existing `SovereignStack\Lms\` PSR-4 root already covers the new folders; no Composer change is needed.
+- [x] Add `tests/Architecture/MvcDependencyRulesTest.php` with executable MVC rules.
+- [x] Confirm health/login smoke paths with the existing functional/integration tests (no new route).
+- [x] Confirm container compiles and health/login smoke paths pass.
+- [x] No database migration and no behaviour change.
 
 **Exit condition:** container compiles; MVC rules execute; smoke route passes; no schema change.
 
@@ -181,4 +181,4 @@ Phase 0 — Baseline and freeze. PR #11 is merged as `c8cd087`, so `main` is cle
 | Date | Update |
 |---|---|
 | 2026-12-13 | Tracker created; architecture v2.0 written; baseline metrics/tests/CI captured; admin-closure tree committed as `6429f26` and opened as PR #11; baseline evidence bundle added and opened as PR #12; Twig/Symfony security patch added to PR #11 and all CI checks pass. |
-| 2026-12-14 | PR #11 merged as `c8cd087`; PR #12 retargeted to `main` for its CI run. |
+| 2026-12-14 | PR #11 merged as `c8cd087`; PR #12 retargeted to `main` and merged as `5b7748c`; baseline tag `mvc-baseline-2026-12-13` created; Phase 1 skeleton started on `refactor/mvc-skeleton`. |

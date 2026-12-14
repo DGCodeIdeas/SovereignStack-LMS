@@ -10,16 +10,16 @@
 
 | Item | Value |
 |---|---|
-| Committed `main` / `HEAD` | `c8cd087468ccccf1b3506d2f1766e57f1c27cef5` (2026-12-14) |
-| Commit meaning | Merge of PR #11 (`fix(admin)` closure + security patch) |
+| Committed `main` / `HEAD` | `5b7748cb6b80c528fa0c6383b534826ac4d95671` (2026-12-14) |
+| Commit meaning | Merge of PR #12 (`docs: add temporary MVC migration architecture and baseline`) |
 | Pre-admin baseline | `148d3e4215d76e07a9cdd77a8410bce1d7a6d5ee` (2026-11-21, merge of PR #10) |
 | Committed branch | `main` |
 | Admin closure work | PR #11, head `69f2d20`; merged as `c8cd087` |
-| Docs/baseline work | PR #12, stacked then retargeted to `main` |
-| Migration baseline tag | Not yet created; proposed `mvc-baseline-2026-12-13` |
-| Working tree after docs commit | Clean on the docs branch; main contains PR #11 |
+| Docs/baseline work | PR #12, head `3dcc506`; merged as `5b7748c` |
+| Migration baseline tag | `mvc-baseline-2026-12-13` → `5b7748c` (annotated tag, pushed) |
+| Working tree after baseline | Clean; Phase 1 work starts on `refactor/mvc-skeleton` |
 
-The migration starts from clean `main` at `c8cd087` once PR #12 is merged. Do not tag the baseline while tracked files are modified.
+The migration starts from tagged clean `main` at `5b7748c`.
 
 ## 2. Environment
 
@@ -176,12 +176,12 @@ composer cs-check
 
 | Gate | Status |
 |---|---|
-| Clean `main` | Reached: PR #11 merged as `c8cd087` |
-| Baseline tag | Pending PR #12 merge |
+| Clean `main` | Reached: PRs #11 and #12 merged; `main` = `5b7748c` |
+| Baseline tag | Created and pushed: `mvc-baseline-2026-12-13` → `5b7748c` |
 | Local unit/architecture | Pass |
 | Local integration/functional | Pass (MariaDB 11.8.6) |
-| CI MySQL 8.4 + MariaDB 12.3 | Baseline run #79 pass; PR #11 checks pass after the security lockfile update |
-| README status correction | Pending (part of the Phase 1 PR) |
-| Owner approval of MVC-00 | Pending |
+| CI MySQL 8.4 + MariaDB 12.3 | Baseline run #79 pass; PR #11 and #12 checks pass after the security lockfile update |
+| README status correction | Updated in the Phase 1 PR |
+| Owner approval of MVC-00 | Received on 2026-12-14 (instruction to proceed) |
 
-The next actions are to merge PR #12, tag the baseline, and start the Phase 1 skeleton PR.
+Phase 0 is complete. The next phase is the MVC skeleton and the first feature slice (shared support and correctness fixes).
