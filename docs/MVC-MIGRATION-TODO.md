@@ -68,7 +68,7 @@ Phase 2A — audit and mail correctness. Phase 0 and Phase 1 are complete (PR #1
 - [x] Add `tests/Architecture/AuditTransactionRulesTest.php` to enforce audit-inside-transaction.
 - [ ] Add a database rollback failure-path test for audit persistence.
 - [ ] Optional: Mailpit-based manual smoke coverage (local dev).
-- [ ] Open the Phase 2A PR.
+- [x] Open the Phase 2A PR: https://github.com/DGCodeIdeas/SovereignStack-LMS/pull/14 (head `91947b8`).
 
 ### Phase 2B — Shared support moves
 
