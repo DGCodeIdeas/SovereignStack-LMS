@@ -12,6 +12,7 @@ use SovereignStack\Lms\Identity\Domain\Repository\UserRepositoryInterface;
 use SovereignStack\Lms\Identity\Domain\ValueObject\UserId;
 use SovereignStack\Lms\Shared\Application\Audit\AuditLoggerInterface;
 use SovereignStack\Lms\Shared\Application\Exception\ForbiddenException;
+use SovereignStack\Lms\Shared\Application\Transaction\TransactionManagerInterface;
 use SovereignStack\Lms\Shared\Domain\Clock\ClockInterface;
 
 final readonly class ChangePasswordHandler
@@ -21,6 +22,7 @@ final readonly class ChangePasswordHandler
         private PasswordHasherInterface $hasher,
         private AuditLoggerInterface $audit,
         private ClockInterface $clock,
+        private TransactionManagerInterface $transactions,
     ) {}
 
     public function __invoke(ChangePasswordCommand $command): void
@@ -34,10 +36,12 @@ final readonly class ChangePasswordHandler
 
         PasswordPolicy::assertValid($command->newPassword, $user->email()->value());
 
-        $user->changePassword($this->hasher->hash($command->newPassword), $this->clock->now());
-        $this->users->save($user);
+        $this->transactions->transactional(function () use ($command, $user, $userId): void {
+            $user->changePassword($this->hasher->hash($command->newPassword), $this->clock->now());
+            $this->users->save($user);
 
-        $this->audit->record('user.password_changed', $userId->value(), null, 'user', $userId->value());
+            $this->audit->record('user.password_changed', $userId->value(), null, 'user', $userId->value());
+        });
     }
 
     private function stringToUserId(string $value): UserId

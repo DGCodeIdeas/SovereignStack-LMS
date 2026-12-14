@@ -15,6 +15,7 @@ use SovereignStack\Lms\Course\Domain\Repository\CourseVersionRepositoryInterface
 use SovereignStack\Lms\Course\Domain\ValueObject\CourseVersionId;
 use SovereignStack\Lms\Shared\Application\Audit\AuditLoggerInterface;
 use SovereignStack\Lms\Shared\Application\Exception\ConflictException;
+use SovereignStack\Lms\Shared\Application\Transaction\TransactionManagerInterface;
 use SovereignStack\Lms\Shared\Domain\Clock\ClockInterface;
 use SovereignStack\Lms\Shared\Domain\Uuid\UuidGeneratorInterface;
 use SovereignStack\Lms\Shared\Domain\ValueObject\UserIdReference;
@@ -28,6 +29,7 @@ final readonly class CreateDraftVersionHandler
         private AuditLoggerInterface $audit,
         private UuidGeneratorInterface $uuid,
         private ClockInterface $clock,
+        private TransactionManagerInterface $transactions,
     ) {}
 
     public function __invoke(CreateDraftVersionCommand $command): CourseVersionId
@@ -61,16 +63,18 @@ final readonly class CreateDraftVersionHandler
             $this->clock->now(),
         );
 
-        $this->versions->save($version);
+        $this->transactions->transactional(function () use ($command, $course, $courseId, $version): void {
+            $this->versions->save($version);
 
-        $this->audit->record(
-            'course.draft_version_created',
-            $command->actorUserId,
-            $course->organisationId()->value(),
-            'course',
-            $courseId->value(),
-            ['version_id' => $version->id()->value(), 'version_number' => $version->versionNumber()],
-        );
+            $this->audit->record(
+                'course.draft_version_created',
+                $command->actorUserId,
+                $course->organisationId()->value(),
+                'course',
+                $courseId->value(),
+                ['version_id' => $version->id()->value(), 'version_number' => $version->versionNumber()],
+            );
+        });
 
         return $version->id();
     }

@@ -15,6 +15,7 @@ use SovereignStack\Lms\Course\Domain\Repository\CourseRepositoryInterface;
 use SovereignStack\Lms\Course\Domain\Repository\CourseVersionRepositoryInterface;
 use SovereignStack\Lms\Shared\Application\Audit\AuditLoggerInterface;
 use SovereignStack\Lms\Shared\Application\Exception\ValidationException;
+use SovereignStack\Lms\Shared\Application\Transaction\TransactionManagerInterface;
 
 final readonly class SubmitForReviewHandler
 {
@@ -25,6 +26,7 @@ final readonly class SubmitForReviewHandler
         private CourseModuleRepositoryInterface $modules,
         private CourseVersionRepositoryInterface $versions,
         private AuditLoggerInterface $audit,
+        private TransactionManagerInterface $transactions,
     ) {}
 
     public function __invoke(SubmitForReviewCommand $command): void
@@ -45,17 +47,19 @@ final readonly class SubmitForReviewHandler
 
         $this->assertModuleTitles($modules);
 
-        $version->submitForReview();
-        $this->versions->save($version);
+        $this->transactions->transactional(function () use ($command, $course, $courseId, $version): void {
+            $version->submitForReview();
+            $this->versions->save($version);
 
-        $this->audit->record(
-            'course.submitted_for_review',
-            $command->actorUserId,
-            $course->organisationId()->value(),
-            'course',
-            $courseId->value(),
-            ['version_id' => $version->id()->value(), 'version_number' => $version->versionNumber()],
-        );
+            $this->audit->record(
+                'course.submitted_for_review',
+                $command->actorUserId,
+                $course->organisationId()->value(),
+                'course',
+                $courseId->value(),
+                ['version_id' => $version->id()->value(), 'version_number' => $version->versionNumber()],
+            );
+        });
     }
 
     /**

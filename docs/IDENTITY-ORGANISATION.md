@@ -86,6 +86,19 @@ idempotent.
 | Suspend | `SuspendUserHandler` | Requires `user.manage`, sets status `suspended`, records `user.suspended`. The session subscriber revokes active sessions on the next request. |
 | Deactivate | `DeactivateUserHandler` | Requires `user.manage`, sets status `deactivated`, records `user.deactivated`. The session subscriber revokes active sessions on the next request. |
 
+## Mail delivery and audit atomicity
+
+Business writes and their audit records share one transaction. Registration
+commits the user, profile, `lms:learner` assignment, verification token, and
+`user.registered` audit together. Email verification, password reset, password
+change, membership changes, course writes and administrative changes follow the
+same rule.
+
+Verification and password-reset mail are sent after the database transaction
+commits. A transport failure is logged with the user id and exception context;
+it does not roll back the account or token and does not suppress the audit
+record. The reset-request flow remains silent for unknown or inactive accounts.
+
 ## Token model
 
 - Only SHA-256 hashes are stored in `user_tokens.token_hash`. Raw tokens never

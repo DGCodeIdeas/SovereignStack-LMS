@@ -10,7 +10,7 @@ Status legend: `[ ]` not started · `[~]` in progress · `[x]` complete · `[!]`
 
 ## Current focus
 
-Phase 1 — MVC skeleton. Phase 0 is complete: PR #11 and #12 are merged, `main` is clean, and the baseline is tagged `mvc-baseline-2026-12-13`. This branch adds the target MVC directories, the executable MVC dependency rules, and the corrected README status.
+Phase 2A — audit and mail correctness. Phase 0 and Phase 1 are complete (PR #13 merged). This branch makes every handler audit write transactional and adds the post-commit mail-failure policy plus tests. Phase 2B (shared support moves) follows.
 
 ---
 
@@ -58,13 +58,22 @@ Phase 1 — MVC skeleton. Phase 0 is complete: PR #11 and #12 are merged, `main`
 
 ## Phase 2 — Shared support and correctness fixes
 
+### Phase 2A — Audit and mail correctness
+
+- [x] Move audit writes inside the service transaction for the 12 post-commit handlers (Appendix E.1).
+- [x] Wrap write + audit in a transaction for the 10 no-transaction handlers (Appendix E.2).
+- [x] Preserve the 8 already-correct handlers (Appendix E.3); all 30 audited handlers now write inside a transaction.
+- [x] Implement the post-commit mail policy: audit inside the transaction, mail after commit, log transport failures, optional outbox event.
+- [x] Add mail-failure unit coverage for registration and reset request.
+- [x] Add `tests/Architecture/AuditTransactionRulesTest.php` to enforce audit-inside-transaction.
+- [ ] Add a database rollback failure-path test for audit persistence.
+- [ ] Optional: Mailpit-based manual smoke coverage (local dev).
+- [x] Open the Phase 2A PR: https://github.com/DGCodeIdeas/SovereignStack-LMS/pull/14 (head `91947b8`).
+
+### Phase 2B — Shared support moves
+
 - [ ] Consolidate transaction, clock, UUID, audit, outbox, mail, storage and correlation under `Support/`.
-- [ ] Move audit writes inside the service transaction for the 12 post-commit handlers (Appendix E.1).
-- [ ] Wrap write + audit in a transaction for the 10 no-transaction handlers (Appendix E.2).
-- [ ] Preserve the 8 already-correct handlers (Appendix E.3).
-- [ ] Implement the post-commit mail policy: audit inside the transaction, mail after commit, log transport failures, optional outbox event.
-- [ ] Add mail-failure coverage and Mailpit-based local smoke coverage.
-- [ ] Add transaction/audit failure-path tests.
+- [ ] Review/merge the Phase 2B PR.
 
 **Exit condition:** support tests pass; audit/outbox atomicity tests pass; mail-failure test passes; no behaviour regression.
 
@@ -182,4 +191,4 @@ Phase 1 — MVC skeleton. Phase 0 is complete: PR #11 and #12 are merged, `main`
 | Date | Update |
 |---|---|
 | 2026-12-13 | Tracker created; architecture v2.0 written; baseline metrics/tests/CI captured; admin-closure tree committed as `6429f26` and opened as PR #11; baseline evidence bundle added and opened as PR #12; Twig/Symfony security patch added to PR #11 and all CI checks pass. |
-| 2026-12-14 | PR #11 merged as `c8cd087`; PR #12 retargeted to `main` and merged as `5b7748c`; baseline tag `mvc-baseline-2026-12-13` created; Phase 1 skeleton implemented and opened as PR #13. |
+| 2026-12-14 | PR #11 merged as `c8cd087`; PR #12 merged as `5b7748c`; baseline tag `mvc-baseline-2026-12-13` created; PR #13 merged as `f64ff65`; Phase 2A audit/mail correctness implemented. |

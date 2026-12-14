@@ -64,19 +64,19 @@ final readonly class UpdateCourseHandler
 
         $course->changeVisibility($visibility, $now);
 
-        $this->transactions->transactional(function () use ($course, $version): void {
+        $this->transactions->transactional(function () use ($command, $course, $courseId, $slug, $version, $visibility): void {
             $this->courses->save($course);
             $this->versions->save($version);
-        });
 
-        $this->audit->record(
-            'course.updated',
-            $command->actorUserId,
-            $course->organisationId()->value(),
-            'course',
-            $courseId->value(),
-            ['slug' => $slug, 'visibility' => $visibility->value, 'version_id' => $version->id()->value()],
-        );
+            $this->audit->record(
+                'course.updated',
+                $command->actorUserId,
+                $course->organisationId()->value(),
+                'course',
+                $courseId->value(),
+                ['slug' => $slug, 'visibility' => $visibility->value, 'version_id' => $version->id()->value()],
+            );
+        });
     }
 
     private function visibility(string $value): CourseVisibility

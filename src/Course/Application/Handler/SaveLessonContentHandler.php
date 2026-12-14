@@ -18,6 +18,7 @@ use SovereignStack\Lms\Course\Domain\Repository\CourseRepositoryInterface;
 use SovereignStack\Lms\Course\Domain\Repository\LessonContentRepositoryInterface;
 use SovereignStack\Lms\Course\Domain\Repository\LessonRepositoryInterface;
 use SovereignStack\Lms\Shared\Application\Audit\AuditLoggerInterface;
+use SovereignStack\Lms\Shared\Application\Transaction\TransactionManagerInterface;
 use SovereignStack\Lms\Shared\Domain\Clock\ClockInterface;
 use SovereignStack\Lms\Shared\Domain\Uuid\UuidGeneratorInterface;
 
@@ -34,6 +35,7 @@ final readonly class SaveLessonContentHandler
         private AuditLoggerInterface $audit,
         private UuidGeneratorInterface $uuid,
         private ClockInterface $clock,
+        private TransactionManagerInterface $transactions,
     ) {}
 
     public function __invoke(SaveLessonContentCommand $command): void
@@ -63,16 +65,18 @@ final readonly class SaveLessonContentHandler
             $content->replaceContent($html, $command->metadata, $now);
         }
 
-        $this->contents->save($content);
+        $this->transactions->transactional(function () use ($command, $course, $courseId, $lessonId, $content, $html): void {
+            $this->contents->save($content);
 
-        $this->audit->record(
-            'course.lesson_content_saved',
-            $command->actorUserId,
-            $course->organisationId()->value(),
-            'lesson',
-            $lessonId->value(),
-            ['course_id' => $courseId->value(), 'content_id' => $content->id(), 'length' => \strlen($html)],
-        );
+            $this->audit->record(
+                'course.lesson_content_saved',
+                $command->actorUserId,
+                $course->organisationId()->value(),
+                'lesson',
+                $lessonId->value(),
+                ['course_id' => $courseId->value(), 'content_id' => $content->id(), 'length' => \strlen($html)],
+            );
+        });
     }
 
     private function lessonBelongsToVersion(Lesson $lesson, string $versionId): bool

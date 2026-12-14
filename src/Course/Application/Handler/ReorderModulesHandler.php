@@ -48,20 +48,20 @@ final readonly class ReorderModulesHandler
         $stored = $this->modules->listByVersion($version->id());
         $this->assertExactSet($stored, $moduleIds);
 
-        $this->transactions->transactional(function () use ($version, $moduleIds): void {
-            $this->modules->reorder($version->id(), $moduleIds);
-        });
-
         $ordered = array_map(static fn (CourseModuleId $id): string => $id->value(), $moduleIds);
 
-        $this->audit->record(
-            'course.modules_reordered',
-            $command->actorUserId,
-            $course->organisationId()->value(),
-            'course_module',
-            $version->id()->value(),
-            ['course_id' => $courseId->value(), 'module_ids' => implode(',', $ordered)],
-        );
+        $this->transactions->transactional(function () use ($command, $course, $courseId, $version, $moduleIds, $ordered): void {
+            $this->modules->reorder($version->id(), $moduleIds);
+
+            $this->audit->record(
+                'course.modules_reordered',
+                $command->actorUserId,
+                $course->organisationId()->value(),
+                'course_module',
+                $version->id()->value(),
+                ['course_id' => $courseId->value(), 'module_ids' => implode(',', $ordered)],
+            );
+        });
 
         return $ordered;
     }

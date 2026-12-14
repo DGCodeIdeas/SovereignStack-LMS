@@ -53,19 +53,19 @@ final readonly class RemoveLessonHandler
 
         $now = $this->clock->now();
 
-        $this->transactions->transactional(function () use ($module, $lessonId, $now): void {
+        $this->transactions->transactional(function () use ($command, $course, $courseId, $module, $lessonId, $now): void {
             $this->lessons->delete($lessonId);
             $this->compactPositions($module->id(), $now);
-        });
 
-        $this->audit->record(
-            'course.lesson_removed',
-            $command->actorUserId,
-            $course->organisationId()->value(),
-            'lesson',
-            $lessonId->value(),
-            ['course_id' => $courseId->value(), 'module_id' => $module->id()->value()],
-        );
+            $this->audit->record(
+                'course.lesson_removed',
+                $command->actorUserId,
+                $course->organisationId()->value(),
+                'lesson',
+                $lessonId->value(),
+                ['course_id' => $courseId->value(), 'module_id' => $module->id()->value()],
+            );
+        });
     }
 
     private function moduleInDraft(string $moduleId, CourseVersionId $versionId): CourseModule

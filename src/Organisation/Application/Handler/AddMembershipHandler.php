@@ -14,6 +14,7 @@ use SovereignStack\Lms\Organisation\Domain\Repository\MembershipRepositoryInterf
 use SovereignStack\Lms\Organisation\Domain\Repository\OrganisationRepositoryInterface;
 use SovereignStack\Lms\Organisation\Domain\ValueObject\OrganisationId;
 use SovereignStack\Lms\Shared\Application\Audit\AuditLoggerInterface;
+use SovereignStack\Lms\Shared\Application\Transaction\TransactionManagerInterface;
 use SovereignStack\Lms\Shared\Domain\Clock\ClockInterface;
 use SovereignStack\Lms\Shared\Domain\Uuid\UuidGeneratorInterface;
 use SovereignStack\Lms\Shared\Domain\ValueObject\UserIdReference;
@@ -27,6 +28,7 @@ final readonly class AddMembershipHandler
         private AuditLoggerInterface $audit,
         private UuidGeneratorInterface $uuid,
         private ClockInterface $clock,
+        private TransactionManagerInterface $transactions,
     ) {}
 
     public function __invoke(AddMembershipCommand $command): void
@@ -53,16 +55,18 @@ final readonly class AddMembershipHandler
             $this->clock->now(),
         );
 
-        $this->memberships->save($membership);
+        $this->transactions->transactional(function () use ($command, $membership): void {
+            $this->memberships->save($membership);
 
-        $this->audit->record(
-            'membership.added',
-            $command->actorUserId,
-            $command->organisationId,
-            'membership',
-            $membership->id(),
-            ['user_id' => $command->userId],
-        );
+            $this->audit->record(
+                'membership.added',
+                $command->actorUserId,
+                $command->organisationId,
+                'membership',
+                $membership->id(),
+                ['user_id' => $command->userId],
+            );
+        });
     }
 
     private function organisationId(string $value): OrganisationId

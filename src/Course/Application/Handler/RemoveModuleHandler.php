@@ -46,19 +46,19 @@ final readonly class RemoveModuleHandler
 
         $now = $this->clock->now();
 
-        $this->transactions->transactional(function () use ($version, $moduleId, $now): void {
+        $this->transactions->transactional(function () use ($command, $course, $courseId, $version, $moduleId, $now): void {
             $this->modules->delete($moduleId);
             $this->compactPositions($version->id(), $now);
-        });
 
-        $this->audit->record(
-            'course.module_removed',
-            $command->actorUserId,
-            $course->organisationId()->value(),
-            'course_module',
-            $moduleId->value(),
-            ['course_id' => $courseId->value(), 'version_id' => $version->id()->value()],
-        );
+            $this->audit->record(
+                'course.module_removed',
+                $command->actorUserId,
+                $course->organisationId()->value(),
+                'course_module',
+                $moduleId->value(),
+                ['course_id' => $courseId->value(), 'version_id' => $version->id()->value()],
+            );
+        });
     }
 
     private function compactPositions(CourseVersionId $versionId, \DateTimeImmutable $now): void

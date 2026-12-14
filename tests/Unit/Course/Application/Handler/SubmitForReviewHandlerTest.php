@@ -9,6 +9,7 @@ use SovereignStack\Lms\Course\Application\Handler\SubmitForReviewHandler;
 use SovereignStack\Lms\Course\Domain\Entity\CourseModule;
 use SovereignStack\Lms\Course\Domain\Enum\CourseVersionStatus;
 use SovereignStack\Lms\Shared\Application\Exception\ValidationException;
+use SovereignStack\Lms\Tests\Support\Fakes\FakeTransactionManager;
 use SovereignStack\Lms\Tests\Unit\Course\Application\CourseApplicationTestCase;
 
 /**
@@ -63,6 +64,7 @@ final class SubmitForReviewHandlerTest extends CourseApplicationTestCase
             $this->modules,
             $this->versions,
             $this->audit,
+            new FakeTransactionManager(),
         );
     }
 }

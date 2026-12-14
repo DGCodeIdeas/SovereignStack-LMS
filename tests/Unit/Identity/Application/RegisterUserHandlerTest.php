@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace SovereignStack\Lms\Tests\Unit\Identity\Application;
 
 use PHPUnit\Framework\TestCase;
+use Psr\Log\NullLogger;
 use SovereignStack\Lms\Identity\Application\Command\RegisterUserCommand;
 use SovereignStack\Lms\Identity\Application\Handler\RegisterUserHandler;
 use SovereignStack\Lms\Identity\Application\Security\UserTokenService;
@@ -14,6 +15,7 @@ use SovereignStack\Lms\Identity\Domain\Exception\EmailAlreadyRegisteredException
 use SovereignStack\Lms\Identity\Domain\ValueObject\Email;
 use SovereignStack\Lms\Identity\Domain\ValueObject\UserId;
 use SovereignStack\Lms\Shared\Application\Exception\ValidationException;
+use SovereignStack\Lms\Tests\Support\Fakes\FailingAccountMailer;
 use SovereignStack\Lms\Tests\Support\Fakes\FakePasswordHasher;
 use SovereignStack\Lms\Tests\Support\Fakes\FakeTokenGenerator;
 use SovereignStack\Lms\Tests\Support\Fakes\FakeTransactionManager;
@@ -24,6 +26,7 @@ use SovereignStack\Lms\Tests\Support\Fakes\InMemoryUserRepository;
 use SovereignStack\Lms\Tests\Support\Fakes\InMemoryUserTokenRepository;
 use SovereignStack\Lms\Tests\Support\Fakes\RecordingAccountMailer;
 use SovereignStack\Lms\Tests\Support\Fakes\RecordingAuditLogger;
+use SovereignStack\Lms\Tests\Support\Fakes\RecordingLogger;
 use SovereignStack\Lms\Tests\Support\Fakes\SequentialUuidGenerator;
 
 /**
@@ -70,6 +73,7 @@ final class RegisterUserHandlerTest extends TestCase
             new SequentialUuidGenerator(),
             $this->clock,
             $this->roles,
+            new NullLogger(),
         );
     }
 
@@ -103,6 +107,33 @@ final class RegisterUserHandlerTest extends TestCase
 
         $token = $this->tokens->findByHash(hash('sha256', $this->mailer->verifications[0]['token']));
         self::assertNotNull($token);
+    }
+
+    public function testRegistrationSucceedsWhenVerificationMailFails(): void
+    {
+        $audit = new RecordingAuditLogger();
+        $transactions = new FakeTransactionManager();
+        $logger = new RecordingLogger();
+        $handler = new RegisterUserHandler(
+            $this->users,
+            $this->profiles,
+            new FakePasswordHasher(),
+            new UserTokenService($this->tokens, new FakeTokenGenerator(), new SequentialUuidGenerator(), $this->clock),
+            new FailingAccountMailer(),
+            $audit,
+            $transactions,
+            new SequentialUuidGenerator(),
+            $this->clock,
+            $this->roles,
+            $logger,
+        );
+
+        $userId = ($handler)(new RegisterUserCommand(self::EMAIL, self::PASSWORD, 'Jane Doe'));
+
+        self::assertNotNull($this->users->findById($userId));
+        self::assertTrue($audit->hasEvent('user.registered'));
+        self::assertSame(1, $transactions->calls);
+        self::assertTrue($logger->hasError('Verification email delivery failed after registration.'));
     }
 
     public function testRegistrationFallsBackToEmailLocalPartForDisplayName(): void

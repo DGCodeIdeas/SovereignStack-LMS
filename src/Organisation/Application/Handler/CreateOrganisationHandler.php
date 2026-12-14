@@ -46,16 +46,16 @@ final readonly class CreateOrganisationHandler
         $this->transactions->transactional(function () use ($organisation, $command): void {
             $this->organisations->save($organisation);
             $this->assignCreatorMembership($organisation, $command->actorUserId);
-        });
 
-        $this->audit->record(
-            'organisation.created',
-            $command->actorUserId,
-            $organisation->id()->value(),
-            'organisation',
-            $organisation->id()->value(),
-            ['slug' => $organisation->slug()],
-        );
+            $this->audit->record(
+                'organisation.created',
+                $command->actorUserId,
+                $organisation->id()->value(),
+                'organisation',
+                $organisation->id()->value(),
+                ['slug' => $organisation->slug()],
+            );
+        });
 
         return $organisation->id();
     }
