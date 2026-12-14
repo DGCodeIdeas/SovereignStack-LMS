@@ -6,7 +6,7 @@
 
 ## Status
 
-**Phase 1, Gate 2A and Gate 2B are merged to `main`.** Gate 2C (Course and Content) is implemented on `feature/phase-2c-course-content` and is pending review in PR #5.
+**Gates 2A–2F are merged to `main`.** PRs #2–#12 are merged; PR #1 remains open but is superseded by the merged foundation work. The temporary MVC migration baseline is tagged `mvc-baseline-2026-12-13` and tracked in [`docs/MVC-MIGRATION-TODO.md`](docs/MVC-MIGRATION-TODO.md); the architecture is in [`docs/TEMPORARY-MVC-MIGRATION-ARCHITECTURE.md`](docs/TEMPORARY-MVC-MIGRATION-ARCHITECTURE.md).
 
 - **Specification version:** 2.1 (revised)
 - **Architecture decisions:** 163 approved (A-001–A-040, D-001–D-040, E-001–E-040, ADR-001–ADR-040, DB-041–DB-043)
@@ -17,7 +17,7 @@
 | Layer | Technology |
 |---|---|
 | Language | PHP 8.4 |
-| Framework | Symfony 7.4.23 |
+| Framework | Symfony 7.4.26 |
 | Architecture | Modular Monolith |
 | Database access | Doctrine DBAL 4.5.1 (no ORM) |
 | Migrations | Doctrine Migrations 3.9.8 |
@@ -92,6 +92,9 @@ The complete architecture specification and supporting deliverables are in [`doc
 - [`docs/ENROLLMENT-LEARNING.md`](docs/ENROLLMENT-LEARNING.md) — Enrollment and learning: schema, version binding, progress rules, completion, outbox writer, isolation and routes
 - [`docs/LOCAL-SERVER.md`](docs/LOCAL-SERVER.md) — Persistent local Apache/systemd toggle, pkexec usage and troubleshooting
 - [`docs/LOCAL-DATABASE-TUNING.md`](docs/LOCAL-DATABASE-TUNING.md) — Local MariaDB baseline, measurements and production-only recommendations
+- [`docs/TEMPORARY-MVC-MIGRATION-ARCHITECTURE.md`](docs/TEMPORARY-MVC-MIGRATION-ARCHITECTURE.md) — Temporary MVC migration and SStack reintegration plan (SS-LMS-ARCH-MVC-002 v2.0)
+- [`docs/MVC-MIGRATION-TODO.md`](docs/MVC-MIGRATION-TODO.md) — MVC migration progression tracker
+- [`docs/migration-baseline/BASELINE.md`](docs/migration-baseline/BASELINE.md) — Phase 0 baseline evidence and route parity checklist
 - [`docs/SPEC-001-v2.1.md`](docs/SPEC-001-v2.1.md) — Complete architecture specification (160 + 3 decisions)
 - [`docs/DELIVERABLE-B-CHANGE-SUMMARY.md`](docs/DELIVERABLE-B-CHANGE-SUMMARY.md) — Change summary
 - [`docs/DELIVERABLE-C-TRACEABILITY-MATRIX.md`](docs/DELIVERABLE-C-TRACEABILITY-MATRIX.md) — Decision traceability matrix

@@ -1,0 +1,226 @@
+<?php
+
+declare(strict_types=1);
+
+namespace SovereignStack\Lms\Tests\Architecture;
+
+use PHPUnit\Framework\TestCase;
+use Symfony\Component\Finder\Finder;
+
+/**
+ * @internal
+ *
+ * @coversNothing
+ */
+final class MvcDependencyRulesTest extends TestCase
+{
+    private const TARGET_DIRECTORIES = [
+        'Controller',
+        'Model',
+        'Service',
+        'Repository',
+        'Form',
+        'Security',
+        'Support',
+        'Integration/SStack',
+    ];
+
+    public function testTargetMvcDirectoriesExist(): void
+    {
+        foreach (self::TARGET_DIRECTORIES as $directory) {
+            self::assertDirectoryExists(
+                self::root().'/src/'.$directory,
+                sprintf('The MVC target directory "src/%s" must exist.', $directory),
+            );
+        }
+    }
+
+    public function testNoGlobalLegacyLayerDirectoriesAreIntroduced(): void
+    {
+        foreach (['Domain', 'Application', 'Infrastructure', 'Presentation'] as $layer) {
+            self::assertDirectoryDoesNotExist(
+                self::root().'/src/'.$layer,
+                sprintf('Legacy layer "src/%s" must not be added at the source root.', $layer),
+            );
+        }
+    }
+
+    public function testNoSStackOrDglabNamespacesAreImported(): void
+    {
+        $violations = [];
+
+        foreach (self::phpFiles(self::root().'/src') as $file) {
+            $source = self::source($file);
+
+            foreach ([
+                'use SovereignStack\SStack\\',
+                'use SovereignStack\Core\\',
+                'use SovereignStack\Hub\\',
+                'use SovereignStack\Bridge\\',
+            ] as $forbidden) {
+                if (str_contains($source, $forbidden)) {
+                    $violations[] = self::path($file).' imports "'.$forbidden.'"';
+                }
+            }
+        }
+
+        self::assertSame([], $violations, implode("\n", $violations));
+    }
+
+    public function testDoctrineOrmIsAbsent(): void
+    {
+        $composer = self::composerArray();
+        self::assertArrayNotHasKey('doctrine/orm', self::stringPackages($composer['require'] ?? []));
+        self::assertArrayNotHasKey('doctrine/orm', self::stringPackages($composer['require-dev'] ?? []));
+
+        $violations = [];
+
+        foreach (self::phpFiles(self::root().'/src') as $file) {
+            if (str_contains(self::source($file), 'use Doctrine\ORM')) {
+                $violations[] = self::path($file);
+            }
+        }
+
+        self::assertSame([], $violations, 'Doctrine ORM imports: '.implode(', ', $violations));
+    }
+
+    public function testModelsRemainFrameworkAndDatabaseFree(): void
+    {
+        self::assertNoForbiddenPatterns('Model', [
+            'use Symfony\\',
+            'use Doctrine\\',
+            'use Twig\\',
+            'getenv(',
+            '$_ENV',
+            '$_SERVER',
+        ]);
+    }
+
+    public function testServicesRemainHttpAndViewFree(): void
+    {
+        self::assertNoForbiddenPatterns('Service', [
+            'use Symfony\Component\HttpFoundation',
+            'use Symfony\Component\HttpKernel',
+            'use Symfony\Component\Routing',
+            'use Symfony\Bundle\FrameworkBundle\Controller',
+            'use Twig\\',
+        ]);
+    }
+
+    public function testRepositoriesRemainHttpAndViewFree(): void
+    {
+        self::assertNoForbiddenPatterns('Repository', [
+            'use Symfony\Component\HttpFoundation',
+            'use Symfony\Component\HttpKernel',
+            'use Symfony\Bundle\FrameworkBundle\Controller',
+            'use Twig\\',
+        ]);
+    }
+
+    public function testControllersDoNotUseDbalOrLegacyRepositories(): void
+    {
+        $patterns = ['use Doctrine\DBAL'];
+
+        foreach (['Course', 'Enrollment', 'Identity', 'Learning', 'Organisation'] as $module) {
+            $patterns[] = 'use SovereignStack\Lms\\'.$module.'\Domain\Repository';
+        }
+
+        self::assertNoForbiddenPatterns('Controller', $patterns);
+    }
+
+    public function testMailSendingIsConfinedToServicesAndSupport(): void
+    {
+        foreach (['Controller', 'Repository'] as $directory) {
+            self::assertNoForbiddenPatterns($directory, [
+                'use Symfony\Component\Mailer',
+                'MailerInterface',
+            ]);
+        }
+    }
+
+    /** @param list<string> $patterns */
+    private static function assertNoForbiddenPatterns(string $directory, array $patterns): void
+    {
+        $violations = [];
+
+        foreach (self::phpFiles(self::root().'/src/'.$directory) as $file) {
+            $source = self::source($file);
+
+            foreach ($patterns as $pattern) {
+                if (str_contains($source, $pattern)) {
+                    $violations[] = self::path($file).' contains forbidden pattern "'.$pattern.'"';
+                }
+            }
+        }
+
+        self::assertSame([], $violations, implode("\n", $violations));
+    }
+
+    private static function root(): string
+    {
+        return \dirname(__DIR__, 2);
+    }
+
+    /** @return list<\SplFileInfo> */
+    private static function phpFiles(string $directory): array
+    {
+        $files = [];
+
+        foreach (Finder::create()->in($directory)->files()->name('*.php')->sortByName() as $file) {
+            self::assertInstanceOf(\SplFileInfo::class, $file);
+            $files[] = $file;
+        }
+
+        return $files;
+    }
+
+    /** @return array<string, mixed> */
+    private static function composerArray(): array
+    {
+        $path = self::root().'/composer.json';
+        $contents = file_get_contents($path);
+
+        if (false === $contents) {
+            self::fail(sprintf('Unable to read "%s"', $path));
+        }
+
+        $composer = json_decode($contents, true, 512, \JSON_THROW_ON_ERROR);
+        self::assertIsArray($composer);
+
+        return $composer;
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    private static function stringPackages(mixed $packages): array
+    {
+        self::assertIsArray($packages);
+
+        $result = [];
+
+        foreach ($packages as $name => $constraint) {
+            if (\is_string($name) && \is_string($constraint)) {
+                $result[$name] = $constraint;
+            }
+        }
+
+        return $result;
+    }
+
+    private static function source(\SplFileInfo $file): string
+    {
+        $contents = file_get_contents($file->getPathname());
+
+        if (false === $contents) {
+            self::fail(sprintf('Unable to read file "%s"', $file->getPathname()));
+        }
+
+        return $contents;
+    }
+
+    private static function path(\SplFileInfo $file): string
+    {
+        return str_replace('\\', '/', $file->getPathname());
+    }
+}
