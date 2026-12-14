@@ -9,6 +9,7 @@ use SovereignStack\Lms\Identity\Application\Command\DeactivateUserCommand;
 use SovereignStack\Lms\Identity\Application\Command\ReactivateUserCommand;
 use SovereignStack\Lms\Identity\Application\Command\RevokeRoleCommand;
 use SovereignStack\Lms\Identity\Application\Contract\UserOrganisationsInterface;
+use SovereignStack\Lms\Identity\Application\Enum\StatusChangeResult;
 use SovereignStack\Lms\Identity\Application\Handler\AssignRoleHandler;
 use SovereignStack\Lms\Identity\Application\Handler\DeactivateUserHandler;
 use SovereignStack\Lms\Identity\Application\Handler\ReactivateUserHandler;
@@ -122,7 +123,7 @@ final class AdminUserController extends AbstractController
                 }
             }
 
-            ($this->assignRole)(new AssignRoleCommand(
+            $assigned = ($this->assignRole)(new AssignRoleCommand(
                 $this->actorId(),
                 $id,
                 $request->request->getString('role_code'),
@@ -140,7 +141,10 @@ final class AdminUserController extends AbstractController
             throw new AccessDeniedHttpException('You are not allowed to assign roles.');
         }
 
-        $this->addFlash('success', 'Role assigned.');
+        $this->addFlash(
+            $assigned ? 'success' : 'info',
+            $assigned ? 'Role assigned.' : 'The user already has that role.',
+        );
 
         return $this->redirectToRoute('app_admin_user_show', ['id' => $id]);
     }
@@ -209,7 +213,7 @@ final class AdminUserController extends AbstractController
         }
 
         try {
-            $changed = ($this->deactivate)(new DeactivateUserCommand($this->actorId(), $id));
+            $result = ($this->deactivate)(new DeactivateUserCommand($this->actorId(), $id));
         } catch (ConflictException $exception) {
             $this->addFlash('error', $exception->getMessage());
 
@@ -221,8 +225,12 @@ final class AdminUserController extends AbstractController
         }
 
         $this->addFlash(
-            $changed ? 'success' : 'info',
-            $changed ? 'The user account has been deactivated.' : 'The user account was already deactivated.',
+            StatusChangeResult::CHANGED === $result ? 'success' : 'info',
+            match ($result) {
+                StatusChangeResult::CHANGED => 'The user account has been deactivated.',
+                StatusChangeResult::ALREADY_TARGET => 'The user account was already deactivated.',
+                StatusChangeResult::INACTIVE_OTHER => 'The user account is not active and could not be deactivated.',
+            },
         );
 
         return $this->redirectToRoute('app_admin_user_show', ['id' => $id]);

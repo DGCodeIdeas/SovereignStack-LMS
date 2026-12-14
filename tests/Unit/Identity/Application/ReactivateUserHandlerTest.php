@@ -14,6 +14,7 @@ use SovereignStack\Lms\Identity\Domain\ValueObject\UserId;
 use SovereignStack\Lms\Tests\Support\Fakes\FakePermissionChecker;
 use SovereignStack\Lms\Tests\Support\Fakes\FakeTransactionManager;
 use SovereignStack\Lms\Tests\Support\Fakes\FixedClock;
+use SovereignStack\Lms\Tests\Support\Fakes\InMemoryRoleRepository;
 use SovereignStack\Lms\Tests\Support\Fakes\InMemoryUserRepository;
 use SovereignStack\Lms\Tests\Support\Fakes\RecordingAuditLogger;
 
@@ -42,6 +43,7 @@ final class ReactivateUserHandlerTest extends TestCase
         $handler = new ReactivateUserHandler(
             new FakePermissionChecker([]),
             $users,
+            new InMemoryRoleRepository(),
             $audit,
             $clock,
             new FakeTransactionManager(),
@@ -72,6 +74,7 @@ final class ReactivateUserHandlerTest extends TestCase
         $handler = new ReactivateUserHandler(
             new FakePermissionChecker([]),
             $users,
+            new InMemoryRoleRepository(),
             $audit,
             $clock,
             new FakeTransactionManager(),
@@ -100,6 +103,7 @@ final class ReactivateUserHandlerTest extends TestCase
         $handler = new ReactivateUserHandler(
             new FakePermissionChecker([]),
             $users,
+            new InMemoryRoleRepository(),
             $audit,
             $clock,
             new FakeTransactionManager(),

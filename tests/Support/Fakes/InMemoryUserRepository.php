@@ -36,6 +36,11 @@ final class InMemoryUserRepository implements UserRepositoryInterface
         return $this->users[$id->value()] ?? null;
     }
 
+    public function findForUpdate(UserId $id): ?User
+    {
+        return $this->findById($id);
+    }
+
     public function findByEmail(Email $email): ?User
     {
         foreach ($this->users as $user) {

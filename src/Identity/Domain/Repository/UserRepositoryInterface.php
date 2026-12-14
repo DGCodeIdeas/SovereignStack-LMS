@@ -16,6 +16,11 @@ interface UserRepositoryInterface
 
     public function findById(UserId $id): ?User;
 
+    /**
+     * Locks the user row for the current transaction.
+     */
+    public function findForUpdate(UserId $id): ?User;
+
     public function findByEmail(Email $email): ?User;
 
     public function emailExists(Email $email): bool;

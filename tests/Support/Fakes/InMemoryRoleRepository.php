@@ -24,6 +24,9 @@ final class InMemoryRoleRepository implements RoleRepositoryInterface
      */
     public array $assignments = [];
 
+    /** @var list<string> */
+    public array $lockRoleCalls = [];
+
     /**
      * @var array<string, \DateTimeImmutable>
      */
@@ -56,6 +59,8 @@ final class InMemoryRoleRepository implements RoleRepositoryInterface
 
     public function lockRole(RoleIdentifier $role): ?string
     {
+        $this->lockRoleCalls[] = $role->value();
+
         return $this->findIdByCode($role);
     }
 
@@ -84,14 +89,14 @@ final class InMemoryRoleRepository implements RoleRepositoryInterface
         ?OrganisationIdInterface $organisationId,
         ?UserId $assignedBy,
         \DateTimeImmutable $assignedAt,
-    ): void {
+    ): bool {
         $orgValue = $organisationId?->value();
 
         foreach ($this->assignments as $assignment) {
             if ($assignment['userId'] === $userId->value()
                 && $assignment['role'] === $role->value()
                 && $assignment['organisationId'] === $orgValue) {
-                return;
+                return false;
             }
         }
 
@@ -103,6 +108,8 @@ final class InMemoryRoleRepository implements RoleRepositoryInterface
 
         $this->assignmentTimes[$this->key($userId->value(), $role->value(), $orgValue)] = $assignedAt;
         $this->roles[$userId->value()][] = $role;
+
+        return true;
     }
 
     public function listAll(): array

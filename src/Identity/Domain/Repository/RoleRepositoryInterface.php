@@ -35,7 +35,7 @@ interface RoleRepositoryInterface
         ?OrganisationIdInterface $organisationId,
         ?UserId $assignedBy,
         \DateTimeImmutable $assignedAt,
-    ): void;
+    ): bool;
 
     /**
      * @return list<array{code: string, name: string, description: null|string}>

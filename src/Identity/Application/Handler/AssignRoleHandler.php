@@ -28,7 +28,7 @@ final readonly class AssignRoleHandler
         private TransactionManagerInterface $transactions,
     ) {}
 
-    public function __invoke(AssignRoleCommand $command): void
+    public function __invoke(AssignRoleCommand $command): bool
     {
         $this->permissions->require($command->actorUserId, 'user.roles.assign', $command->organisationId);
 
@@ -44,16 +44,18 @@ final readonly class AssignRoleHandler
             ]);
         }
 
-        $this->transactions->transactional(function () use ($command, $targetId, $role, $organisation): void {
-            // All role mutations take the role row lock first so they share one
-            // lock order with revoke, suspend, deactivate and bootstrap.
+        return $this->transactions->transactional(function () use ($command, $targetId, $role, $organisation): bool {
+            // Administrative role assignment takes the role-row lock first, then
+            // reads and writes. Registration's automatic lms:learner assignment
+            // is intentionally not part of this lock order: it uses a different
+            // role row, is high-frequency, and has no last-administrator guard.
             $this->roles->lockRole($role);
 
             if (null === $this->users->findById($targetId)) {
                 throw UserNotFoundException::forId($command->targetUserId);
             }
 
-            $this->roles->assign(
+            $assigned = $this->roles->assign(
                 $targetId,
                 $role,
                 $organisation,
@@ -61,14 +63,18 @@ final readonly class AssignRoleHandler
                 $this->clock->now(),
             );
 
-            $this->audit->record(
-                'user.role_assigned',
-                $command->actorUserId,
-                $command->organisationId,
-                'user',
-                $targetId->value(),
-                ['role' => $role->value(), 'organisation_id' => $command->organisationId],
-            );
+            if ($assigned) {
+                $this->audit->record(
+                    'user.role_assigned',
+                    $command->actorUserId,
+                    $command->organisationId,
+                    'user',
+                    $targetId->value(),
+                    ['role' => $role->value(), 'organisation_id' => $command->organisationId],
+                );
+            }
+
+            return $assigned;
         });
     }
 

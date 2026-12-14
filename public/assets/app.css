@@ -177,6 +177,12 @@ h2 {
     color: #7a5300;
 }
 
+.alert-info {
+    background: #eaf2ff;
+    border-color: #b8d4ff;
+    color: #163a7a;
+}
+
 .details {
     background: var(--surface);
     border: 1px solid var(--border);

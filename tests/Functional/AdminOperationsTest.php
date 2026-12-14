@@ -631,6 +631,21 @@ final class AdminOperationsTest extends DatabaseWebTestCase
         self::assertSame(403, $learnerClient->getResponse()->getStatusCode());
     }
 
+    public function testNonPlatformAdminCannotSuspendUserOverHttp(): void
+    {
+        $targetId = $this->createVerifiedUser('suspend-target@example.com');
+        $this->createVerifiedUser('suspend-learner@example.com', 'lms:learner');
+
+        $client = $this->client();
+        $this->login($client, 'suspend-learner@example.com');
+
+        $client->request('POST', '/admin/users/'.$targetId.'/suspend', [
+            '_csrf_token' => 'invalid',
+        ]);
+
+        self::assertSame(403, $client->getResponse()->getStatusCode());
+    }
+
     protected function client(): KernelBrowser
     {
         self::ensureKernelShutdown();

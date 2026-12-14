@@ -6,6 +6,7 @@ namespace SovereignStack\Lms\Identity\Application\Handler;
 
 use SovereignStack\Lms\Identity\Application\Command\DeactivateUserCommand;
 use SovereignStack\Lms\Identity\Application\Contract\PermissionCheckerInterface;
+use SovereignStack\Lms\Identity\Application\Enum\StatusChangeResult;
 use SovereignStack\Lms\Identity\Domain\Entity\User;
 use SovereignStack\Lms\Identity\Domain\Enum\UserStatus;
 use SovereignStack\Lms\Identity\Domain\Exception\LastPlatformAdministratorException;
@@ -29,20 +30,22 @@ final readonly class DeactivateUserHandler
         private ClockInterface $clock,
     ) {}
 
-    public function __invoke(DeactivateUserCommand $command): bool
+    public function __invoke(DeactivateUserCommand $command): StatusChangeResult
     {
         $this->permissions->require($command->actorUserId, 'user.manage');
 
         $targetId = $this->userId($command->targetUserId);
 
-        return $this->transactions->transactional(function () use ($command, $targetId): bool {
+        return $this->transactions->transactional(function () use ($command, $targetId): StatusChangeResult {
             $this->roles->lockRole(RoleIdentifier::fromString(RoleIdentifier::PLATFORM_ADMIN));
 
-            $user = $this->users->findById($targetId)
+            $user = $this->users->findForUpdate($targetId)
                 ?? throw UserNotFoundException::forId($command->targetUserId);
 
             if (UserStatus::ACTIVE !== $user->status()) {
-                return false;
+                return UserStatus::DEACTIVATED === $user->status()
+                    ? StatusChangeResult::ALREADY_TARGET
+                    : StatusChangeResult::INACTIVE_OTHER;
             }
 
             if ($this->isGlobalPlatformAdmin($user)
@@ -54,7 +57,7 @@ final readonly class DeactivateUserHandler
             $this->users->save($user);
             $this->audit->record('user.deactivated', $command->actorUserId, null, 'user', $targetId->value());
 
-            return true;
+            return StatusChangeResult::CHANGED;
         });
     }
 

@@ -128,12 +128,23 @@ idempotent.
 
 - Global-role administrative audit events carry `organisation_id = NULL`; this
   is intentional and distinct from organisation-scoped events.
+- Administrative role assignment, revocation, suspension, deactivation and
+  platform-admin bootstrap serialize on the `roles` row with
+  `SELECT ... FOR UPDATE` before their database reads/writes. Permission checks
+  run before the transaction, so they are not part of that lock. Registration's
+  automatic `lms:learner` assignment is intentionally not locked: it uses a
+  different role row, is high-frequency and has no last-administrator guard.
 - Platform-admin bootstrap and last-platform-admin revocation serialize on the
   `roles` row with `SELECT ... FOR UPDATE` before counting, so concurrent
   bootstrap/revocation attempts cannot create or remove the final administrator.
 - Bootstrap audit rows are written inside the same transaction as the user,
   profile and role assignment, so a rolled-back bootstrap cannot leave a
   successful audit record.
+- Role assignment audit records are written only when a new assignment is created;
+  repeated assignment is a no-op at the repository level and does not create a
+  duplicate audit event.
+- Reactivation is transactional: user state, save and audit are committed or
+  rolled back together.
 - `platform:admin` is global-only; assigning it with an organisation scope is
   rejected.
 - The last-platform-administrator guard counts only **active** users with the
@@ -220,3 +231,11 @@ The functional suite includes `OrganisationAccessTest`, which covers learner
 access, 403 responses for unauthorised org creation and member listing,
 platform-admin organisation creation with creator membership, member management,
 cross-organisation isolation, and CSRF rejection without row creation.
+
+### Concurrency tests
+
+The handler-level concurrency regression test requires the `pcntl` extension.
+It is available in the CI PHP runtime and the local PHP 8.4 installation. On
+platforms without `pcntl`, that test is skipped rather than treated as a
+failure; the lock-order guarantee itself is still verified by the static code
+review and the handler unit tests.

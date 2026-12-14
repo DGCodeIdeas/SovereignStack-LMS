@@ -91,7 +91,7 @@ final readonly class DBALRoleRepository implements RoleRepositoryInterface
         ?OrganisationIdInterface $organisationId,
         ?UserId $assignedBy,
         \DateTimeImmutable $assignedAt,
-    ): void {
+    ): bool {
         $roleId = $this->findIdByCode($role) ?? throw RoleNotFoundException::forCode($role->value());
 
         $organisationValue = $organisationId?->value();
@@ -108,7 +108,7 @@ final readonly class DBALRoleRepository implements RoleRepositoryInterface
         }
 
         if (false !== $this->connection->fetchOne($sql, $params)) {
-            return;
+            return false;
         }
 
         $this->connection->insert('user_roles', [
@@ -119,6 +119,8 @@ final readonly class DBALRoleRepository implements RoleRepositoryInterface
             'assigned_by' => $assignedBy?->value(),
             'assigned_at' => DateTimeCodec::toDatabase($assignedAt),
         ]);
+
+        return true;
     }
 
     public function listAll(): array
