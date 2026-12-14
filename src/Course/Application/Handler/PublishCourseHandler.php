@@ -52,23 +52,23 @@ final readonly class PublishCourseHandler
         $now = $this->clock->now();
         $version->publish($now);
 
-        $this->transactions->transactional(function () use ($course, $version, $now): void {
+        $this->transactions->transactional(function () use ($command, $course, $courseId, $version, $now): void {
             $this->versions->save($version);
             $course->publishVersion($version->id()->value(), $now);
             $this->courses->updatePublishedVersion($course);
-        });
 
-        $this->audit->record(
-            'course.published',
-            $command->actorUserId,
-            $course->organisationId()->value(),
-            'course',
-            $courseId->value(),
-            [
-                'version_id' => $version->id()->value(),
-                'version_number' => $version->versionNumber(),
-            ],
-        );
+            $this->audit->record(
+                'course.published',
+                $command->actorUserId,
+                $course->organisationId()->value(),
+                'course',
+                $courseId->value(),
+                [
+                    'version_id' => $version->id()->value(),
+                    'version_number' => $version->versionNumber(),
+                ],
+            );
+        });
     }
 
     private function assertRequiredContent(CourseVersionId $versionId): void

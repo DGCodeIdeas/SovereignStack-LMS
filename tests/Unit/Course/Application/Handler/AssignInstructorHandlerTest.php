@@ -9,6 +9,7 @@ use SovereignStack\Lms\Course\Application\Handler\AssignInstructorHandler;
 use SovereignStack\Lms\Course\Application\Security\CourseAccessPolicy;
 use SovereignStack\Lms\Shared\Application\Exception\ForbiddenException;
 use SovereignStack\Lms\Shared\Domain\ValueObject\UserIdReference;
+use SovereignStack\Lms\Tests\Support\Fakes\FakeTransactionManager;
 use SovereignStack\Lms\Tests\Unit\Course\Application\CourseApplicationTestCase;
 use SovereignStack\Lms\Tests\Unit\Course\Application\Fakes\FakeCoursePermissionChecker;
 
@@ -65,6 +66,7 @@ final class AssignInstructorHandlerTest extends CourseApplicationTestCase
             $this->audit,
             $this->uuid,
             $this->clock,
+            new FakeTransactionManager(),
         );
     }
 }

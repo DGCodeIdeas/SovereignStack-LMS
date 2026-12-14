@@ -7,6 +7,7 @@ namespace SovereignStack\Lms\Tests\Unit\Course\Application\Handler;
 use SovereignStack\Lms\Course\Application\Command\SaveLessonContentCommand;
 use SovereignStack\Lms\Course\Application\Handler\SaveLessonContentHandler;
 use SovereignStack\Lms\Course\Domain\Exception\LessonNotFoundException;
+use SovereignStack\Lms\Tests\Support\Fakes\FakeTransactionManager;
 use SovereignStack\Lms\Tests\Unit\Course\Application\CourseApplicationTestCase;
 
 /**
@@ -90,6 +91,7 @@ final class SaveLessonContentHandlerTest extends CourseApplicationTestCase
             $this->audit,
             $this->uuid,
             $this->clock,
+            new FakeTransactionManager(),
         );
     }
 }

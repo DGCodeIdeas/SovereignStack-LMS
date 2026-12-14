@@ -664,6 +664,10 @@ A local audit of the 30 state-changing handlers that record audit shows three in
 
 The full inventory is in Appendix E.
 
+**Implementation status (2026-12-14):** Phase 2A moved all 30 handler audit writes inside a service transaction. `tests/Architecture/AuditTransactionRulesTest.php` now enforces the pattern, and the full unit/integration/functional suites pass. See `docs/MVC-MIGRATION-TODO.md` for current status.
+
+
+
 ## 7.6 Outbox and external side effects
 
 - **Outbox:** the existing `outbox_messages` table supports arbitrary `event_type`, aggregate, organisation and JSON payload. Enrollment already writes `EnrollmentCreated` inside its transaction. Preserve this. The outbox relay/worker is a separately tracked capability; do not block the MVC migration on it.
@@ -676,7 +680,7 @@ The full inventory is in Appendix E.
   3. Catch and log mail transport failures with the correlation ID. Do not roll back the account or token.
   4. Return a result that distinguishes "account created, mail sent" from "account created, mail delivery failed" where the controller can present a safe message (no account enumeration).
   5. If guaranteed delivery is required, add a `identity.verification_email_requested` / `identity.password_reset_requested` outbox event and an idempotent mail worker in a separate slice. Reuse the existing outbox table; no schema change is required.
-  6. Add Mailpit-based integration coverage for the local dev flow and a fake-mailer test for transport failure.
+  6. Add Mailpit-based integration coverage for the local dev flow and a fake-mailer test for transport failure. **Status (2026-12-14):** fake-mailer failure tests added; Mailpit remains a manual local smoke check.
 
 ## 7.7 Concurrency and locking
 

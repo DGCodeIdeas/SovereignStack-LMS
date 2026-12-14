@@ -16,6 +16,7 @@ use SovereignStack\Lms\Course\Domain\Repository\CourseRepositoryInterface;
 use SovereignStack\Lms\Course\Domain\ValueObject\CourseModuleId;
 use SovereignStack\Lms\Shared\Application\Audit\AuditLoggerInterface;
 use SovereignStack\Lms\Shared\Application\Exception\ValidationException;
+use SovereignStack\Lms\Shared\Application\Transaction\TransactionManagerInterface;
 use SovereignStack\Lms\Shared\Domain\Clock\ClockInterface;
 use SovereignStack\Lms\Shared\Domain\Uuid\UuidGeneratorInterface;
 
@@ -29,6 +30,7 @@ final readonly class AddModuleHandler
         private AuditLoggerInterface $audit,
         private UuidGeneratorInterface $uuid,
         private ClockInterface $clock,
+        private TransactionManagerInterface $transactions,
     ) {}
 
     public function __invoke(AddModuleCommand $command): CourseModuleId
@@ -55,16 +57,18 @@ final readonly class AddModuleHandler
             throw ValidationException::withErrors(['module' => [$exception->getMessage()]]);
         }
 
-        $this->modules->save($module);
+        $this->transactions->transactional(function () use ($command, $course, $courseId, $version, $module, $moduleId): void {
+            $this->modules->save($module);
 
-        $this->audit->record(
-            'course.module_added',
-            $command->actorUserId,
-            $course->organisationId()->value(),
-            'course_module',
-            $moduleId->value(),
-            ['course_id' => $courseId->value(), 'version_id' => $version->id()->value(), 'position' => $module->position()],
-        );
+            $this->audit->record(
+                'course.module_added',
+                $command->actorUserId,
+                $course->organisationId()->value(),
+                'course_module',
+                $moduleId->value(),
+                ['course_id' => $courseId->value(), 'version_id' => $version->id()->value(), 'position' => $module->position()],
+            );
+        });
 
         return $moduleId;
     }

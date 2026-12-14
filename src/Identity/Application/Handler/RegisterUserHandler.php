@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Identity\Application\Handler;
 
+use Psr\Log\LoggerInterface;
 use SovereignStack\Lms\Identity\Application\Command\RegisterUserCommand;
 use SovereignStack\Lms\Identity\Application\Contract\PasswordHasherInterface;
 use SovereignStack\Lms\Identity\Application\Policy\PasswordPolicy;
@@ -24,6 +25,7 @@ use SovereignStack\Lms\Shared\Application\Mail\AccountMailerInterface;
 use SovereignStack\Lms\Shared\Application\Transaction\TransactionManagerInterface;
 use SovereignStack\Lms\Shared\Domain\Clock\ClockInterface;
 use SovereignStack\Lms\Shared\Domain\Uuid\UuidGeneratorInterface;
+use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 
 final readonly class RegisterUserHandler
 {
@@ -38,6 +40,7 @@ final readonly class RegisterUserHandler
         private UuidGeneratorInterface $uuid,
         private ClockInterface $clock,
         private RoleRepositoryInterface $roles,
+        private LoggerInterface $logger,
     ) {}
 
     public function __invoke(RegisterUserCommand $command): UserId
@@ -73,12 +76,21 @@ final readonly class RegisterUserHandler
                 $now,
             );
 
-            return $this->tokens->issue($userId, TokenPurpose::EMAIL_VERIFICATION, $now);
+            $rawToken = $this->tokens->issue($userId, TokenPurpose::EMAIL_VERIFICATION, $now);
+
+            $this->audit->record('user.registered', null, null, 'user', $userId->value());
+
+            return $rawToken;
         });
 
-        $this->mailer->sendEmailVerification($email, $rawToken);
-
-        $this->audit->record('user.registered', null, null, 'user', $userId->value());
+        try {
+            $this->mailer->sendEmailVerification($email, $rawToken);
+        } catch (TransportExceptionInterface $exception) {
+            $this->logger->error('Verification email delivery failed after registration.', [
+                'user_id' => $userId->value(),
+                'exception' => $exception,
+            ]);
+        }
 
         return $userId;
     }

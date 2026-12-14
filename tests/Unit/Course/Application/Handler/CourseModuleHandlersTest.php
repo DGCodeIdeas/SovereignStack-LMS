@@ -13,6 +13,7 @@ use SovereignStack\Lms\Course\Application\Handler\ReorderModulesHandler;
 use SovereignStack\Lms\Course\Domain\Entity\CourseModule;
 use SovereignStack\Lms\Course\Domain\Exception\CourseNotEditableException;
 use SovereignStack\Lms\Shared\Application\Exception\ValidationException;
+use SovereignStack\Lms\Tests\Support\Fakes\FakeTransactionManager;
 use SovereignStack\Lms\Tests\Unit\Course\Application\CourseApplicationTestCase;
 
 /**
@@ -120,6 +121,7 @@ final class CourseModuleHandlersTest extends CourseApplicationTestCase
             $this->audit,
             $this->uuid,
             $this->clock,
+            new FakeTransactionManager(),
         );
     }
 

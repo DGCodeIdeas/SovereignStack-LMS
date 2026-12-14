@@ -43,19 +43,19 @@ final readonly class ArchiveCourseHandler
         $version->archive();
         $now = $this->clock->now();
 
-        $this->transactions->transactional(function () use ($course, $version, $now): void {
+        $this->transactions->transactional(function () use ($command, $course, $courseId, $version, $now): void {
             $this->versions->save($version);
             $course->clearPublishedVersion($now);
             $this->courses->clearPublishedVersion($course);
-        });
 
-        $this->audit->record(
-            'course.archived',
-            $command->actorUserId,
-            $course->organisationId()->value(),
-            'course',
-            $courseId->value(),
-            ['version_id' => $version->id()->value(), 'version_number' => $version->versionNumber()],
-        );
+            $this->audit->record(
+                'course.archived',
+                $command->actorUserId,
+                $course->organisationId()->value(),
+                'course',
+                $courseId->value(),
+                ['version_id' => $version->id()->value(), 'version_number' => $version->versionNumber()],
+            );
+        });
     }
 }

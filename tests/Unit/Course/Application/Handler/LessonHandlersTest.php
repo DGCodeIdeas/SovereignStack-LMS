@@ -14,6 +14,7 @@ use SovereignStack\Lms\Course\Domain\Entity\Lesson;
 use SovereignStack\Lms\Course\Domain\Exception\CourseModuleNotFoundException;
 use SovereignStack\Lms\Course\Domain\Exception\CourseNotEditableException;
 use SovereignStack\Lms\Shared\Application\Exception\ValidationException;
+use SovereignStack\Lms\Tests\Support\Fakes\FakeTransactionManager;
 use SovereignStack\Lms\Tests\Unit\Course\Application\CourseApplicationTestCase;
 
 /**
@@ -147,6 +148,7 @@ final class LessonHandlersTest extends CourseApplicationTestCase
             $this->audit,
             $this->uuid,
             $this->clock,
+            new FakeTransactionManager(),
         );
     }
 

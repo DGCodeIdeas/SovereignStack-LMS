@@ -8,6 +8,7 @@ use SovereignStack\Lms\Course\Application\Command\CreateDraftVersionCommand;
 use SovereignStack\Lms\Course\Application\Handler\CreateDraftVersionHandler;
 use SovereignStack\Lms\Course\Domain\Enum\CourseVersionStatus;
 use SovereignStack\Lms\Shared\Application\Exception\ConflictException;
+use SovereignStack\Lms\Tests\Support\Fakes\FakeTransactionManager;
 use SovereignStack\Lms\Tests\Unit\Course\Application\CourseApplicationTestCase;
 
 /**
@@ -51,6 +52,7 @@ final class CreateDraftVersionHandlerTest extends CourseApplicationTestCase
             $this->audit,
             $this->uuid,
             $this->clock,
+            new FakeTransactionManager(),
         );
     }
 }

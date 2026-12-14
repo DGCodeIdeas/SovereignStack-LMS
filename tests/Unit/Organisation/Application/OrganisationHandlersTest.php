@@ -166,6 +166,7 @@ final class OrganisationHandlersTest extends TestCase
             $this->audit,
             new SequentialUuidGenerator(),
             $this->clock,
+            new FakeTransactionManager(),
         );
 
         $this->expectException(ForbiddenException::class);
@@ -175,7 +176,7 @@ final class OrganisationHandlersTest extends TestCase
 
     public function testEndMembershipRequiresExistingMembership(): void
     {
-        $handler = new EndMembershipHandler(new FakePermissionChecker(), $this->memberships, $this->audit, $this->clock);
+        $handler = new EndMembershipHandler(new FakePermissionChecker(), $this->memberships, $this->audit, $this->clock, new FakeTransactionManager());
 
         $this->expectException(MembershipNotFoundException::class);
 
@@ -187,7 +188,7 @@ final class OrganisationHandlersTest extends TestCase
         $this->seedOrganisation();
         ($this->addHandler())(new AddMembershipCommand(self::ACTOR, self::ORGANISATION, self::USER));
 
-        $handler = new EndMembershipHandler(new FakePermissionChecker(), $this->memberships, $this->audit, $this->clock);
+        $handler = new EndMembershipHandler(new FakePermissionChecker(), $this->memberships, $this->audit, $this->clock, new FakeTransactionManager());
         ($handler)(new EndMembershipCommand(self::ACTOR, self::ORGANISATION, self::USER));
 
         $membership = $this->memberships->findByOrganisationAndUser(
@@ -243,6 +244,7 @@ final class OrganisationHandlersTest extends TestCase
             $this->audit,
             new SequentialUuidGenerator(),
             $this->clock,
+            new FakeTransactionManager(),
         );
     }
 

@@ -71,19 +71,19 @@ final readonly class CreateCourseHandler
             throw ValidationException::withErrors(['title' => [$exception->getMessage()]]);
         }
 
-        $this->transactions->transactional(function () use ($course, $version): void {
+        $this->transactions->transactional(function () use ($command, $course, $organisationId, $courseId, $slug, $version, $versionId): void {
             $this->courses->save($course);
             $this->versions->save($version);
-        });
 
-        $this->audit->record(
-            'course.created',
-            $command->actorUserId,
-            $organisationId->value(),
-            'course',
-            $courseId->value(),
-            ['slug' => $slug, 'version_id' => $versionId->value(), 'version_number' => 1],
-        );
+            $this->audit->record(
+                'course.created',
+                $command->actorUserId,
+                $organisationId->value(),
+                'course',
+                $courseId->value(),
+                ['slug' => $slug, 'version_id' => $versionId->value(), 'version_number' => 1],
+            );
+        });
 
         return $courseId;
     }
