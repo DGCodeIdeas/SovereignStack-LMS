@@ -1,7 +1,7 @@
 # MVC Migration — Progression Tracker
 
 **Architecture source of truth:** [`TEMPORARY-MVC-MIGRATION-ARCHITECTURE.md`](TEMPORARY-MVC-MIGRATION-ARCHITECTURE.md) (SS-LMS-ARCH-MVC-002 v2.0)
-**Committed baseline:** `148d3e4215d76e07a9cdd77a8410bce1d7a6d5ee` (2026-11-21, merge of PR #10)
+**Committed baseline:** `c8cd087468ccccf1b3506d2f1766e57f1c27cef5` (2026-12-14, merge of PR #11); pre-admin baseline `148d3e4` (2026-11-21, merge of PR #10)
 **Tracker started:** 2026-12-13
 
 Status legend: `[ ]` not started · `[~]` in progress · `[x]` complete · `[!]` blocked
@@ -10,7 +10,7 @@ Status legend: `[ ]` not started · `[~]` in progress · `[x]` complete · `[!]`
 
 ## Current focus
 
-Phase 0 — Baseline and freeze. The architecture is approved as a proposal; the admin-closure working tree is now in PR #11 so the migration can start from a clean `main` once it is reviewed and merged. The docs/baseline PR #12 is stacked on #11 and will be retargeted to `main` after #11 merges; the CI workflow only runs for PRs targeting `main`.
+Phase 0 — Baseline and freeze. PR #11 is merged as `c8cd087`, so `main` is clean. The docs/baseline PR #12 has been retargeted to `main`; its CI must pass before merge. The baseline tag follows #12.
 
 ---
 
@@ -32,7 +32,7 @@ Phase 0 — Baseline and freeze. The architecture is approved as a proposal; the
 - [x] Create the baseline evidence bundle: `docs/migration-baseline/BASELINE.md` and `docs/migration-baseline/routes.csv`.
 - [x] Open the migration docs PR: https://github.com/DGCodeIdeas/SovereignStack-LMS/pull/12 (head `4d3d1f6`).
 - [x] Patch the 2026 Twig/Symfony security advisories in PR #11 (`69f2d20`); `composer audit` is clean and CI is green.
-- [ ] Confirm PR #11 is reviewed/merged and `main` is clean; then retarget PR #12 to `main` so its CI runs.
+- [x] Confirm PR #11 is merged (`c8cd087`) and `main` is clean; PR #12 is retargeted to `main`.
 - [ ] Create the migration branch from clean `main`.
 - [ ] Tag baseline `mvc-baseline-2026-12-13`.
 - [ ] Update the stale README status paragraph (Gate 2C/PR #5 text).
@@ -181,3 +181,4 @@ Phase 0 — Baseline and freeze. The architecture is approved as a proposal; the
 | Date | Update |
 |---|---|
 | 2026-12-13 | Tracker created; architecture v2.0 written; baseline metrics/tests/CI captured; admin-closure tree committed as `6429f26` and opened as PR #11; baseline evidence bundle added and opened as PR #12; Twig/Symfony security patch added to PR #11 and all CI checks pass. |
+| 2026-12-14 | PR #11 merged as `c8cd087`; PR #12 retargeted to `main` for its CI run. |

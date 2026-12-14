@@ -1,6 +1,6 @@
 # MVC Migration — Phase 0 Baseline
 
-**Captured:** 2026-12-13
+**Captured:** 2026-12-13 · **Updated:** 2026-12-14 (PR #11 merged)
 **Architecture:** [`../TEMPORARY-MVC-MIGRATION-ARCHITECTURE.md`](../TEMPORARY-MVC-MIGRATION-ARCHITECTURE.md) (SS-LMS-ARCH-MVC-002 v2.0)
 **Tracker:** [`../MVC-MIGRATION-TODO.md`](../MVC-MIGRATION-TODO.md)
 
@@ -10,15 +10,16 @@
 
 | Item | Value |
 |---|---|
-| Committed `main` / `HEAD` | `148d3e4215d76e07a9cdd77a8410bce1d7a6d5ee` (2026-11-21) |
-| Commit meaning | Merge of PR #10 (`fix(admin): complete Gate 2F P3 cleanup`) |
+| Committed `main` / `HEAD` | `c8cd087468ccccf1b3506d2f1766e57f1c27cef5` (2026-12-14) |
+| Commit meaning | Merge of PR #11 (`fix(admin)` closure + security patch) |
+| Pre-admin baseline | `148d3e4215d76e07a9cdd77a8410bce1d7a6d5ee` (2026-11-21, merge of PR #10) |
 | Committed branch | `main` |
-| Admin closure work | PR #11, head `6429f26` on `feature/phase-2f2-p3-closure` |
-| Admin PR state | Open at capture time; review/merge pending |
+| Admin closure work | PR #11, head `69f2d20`; merged as `c8cd087` |
+| Docs/baseline work | PR #12, stacked then retargeted to `main` |
 | Migration baseline tag | Not yet created; proposed `mvc-baseline-2026-12-13` |
-| Working tree after docs commit | Admin source changes committed; architecture/baseline docs on the docs branch |
+| Working tree after docs commit | Clean on the docs branch; main contains PR #11 |
 
-The migration must start from a clean `main` after PR #11 merges. Do not tag the baseline while the admin PR is open or while tracked files are modified.
+The migration starts from clean `main` at `c8cd087` once PR #12 is merged. Do not tag the baseline while tracked files are modified.
 
 ## 2. Environment
 
@@ -175,12 +176,12 @@ composer cs-check
 
 | Gate | Status |
 |---|---|
-| Clean `main` | Pending PR #11 merge |
-| Baseline tag | Pending clean `main` |
+| Clean `main` | Reached: PR #11 merged as `c8cd087` |
+| Baseline tag | Pending PR #12 merge |
 | Local unit/architecture | Pass |
 | Local integration/functional | Pass (MariaDB 11.8.6) |
 | CI MySQL 8.4 + MariaDB 12.3 | Baseline run #79 pass; PR #11 checks pass after the security lockfile update |
-| README status correction | Pending (part of MVC-00) |
+| README status correction | Pending (part of the Phase 1 PR) |
 | Owner approval of MVC-00 | Pending |
 
-The next action is to review and merge PR #11, then create the migration branch and tag from the resulting clean `main`.
+The next actions are to merge PR #12, tag the baseline, and start the Phase 1 skeleton PR.
