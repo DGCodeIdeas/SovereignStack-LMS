@@ -16,11 +16,8 @@ use SovereignStack\Lms\Model\Shared\ValueObject\UserIdReference;
 use SovereignStack\Lms\Organisation\Application\Command\AddMembershipCommand;
 use SovereignStack\Lms\Organisation\Application\Command\CreateOrganisationCommand;
 use SovereignStack\Lms\Organisation\Application\Command\EndMembershipCommand;
-use SovereignStack\Lms\Organisation\Application\Handler\AddMembershipHandler;
-use SovereignStack\Lms\Organisation\Application\Handler\CreateOrganisationHandler;
-use SovereignStack\Lms\Organisation\Application\Handler\EndMembershipHandler;
-use SovereignStack\Lms\Organisation\Application\Handler\ListOrganisationMembersHandler;
 use SovereignStack\Lms\Organisation\Application\Query\ListOrganisationMembersQuery;
+use SovereignStack\Lms\Service\Organisation\OrganisationService;
 use SovereignStack\Lms\Shared\Application\Exception\ForbiddenException;
 use SovereignStack\Lms\Tests\Support\Fakes\FakePermissionChecker;
 use SovereignStack\Lms\Tests\Support\Fakes\FakeTransactionManager;
@@ -60,34 +57,18 @@ final class OrganisationHandlersTest extends TestCase
     {
         $this->seedOrganisation();
 
-        $handler = new CreateOrganisationHandler(
-            new FakePermissionChecker(),
-            $this->organisations,
-            $this->memberships,
-            $this->audit,
-            $this->transactions,
-            new SequentialUuidGenerator(),
-            $this->clock,
-        );
+        $handler = $this->service(new FakePermissionChecker(), $this->transactions);
 
         $this->expectException(DuplicateOrganisationSlugException::class);
 
-        ($handler)(new CreateOrganisationCommand(self::ACTOR, 'Acme', 'acme'));
+        $handler->create(new CreateOrganisationCommand(self::ACTOR, 'Acme', 'acme'));
     }
 
     public function testCreateOrganisationSucceedsAndAudits(): void
     {
-        $handler = new CreateOrganisationHandler(
-            new FakePermissionChecker(),
-            $this->organisations,
-            $this->memberships,
-            $this->audit,
-            $this->transactions,
-            new SequentialUuidGenerator(),
-            $this->clock,
-        );
+        $handler = $this->service(new FakePermissionChecker(), $this->transactions);
 
-        $organisationId = ($handler)(new CreateOrganisationCommand(self::ACTOR, 'Globex', 'globex'));
+        $organisationId = $handler->create(new CreateOrganisationCommand(self::ACTOR, 'Globex', 'globex'));
 
         self::assertNotNull($this->organisations->findBySlug('globex'));
         self::assertTrue($this->audit->hasEvent('organisation.created'));
@@ -106,26 +87,18 @@ final class OrganisationHandlersTest extends TestCase
 
     public function testCreateOrganisationRequiresPermission(): void
     {
-        $handler = new CreateOrganisationHandler(
-            new FakePermissionChecker(['user.manage']),
-            $this->organisations,
-            $this->memberships,
-            $this->audit,
-            $this->transactions,
-            new SequentialUuidGenerator(),
-            $this->clock,
-        );
+        $handler = $this->service(new FakePermissionChecker(['user.manage']), $this->transactions);
 
         $this->expectException(ForbiddenException::class);
 
-        ($handler)(new CreateOrganisationCommand(self::ACTOR, 'Globex', 'globex'));
+        $handler->create(new CreateOrganisationCommand(self::ACTOR, 'Globex', 'globex'));
     }
 
     public function testAddMembershipSucceedsAndAudits(): void
     {
         $this->seedOrganisation();
 
-        ($this->addHandler())(new AddMembershipCommand(self::ACTOR, self::ORGANISATION, self::USER));
+        $this->addHandler()->addMembership(new AddMembershipCommand(self::ACTOR, self::ORGANISATION, self::USER));
 
         $membership = $this->memberships->findByOrganisationAndUser(
             OrganisationId::fromString(self::ORGANISATION),
@@ -141,55 +114,47 @@ final class OrganisationHandlersTest extends TestCase
     {
         $this->seedOrganisation();
         $handler = $this->addHandler();
-        ($handler)(new AddMembershipCommand(self::ACTOR, self::ORGANISATION, self::USER));
+        $handler->addMembership(new AddMembershipCommand(self::ACTOR, self::ORGANISATION, self::USER));
 
         $this->expectException(DuplicateMembershipException::class);
 
-        ($handler)(new AddMembershipCommand(self::ACTOR, self::ORGANISATION, self::USER));
+        $handler->addMembership(new AddMembershipCommand(self::ACTOR, self::ORGANISATION, self::USER));
     }
 
     public function testAddMembershipRequiresExistingOrganisation(): void
     {
         $this->expectException(OrganisationNotFoundException::class);
 
-        ($this->addHandler())(new AddMembershipCommand(self::ACTOR, self::ORGANISATION, self::USER));
+        $this->addHandler()->addMembership(new AddMembershipCommand(self::ACTOR, self::ORGANISATION, self::USER));
     }
 
     public function testAddMembershipRequiresScopedPermission(): void
     {
         $this->seedOrganisation();
 
-        $handler = new AddMembershipHandler(
-            new FakePermissionChecker(['organisation.members.manage']),
-            $this->organisations,
-            $this->memberships,
-            $this->audit,
-            new SequentialUuidGenerator(),
-            $this->clock,
-            new FakeTransactionManager(),
-        );
+        $handler = $this->service(new FakePermissionChecker(['organisation.members.manage']), new FakeTransactionManager());
 
         $this->expectException(ForbiddenException::class);
 
-        ($handler)(new AddMembershipCommand(self::ACTOR, self::ORGANISATION, self::USER));
+        $handler->addMembership(new AddMembershipCommand(self::ACTOR, self::ORGANISATION, self::USER));
     }
 
     public function testEndMembershipRequiresExistingMembership(): void
     {
-        $handler = new EndMembershipHandler(new FakePermissionChecker(), $this->memberships, $this->audit, $this->clock, new FakeTransactionManager());
+        $handler = $this->service(new FakePermissionChecker(), new FakeTransactionManager());
 
         $this->expectException(MembershipNotFoundException::class);
 
-        ($handler)(new EndMembershipCommand(self::ACTOR, self::ORGANISATION, self::USER));
+        $handler->endMembership(new EndMembershipCommand(self::ACTOR, self::ORGANISATION, self::USER));
     }
 
     public function testEndMembershipMarksEndedAndAudits(): void
     {
         $this->seedOrganisation();
-        ($this->addHandler())(new AddMembershipCommand(self::ACTOR, self::ORGANISATION, self::USER));
+        $this->addHandler()->addMembership(new AddMembershipCommand(self::ACTOR, self::ORGANISATION, self::USER));
 
-        $handler = new EndMembershipHandler(new FakePermissionChecker(), $this->memberships, $this->audit, $this->clock, new FakeTransactionManager());
-        ($handler)(new EndMembershipCommand(self::ACTOR, self::ORGANISATION, self::USER));
+        $handler = $this->service(new FakePermissionChecker(), new FakeTransactionManager());
+        $handler->endMembership(new EndMembershipCommand(self::ACTOR, self::ORGANISATION, self::USER));
 
         $membership = $this->memberships->findByOrganisationAndUser(
             OrganisationId::fromString(self::ORGANISATION),
@@ -206,45 +171,44 @@ final class OrganisationHandlersTest extends TestCase
     {
         $this->seedOrganisation();
 
-        $handler = new ListOrganisationMembersHandler(
-            new FakePermissionChecker(['organisation.members.view']),
-            $this->organisations,
-            $this->memberships,
-        );
+        $handler = $this->service(new FakePermissionChecker(['organisation.members.view']));
 
         $this->expectException(ForbiddenException::class);
 
-        ($handler)(new ListOrganisationMembersQuery(self::ACTOR, self::ORGANISATION));
+        $handler->listMembers(new ListOrganisationMembersQuery(self::ACTOR, self::ORGANISATION));
     }
 
     public function testListMembersReturnsMembershipsWithinOrganisation(): void
     {
         $this->seedOrganisation();
-        ($this->addHandler())(new AddMembershipCommand(self::ACTOR, self::ORGANISATION, self::USER));
+        $this->addHandler()->addMembership(new AddMembershipCommand(self::ACTOR, self::ORGANISATION, self::USER));
 
-        $handler = new ListOrganisationMembersHandler(
-            new FakePermissionChecker(),
-            $this->organisations,
-            $this->memberships,
-        );
+        $handler = $this->service(new FakePermissionChecker());
 
-        $members = ($handler)(new ListOrganisationMembersQuery(self::ACTOR, self::ORGANISATION));
+        $members = $handler->listMembers(new ListOrganisationMembersQuery(self::ACTOR, self::ORGANISATION));
 
         self::assertCount(1, $members);
         self::assertSame(self::USER, $members[0]['userId']);
         self::assertSame('active', $members[0]['status']);
     }
 
-    private function addHandler(): AddMembershipHandler
+    private function addHandler(): OrganisationService
     {
-        return new AddMembershipHandler(
-            new FakePermissionChecker(),
+        return $this->service();
+    }
+
+    private function service(
+        ?FakePermissionChecker $permissions = null,
+        ?FakeTransactionManager $transactions = null,
+    ): OrganisationService {
+        return new OrganisationService(
+            $permissions ?? new FakePermissionChecker(),
             $this->organisations,
             $this->memberships,
             $this->audit,
+            $transactions ?? new FakeTransactionManager(),
             new SequentialUuidGenerator(),
             $this->clock,
-            new FakeTransactionManager(),
         );
     }
 

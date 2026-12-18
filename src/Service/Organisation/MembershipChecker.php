@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace SovereignStack\Lms\Organisation\Application;
+namespace SovereignStack\Lms\Service\Organisation;
 
 use SovereignStack\Lms\Model\Organisation\Enum\MembershipStatus;
 use SovereignStack\Lms\Model\Organisation\ValueObject\OrganisationId;
 use SovereignStack\Lms\Model\Shared\ValueObject\UserIdReference;
-use SovereignStack\Lms\Organisation\Application\Contract\MembershipCheckerInterface;
 use SovereignStack\Lms\Repository\Organisation\MembershipRepositoryInterface;
+use SovereignStack\Lms\Service\Organisation\Contract\MembershipCheckerInterface;
 
 final readonly class MembershipChecker implements MembershipCheckerInterface
 {

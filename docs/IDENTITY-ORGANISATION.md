@@ -83,8 +83,8 @@ idempotent.
 | Request reset | `GET/POST /reset-password` | Accepts an email, silently returns for unknown or non-active accounts, issues a 1h reset token, and sends the reset mail. |
 | Reset password | `GET/POST /reset-password/{token}` | Consumes the single-use reset token, enforces the password policy, stores a new hash, and records `user.password_reset`. |
 | Change password | `GET/POST /account/password` | Requires the current password, enforces the password policy, stores a new hash, invalidates the current session, and records `user.password_changed`. |
-| Suspend | `SuspendUserHandler` | Requires `user.manage`, sets status `suspended`, records `user.suspended`. The session subscriber revokes active sessions on the next request. |
-| Deactivate | `DeactivateUserHandler` | Requires `user.manage`, sets status `deactivated`, records `user.deactivated`. The session subscriber revokes active sessions on the next request. |
+| Suspend | `AdminService::suspendUser()` | Requires `user.manage`, sets status `suspended`, records `user.suspended`. The session subscriber revokes active sessions on the next request. |
+| Deactivate | `AdminService::deactivateUser()` | Requires `user.manage`, sets status `deactivated`, records `user.deactivated`. The session subscriber revokes active sessions on the next request. |
 
 ## Mail delivery and audit atomicity
 
@@ -247,8 +247,8 @@ cross-organisation isolation, and CSRF rejection without row creation.
 
 ### Concurrency tests
 
-The handler-level concurrency regression test requires the `pcntl` extension.
+The service-level concurrency regression test requires the `pcntl` extension.
 It is available in the CI PHP runtime and the local PHP 8.4 installation. On
 platforms without `pcntl`, that test is skipped rather than treated as a
 failure; the lock-order guarantee itself is still verified by the static code
-review and the handler unit tests.
+review and the service unit tests.

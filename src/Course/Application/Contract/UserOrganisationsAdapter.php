@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Course\Application\Contract;
 
-use SovereignStack\Lms\Organisation\Application\Contract\UserOrganisationsInterface as OrganisationUserOrganisationsInterface;
+use SovereignStack\Lms\Service\Organisation\Contract\UserOrganisationsInterface as OrganisationUserOrganisationsInterface;
 
 /**
  * Bridges the organisation directory contract to the course-owned contract so

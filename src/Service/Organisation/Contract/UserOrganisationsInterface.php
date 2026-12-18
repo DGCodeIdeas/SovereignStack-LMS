@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace SovereignStack\Lms\Organisation\Application\Contract;
+namespace SovereignStack\Lms\Service\Organisation\Contract;
 
 /**
  * Read-only organisation directory for presentation layers in other modules.
