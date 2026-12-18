@@ -138,7 +138,7 @@ Phase 4B1 — Course services and controllers. Phase 4A is merged (PR #20). This
 - [x] Move `LearnerCourseController` to `src/Controller/Learning`.
 - [x] Update routes, container wiring and MVC guards.
 - [x] Preserve draft editing, review transitions, version snapshots, archive and sanitisation behaviour (functional suite passes).
-- [ ] Open the Phase 4B1 PR.
+- [x] Open the Phase 4B1 PR: https://github.com/DGCodeIdeas/SovereignStack-LMS/pull/21 (head `d7fc9c7`).
 
 ### Phase 4B2 — Inline handlers and concurrency coverage
 
