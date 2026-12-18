@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Tests\Functional\Fixtures;
 
-use SovereignStack\Lms\Shared\Application\Token\TokenGeneratorInterface;
+use SovereignStack\Lms\Support\Identifier\TokenGeneratorInterface;
 
 final class DeterministicTokenGenerator implements TokenGeneratorInterface
 {

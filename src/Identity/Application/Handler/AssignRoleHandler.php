@@ -11,11 +11,11 @@ use SovereignStack\Lms\Identity\Domain\Repository\RoleRepositoryInterface;
 use SovereignStack\Lms\Identity\Domain\Repository\UserRepositoryInterface;
 use SovereignStack\Lms\Identity\Domain\ValueObject\RoleIdentifier;
 use SovereignStack\Lms\Identity\Domain\ValueObject\UserId;
-use SovereignStack\Lms\Shared\Application\Audit\AuditLoggerInterface;
 use SovereignStack\Lms\Shared\Application\Exception\ValidationException;
-use SovereignStack\Lms\Shared\Application\Transaction\TransactionManagerInterface;
-use SovereignStack\Lms\Shared\Domain\Clock\ClockInterface;
 use SovereignStack\Lms\Shared\Domain\ValueObject\OrganisationIdReference;
+use SovereignStack\Lms\Support\Audit\AuditLoggerInterface;
+use SovereignStack\Lms\Support\Clock\ClockInterface;
+use SovereignStack\Lms\Support\Database\TransactionManagerInterface;
 
 final readonly class AssignRoleHandler
 {

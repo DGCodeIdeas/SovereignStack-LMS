@@ -14,10 +14,10 @@ use SovereignStack\Lms\Course\Domain\Exception\DuplicateCourseSlugException;
 use SovereignStack\Lms\Course\Domain\Exception\InvalidCourseContentException;
 use SovereignStack\Lms\Course\Domain\Repository\CourseRepositoryInterface;
 use SovereignStack\Lms\Course\Domain\Repository\CourseVersionRepositoryInterface;
-use SovereignStack\Lms\Shared\Application\Audit\AuditLoggerInterface;
 use SovereignStack\Lms\Shared\Application\Exception\ValidationException;
-use SovereignStack\Lms\Shared\Application\Transaction\TransactionManagerInterface;
-use SovereignStack\Lms\Shared\Domain\Clock\ClockInterface;
+use SovereignStack\Lms\Support\Audit\AuditLoggerInterface;
+use SovereignStack\Lms\Support\Clock\ClockInterface;
+use SovereignStack\Lms\Support\Database\TransactionManagerInterface;
 
 final readonly class UpdateCourseHandler
 {

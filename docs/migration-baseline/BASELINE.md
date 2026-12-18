@@ -26,7 +26,7 @@ The migration starts from tagged clean `main` at `5b7748c`.
 | Item | Value |
 |---|---|
 | PHP | 8.4.27 |
-| Symfony | 7.4.26 (7.4.23 at `148d3e4`; security patch in PR #11) |
+| Symfony | 7.4.27 (7.4.23 at `148d3e4`; patched in PRs #11 and #15) |
 | Twig | 3.31.1 (security patch in PR #11) |
 | Doctrine DBAL | 4.5.1 |
 | PHPUnit | 11.5.58 |

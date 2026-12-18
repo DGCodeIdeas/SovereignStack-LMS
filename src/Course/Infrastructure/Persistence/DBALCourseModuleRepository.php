@@ -9,8 +9,8 @@ use SovereignStack\Lms\Course\Domain\Entity\CourseModule;
 use SovereignStack\Lms\Course\Domain\Repository\CourseModuleRepositoryInterface;
 use SovereignStack\Lms\Course\Domain\ValueObject\CourseModuleId;
 use SovereignStack\Lms\Course\Domain\ValueObject\CourseVersionId;
-use SovereignStack\Lms\Shared\Infrastructure\Persistence\DatabaseValue;
-use SovereignStack\Lms\Shared\Infrastructure\Persistence\DateTimeCodec;
+use SovereignStack\Lms\Support\Database\DatabaseValue;
+use SovereignStack\Lms\Support\Database\DateTimeCodec;
 
 final readonly class DBALCourseModuleRepository implements CourseModuleRepositoryInterface
 {

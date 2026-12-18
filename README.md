@@ -17,7 +17,7 @@
 | Layer | Technology |
 |---|---|
 | Language | PHP 8.4 |
-| Framework | Symfony 7.4.26 |
+| Framework | Symfony 7.4.27 |
 | Architecture | Modular Monolith |
 | Database access | Doctrine DBAL 4.5.1 (no ORM) |
 | Migrations | Doctrine Migrations 3.9.8 |

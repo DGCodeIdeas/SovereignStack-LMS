@@ -9,10 +9,10 @@ use SovereignStack\Lms\Enrollment\Application\Security\EnrollmentAccessPolicy;
 use SovereignStack\Lms\Enrollment\Application\Support\Identifiers;
 use SovereignStack\Lms\Enrollment\Domain\Exception\EnrollmentNotFoundException;
 use SovereignStack\Lms\Enrollment\Domain\Repository\EnrollmentRepositoryInterface;
-use SovereignStack\Lms\Shared\Application\Audit\AuditLoggerInterface;
-use SovereignStack\Lms\Shared\Application\Outbox\OutboxWriterInterface;
-use SovereignStack\Lms\Shared\Application\Transaction\TransactionManagerInterface;
-use SovereignStack\Lms\Shared\Domain\Clock\ClockInterface;
+use SovereignStack\Lms\Support\Audit\AuditLoggerInterface;
+use SovereignStack\Lms\Support\Clock\ClockInterface;
+use SovereignStack\Lms\Support\Database\TransactionManagerInterface;
+use SovereignStack\Lms\Support\Outbox\OutboxWriterInterface;
 
 final readonly class CancelEnrollmentHandler
 {

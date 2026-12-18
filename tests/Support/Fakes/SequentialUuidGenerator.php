@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Tests\Support\Fakes;
 
-use SovereignStack\Lms\Shared\Domain\Uuid\UuidGeneratorInterface;
+use SovereignStack\Lms\Support\Identifier\UuidGeneratorInterface;
 
 final class SequentialUuidGenerator implements UuidGeneratorInterface
 {

@@ -8,7 +8,7 @@ use Doctrine\DBAL\DriverManager;
 use Doctrine\DBAL\Tools\DsnParser;
 use SovereignStack\Lms\Identity\Domain\Repository\UserRepositoryInterface;
 use SovereignStack\Lms\Identity\Domain\ValueObject\Email;
-use SovereignStack\Lms\Shared\Domain\Clock\ClockInterface;
+use SovereignStack\Lms\Support\Clock\ClockInterface;
 use SovereignStack\Lms\Tests\Functional\Fixtures\DeterministicTokenGenerator;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Component\DomCrawler\Crawler;

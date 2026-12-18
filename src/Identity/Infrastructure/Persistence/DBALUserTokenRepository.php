@@ -9,9 +9,9 @@ use SovereignStack\Lms\Identity\Domain\Entity\UserToken;
 use SovereignStack\Lms\Identity\Domain\Enum\TokenPurpose;
 use SovereignStack\Lms\Identity\Domain\Repository\UserTokenRepositoryInterface;
 use SovereignStack\Lms\Identity\Domain\ValueObject\UserId;
-use SovereignStack\Lms\Shared\Domain\Clock\ClockInterface;
-use SovereignStack\Lms\Shared\Infrastructure\Persistence\DatabaseValue;
-use SovereignStack\Lms\Shared\Infrastructure\Persistence\DateTimeCodec;
+use SovereignStack\Lms\Support\Clock\ClockInterface;
+use SovereignStack\Lms\Support\Database\DatabaseValue;
+use SovereignStack\Lms\Support\Database\DateTimeCodec;
 
 final readonly class DBALUserTokenRepository implements UserTokenRepositoryInterface
 {

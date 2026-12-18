@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Tests\Support\Fakes;
 
-use SovereignStack\Lms\Shared\Application\Token\TokenGeneratorInterface;
+use SovereignStack\Lms\Support\Identifier\TokenGeneratorInterface;
 
 final class FakeTokenGenerator implements TokenGeneratorInterface
 {

@@ -12,8 +12,8 @@ use SovereignStack\Lms\Learning\Domain\Repository\LessonProgressRepositoryInterf
 use SovereignStack\Lms\Learning\Domain\Repository\ModuleProgressRepositoryInterface;
 use SovereignStack\Lms\Learning\Domain\ValueObject\LessonProgressId;
 use SovereignStack\Lms\Learning\Domain\ValueObject\ModuleProgressId;
-use SovereignStack\Lms\Shared\Application\Audit\AuditLoggerInterface;
-use SovereignStack\Lms\Shared\Domain\Uuid\UuidGeneratorInterface;
+use SovereignStack\Lms\Support\Audit\AuditLoggerInterface;
+use SovereignStack\Lms\Support\Identifier\UuidGeneratorInterface;
 
 final readonly class LessonProgressRecorder implements LessonProgressRecorderInterface
 {

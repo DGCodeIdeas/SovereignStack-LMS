@@ -10,10 +10,10 @@ use SovereignStack\Lms\Identity\Domain\Repository\RoleRepositoryInterface;
 use SovereignStack\Lms\Identity\Domain\ValueObject\PermissionCode;
 use SovereignStack\Lms\Identity\Domain\ValueObject\RoleIdentifier;
 use SovereignStack\Lms\Identity\Domain\ValueObject\UserId;
-use SovereignStack\Lms\Shared\Domain\Uuid\UuidGeneratorInterface;
 use SovereignStack\Lms\Shared\Domain\ValueObject\OrganisationIdInterface;
-use SovereignStack\Lms\Shared\Infrastructure\Persistence\DatabaseValue;
-use SovereignStack\Lms\Shared\Infrastructure\Persistence\DateTimeCodec;
+use SovereignStack\Lms\Support\Database\DatabaseValue;
+use SovereignStack\Lms\Support\Database\DateTimeCodec;
+use SovereignStack\Lms\Support\Identifier\UuidGeneratorInterface;
 
 final readonly class DBALRoleRepository implements RoleRepositoryInterface
 {

@@ -106,7 +106,7 @@ final class ModuleBoundariesTest extends TestCase
         $modules = [];
 
         foreach (self::entries($src) as $entry) {
-            if ('Shared' === $entry || !is_dir($src.'/'.$entry)) {
+            if ('Shared' === $entry || 'Support' === $entry || !is_dir($src.'/'.$entry)) {
                 continue;
             }
 
@@ -122,7 +122,7 @@ final class ModuleBoundariesTest extends TestCase
                 }
 
                 foreach (array_unique($matches[1]) as $referencedModule) {
-                    if (!is_string($referencedModule) || $referencedModule === $module || 'Shared' === $referencedModule) {
+                    if (!is_string($referencedModule) || $referencedModule === $module || 'Shared' === $referencedModule || 'Support' === $referencedModule) {
                         continue;
                     }
 
