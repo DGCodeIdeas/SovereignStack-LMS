@@ -24,8 +24,14 @@ organisation_controllers:
 
 course_controllers:
     resource:
-        path: ../src/Course/Presentation/Controller/
-        namespace: SovereignStack\Lms\Course\Presentation\Controller
+        path: ../src/Controller/Course/
+        namespace: SovereignStack\Lms\Controller\Course
+    type: attribute
+
+learning_controllers:
+    resource:
+        path: ../src/Controller/Learning/
+        namespace: SovereignStack\Lms\Controller\Learning
     type: attribute
 
 enrollment_controllers:
