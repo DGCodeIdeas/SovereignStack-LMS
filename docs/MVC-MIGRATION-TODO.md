@@ -10,7 +10,7 @@ Status legend: `[ ]` not started · `[~]` in progress · `[x]` complete · `[!]`
 
 ## Current focus
 
-Phase 2B — shared support moves. Phase 2A is merged (PR #14). This branch moves transaction, database codecs, clock, UUID/token, audit, outbox, mail, storage and correlation from `Shared` into `Support`, updates wiring and tests, and allows module imports of `Support`. Phase 3 (Identity and Organisation) follows.
+Phase 3 — Identity and Organisation. Phase 0, Phase 1 and Phase 2 are complete: the support extraction is merged as PR #15 (`e803903`). The next slice moves Identity and Organisation models, services, repositories and controllers into the MVC tree.
 
 ---
 
@@ -78,7 +78,7 @@ Phase 2B — shared support moves. Phase 2A is merged (PR #14). This branch move
 - [x] Move support unit tests to `tests/Unit/Support/`.
 - [x] Update `SHARED-INFRASTRUCTURE.md`, the architecture status and this tracker.
 - [x] Open the Phase 2B PR: https://github.com/DGCodeIdeas/SovereignStack-LMS/pull/15 (head `0e1f3a0`).
-- [ ] Review/merge the Phase 2B PR.
+- [x] Review/merge the Phase 2B PR: https://github.com/DGCodeIdeas/SovereignStack-LMS/pull/15 (merged as `e803903`).
 
 **Exit condition:** support tests pass; audit/outbox atomicity tests pass; mail-failure test passes; no behaviour regression.
 
@@ -197,4 +197,4 @@ Phase 2B — shared support moves. Phase 2A is merged (PR #14). This branch move
 |---|---|
 | 2026-12-13 | Tracker created; architecture v2.0 written; baseline metrics/tests/CI captured; admin-closure tree committed as `6429f26` and opened as PR #11; baseline evidence bundle added and opened as PR #12; Twig/Symfony security patch added to PR #11 and all CI checks pass. |
 | 2026-12-14 | PR #11 merged as `c8cd087`; PR #12 merged as `5b7748c`; baseline tag `mvc-baseline-2026-12-13` created; PR #13 merged as `f64ff65`; PR #14 merged as `f42fcfa` (Phase 2A audit/mail correctness). |
-| 2026-12-18 | Phase 2B shared-support extraction implemented on `refactor/mvc-support-extraction`: 21 classes moved to `src/Support/`, config and tests updated. |
+| 2026-12-18 | Phase 2B shared-support extraction merged as `e803903`; 21 classes moved to `src/Support/`, config and tests updated. |
