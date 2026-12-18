@@ -105,7 +105,7 @@ Phase 3B1 — Identity services and controllers. Phase 3A is merged (PR #17). Th
 - [x] Delete the Identity handler layer and the dead `GetUserHandler`/`GetUserQuery`.
 - [x] Update routes, unit tests, the admin concurrency test and MVC architecture guards.
 - [x] Preserve session, CSRF, throttling, verification and reset behaviour (functional suite passes).
-- [ ] Open the Phase 3B1 PR.
+- [x] Open the Phase 3B1 PR: https://github.com/DGCodeIdeas/SovereignStack-LMS/pull/18 (head `6e3de6e`).
 
 ### Phase 3B2 — Organisation and contracts
 
