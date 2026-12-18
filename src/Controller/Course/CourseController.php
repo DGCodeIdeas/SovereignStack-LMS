@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace SovereignStack\Lms\Course\Presentation\Controller;
+namespace SovereignStack\Lms\Controller\Course;
 
 use SovereignStack\Lms\Course\Application\Command\AddLessonCommand;
 use SovereignStack\Lms\Course\Application\Command\AddModuleCommand;
@@ -19,29 +19,8 @@ use SovereignStack\Lms\Course\Application\Command\ReorderModulesCommand;
 use SovereignStack\Lms\Course\Application\Command\SaveLessonContentCommand;
 use SovereignStack\Lms\Course\Application\Command\SubmitForReviewCommand;
 use SovereignStack\Lms\Course\Application\Command\UpdateCourseCommand;
-use SovereignStack\Lms\Course\Application\Contract\UserOrganisationsInterface;
-use SovereignStack\Lms\Course\Application\Contract\UserSearchInterface;
-use SovereignStack\Lms\Course\Application\Handler\AddLessonHandler;
-use SovereignStack\Lms\Course\Application\Handler\AddModuleHandler;
-use SovereignStack\Lms\Course\Application\Handler\ArchiveCourseHandler;
-use SovereignStack\Lms\Course\Application\Handler\AssignInstructorHandler;
-use SovereignStack\Lms\Course\Application\Handler\CreateCourseHandler;
-use SovereignStack\Lms\Course\Application\Handler\CreateDraftVersionHandler;
-use SovereignStack\Lms\Course\Application\Handler\GetCourseHandler;
-use SovereignStack\Lms\Course\Application\Handler\ListCoursesHandler;
-use SovereignStack\Lms\Course\Application\Handler\PublishCourseHandler;
-use SovereignStack\Lms\Course\Application\Handler\RejectReviewHandler;
-use SovereignStack\Lms\Course\Application\Handler\RemoveLessonHandler;
-use SovereignStack\Lms\Course\Application\Handler\RemoveModuleHandler;
-use SovereignStack\Lms\Course\Application\Handler\ReorderLessonsHandler;
-use SovereignStack\Lms\Course\Application\Handler\ReorderModulesHandler;
-use SovereignStack\Lms\Course\Application\Handler\SaveLessonContentHandler;
-use SovereignStack\Lms\Course\Application\Handler\SubmitForReviewHandler;
-use SovereignStack\Lms\Course\Application\Handler\UpdateCourseHandler;
-use SovereignStack\Lms\Course\Application\Query\GetCourseQuery;
-use SovereignStack\Lms\Course\Application\Query\ListCoursesQuery;
-use SovereignStack\Lms\Model\Course\ValueObject\CourseId;
-use SovereignStack\Lms\Repository\Course\CourseInstructorRepositoryInterface;
+use SovereignStack\Lms\Service\Course\CourseAuthoringService;
+use SovereignStack\Lms\Service\Course\CoursePublishingService;
 use SovereignStack\Lms\Shared\Application\Exception\ConflictException;
 use SovereignStack\Lms\Shared\Application\Exception\ForbiddenException;
 use SovereignStack\Lms\Shared\Application\Exception\NotFoundException;
@@ -60,33 +39,15 @@ final class CourseController extends AbstractController
     private const COURSE_ID_REQUIREMENT = '[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}';
 
     public function __construct(
-        private readonly UserOrganisationsInterface $organisations,
-        private readonly ListCoursesHandler $listCourses,
-        private readonly GetCourseHandler $getCourse,
-        private readonly CreateCourseHandler $createCourse,
-        private readonly UpdateCourseHandler $updateCourse,
-        private readonly AddModuleHandler $addModule,
-        private readonly RemoveModuleHandler $removeModule,
-        private readonly ReorderModulesHandler $reorderModules,
-        private readonly AddLessonHandler $addLesson,
-        private readonly RemoveLessonHandler $removeLesson,
-        private readonly ReorderLessonsHandler $reorderLessons,
-        private readonly SaveLessonContentHandler $saveLessonContent,
-        private readonly SubmitForReviewHandler $submitForReview,
-        private readonly RejectReviewHandler $rejectReview,
-        private readonly PublishCourseHandler $publishCourse,
-        private readonly ArchiveCourseHandler $archiveCourse,
-        private readonly CreateDraftVersionHandler $createDraftVersion,
-        private readonly AssignInstructorHandler $assignInstructor,
-        private readonly CourseInstructorRepositoryInterface $instructors,
-        private readonly UserSearchInterface $userSearch,
+        private readonly CourseAuthoringService $authoring,
+        private readonly CoursePublishingService $publishing,
     ) {}
 
     #[Route('/courses', name: 'app_courses', methods: ['GET'])]
     public function index(): Response
     {
         return $this->render('course/index.html.twig', [
-            'courses' => $this->listVisibleCourses($this->actorId()),
+            'courses' => $this->authoring->listVisibleCourses($this->actorId()),
         ]);
     }
 
@@ -94,7 +55,7 @@ final class CourseController extends AbstractController
     public function newCourse(): Response
     {
         return $this->render('course/new.html.twig', [
-            'organisations' => $this->organisations->forUser($this->actorId()),
+            'organisations' => $this->authoring->organisationsFor($this->actorId()),
         ]);
     }
 
@@ -106,7 +67,7 @@ final class CourseController extends AbstractController
         }
 
         try {
-            $courseId = ($this->createCourse)(new CreateCourseCommand(
+            $courseId = $this->authoring->create(new CreateCourseCommand(
                 $this->actorId(),
                 $request->request->getString('organisation_id'),
                 $request->request->getString('title'),
@@ -166,10 +127,10 @@ final class CourseController extends AbstractController
             'course' => $course,
             'moduleMoveIds' => $moduleMoveIds,
             'lessonMoveIds' => $lessonMoveIds,
-            'instructors' => $this->instructors->listByCourse(CourseId::fromString($courseId)),
-            'instructorCandidates' => $this->isGranted('ROLE_PLATFORM_ADMIN')
-                ? $this->userSearch->search('', 50)
-                : [],
+            'instructors' => $this->authoring->instructorsForCourse($courseId),
+            'instructorCandidates' => $this->authoring->instructorCandidates(
+                $this->isGranted('ROLE_PLATFORM_ADMIN'),
+            ),
         ]);
     }
 
@@ -186,7 +147,7 @@ final class CourseController extends AbstractController
         }
 
         try {
-            ($this->updateCourse)(new UpdateCourseCommand(
+            $this->authoring->update(new UpdateCourseCommand(
                 $this->actorId(),
                 $courseId,
                 $request->request->getString('title'),
@@ -216,7 +177,7 @@ final class CourseController extends AbstractController
         }
 
         try {
-            ($this->addModule)(new AddModuleCommand(
+            $this->authoring->addModule(new AddModuleCommand(
                 $this->actorId(),
                 $courseId,
                 $request->request->getString('title'),
@@ -245,7 +206,7 @@ final class CourseController extends AbstractController
         }
 
         try {
-            ($this->removeModule)(new RemoveModuleCommand($this->actorId(), $courseId, $moduleId));
+            $this->authoring->removeModule(new RemoveModuleCommand($this->actorId(), $courseId, $moduleId));
         } catch (\Throwable $exception) {
             return $this->failure($exception, 'app_course_edit', ['courseId' => $courseId]);
         }
@@ -268,7 +229,7 @@ final class CourseController extends AbstractController
         }
 
         try {
-            ($this->reorderModules)(new ReorderModulesCommand(
+            $this->authoring->reorderModules(new ReorderModulesCommand(
                 $this->actorId(),
                 $courseId,
                 $this->idList($request, 'module_ids'),
@@ -295,7 +256,7 @@ final class CourseController extends AbstractController
         }
 
         try {
-            ($this->addLesson)(new AddLessonCommand(
+            $this->authoring->addLesson(new AddLessonCommand(
                 $this->actorId(),
                 $courseId,
                 $moduleId,
@@ -327,7 +288,7 @@ final class CourseController extends AbstractController
         }
 
         try {
-            ($this->removeLesson)(new RemoveLessonCommand($this->actorId(), $courseId, $moduleId, $lessonId));
+            $this->authoring->removeLesson(new RemoveLessonCommand($this->actorId(), $courseId, $moduleId, $lessonId));
         } catch (\Throwable $exception) {
             return $this->failure($exception, 'app_course_edit', ['courseId' => $courseId]);
         }
@@ -350,7 +311,7 @@ final class CourseController extends AbstractController
         }
 
         try {
-            ($this->reorderLessons)(new ReorderLessonsCommand(
+            $this->authoring->reorderLessons(new ReorderLessonsCommand(
                 $this->actorId(),
                 $courseId,
                 $moduleId,
@@ -378,7 +339,7 @@ final class CourseController extends AbstractController
         }
 
         try {
-            ($this->saveLessonContent)(new SaveLessonContentCommand(
+            $this->authoring->saveLessonContent(new SaveLessonContentCommand(
                 $this->actorId(),
                 $courseId,
                 $lessonId,
@@ -407,7 +368,7 @@ final class CourseController extends AbstractController
         }
 
         try {
-            ($this->submitForReview)(new SubmitForReviewCommand($this->actorId(), $courseId));
+            $this->publishing->submitForReview(new SubmitForReviewCommand($this->actorId(), $courseId));
         } catch (\Throwable $exception) {
             return $this->failure($exception, 'app_course_edit', ['courseId' => $courseId]);
         }
@@ -430,7 +391,7 @@ final class CourseController extends AbstractController
         }
 
         try {
-            ($this->rejectReview)(new RejectReviewCommand($this->actorId(), $courseId));
+            $this->publishing->rejectReview(new RejectReviewCommand($this->actorId(), $courseId));
         } catch (\Throwable $exception) {
             return $this->failure($exception, 'app_course_edit', ['courseId' => $courseId]);
         }
@@ -453,7 +414,7 @@ final class CourseController extends AbstractController
         }
 
         try {
-            ($this->publishCourse)(new PublishCourseCommand($this->actorId(), $courseId));
+            $this->publishing->publish(new PublishCourseCommand($this->actorId(), $courseId));
         } catch (\Throwable $exception) {
             return $this->failure($exception, 'app_course_edit', ['courseId' => $courseId]);
         }
@@ -476,7 +437,7 @@ final class CourseController extends AbstractController
         }
 
         try {
-            ($this->archiveCourse)(new ArchiveCourseCommand($this->actorId(), $courseId));
+            $this->publishing->archive(new ArchiveCourseCommand($this->actorId(), $courseId));
         } catch (\Throwable $exception) {
             return $this->failure($exception, 'app_course_edit', ['courseId' => $courseId]);
         }
@@ -499,7 +460,7 @@ final class CourseController extends AbstractController
         }
 
         try {
-            ($this->createDraftVersion)(new CreateDraftVersionCommand($this->actorId(), $courseId));
+            $this->publishing->createDraftVersion(new CreateDraftVersionCommand($this->actorId(), $courseId));
         } catch (\Throwable $exception) {
             return $this->failure($exception, 'app_course_edit', ['courseId' => $courseId]);
         }
@@ -522,7 +483,7 @@ final class CourseController extends AbstractController
         }
 
         try {
-            ($this->assignInstructor)(new AssignInstructorCommand(
+            $this->authoring->assignInstructor(new AssignInstructorCommand(
                 $this->actorId(),
                 $courseId,
                 $request->request->getString('instructor_user_id'),
@@ -547,69 +508,6 @@ final class CourseController extends AbstractController
         }
 
         return $user->domainUserId();
-    }
-
-    /**
-     * @return list<array{
-     *     id: string,
-     *     organisationId: string,
-     *     organisationName: string,
-     *     slug: string,
-     *     title: string,
-     *     status: string,
-     *     versionNumber: null|int,
-     *     currentPublishedVersionId: null|string,
-     *     visibility: string
-     * }>
-     */
-    private function listVisibleCourses(string $actorId): array
-    {
-        $byId = [];
-        $organisationNames = [];
-
-        foreach ($this->organisations->forUser($actorId) as $organisation) {
-            $organisationNames[$organisation['id']] = $organisation['name'];
-
-            try {
-                $courses = ($this->listCourses)(new ListCoursesQuery($actorId, $organisation['id']));
-            } catch (ForbiddenException) {
-                continue;
-            }
-
-            foreach ($courses as $course) {
-                if (isset($byId[$course['id']])) {
-                    continue;
-                }
-
-                try {
-                    $detail = ($this->getCourse)(new GetCourseQuery($actorId, $course['id']));
-                } catch (ForbiddenException|NotFoundException) {
-                    continue;
-                }
-
-                $version = $detail['version'];
-
-                $byId[$course['id']] = [
-                    'id' => $detail['id'],
-                    'organisationId' => $detail['organisationId'],
-                    'organisationName' => $organisationNames[$detail['organisationId']] ?? '',
-                    'slug' => $detail['slug'],
-                    'title' => $version['title'] ?? '',
-                    'status' => $version['status'] ?? 'none',
-                    'versionNumber' => $version['versionNumber'] ?? null,
-                    'currentPublishedVersionId' => $detail['currentPublishedVersionId'],
-                    'visibility' => $detail['visibility'],
-                ];
-            }
-        }
-
-        $result = array_values($byId);
-        usort(
-            $result,
-            static fn (array $left, array $right): int => strcmp((string) $left['title'], (string) $right['title']),
-        );
-
-        return $result;
     }
 
     /**
@@ -645,7 +543,7 @@ final class CourseController extends AbstractController
     private function courseForEditing(string $actorId, string $courseId): array
     {
         try {
-            return ($this->getCourse)(new GetCourseQuery($actorId, $courseId));
+            return $this->authoring->courseForEditing($actorId, $courseId);
         } catch (ForbiddenException) {
             throw new AccessDeniedHttpException('You are not allowed to view this course.');
         } catch (NotFoundException $exception) {

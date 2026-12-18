@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace SovereignStack\Lms\Course\Presentation\Controller;
+namespace SovereignStack\Lms\Controller\Learning;
 
 use SovereignStack\Lms\Course\Application\Contract\LearnerCourseCatalogInterface;
 use SovereignStack\Lms\Course\Application\Contract\UserOrganisationsInterface;

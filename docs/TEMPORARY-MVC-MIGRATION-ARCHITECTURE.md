@@ -463,7 +463,8 @@ tests/
 - **Phase 3A:** Identity and Organisation models/enums/value objects/exceptions live in `src/Model/{Identity,Organisation}`, shared IDs in `src/Model/Shared/ValueObject`, and their repository interfaces + DBAL implementations in `src/Repository/{Identity,Organisation}`.
 - **Phase 3B1:** Identity is on the MVC path: `AuthService`, `AccountService`, `AdminService` and `UserTokenService` live in `src/Service/Identity`; auth/account/admin controllers live in `src/Controller/{Identity,Admin}`; the Identity handler layer is deleted.
 - **Phase 3B2:** `OrganisationService` and organisation contracts/adapters live in `src/Service/Organisation`; `OrganisationController` lives in `src/Controller/Organisation`; the organisation handler layer is deleted.
-- **Phase 4A:** Course entities/enums/value objects/exceptions live in `src/Model/Course`; Course repository interfaces + DBAL implementations live in `src/Repository/Course`. Course handlers, contracts, controllers and forms remain until Phase 4B.
+- **Phase 4A:** Course entities/enums/value objects/exceptions live in `src/Model/Course`; Course repository interfaces + DBAL implementations live in `src/Repository/Course`.
+- **Phase 4B1:** `CourseAuthoringService` and `CoursePublishingService` are the controller boundary; `CourseController` lives in `src/Controller/Course` and `LearnerCourseController` in `src/Controller/Learning`. The services currently delegate to the existing handlers; inlining/deletion is Phase 4B2.
 
 **Naming decision:** keep `Identity` as the feature name for models, services and repositories (matching the existing entity vocabulary and tests). Use `Controller/Identity` for auth and account screens and `Controller/Admin` only for platform-admin screens. This avoids the v1.0 inconsistency of `Controller/Auth` vs `Model/Identity` while still separating the admin journey. If a later team prefers `Auth`, it is a folder rename, not an architecture change.
 

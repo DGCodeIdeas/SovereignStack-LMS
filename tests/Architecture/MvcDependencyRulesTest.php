@@ -45,11 +45,12 @@ final class MvcDependencyRulesTest extends TestCase
         }
     }
 
-    public function testIdentityAndOrganisationLegacyDomainTreesAreGone(): void
+    public function testLegacyLayerTreesAreGone(): void
     {
         foreach ([
             'Course/Domain',
             'Course/Infrastructure/Persistence',
+            'Course/Presentation/Controller',
             'Identity/Domain',
             'Organisation/Domain',
             'Identity/Application/Handler',
