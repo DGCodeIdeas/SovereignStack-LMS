@@ -149,7 +149,7 @@ Phase 4B2 — Course handler inlining and concurrency. Phase 4B1 is merged (PR #
 - [x] Note: no Symfony Course form types exist; controller form handling stays as-is.
 - [x] Move the service tests to `tests/Unit/Course/Application/Service` and rename them away from Handler terminology.
 - [ ] Add a forked two-connection publish concurrency test (follow-up hardening).
-- [ ] Open the Phase 4B2 PR.
+- [x] Open the Phase 4B2 PR: https://github.com/DGCodeIdeas/SovereignStack-LMS/pull/22 (head `ac1646a`).
 
 **Exit condition:** authoring/publishing, version immutability, sanitisation and concurrency tests pass on both engines.
 
