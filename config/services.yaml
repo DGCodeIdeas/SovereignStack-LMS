@@ -87,11 +87,11 @@ services:
     SovereignStack\Lms\Repository\Course\CourseInstructorRepositoryInterface:
         alias: SovereignStack\Lms\Repository\Course\DBALCourseInstructorRepository
 
-    SovereignStack\Lms\Enrollment\Domain\Repository\EnrollmentRepositoryInterface:
-        alias: SovereignStack\Lms\Enrollment\Infrastructure\Persistence\DBALEnrollmentRepository
+    SovereignStack\Lms\Repository\Enrollment\EnrollmentRepositoryInterface:
+        alias: SovereignStack\Lms\Repository\Enrollment\DBALEnrollmentRepository
 
-    SovereignStack\Lms\Enrollment\Domain\Repository\CourseCompletionRepositoryInterface:
-        alias: SovereignStack\Lms\Enrollment\Infrastructure\Persistence\DBALCourseCompletionRepository
+    SovereignStack\Lms\Repository\Enrollment\CourseCompletionRepositoryInterface:
+        alias: SovereignStack\Lms\Repository\Enrollment\DBALCourseCompletionRepository
 
     SovereignStack\Lms\Enrollment\Application\Contract\EnrollmentCourseContentInterface:
         alias: SovereignStack\Lms\Enrollment\Application\Contract\CourseContentAdapter
@@ -117,11 +117,11 @@ services:
     SovereignStack\Lms\Enrollment\Application\Contract\PermissionCheckerInterface:
         alias: SovereignStack\Lms\Enrollment\Application\Contract\PermissionCheckerAdapter
 
-    SovereignStack\Lms\Learning\Domain\Repository\LessonProgressRepositoryInterface:
-        alias: SovereignStack\Lms\Learning\Infrastructure\Persistence\DBALLessonProgressRepository
+    SovereignStack\Lms\Repository\Learning\LessonProgressRepositoryInterface:
+        alias: SovereignStack\Lms\Repository\Learning\DBALLessonProgressRepository
 
-    SovereignStack\Lms\Learning\Domain\Repository\ModuleProgressRepositoryInterface:
-        alias: SovereignStack\Lms\Learning\Infrastructure\Persistence\DBALModuleProgressRepository
+    SovereignStack\Lms\Repository\Learning\ModuleProgressRepositoryInterface:
+        alias: SovereignStack\Lms\Repository\Learning\DBALModuleProgressRepository
 
     SovereignStack\Lms\Learning\Application\Contract\RequiredModulesInterface:
         alias: SovereignStack\Lms\Learning\Application\Contract\RequiredModulesAdapter

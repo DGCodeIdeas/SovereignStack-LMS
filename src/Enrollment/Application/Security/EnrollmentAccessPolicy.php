@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace SovereignStack\Lms\Enrollment\Application\Security;
 
 use SovereignStack\Lms\Enrollment\Application\Contract\PermissionCheckerInterface;
-use SovereignStack\Lms\Enrollment\Domain\Entity\Enrollment;
+use SovereignStack\Lms\Model\Enrollment\Entity\Enrollment;
 use SovereignStack\Lms\Shared\Application\Exception\ForbiddenException;
 
 /**

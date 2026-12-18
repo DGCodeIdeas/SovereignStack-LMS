@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace SovereignStack\Lms\Enrollment\Application\Handler;
 
 use SovereignStack\Lms\Enrollment\Application\Query\ListEnrollmentsQuery;
-use SovereignStack\Lms\Enrollment\Domain\Entity\Enrollment;
-use SovereignStack\Lms\Enrollment\Domain\Repository\EnrollmentRepositoryInterface;
+use SovereignStack\Lms\Model\Enrollment\Entity\Enrollment;
 use SovereignStack\Lms\Model\Shared\ValueObject\UserIdReference;
+use SovereignStack\Lms\Repository\Enrollment\EnrollmentRepositoryInterface;
 
 final readonly class ListEnrollmentsHandler
 {

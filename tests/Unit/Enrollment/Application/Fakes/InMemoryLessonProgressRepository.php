@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Tests\Unit\Enrollment\Application\Fakes;
 
-use SovereignStack\Lms\Learning\Domain\Entity\LessonProgress;
-use SovereignStack\Lms\Learning\Domain\Repository\LessonProgressRepositoryInterface;
-use SovereignStack\Lms\Learning\Domain\ValueObject\LessonProgressId;
+use SovereignStack\Lms\Model\Learning\Entity\LessonProgress;
+use SovereignStack\Lms\Model\Learning\ValueObject\LessonProgressId;
+use SovereignStack\Lms\Repository\Learning\LessonProgressRepositoryInterface;
 
 final class InMemoryLessonProgressRepository implements LessonProgressRepositoryInterface
 {

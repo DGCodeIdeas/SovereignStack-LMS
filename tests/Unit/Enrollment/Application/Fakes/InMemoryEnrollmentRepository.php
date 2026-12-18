@@ -7,10 +7,10 @@ namespace SovereignStack\Lms\Tests\Unit\Enrollment\Application\Fakes;
 use Doctrine\DBAL\Driver\Exception as DriverException;
 use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 use Doctrine\DBAL\Query;
-use SovereignStack\Lms\Enrollment\Domain\Entity\Enrollment;
-use SovereignStack\Lms\Enrollment\Domain\Repository\EnrollmentRepositoryInterface;
-use SovereignStack\Lms\Enrollment\Domain\ValueObject\EnrollmentId;
+use SovereignStack\Lms\Model\Enrollment\Entity\Enrollment;
+use SovereignStack\Lms\Model\Enrollment\ValueObject\EnrollmentId;
 use SovereignStack\Lms\Model\Shared\ValueObject\UserIdInterface;
+use SovereignStack\Lms\Repository\Enrollment\EnrollmentRepositoryInterface;
 
 final class InMemoryEnrollmentRepository implements EnrollmentRepositoryInterface
 {

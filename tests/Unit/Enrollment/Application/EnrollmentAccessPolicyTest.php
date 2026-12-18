@@ -6,8 +6,8 @@ namespace SovereignStack\Lms\Tests\Unit\Enrollment\Application;
 
 use PHPUnit\Framework\TestCase;
 use SovereignStack\Lms\Enrollment\Application\Security\EnrollmentAccessPolicy;
-use SovereignStack\Lms\Enrollment\Domain\Entity\Enrollment;
-use SovereignStack\Lms\Enrollment\Domain\ValueObject\EnrollmentId;
+use SovereignStack\Lms\Model\Enrollment\Entity\Enrollment;
+use SovereignStack\Lms\Model\Enrollment\ValueObject\EnrollmentId;
 use SovereignStack\Lms\Model\Shared\ValueObject\OrganisationIdReference;
 use SovereignStack\Lms\Model\Shared\ValueObject\UserIdReference;
 use SovereignStack\Lms\Shared\Application\Exception\ForbiddenException;

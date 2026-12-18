@@ -9,10 +9,10 @@ use SovereignStack\Lms\Enrollment\Application\Handler\GetEnrollmentHandler;
 use SovereignStack\Lms\Enrollment\Application\Handler\ListEnrollmentsHandler;
 use SovereignStack\Lms\Enrollment\Application\Query\GetEnrollmentQuery;
 use SovereignStack\Lms\Enrollment\Application\Query\ListEnrollmentsQuery;
-use SovereignStack\Lms\Enrollment\Domain\Enum\EnrollmentStatus;
 use SovereignStack\Lms\Learning\Application\Contract\RequiredModulesAdapter;
-use SovereignStack\Lms\Learning\Domain\Enum\ProgressStatus;
 use SovereignStack\Lms\Learning\Infrastructure\LearningProgress;
+use SovereignStack\Lms\Model\Enrollment\Enum\EnrollmentStatus;
+use SovereignStack\Lms\Model\Learning\Enum\ProgressStatus;
 use SovereignStack\Lms\Shared\Application\Exception\ForbiddenException;
 use SovereignStack\Lms\Tests\Support\Fakes\FakePermissionChecker;
 

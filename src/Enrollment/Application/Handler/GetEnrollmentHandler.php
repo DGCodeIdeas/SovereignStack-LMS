@@ -8,10 +8,10 @@ use SovereignStack\Lms\Enrollment\Application\Contract\LearningProgressInterface
 use SovereignStack\Lms\Enrollment\Application\Query\GetEnrollmentQuery;
 use SovereignStack\Lms\Enrollment\Application\Security\EnrollmentAccessPolicy;
 use SovereignStack\Lms\Enrollment\Application\Support\Identifiers;
-use SovereignStack\Lms\Enrollment\Domain\Entity\Enrollment;
-use SovereignStack\Lms\Enrollment\Domain\Exception\EnrollmentNotFoundException;
-use SovereignStack\Lms\Enrollment\Domain\Repository\CourseCompletionRepositoryInterface;
-use SovereignStack\Lms\Enrollment\Domain\Repository\EnrollmentRepositoryInterface;
+use SovereignStack\Lms\Model\Enrollment\Entity\Enrollment;
+use SovereignStack\Lms\Model\Enrollment\Exception\EnrollmentNotFoundException;
+use SovereignStack\Lms\Repository\Enrollment\CourseCompletionRepositoryInterface;
+use SovereignStack\Lms\Repository\Enrollment\EnrollmentRepositoryInterface;
 
 final readonly class GetEnrollmentHandler
 {

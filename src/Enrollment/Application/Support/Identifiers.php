@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Enrollment\Application\Support;
 
-use SovereignStack\Lms\Enrollment\Domain\Exception\EnrollmentNotFoundException;
-use SovereignStack\Lms\Enrollment\Domain\ValueObject\EnrollmentId;
+use SovereignStack\Lms\Model\Enrollment\Exception\EnrollmentNotFoundException;
+use SovereignStack\Lms\Model\Enrollment\ValueObject\EnrollmentId;
 
 final class Identifiers
 {
