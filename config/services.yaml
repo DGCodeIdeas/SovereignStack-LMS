@@ -147,8 +147,8 @@ services:
     SovereignStack\Lms\Course\Application\Contract\LearnerCourseCatalogInterface:
         alias: SovereignStack\Lms\Course\Application\Service\LearnerCourseCatalog
 
-    SovereignStack\Lms\Organisation\Application\Contract\MembershipCheckerInterface:
-        alias: SovereignStack\Lms\Organisation\Application\MembershipChecker
+    SovereignStack\Lms\Service\Organisation\Contract\MembershipCheckerInterface:
+        alias: SovereignStack\Lms\Service\Organisation\MembershipChecker
 
     SovereignStack\Lms\Support\Outbox\OutboxWriterInterface:
         alias: SovereignStack\Lms\Support\Outbox\DbalOutboxWriter
@@ -157,8 +157,8 @@ services:
         arguments:
             $forceHttps: '%app.html_sanitizer_force_https%'
 
-    SovereignStack\Lms\Organisation\Application\Contract\UserOrganisationsInterface:
-        alias: SovereignStack\Lms\Organisation\Application\Contract\UserOrganisationsAdapter
+    SovereignStack\Lms\Service\Organisation\Contract\UserOrganisationsInterface:
+        alias: SovereignStack\Lms\Service\Organisation\UserOrganisationsAdapter
 
     SovereignStack\Lms\Course\Application\Contract\UserOrganisationsInterface:
         alias: SovereignStack\Lms\Course\Application\Contract\UserOrganisationsAdapter
@@ -192,8 +192,8 @@ services:
     SovereignStack\Lms\Identity\Application\Contract\PermissionCheckerInterface:
         alias: SovereignStack\Lms\Identity\Application\Security\PermissionChecker
 
-    SovereignStack\Lms\Organisation\Application\Contract\PermissionCheckerInterface:
-        alias: SovereignStack\Lms\Organisation\Application\Contract\PermissionCheckerAdapter
+    SovereignStack\Lms\Service\Organisation\Contract\PermissionCheckerInterface:
+        alias: SovereignStack\Lms\Service\Organisation\Contract\PermissionCheckerAdapter
 
     SovereignStack\Lms\Support\Correlation\CorrelationIdProcessor:
         autoconfigure: false

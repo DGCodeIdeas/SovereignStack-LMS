@@ -18,8 +18,8 @@ admin_controllers:
 
 organisation_controllers:
     resource:
-        path: ../src/Organisation/Presentation/Controller/
-        namespace: SovereignStack\Lms\Organisation\Presentation\Controller
+        path: ../src/Controller/Organisation/
+        namespace: SovereignStack\Lms\Controller\Organisation
     type: attribute
 
 course_controllers:

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Enrollment\Application\Contract;
 
-use SovereignStack\Lms\Organisation\Application\Contract\MembershipCheckerInterface as OrganisationMembershipCheckerInterface;
+use SovereignStack\Lms\Service\Organisation\Contract\MembershipCheckerInterface as OrganisationMembershipCheckerInterface;
 
 /**
  * Bridges the organisation membership directory to the enrollment-owned

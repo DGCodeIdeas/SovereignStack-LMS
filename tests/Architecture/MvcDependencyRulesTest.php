@@ -54,7 +54,10 @@ final class MvcDependencyRulesTest extends TestCase
             'Identity/Application/Query',
             'Identity/Infrastructure/Persistence',
             'Identity/Presentation/Controller',
+            'Organisation/Application/Handler',
+            'Organisation/Application/Contract',
             'Organisation/Infrastructure/Persistence',
+            'Organisation/Presentation/Controller',
         ] as $directory) {
             self::assertDirectoryDoesNotExist(
                 self::root().'/src/'.$directory,

@@ -2,21 +2,12 @@
 
 declare(strict_types=1);
 
-namespace SovereignStack\Lms\Organisation\Presentation\Controller;
+namespace SovereignStack\Lms\Controller\Organisation;
 
-use SovereignStack\Lms\Model\Organisation\Entity\Organisation;
-use SovereignStack\Lms\Model\Organisation\ValueObject\OrganisationId;
-use SovereignStack\Lms\Model\Shared\ValueObject\UserIdReference;
 use SovereignStack\Lms\Organisation\Application\Command\AddMembershipCommand;
 use SovereignStack\Lms\Organisation\Application\Command\CreateOrganisationCommand;
 use SovereignStack\Lms\Organisation\Application\Command\EndMembershipCommand;
-use SovereignStack\Lms\Organisation\Application\Handler\AddMembershipHandler;
-use SovereignStack\Lms\Organisation\Application\Handler\CreateOrganisationHandler;
-use SovereignStack\Lms\Organisation\Application\Handler\EndMembershipHandler;
-use SovereignStack\Lms\Organisation\Application\Handler\ListOrganisationMembersHandler;
-use SovereignStack\Lms\Organisation\Application\Query\ListOrganisationMembersQuery;
-use SovereignStack\Lms\Repository\Organisation\MembershipRepositoryInterface;
-use SovereignStack\Lms\Repository\Organisation\OrganisationRepositoryInterface;
+use SovereignStack\Lms\Service\Organisation\OrganisationService;
 use SovereignStack\Lms\Shared\Application\Exception\ConflictException;
 use SovereignStack\Lms\Shared\Application\Exception\ForbiddenException;
 use SovereignStack\Lms\Shared\Application\Exception\NotFoundException;
@@ -32,32 +23,17 @@ use Symfony\Component\Routing\Attribute\Route;
 final class OrganisationController extends AbstractController
 {
     public function __construct(
-        private readonly OrganisationRepositoryInterface $organisations,
-        private readonly MembershipRepositoryInterface $memberships,
-        private readonly CreateOrganisationHandler $createOrganisation,
-        private readonly AddMembershipHandler $addMembership,
-        private readonly EndMembershipHandler $endMembership,
-        private readonly ListOrganisationMembersHandler $listMembers,
+        private readonly OrganisationService $organisations,
     ) {}
 
     #[Route('/organisations', name: 'app_organisations', methods: ['GET'])]
     public function index(): Response
     {
-        $organisations = $this->organisations->listForUser(
-            UserIdReference::fromString($this->actorId()),
-        );
-
-        $memberCounts = [];
-
-        foreach ($organisations as $organisation) {
-            $memberCounts[$organisation->id()->value()] = \count(
-                $this->memberships->listForOrganisation($organisation->id()),
-            );
-        }
+        $data = $this->organisations->listForActor($this->actorId());
 
         return $this->render('organisation/index.html.twig', [
-            'organisations' => $organisations,
-            'memberCounts' => $memberCounts,
+            'organisations' => $data['organisations'],
+            'memberCounts' => $data['memberCounts'],
         ]);
     }
 
@@ -71,7 +47,7 @@ final class OrganisationController extends AbstractController
         $actorId = $this->actorId();
 
         try {
-            $organisationId = ($this->createOrganisation)(new CreateOrganisationCommand(
+            $organisationId = $this->organisations->create(new CreateOrganisationCommand(
                 $actorId,
                 $request->request->getString('name'),
                 $request->request->getString('slug'),
@@ -101,19 +77,16 @@ final class OrganisationController extends AbstractController
         $actorId = $this->actorId();
 
         try {
-            $members = ($this->listMembers)(new ListOrganisationMembersQuery($actorId, $organisationId));
+            $data = $this->organisations->organisationDetail($actorId, $organisationId);
         } catch (ForbiddenException) {
             throw new AccessDeniedHttpException('You are not allowed to view this organisation.');
         } catch (NotFoundException $exception) {
             throw new NotFoundHttpException($exception->getMessage(), $exception);
         }
 
-        $organisation = $this->findOrganisation($organisationId)
-            ?? throw new NotFoundHttpException('Organisation not found.');
-
         return $this->render('organisation/members.html.twig', [
-            'organisation' => $organisation,
-            'members' => $members,
+            'organisation' => $data['organisation'],
+            'members' => $data['members'],
         ]);
     }
 
@@ -127,7 +100,7 @@ final class OrganisationController extends AbstractController
         $actorId = $this->actorId();
 
         try {
-            ($this->addMembership)(new AddMembershipCommand(
+            $this->organisations->addMembership(new AddMembershipCommand(
                 $actorId,
                 $organisationId,
                 $request->request->getString('user_id'),
@@ -161,7 +134,7 @@ final class OrganisationController extends AbstractController
         $actorId = $this->actorId();
 
         try {
-            ($this->endMembership)(new EndMembershipCommand($actorId, $organisationId, $userId));
+            $this->organisations->endMembership(new EndMembershipCommand($actorId, $organisationId, $userId));
         } catch (ForbiddenException) {
             throw new AccessDeniedHttpException('You are not allowed to manage this organisation.');
         } catch (NotFoundException $exception) {
@@ -182,15 +155,6 @@ final class OrganisationController extends AbstractController
         }
 
         return $user->domainUserId();
-    }
-
-    private function findOrganisation(string $organisationId): ?Organisation
-    {
-        try {
-            return $this->organisations->findById(OrganisationId::fromString($organisationId));
-        } catch (\InvalidArgumentException) {
-            return null;
-        }
     }
 
     private function redirectToMembers(string $organisationId): Response

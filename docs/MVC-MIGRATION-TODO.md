@@ -10,7 +10,7 @@ Status legend: `[ ]` not started · `[~]` in progress · `[x]` complete · `[!]`
 
 ## Current focus
 
-Phase 3B1 — Identity services and controllers. Phase 3A is merged (PR #17). This branch folds the Identity handlers into `AuthService`, `AccountService` and `AdminService`, moves `UserTokenService`, moves auth/account/admin controllers into `src/Controller`, updates routes and tests, and deletes the Identity handler layer. Organisation services/controllers and contract consolidation follow in 3B2.
+Phase 3B2 — Organisation and contracts. Phase 3B1 is merged (PR #18). This branch adds `OrganisationService`, moves the organisation contracts into `src/Service/Organisation/Contract`, moves `OrganisationController` into `src/Controller/Organisation`, and deletes the organisation handler layer. Phase 4 (Course and Content) follows.
 
 ---
 
@@ -109,10 +109,13 @@ Phase 3B1 — Identity services and controllers. Phase 3A is merged (PR #17). Th
 
 ### Phase 3B2 — Organisation and contracts
 
-- [ ] Move Organisation handlers into `OrganisationService`.
-- [ ] Move `OrganisationController` to `src/Controller/Organisation`.
-- [ ] Consolidate cross-module identity/organisation contracts.
-- [ ] Add/extend tenant isolation and auth regression tests.
+- [x] Move Organisation handlers into `OrganisationService`.
+- [x] Move `OrganisationController` to `src/Controller/Organisation`.
+- [x] Move organisation contracts and adapters into `src/Service/Organisation/Contract` and `src/Service/Organisation`.
+- [x] Delete the organisation handler layer.
+- [x] Existing tenant isolation and auth regression tests pass.
+- [ ] Deduplicate the per-module identity/organisation adapters (deferred to Phase 8 cleanup).
+- [ ] Open the Phase 3B2 PR.
 
 **Exit condition:** registration, verification, login, logout, reset, password change, organisation/membership and tenant negative tests pass.
 
@@ -216,4 +219,4 @@ Phase 3B1 — Identity services and controllers. Phase 3A is merged (PR #17). Th
 |---|---|
 | 2026-12-13 | Tracker created; architecture v2.0 written; baseline metrics/tests/CI captured; admin-closure tree committed as `6429f26` and opened as PR #11; baseline evidence bundle added and opened as PR #12; Twig/Symfony security patch added to PR #11 and all CI checks pass. |
 | 2026-12-14 | PR #11 merged as `c8cd087`; PR #12 merged as `5b7748c`; baseline tag `mvc-baseline-2026-12-13` created; PR #13 merged as `f64ff65`; PR #14 merged as `f42fcfa` (Phase 2A audit/mail correctness). |
-| 2026-12-18 | Phase 2B merged as `e803903`; Phase 3A merged as `b0bf668`; Phase 3B1 Identity services/controllers implemented on `refactor/mvc-identity-services`. |
+| 2026-12-18 | Phase 2B merged as `e803903`; Phase 3A merged as `b0bf668`; Phase 3B1 merged as `b3f07a9`; Phase 3B2 organisation service/controller implemented on `refactor/mvc-organisation-services`. |
