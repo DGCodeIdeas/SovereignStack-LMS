@@ -77,7 +77,7 @@ Phase 2B — shared support moves. Phase 2A is merged (PR #14). This branch move
 - [x] Update `ModuleBoundariesTest` so modules may import `Support` without a contract boundary.
 - [x] Move support unit tests to `tests/Unit/Support/`.
 - [x] Update `SHARED-INFRASTRUCTURE.md`, the architecture status and this tracker.
-- [ ] Open the Phase 2B PR.
+- [x] Open the Phase 2B PR: https://github.com/DGCodeIdeas/SovereignStack-LMS/pull/15 (head `0e1f3a0`).
 - [ ] Review/merge the Phase 2B PR.
 
 **Exit condition:** support tests pass; audit/outbox atomicity tests pass; mail-failure test passes; no behaviour regression.
