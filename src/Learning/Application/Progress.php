@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace SovereignStack\Lms\Learning\Application;
 
 use SovereignStack\Lms\Learning\Application\Contract\ProgressInterface;
-use SovereignStack\Lms\Learning\Domain\Enum\ProgressStatus;
+use SovereignStack\Lms\Model\Learning\Enum\ProgressStatus;
 use SovereignStack\Lms\Shared\Application\Exception\ValidationException;
 
 final readonly class Progress implements ProgressInterface

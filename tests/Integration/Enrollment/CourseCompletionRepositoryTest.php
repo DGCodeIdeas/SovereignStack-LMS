@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace SovereignStack\Lms\Tests\Integration\Enrollment;
 
 use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
-use SovereignStack\Lms\Enrollment\Domain\Entity\CourseCompletion;
-use SovereignStack\Lms\Enrollment\Domain\ValueObject\CourseCompletionId;
-use SovereignStack\Lms\Enrollment\Infrastructure\Persistence\DBALCourseCompletionRepository;
+use SovereignStack\Lms\Model\Enrollment\Entity\CourseCompletion;
+use SovereignStack\Lms\Model\Enrollment\ValueObject\CourseCompletionId;
 use SovereignStack\Lms\Model\Shared\ValueObject\UserIdReference;
+use SovereignStack\Lms\Repository\Enrollment\DBALCourseCompletionRepository;
 use SovereignStack\Lms\Tests\Integration\DatabaseIntegrationTestCase;
 use Symfony\Component\Uid\Uuid;
 

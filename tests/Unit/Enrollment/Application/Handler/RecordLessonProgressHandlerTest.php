@@ -9,12 +9,12 @@ use SovereignStack\Lms\Enrollment\Application\Contract\LessonProgressRecorderAda
 use SovereignStack\Lms\Enrollment\Application\Contract\LessonProgressRecorderInterface;
 use SovereignStack\Lms\Enrollment\Application\Contract\ProgressStatusAdapter;
 use SovereignStack\Lms\Enrollment\Application\Handler\RecordLessonProgressHandler;
-use SovereignStack\Lms\Enrollment\Domain\Exception\InvalidEnrollmentTransitionException;
 use SovereignStack\Lms\Learning\Application\LessonProgressRecorder;
 use SovereignStack\Lms\Learning\Application\Progress;
-use SovereignStack\Lms\Learning\Domain\Enum\ProgressStatus;
-use SovereignStack\Lms\Learning\Domain\Exception\ProgressConflictException;
 use SovereignStack\Lms\Model\Course\Exception\LessonNotFoundException;
+use SovereignStack\Lms\Model\Enrollment\Exception\InvalidEnrollmentTransitionException;
+use SovereignStack\Lms\Model\Learning\Enum\ProgressStatus;
+use SovereignStack\Lms\Model\Learning\Exception\ProgressConflictException;
 use SovereignStack\Lms\Shared\Application\Exception\ForbiddenException;
 use SovereignStack\Lms\Tests\Support\Fakes\FakePermissionChecker;
 use SovereignStack\Lms\Tests\Unit\Enrollment\Application\ApplicationTestCase;

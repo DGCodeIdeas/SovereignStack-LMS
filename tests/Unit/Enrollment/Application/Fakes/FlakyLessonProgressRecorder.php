@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace SovereignStack\Lms\Tests\Unit\Enrollment\Application\Fakes;
 
 use SovereignStack\Lms\Enrollment\Application\Contract\LessonProgressRecorderInterface;
-use SovereignStack\Lms\Learning\Domain\Exception\ProgressConflictException;
+use SovereignStack\Lms\Model\Learning\Exception\ProgressConflictException;
 
 final class FlakyLessonProgressRecorder implements LessonProgressRecorderInterface
 {

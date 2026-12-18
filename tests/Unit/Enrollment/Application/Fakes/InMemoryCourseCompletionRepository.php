@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Tests\Unit\Enrollment\Application\Fakes;
 
-use SovereignStack\Lms\Enrollment\Domain\Entity\CourseCompletion;
-use SovereignStack\Lms\Enrollment\Domain\Repository\CourseCompletionRepositoryInterface;
+use SovereignStack\Lms\Model\Enrollment\Entity\CourseCompletion;
+use SovereignStack\Lms\Repository\Enrollment\CourseCompletionRepositoryInterface;
 
 final class InMemoryCourseCompletionRepository implements CourseCompletionRepositoryInterface
 {

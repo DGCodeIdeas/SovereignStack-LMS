@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace SovereignStack\Lms\Tests\Unit\Enrollment\Application\Handler;
 
 use SovereignStack\Lms\Enrollment\Application\Command\EnrollCommand;
-use SovereignStack\Lms\Enrollment\Domain\Exception\AlreadyEnrolledException;
-use SovereignStack\Lms\Enrollment\Domain\Exception\CourseNotPublishedException;
-use SovereignStack\Lms\Enrollment\Domain\ValueObject\EnrollmentId;
+use SovereignStack\Lms\Model\Enrollment\Exception\AlreadyEnrolledException;
+use SovereignStack\Lms\Model\Enrollment\Exception\CourseNotPublishedException;
+use SovereignStack\Lms\Model\Enrollment\ValueObject\EnrollmentId;
 use SovereignStack\Lms\Shared\Application\Exception\ForbiddenException;
 use SovereignStack\Lms\Tests\Support\Fakes\FakePermissionChecker;
 use SovereignStack\Lms\Tests\Unit\Enrollment\Application\ApplicationTestCase;

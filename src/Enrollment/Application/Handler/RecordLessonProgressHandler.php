@@ -10,8 +10,8 @@ use SovereignStack\Lms\Enrollment\Application\Contract\LessonProgressRecorderInt
 use SovereignStack\Lms\Enrollment\Application\Contract\ProgressStatusInterface;
 use SovereignStack\Lms\Enrollment\Application\Security\EnrollmentAccessPolicy;
 use SovereignStack\Lms\Enrollment\Application\Support\Identifiers;
-use SovereignStack\Lms\Enrollment\Domain\Exception\EnrollmentNotFoundException;
-use SovereignStack\Lms\Enrollment\Domain\Repository\EnrollmentRepositoryInterface;
+use SovereignStack\Lms\Model\Enrollment\Exception\EnrollmentNotFoundException;
+use SovereignStack\Lms\Repository\Enrollment\EnrollmentRepositoryInterface;
 use SovereignStack\Lms\Shared\Application\Exception\ConflictException;
 use SovereignStack\Lms\Support\Clock\ClockInterface;
 use SovereignStack\Lms\Support\Database\TransactionManagerInterface;

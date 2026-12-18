@@ -6,9 +6,9 @@ namespace SovereignStack\Lms\Learning\Infrastructure;
 
 use SovereignStack\Lms\Learning\Application\Contract\LearningProgressInterface;
 use SovereignStack\Lms\Learning\Application\Contract\RequiredModulesInterface;
-use SovereignStack\Lms\Learning\Domain\Enum\ProgressStatus;
-use SovereignStack\Lms\Learning\Domain\Repository\LessonProgressRepositoryInterface;
-use SovereignStack\Lms\Learning\Domain\Repository\ModuleProgressRepositoryInterface;
+use SovereignStack\Lms\Model\Learning\Enum\ProgressStatus;
+use SovereignStack\Lms\Repository\Learning\LessonProgressRepositoryInterface;
+use SovereignStack\Lms\Repository\Learning\ModuleProgressRepositoryInterface;
 
 final readonly class LearningProgress implements LearningProgressInterface
 {

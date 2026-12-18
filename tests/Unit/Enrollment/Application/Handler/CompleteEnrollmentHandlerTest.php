@@ -5,11 +5,11 @@ declare(strict_types=1);
 namespace SovereignStack\Lms\Tests\Unit\Enrollment\Application\Handler;
 
 use SovereignStack\Lms\Enrollment\Application\Command\CompleteEnrollmentCommand;
-use SovereignStack\Lms\Enrollment\Domain\Enum\EnrollmentStatus;
-use SovereignStack\Lms\Enrollment\Domain\Exception\InvalidEnrollmentTransitionException;
 use SovereignStack\Lms\Learning\Application\Contract\CannotCompleteEmptyCourseException;
 use SovereignStack\Lms\Learning\Application\Contract\IncompleteModulesException;
-use SovereignStack\Lms\Learning\Domain\Enum\ProgressStatus;
+use SovereignStack\Lms\Model\Enrollment\Enum\EnrollmentStatus;
+use SovereignStack\Lms\Model\Enrollment\Exception\InvalidEnrollmentTransitionException;
+use SovereignStack\Lms\Model\Learning\Enum\ProgressStatus;
 use SovereignStack\Lms\Shared\Application\Exception\ForbiddenException;
 use SovereignStack\Lms\Tests\Support\Fakes\FakePermissionChecker;
 use SovereignStack\Lms\Tests\Unit\Enrollment\Application\ApplicationTestCase;

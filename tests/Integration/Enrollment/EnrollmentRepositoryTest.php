@@ -5,11 +5,11 @@ declare(strict_types=1);
 namespace SovereignStack\Lms\Tests\Integration\Enrollment;
 
 use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
-use SovereignStack\Lms\Enrollment\Domain\Entity\Enrollment;
-use SovereignStack\Lms\Enrollment\Domain\ValueObject\EnrollmentId;
-use SovereignStack\Lms\Enrollment\Infrastructure\Persistence\DBALEnrollmentRepository;
+use SovereignStack\Lms\Model\Enrollment\Entity\Enrollment;
+use SovereignStack\Lms\Model\Enrollment\ValueObject\EnrollmentId;
 use SovereignStack\Lms\Model\Shared\ValueObject\OrganisationIdReference;
 use SovereignStack\Lms\Model\Shared\ValueObject\UserIdReference;
+use SovereignStack\Lms\Repository\Enrollment\DBALEnrollmentRepository;
 use SovereignStack\Lms\Tests\Integration\DatabaseIntegrationTestCase;
 use Symfony\Component\Uid\Uuid;
 
