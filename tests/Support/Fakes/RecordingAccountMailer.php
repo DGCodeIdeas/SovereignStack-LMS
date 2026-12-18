@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace SovereignStack\Lms\Tests\Support\Fakes;
 
 use SovereignStack\Lms\Identity\Domain\ValueObject\Email;
-use SovereignStack\Lms\Shared\Application\Mail\AccountMailerInterface;
+use SovereignStack\Lms\Support\Mail\AccountMailerInterface;
 
 final class RecordingAccountMailer implements AccountMailerInterface
 {

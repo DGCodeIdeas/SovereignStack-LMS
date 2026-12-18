@@ -8,8 +8,8 @@ use SovereignStack\Lms\Course\Application\Contract\PermissionCheckerInterface;
 use SovereignStack\Lms\Course\Domain\Entity\Course;
 use SovereignStack\Lms\Course\Domain\Repository\CourseInstructorRepositoryInterface;
 use SovereignStack\Lms\Shared\Application\Exception\ForbiddenException;
-use SovereignStack\Lms\Shared\Domain\Clock\ClockInterface;
 use SovereignStack\Lms\Shared\Domain\ValueObject\UserIdReference;
+use SovereignStack\Lms\Support\Clock\ClockInterface;
 
 /**
  * Central authorisation rules for course authoring operations.

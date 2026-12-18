@@ -8,8 +8,8 @@ use Doctrine\DBAL\Connection;
 use SovereignStack\Lms\Course\Domain\Entity\LessonContent;
 use SovereignStack\Lms\Course\Domain\Repository\LessonContentRepositoryInterface;
 use SovereignStack\Lms\Course\Domain\ValueObject\LessonId;
-use SovereignStack\Lms\Shared\Infrastructure\Persistence\DatabaseValue;
-use SovereignStack\Lms\Shared\Infrastructure\Persistence\DateTimeCodec;
+use SovereignStack\Lms\Support\Database\DatabaseValue;
+use SovereignStack\Lms\Support\Database\DateTimeCodec;
 
 final readonly class DBALLessonContentRepository implements LessonContentRepositoryInterface
 {

@@ -10,8 +10,8 @@ use SovereignStack\Lms\Organisation\Domain\Enum\MembershipStatus;
 use SovereignStack\Lms\Organisation\Domain\Repository\MembershipRepositoryInterface;
 use SovereignStack\Lms\Organisation\Domain\ValueObject\OrganisationId;
 use SovereignStack\Lms\Shared\Domain\ValueObject\UserIdInterface;
-use SovereignStack\Lms\Shared\Infrastructure\Persistence\DatabaseValue;
-use SovereignStack\Lms\Shared\Infrastructure\Persistence\DateTimeCodec;
+use SovereignStack\Lms\Support\Database\DatabaseValue;
+use SovereignStack\Lms\Support\Database\DateTimeCodec;
 
 final readonly class DBALMembershipRepository implements MembershipRepositoryInterface
 {

@@ -11,7 +11,7 @@ use SovereignStack\Lms\Identity\Domain\Enum\TokenPurpose;
 use SovereignStack\Lms\Identity\Domain\Enum\UserStatus;
 use SovereignStack\Lms\Identity\Domain\Repository\UserRepositoryInterface;
 use SovereignStack\Lms\Identity\Domain\ValueObject\Email;
-use SovereignStack\Lms\Shared\Application\Mail\AccountMailerInterface;
+use SovereignStack\Lms\Support\Mail\AccountMailerInterface;
 use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 
 final readonly class RequestPasswordResetHandler

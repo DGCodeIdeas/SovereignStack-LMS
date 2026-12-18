@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Tests\Support\Fakes;
 
-use SovereignStack\Lms\Shared\Application\Audit\AuditLoggerInterface;
+use SovereignStack\Lms\Support\Audit\AuditLoggerInterface;
 
 final class RecordingAuditLogger implements AuditLoggerInterface
 {

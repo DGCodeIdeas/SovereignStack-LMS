@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace SovereignStack\Lms\Identity\Infrastructure\Security;
 
 use SovereignStack\Lms\Identity\Domain\Enum\UserStatus;
-use SovereignStack\Lms\Shared\Application\Audit\AuditLoggerInterface;
-use SovereignStack\Lms\Shared\Domain\Clock\ClockInterface;
+use SovereignStack\Lms\Support\Audit\AuditLoggerInterface;
+use SovereignStack\Lms\Support\Clock\ClockInterface;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Session\SessionInterface;

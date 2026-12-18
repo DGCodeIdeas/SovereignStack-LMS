@@ -17,26 +17,32 @@ services:
         exclude:
             - '../src/Shared/Domain/'
             - '../src/Shared/Application/Exception/'
-            - '../src/Shared/Application/Storage/'
-            - '../src/Shared/Application/Transaction/'
             - '../src/Shared/Infrastructure/Messenger/Message/'
+            - '../src/Support/Audit/AuditLoggerInterface.php'
+            - '../src/Support/Clock/ClockInterface.php'
+            - '../src/Support/Database/TransactionManagerInterface.php'
+            - '../src/Support/Identifier/TokenGeneratorInterface.php'
+            - '../src/Support/Identifier/UuidGeneratorInterface.php'
+            - '../src/Support/Mail/AccountMailerInterface.php'
+            - '../src/Support/Outbox/OutboxWriterInterface.php'
+            - '../src/Support/Storage/FileStorageInterface.php'
             - '../src/Kernel.php'
 
-    SovereignStack\Lms\Shared\Domain\Uuid\UuidGeneratorInterface:
-        alias: SovereignStack\Lms\Shared\Infrastructure\Uuid\SymfonyUidUuidGenerator
+    SovereignStack\Lms\Support\Identifier\UuidGeneratorInterface:
+        alias: SovereignStack\Lms\Support\Identifier\SymfonyUidUuidGenerator
 
-    SovereignStack\Lms\Shared\Domain\Clock\ClockInterface:
-        alias: SovereignStack\Lms\Shared\Infrastructure\Clock\SystemClock
+    SovereignStack\Lms\Support\Clock\ClockInterface:
+        alias: SovereignStack\Lms\Support\Clock\SystemClock
 
-    SovereignStack\Lms\Shared\Application\Transaction\TransactionManagerInterface:
-        alias: SovereignStack\Lms\Shared\Infrastructure\Persistence\DbalTransactionManager
+    SovereignStack\Lms\Support\Database\TransactionManagerInterface:
+        alias: SovereignStack\Lms\Support\Database\DbalTransactionManager
         public: true
 
-    SovereignStack\Lms\Shared\Application\Storage\FileStorageInterface:
-        alias: SovereignStack\Lms\Shared\Infrastructure\Storage\LocalFileStorage
+    SovereignStack\Lms\Support\Storage\FileStorageInterface:
+        alias: SovereignStack\Lms\Support\Storage\LocalFileStorage
         public: true
 
-    SovereignStack\Lms\Shared\Infrastructure\Storage\LocalFileStorage:
+    SovereignStack\Lms\Support\Storage\LocalFileStorage:
         arguments:
             $rootDirectory: '%app.file_storage_root%'
             $maxBytes: '%app.file_storage_max_bytes%'
@@ -143,8 +149,8 @@ services:
     SovereignStack\Lms\Organisation\Application\Contract\MembershipCheckerInterface:
         alias: SovereignStack\Lms\Organisation\Application\MembershipChecker
 
-    SovereignStack\Lms\Shared\Application\Outbox\OutboxWriterInterface:
-        alias: SovereignStack\Lms\Shared\Infrastructure\Outbox\DbalOutboxWriter
+    SovereignStack\Lms\Support\Outbox\OutboxWriterInterface:
+        alias: SovereignStack\Lms\Support\Outbox\DbalOutboxWriter
 
     SovereignStack\Lms\Course\Infrastructure\Security\SymfonyHtmlSanitizer:
         arguments:
@@ -165,16 +171,16 @@ services:
     SovereignStack\Lms\Organisation\Domain\Repository\MembershipRepositoryInterface:
         alias: SovereignStack\Lms\Organisation\Infrastructure\Persistence\DBALMembershipRepository
 
-    SovereignStack\Lms\Shared\Application\Audit\AuditLoggerInterface:
-        alias: SovereignStack\Lms\Shared\Infrastructure\Audit\DbalAuditLogger
+    SovereignStack\Lms\Support\Audit\AuditLoggerInterface:
+        alias: SovereignStack\Lms\Support\Audit\DbalAuditLogger
 
-    SovereignStack\Lms\Shared\Application\Mail\AccountMailerInterface:
-        alias: SovereignStack\Lms\Shared\Infrastructure\Mail\SymfonyAccountMailer
+    SovereignStack\Lms\Support\Mail\AccountMailerInterface:
+        alias: SovereignStack\Lms\Support\Mail\SymfonyAccountMailer
 
-    SovereignStack\Lms\Shared\Application\Token\TokenGeneratorInterface:
-        alias: SovereignStack\Lms\Shared\Infrastructure\Token\RandomTokenGenerator
+    SovereignStack\Lms\Support\Identifier\TokenGeneratorInterface:
+        alias: SovereignStack\Lms\Support\Identifier\RandomTokenGenerator
 
-    SovereignStack\Lms\Shared\Infrastructure\Mail\SymfonyAccountMailer:
+    SovereignStack\Lms\Support\Mail\SymfonyAccountMailer:
         arguments:
             $baseUrl: '%app.base_url%'
             $mailFrom: '%app.mail_from%'
@@ -188,7 +194,7 @@ services:
     SovereignStack\Lms\Organisation\Application\Contract\PermissionCheckerInterface:
         alias: SovereignStack\Lms\Organisation\Application\Contract\PermissionCheckerAdapter
 
-    SovereignStack\Lms\Shared\Infrastructure\Logging\CorrelationIdProcessor:
+    SovereignStack\Lms\Support\Correlation\CorrelationIdProcessor:
         autoconfigure: false
         tags:
             - { name: monolog.processor }

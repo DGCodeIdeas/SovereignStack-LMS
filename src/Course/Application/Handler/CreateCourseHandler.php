@@ -15,13 +15,13 @@ use SovereignStack\Lms\Course\Domain\Repository\CourseRepositoryInterface;
 use SovereignStack\Lms\Course\Domain\Repository\CourseVersionRepositoryInterface;
 use SovereignStack\Lms\Course\Domain\ValueObject\CourseId;
 use SovereignStack\Lms\Course\Domain\ValueObject\CourseVersionId;
-use SovereignStack\Lms\Shared\Application\Audit\AuditLoggerInterface;
 use SovereignStack\Lms\Shared\Application\Exception\ValidationException;
-use SovereignStack\Lms\Shared\Application\Transaction\TransactionManagerInterface;
-use SovereignStack\Lms\Shared\Domain\Clock\ClockInterface;
-use SovereignStack\Lms\Shared\Domain\Uuid\UuidGeneratorInterface;
 use SovereignStack\Lms\Shared\Domain\ValueObject\OrganisationIdReference;
 use SovereignStack\Lms\Shared\Domain\ValueObject\UserIdReference;
+use SovereignStack\Lms\Support\Audit\AuditLoggerInterface;
+use SovereignStack\Lms\Support\Clock\ClockInterface;
+use SovereignStack\Lms\Support\Database\TransactionManagerInterface;
+use SovereignStack\Lms\Support\Identifier\UuidGeneratorInterface;
 
 final readonly class CreateCourseHandler
 {

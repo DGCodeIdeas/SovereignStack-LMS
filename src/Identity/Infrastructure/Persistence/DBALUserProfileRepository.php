@@ -8,8 +8,8 @@ use Doctrine\DBAL\Connection;
 use SovereignStack\Lms\Identity\Domain\Entity\UserProfile;
 use SovereignStack\Lms\Identity\Domain\Repository\UserProfileRepositoryInterface;
 use SovereignStack\Lms\Identity\Domain\ValueObject\UserId;
-use SovereignStack\Lms\Shared\Infrastructure\Persistence\DatabaseValue;
-use SovereignStack\Lms\Shared\Infrastructure\Persistence\DateTimeCodec;
+use SovereignStack\Lms\Support\Database\DatabaseValue;
+use SovereignStack\Lms\Support\Database\DateTimeCodec;
 
 final readonly class DBALUserProfileRepository implements UserProfileRepositoryInterface
 {

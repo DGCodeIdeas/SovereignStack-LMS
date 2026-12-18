@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Tests\Integration;
 
-use SovereignStack\Lms\Shared\Application\Transaction\TransactionManagerInterface;
+use SovereignStack\Lms\Support\Database\TransactionManagerInterface;
 use Symfony\Component\Uid\Uuid;
 
 /**

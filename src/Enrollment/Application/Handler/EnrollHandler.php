@@ -14,14 +14,14 @@ use SovereignStack\Lms\Enrollment\Domain\Exception\AlreadyEnrolledException;
 use SovereignStack\Lms\Enrollment\Domain\Exception\CourseNotPublishedException;
 use SovereignStack\Lms\Enrollment\Domain\Repository\EnrollmentRepositoryInterface;
 use SovereignStack\Lms\Enrollment\Domain\ValueObject\EnrollmentId;
-use SovereignStack\Lms\Shared\Application\Audit\AuditLoggerInterface;
 use SovereignStack\Lms\Shared\Application\Exception\ForbiddenException;
-use SovereignStack\Lms\Shared\Application\Outbox\OutboxWriterInterface;
-use SovereignStack\Lms\Shared\Application\Transaction\TransactionManagerInterface;
-use SovereignStack\Lms\Shared\Domain\Clock\ClockInterface;
-use SovereignStack\Lms\Shared\Domain\Uuid\UuidGeneratorInterface;
 use SovereignStack\Lms\Shared\Domain\ValueObject\OrganisationIdReference;
 use SovereignStack\Lms\Shared\Domain\ValueObject\UserIdReference;
+use SovereignStack\Lms\Support\Audit\AuditLoggerInterface;
+use SovereignStack\Lms\Support\Clock\ClockInterface;
+use SovereignStack\Lms\Support\Database\TransactionManagerInterface;
+use SovereignStack\Lms\Support\Identifier\UuidGeneratorInterface;
+use SovereignStack\Lms\Support\Outbox\OutboxWriterInterface;
 
 final readonly class EnrollHandler
 {

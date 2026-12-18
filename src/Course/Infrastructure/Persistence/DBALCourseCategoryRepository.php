@@ -10,8 +10,8 @@ use SovereignStack\Lms\Course\Domain\Repository\CourseCategoryRepositoryInterfac
 use SovereignStack\Lms\Course\Domain\ValueObject\CourseCategoryId;
 use SovereignStack\Lms\Shared\Domain\ValueObject\OrganisationIdInterface;
 use SovereignStack\Lms\Shared\Domain\ValueObject\OrganisationIdReference;
-use SovereignStack\Lms\Shared\Infrastructure\Persistence\DatabaseValue;
-use SovereignStack\Lms\Shared\Infrastructure\Persistence\DateTimeCodec;
+use SovereignStack\Lms\Support\Database\DatabaseValue;
+use SovereignStack\Lms\Support\Database\DateTimeCodec;
 
 final readonly class DBALCourseCategoryRepository implements CourseCategoryRepositoryInterface
 {

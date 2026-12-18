@@ -11,9 +11,9 @@ use SovereignStack\Lms\Identity\Application\Security\UserTokenService;
 use SovereignStack\Lms\Identity\Domain\Enum\TokenPurpose;
 use SovereignStack\Lms\Identity\Domain\Exception\UserNotFoundException;
 use SovereignStack\Lms\Identity\Domain\Repository\UserRepositoryInterface;
-use SovereignStack\Lms\Shared\Application\Audit\AuditLoggerInterface;
-use SovereignStack\Lms\Shared\Application\Transaction\TransactionManagerInterface;
-use SovereignStack\Lms\Shared\Domain\Clock\ClockInterface;
+use SovereignStack\Lms\Support\Audit\AuditLoggerInterface;
+use SovereignStack\Lms\Support\Clock\ClockInterface;
+use SovereignStack\Lms\Support\Database\TransactionManagerInterface;
 
 final readonly class ResetPasswordHandler
 {

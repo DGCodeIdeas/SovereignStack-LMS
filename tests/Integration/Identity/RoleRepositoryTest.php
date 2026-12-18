@@ -10,7 +10,7 @@ use SovereignStack\Lms\Identity\Domain\ValueObject\RoleIdentifier;
 use SovereignStack\Lms\Identity\Domain\ValueObject\UserId;
 use SovereignStack\Lms\Identity\Infrastructure\Persistence\DBALRoleRepository;
 use SovereignStack\Lms\Organisation\Domain\ValueObject\OrganisationId;
-use SovereignStack\Lms\Shared\Infrastructure\Uuid\SymfonyUidUuidGenerator;
+use SovereignStack\Lms\Support\Identifier\SymfonyUidUuidGenerator;
 use SovereignStack\Lms\Tests\Integration\DatabaseIntegrationTestCase;
 use SovereignStack\Lms\Tests\Integration\IdentityOrganisationFixtures;
 

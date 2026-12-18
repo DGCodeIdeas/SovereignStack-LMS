@@ -12,12 +12,12 @@ use SovereignStack\Lms\Organisation\Domain\Exception\DuplicateOrganisationSlugEx
 use SovereignStack\Lms\Organisation\Domain\Repository\MembershipRepositoryInterface;
 use SovereignStack\Lms\Organisation\Domain\Repository\OrganisationRepositoryInterface;
 use SovereignStack\Lms\Organisation\Domain\ValueObject\OrganisationId;
-use SovereignStack\Lms\Shared\Application\Audit\AuditLoggerInterface;
 use SovereignStack\Lms\Shared\Application\Exception\ValidationException;
-use SovereignStack\Lms\Shared\Application\Transaction\TransactionManagerInterface;
-use SovereignStack\Lms\Shared\Domain\Clock\ClockInterface;
-use SovereignStack\Lms\Shared\Domain\Uuid\UuidGeneratorInterface;
 use SovereignStack\Lms\Shared\Domain\ValueObject\UserIdReference;
+use SovereignStack\Lms\Support\Audit\AuditLoggerInterface;
+use SovereignStack\Lms\Support\Clock\ClockInterface;
+use SovereignStack\Lms\Support\Database\TransactionManagerInterface;
+use SovereignStack\Lms\Support\Identifier\UuidGeneratorInterface;
 
 final readonly class CreateOrganisationHandler
 {

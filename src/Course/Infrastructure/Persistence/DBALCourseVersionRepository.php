@@ -11,8 +11,8 @@ use SovereignStack\Lms\Course\Domain\Repository\CourseVersionRepositoryInterface
 use SovereignStack\Lms\Course\Domain\ValueObject\CourseId;
 use SovereignStack\Lms\Course\Domain\ValueObject\CourseVersionId;
 use SovereignStack\Lms\Shared\Domain\ValueObject\UserIdReference;
-use SovereignStack\Lms\Shared\Infrastructure\Persistence\DatabaseValue;
-use SovereignStack\Lms\Shared\Infrastructure\Persistence\DateTimeCodec;
+use SovereignStack\Lms\Support\Database\DatabaseValue;
+use SovereignStack\Lms\Support\Database\DateTimeCodec;
 
 final readonly class DBALCourseVersionRepository implements CourseVersionRepositoryInterface
 {

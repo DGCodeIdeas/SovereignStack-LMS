@@ -8,7 +8,7 @@ use SovereignStack\Lms\Identity\Domain\Entity\UserToken;
 use SovereignStack\Lms\Identity\Domain\Enum\TokenPurpose;
 use SovereignStack\Lms\Identity\Domain\ValueObject\UserId;
 use SovereignStack\Lms\Identity\Infrastructure\Persistence\DBALUserTokenRepository;
-use SovereignStack\Lms\Shared\Infrastructure\Clock\SystemClock;
+use SovereignStack\Lms\Support\Clock\SystemClock;
 use SovereignStack\Lms\Tests\Integration\DatabaseIntegrationTestCase;
 use SovereignStack\Lms\Tests\Integration\IdentityOrganisationFixtures;
 use Symfony\Component\Uid\Uuid;

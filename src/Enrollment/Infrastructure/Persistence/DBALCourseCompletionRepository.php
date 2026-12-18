@@ -9,8 +9,8 @@ use SovereignStack\Lms\Enrollment\Domain\Entity\CourseCompletion;
 use SovereignStack\Lms\Enrollment\Domain\Repository\CourseCompletionRepositoryInterface;
 use SovereignStack\Lms\Enrollment\Domain\ValueObject\CourseCompletionId;
 use SovereignStack\Lms\Shared\Domain\ValueObject\UserIdReference;
-use SovereignStack\Lms\Shared\Infrastructure\Persistence\DatabaseValue;
-use SovereignStack\Lms\Shared\Infrastructure\Persistence\DateTimeCodec;
+use SovereignStack\Lms\Support\Database\DatabaseValue;
+use SovereignStack\Lms\Support\Database\DateTimeCodec;
 
 final readonly class DBALCourseCompletionRepository implements CourseCompletionRepositoryInterface
 {

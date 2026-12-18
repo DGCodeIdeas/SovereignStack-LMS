@@ -457,6 +457,8 @@ tests/
   Architecture/
 ```
 
+**Implementation status (2026-12-18):** `src/Support/{Audit,Clock,Correlation,Database,Identifier,Mail,Outbox,Storage}` is implemented. `Shared` retains the exception hierarchy, `Result`/`Error` types, shared IDs/value objects, the security marker interface, messenger prototypes and health/problem presentation until their slices move.
+
 **Naming decision:** keep `Identity` as the feature name for models, services and repositories (matching the existing entity vocabulary and tests). Use `Controller/Identity` for auth and account screens and `Controller/Admin` only for platform-admin screens. This avoids the v1.0 inconsistency of `Controller/Auth` vs `Model/Identity` while still separating the admin journey. If a later team prefers `Auth`, it is a folder rename, not an architecture change.
 
 ## 5.5 Naming conventions

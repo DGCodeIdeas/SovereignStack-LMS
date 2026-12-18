@@ -11,8 +11,8 @@ use SovereignStack\Lms\Learning\Domain\Enum\ProgressStatus;
 use SovereignStack\Lms\Learning\Domain\Exception\ProgressConflictException;
 use SovereignStack\Lms\Learning\Domain\Repository\LessonProgressRepositoryInterface;
 use SovereignStack\Lms\Learning\Domain\ValueObject\LessonProgressId;
-use SovereignStack\Lms\Shared\Infrastructure\Persistence\DatabaseValue;
-use SovereignStack\Lms\Shared\Infrastructure\Persistence\DateTimeCodec;
+use SovereignStack\Lms\Support\Database\DatabaseValue;
+use SovereignStack\Lms\Support\Database\DateTimeCodec;
 
 final readonly class DBALLessonProgressRepository implements LessonProgressRepositoryInterface
 {

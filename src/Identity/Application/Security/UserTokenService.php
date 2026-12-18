@@ -9,9 +9,9 @@ use SovereignStack\Lms\Identity\Domain\Enum\TokenPurpose;
 use SovereignStack\Lms\Identity\Domain\Exception\TokenInvalidException;
 use SovereignStack\Lms\Identity\Domain\Repository\UserTokenRepositoryInterface;
 use SovereignStack\Lms\Identity\Domain\ValueObject\UserId;
-use SovereignStack\Lms\Shared\Application\Token\TokenGeneratorInterface;
-use SovereignStack\Lms\Shared\Domain\Clock\ClockInterface;
-use SovereignStack\Lms\Shared\Domain\Uuid\UuidGeneratorInterface;
+use SovereignStack\Lms\Support\Clock\ClockInterface;
+use SovereignStack\Lms\Support\Identifier\TokenGeneratorInterface;
+use SovereignStack\Lms\Support\Identifier\UuidGeneratorInterface;
 
 final readonly class UserTokenService
 {

@@ -13,8 +13,8 @@ use SovereignStack\Lms\Enrollment\Application\Support\Identifiers;
 use SovereignStack\Lms\Enrollment\Domain\Exception\EnrollmentNotFoundException;
 use SovereignStack\Lms\Enrollment\Domain\Repository\EnrollmentRepositoryInterface;
 use SovereignStack\Lms\Shared\Application\Exception\ConflictException;
-use SovereignStack\Lms\Shared\Application\Transaction\TransactionManagerInterface;
-use SovereignStack\Lms\Shared\Domain\Clock\ClockInterface;
+use SovereignStack\Lms\Support\Clock\ClockInterface;
+use SovereignStack\Lms\Support\Database\TransactionManagerInterface;
 
 final readonly class RecordLessonProgressHandler
 {

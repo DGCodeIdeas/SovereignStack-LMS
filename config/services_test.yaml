@@ -10,7 +10,7 @@ services:
     SovereignStack\Lms\Tests\Functional\Fixtures\DeterministicTokenGenerator:
         public: true
 
-    SovereignStack\Lms\Shared\Application\Token\TokenGeneratorInterface:
+    SovereignStack\Lms\Support\Identifier\TokenGeneratorInterface:
         alias: SovereignStack\Lms\Tests\Functional\Fixtures\DeterministicTokenGenerator
         public: true
 

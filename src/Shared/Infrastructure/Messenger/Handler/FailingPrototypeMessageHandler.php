@@ -6,8 +6,8 @@ namespace SovereignStack\Lms\Shared\Infrastructure\Messenger\Handler;
 
 use Doctrine\DBAL\Connection;
 use Psr\Log\LoggerInterface;
-use SovereignStack\Lms\Shared\Domain\Clock\ClockInterface;
 use SovereignStack\Lms\Shared\Infrastructure\Messenger\Message\FailingPrototypeMessage;
+use SovereignStack\Lms\Support\Clock\ClockInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
 

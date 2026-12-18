@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Tests\Unit\Enrollment\Application\Fakes;
 
-use SovereignStack\Lms\Shared\Application\Outbox\OutboxWriterInterface;
+use SovereignStack\Lms\Support\Outbox\OutboxWriterInterface;
 
 final class RecordingOutboxWriter implements OutboxWriterInterface
 {
