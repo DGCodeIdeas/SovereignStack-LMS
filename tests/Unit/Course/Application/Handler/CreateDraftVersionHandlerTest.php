@@ -6,7 +6,7 @@ namespace SovereignStack\Lms\Tests\Unit\Course\Application\Handler;
 
 use SovereignStack\Lms\Course\Application\Command\CreateDraftVersionCommand;
 use SovereignStack\Lms\Course\Application\Handler\CreateDraftVersionHandler;
-use SovereignStack\Lms\Course\Domain\Enum\CourseVersionStatus;
+use SovereignStack\Lms\Model\Course\Enum\CourseVersionStatus;
 use SovereignStack\Lms\Shared\Application\Exception\ConflictException;
 use SovereignStack\Lms\Tests\Support\Fakes\FakeTransactionManager;
 use SovereignStack\Lms\Tests\Unit\Course\Application\CourseApplicationTestCase;

@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Tests\Unit\Enrollment\Application\Handler;
 
-use SovereignStack\Lms\Course\Domain\Exception\LessonNotFoundException;
 use SovereignStack\Lms\Enrollment\Application\Command\RecordLessonProgressCommand;
 use SovereignStack\Lms\Enrollment\Application\Contract\LessonProgressRecorderAdapter;
 use SovereignStack\Lms\Enrollment\Application\Contract\LessonProgressRecorderInterface;
@@ -15,6 +14,7 @@ use SovereignStack\Lms\Learning\Application\LessonProgressRecorder;
 use SovereignStack\Lms\Learning\Application\Progress;
 use SovereignStack\Lms\Learning\Domain\Enum\ProgressStatus;
 use SovereignStack\Lms\Learning\Domain\Exception\ProgressConflictException;
+use SovereignStack\Lms\Model\Course\Exception\LessonNotFoundException;
 use SovereignStack\Lms\Shared\Application\Exception\ForbiddenException;
 use SovereignStack\Lms\Tests\Support\Fakes\FakePermissionChecker;
 use SovereignStack\Lms\Tests\Unit\Enrollment\Application\ApplicationTestCase;

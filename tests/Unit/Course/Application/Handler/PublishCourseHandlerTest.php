@@ -6,8 +6,8 @@ namespace SovereignStack\Lms\Tests\Unit\Course\Application\Handler;
 
 use SovereignStack\Lms\Course\Application\Command\PublishCourseCommand;
 use SovereignStack\Lms\Course\Application\Handler\PublishCourseHandler;
-use SovereignStack\Lms\Course\Domain\Enum\CourseVersionStatus;
-use SovereignStack\Lms\Course\Domain\Exception\InvalidCourseTransitionException;
+use SovereignStack\Lms\Model\Course\Enum\CourseVersionStatus;
+use SovereignStack\Lms\Model\Course\Exception\InvalidCourseTransitionException;
 use SovereignStack\Lms\Shared\Application\Exception\ValidationException;
 use SovereignStack\Lms\Tests\Unit\Course\Application\CourseApplicationTestCase;
 

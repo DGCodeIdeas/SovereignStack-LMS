@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Tests\Integration\Course;
 
-use SovereignStack\Lms\Course\Domain\Entity\CourseVersion;
-use SovereignStack\Lms\Course\Domain\Enum\CourseVersionStatus;
-use SovereignStack\Lms\Course\Domain\ValueObject\CourseId;
-use SovereignStack\Lms\Course\Domain\ValueObject\CourseVersionId;
-use SovereignStack\Lms\Course\Infrastructure\Persistence\DBALCourseVersionRepository;
+use SovereignStack\Lms\Model\Course\Entity\CourseVersion;
+use SovereignStack\Lms\Model\Course\Enum\CourseVersionStatus;
+use SovereignStack\Lms\Model\Course\ValueObject\CourseId;
+use SovereignStack\Lms\Model\Course\ValueObject\CourseVersionId;
 use SovereignStack\Lms\Model\Shared\ValueObject\UserIdReference;
+use SovereignStack\Lms\Repository\Course\DBALCourseVersionRepository;
 use SovereignStack\Lms\Tests\Integration\DatabaseIntegrationTestCase;
 use Symfony\Component\Uid\Uuid;
 

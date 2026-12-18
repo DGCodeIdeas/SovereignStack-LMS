@@ -9,18 +9,18 @@ use SovereignStack\Lms\Course\Application\Contract\HtmlSanitizerInterface;
 use SovereignStack\Lms\Course\Application\Contract\PublishedCourseVersion;
 use SovereignStack\Lms\Course\Application\Contract\PublishedLesson;
 use SovereignStack\Lms\Course\Application\Contract\PublishedModule;
-use SovereignStack\Lms\Course\Domain\Entity\Course;
-use SovereignStack\Lms\Course\Domain\Entity\CourseVersion;
-use SovereignStack\Lms\Course\Domain\Exception\LessonNotFoundException;
-use SovereignStack\Lms\Course\Domain\Repository\CourseModuleRepositoryInterface;
-use SovereignStack\Lms\Course\Domain\Repository\CourseRepositoryInterface;
-use SovereignStack\Lms\Course\Domain\Repository\CourseVersionRepositoryInterface;
-use SovereignStack\Lms\Course\Domain\Repository\LessonContentRepositoryInterface;
-use SovereignStack\Lms\Course\Domain\Repository\LessonRepositoryInterface;
-use SovereignStack\Lms\Course\Domain\ValueObject\CourseId;
-use SovereignStack\Lms\Course\Domain\ValueObject\CourseModuleId;
-use SovereignStack\Lms\Course\Domain\ValueObject\CourseVersionId;
-use SovereignStack\Lms\Course\Domain\ValueObject\LessonId;
+use SovereignStack\Lms\Model\Course\Entity\Course;
+use SovereignStack\Lms\Model\Course\Entity\CourseVersion;
+use SovereignStack\Lms\Model\Course\Exception\LessonNotFoundException;
+use SovereignStack\Lms\Model\Course\ValueObject\CourseId;
+use SovereignStack\Lms\Model\Course\ValueObject\CourseModuleId;
+use SovereignStack\Lms\Model\Course\ValueObject\CourseVersionId;
+use SovereignStack\Lms\Model\Course\ValueObject\LessonId;
+use SovereignStack\Lms\Repository\Course\CourseModuleRepositoryInterface;
+use SovereignStack\Lms\Repository\Course\CourseRepositoryInterface;
+use SovereignStack\Lms\Repository\Course\CourseVersionRepositoryInterface;
+use SovereignStack\Lms\Repository\Course\LessonContentRepositoryInterface;
+use SovereignStack\Lms\Repository\Course\LessonRepositoryInterface;
 
 /**
  * Read model exposing only the published course content that learners may see.

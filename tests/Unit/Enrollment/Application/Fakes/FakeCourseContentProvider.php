@@ -7,8 +7,8 @@ namespace SovereignStack\Lms\Tests\Unit\Enrollment\Application\Fakes;
 use SovereignStack\Lms\Course\Application\Contract\PublishedCourseVersion;
 use SovereignStack\Lms\Course\Application\Contract\PublishedLesson;
 use SovereignStack\Lms\Course\Application\Contract\PublishedModule;
-use SovereignStack\Lms\Course\Domain\Exception\LessonNotFoundException;
 use SovereignStack\Lms\Enrollment\Application\Contract\EnrollmentCourseContentInterface;
+use SovereignStack\Lms\Model\Course\Exception\LessonNotFoundException;
 
 final class FakeCourseContentProvider implements EnrollmentCourseContentInterface
 {

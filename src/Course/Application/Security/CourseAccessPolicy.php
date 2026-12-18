@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace SovereignStack\Lms\Course\Application\Security;
 
 use SovereignStack\Lms\Course\Application\Contract\PermissionCheckerInterface;
-use SovereignStack\Lms\Course\Domain\Entity\Course;
-use SovereignStack\Lms\Course\Domain\Repository\CourseInstructorRepositoryInterface;
+use SovereignStack\Lms\Model\Course\Entity\Course;
 use SovereignStack\Lms\Model\Shared\ValueObject\UserIdReference;
+use SovereignStack\Lms\Repository\Course\CourseInstructorRepositoryInterface;
 use SovereignStack\Lms\Shared\Application\Exception\ForbiddenException;
 use SovereignStack\Lms\Support\Clock\ClockInterface;
 

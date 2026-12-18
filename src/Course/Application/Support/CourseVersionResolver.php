@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Course\Application\Support;
 
-use SovereignStack\Lms\Course\Domain\Entity\CourseVersion;
-use SovereignStack\Lms\Course\Domain\Exception\CourseVersionNotFoundException;
-use SovereignStack\Lms\Course\Domain\Repository\CourseVersionRepositoryInterface;
-use SovereignStack\Lms\Course\Domain\ValueObject\CourseId;
+use SovereignStack\Lms\Model\Course\Entity\CourseVersion;
+use SovereignStack\Lms\Model\Course\Exception\CourseVersionNotFoundException;
+use SovereignStack\Lms\Model\Course\ValueObject\CourseId;
+use SovereignStack\Lms\Repository\Course\CourseVersionRepositoryInterface;
 
 /**
  * Locates the course version a write operation targets.

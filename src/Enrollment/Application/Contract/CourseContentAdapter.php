@@ -7,7 +7,7 @@ namespace SovereignStack\Lms\Enrollment\Application\Contract;
 use SovereignStack\Lms\Course\Application\Contract\CourseContentProviderInterface;
 use SovereignStack\Lms\Course\Application\Contract\PublishedCourseVersion;
 use SovereignStack\Lms\Course\Application\Contract\PublishedModule;
-use SovereignStack\Lms\Course\Domain\Exception\LessonNotFoundException;
+use SovereignStack\Lms\Model\Course\Exception\LessonNotFoundException;
 
 /**
  * Bridges the published course content contract to the enrollment-owned

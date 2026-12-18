@@ -457,11 +457,13 @@ tests/
   Architecture/
 ```
 
-**Implementation status (2026-12-18, Phase 3B1):** Identity is on the MVC path: `AuthService`, `AccountService`, `AdminService` and `UserTokenService` live in `src/Service/Identity`; auth/account/admin controllers live in `src/Controller/{Identity,Admin}`; the Identity handler layer is deleted. Organisation still uses its legacy handlers/controller until Phase 3B2.
+**Implementation status (2026-12-18):**
 
-**Implementation status (2026-12-18, Phase 3A):** Identity and Organisation models/enums/value objects/exceptions now live in `src/Model/{Identity,Organisation}`, shared IDs in `src/Model/Shared/ValueObject`, and their repository interfaces + DBAL implementations in `src/Repository/{Identity,Organisation}`. Handlers, controllers and contracts remain in the legacy modules until Phase 3B.
-
-**Implementation status (2026-12-18):** `src/Support/{Audit,Clock,Correlation,Database,Identifier,Mail,Outbox,Storage}` is implemented. `Shared` retains the exception hierarchy, `Result`/`Error` types, shared IDs/value objects, the security marker interface, messenger prototypes and health/problem presentation until their slices move.
+- **Phase 2:** `src/Support/{Audit,Clock,Correlation,Database,Identifier,Mail,Outbox,Storage}` is implemented. `Shared` retains the exception hierarchy, `Result`/`Error` types, the security marker interface, messenger prototypes and health/problem presentation until their slices move.
+- **Phase 3A:** Identity and Organisation models/enums/value objects/exceptions live in `src/Model/{Identity,Organisation}`, shared IDs in `src/Model/Shared/ValueObject`, and their repository interfaces + DBAL implementations in `src/Repository/{Identity,Organisation}`.
+- **Phase 3B1:** Identity is on the MVC path: `AuthService`, `AccountService`, `AdminService` and `UserTokenService` live in `src/Service/Identity`; auth/account/admin controllers live in `src/Controller/{Identity,Admin}`; the Identity handler layer is deleted.
+- **Phase 3B2:** `OrganisationService` and organisation contracts/adapters live in `src/Service/Organisation`; `OrganisationController` lives in `src/Controller/Organisation`; the organisation handler layer is deleted.
+- **Phase 4A:** Course entities/enums/value objects/exceptions live in `src/Model/Course`; Course repository interfaces + DBAL implementations live in `src/Repository/Course`. Course handlers, contracts, controllers and forms remain until Phase 4B.
 
 **Naming decision:** keep `Identity` as the feature name for models, services and repositories (matching the existing entity vocabulary and tests). Use `Controller/Identity` for auth and account screens and `Controller/Admin` only for platform-admin screens. This avoids the v1.0 inconsistency of `Controller/Auth` vs `Model/Identity` while still separating the admin journey. If a later team prefers `Auth`, it is a folder rename, not an architecture change.
 

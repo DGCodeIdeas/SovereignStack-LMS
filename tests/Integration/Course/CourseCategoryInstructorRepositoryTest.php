@@ -5,15 +5,15 @@ declare(strict_types=1);
 namespace SovereignStack\Lms\Tests\Integration\Course;
 
 use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
-use SovereignStack\Lms\Course\Domain\Entity\CourseCategory;
-use SovereignStack\Lms\Course\Domain\Entity\CourseInstructor;
-use SovereignStack\Lms\Course\Domain\ValueObject\CourseCategoryId;
-use SovereignStack\Lms\Course\Domain\ValueObject\CourseId;
-use SovereignStack\Lms\Course\Domain\ValueObject\CourseInstructorId;
-use SovereignStack\Lms\Course\Infrastructure\Persistence\DBALCourseCategoryRepository;
-use SovereignStack\Lms\Course\Infrastructure\Persistence\DBALCourseInstructorRepository;
+use SovereignStack\Lms\Model\Course\Entity\CourseCategory;
+use SovereignStack\Lms\Model\Course\Entity\CourseInstructor;
+use SovereignStack\Lms\Model\Course\ValueObject\CourseCategoryId;
+use SovereignStack\Lms\Model\Course\ValueObject\CourseId;
+use SovereignStack\Lms\Model\Course\ValueObject\CourseInstructorId;
 use SovereignStack\Lms\Model\Shared\ValueObject\OrganisationIdReference;
 use SovereignStack\Lms\Model\Shared\ValueObject\UserIdReference;
+use SovereignStack\Lms\Repository\Course\DBALCourseCategoryRepository;
+use SovereignStack\Lms\Repository\Course\DBALCourseInstructorRepository;
 use SovereignStack\Lms\Tests\Integration\DatabaseIntegrationTestCase;
 use Symfony\Component\Uid\Uuid;
 

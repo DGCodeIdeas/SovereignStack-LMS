@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Course\Application\Support;
 
-use SovereignStack\Lms\Course\Domain\Exception\CourseModuleNotFoundException;
-use SovereignStack\Lms\Course\Domain\Exception\CourseNotFoundException;
-use SovereignStack\Lms\Course\Domain\Exception\LessonNotFoundException;
-use SovereignStack\Lms\Course\Domain\ValueObject\CourseId;
-use SovereignStack\Lms\Course\Domain\ValueObject\CourseModuleId;
-use SovereignStack\Lms\Course\Domain\ValueObject\LessonId;
+use SovereignStack\Lms\Model\Course\Exception\CourseModuleNotFoundException;
+use SovereignStack\Lms\Model\Course\Exception\CourseNotFoundException;
+use SovereignStack\Lms\Model\Course\Exception\LessonNotFoundException;
+use SovereignStack\Lms\Model\Course\ValueObject\CourseId;
+use SovereignStack\Lms\Model\Course\ValueObject\CourseModuleId;
+use SovereignStack\Lms\Model\Course\ValueObject\LessonId;
 
 /**
  * Converts external string identifiers into course value objects, translating

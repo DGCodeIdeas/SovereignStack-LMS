@@ -6,12 +6,12 @@ namespace SovereignStack\Lms\Tests\Integration\Course;
 
 use Doctrine\DBAL\Exception;
 use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
-use SovereignStack\Lms\Course\Domain\Entity\Course;
-use SovereignStack\Lms\Course\Domain\Enum\CourseVisibility;
-use SovereignStack\Lms\Course\Domain\ValueObject\CourseId;
-use SovereignStack\Lms\Course\Infrastructure\Persistence\DBALCourseRepository;
+use SovereignStack\Lms\Model\Course\Entity\Course;
+use SovereignStack\Lms\Model\Course\Enum\CourseVisibility;
+use SovereignStack\Lms\Model\Course\ValueObject\CourseId;
 use SovereignStack\Lms\Model\Shared\ValueObject\OrganisationIdReference;
 use SovereignStack\Lms\Model\Shared\ValueObject\UserIdReference;
+use SovereignStack\Lms\Repository\Course\DBALCourseRepository;
 use SovereignStack\Lms\Tests\Integration\DatabaseIntegrationTestCase;
 use Symfony\Component\Uid\Uuid;
 

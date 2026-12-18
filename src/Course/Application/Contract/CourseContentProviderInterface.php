@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Course\Application\Contract;
 
-use SovereignStack\Lms\Course\Domain\Exception\LessonNotFoundException as DomainLessonNotFoundException;
+use SovereignStack\Lms\Model\Course\Exception\LessonNotFoundException as DomainLessonNotFoundException;
 
 interface CourseContentProviderInterface
 {

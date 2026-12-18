@@ -6,8 +6,8 @@ namespace SovereignStack\Lms\Tests\Unit\Course\Application\Handler;
 
 use SovereignStack\Lms\Course\Application\Command\ArchiveCourseCommand;
 use SovereignStack\Lms\Course\Application\Handler\ArchiveCourseHandler;
-use SovereignStack\Lms\Course\Domain\Enum\CourseVersionStatus;
-use SovereignStack\Lms\Course\Domain\Exception\CourseVersionNotFoundException;
+use SovereignStack\Lms\Model\Course\Enum\CourseVersionStatus;
+use SovereignStack\Lms\Model\Course\Exception\CourseVersionNotFoundException;
 use SovereignStack\Lms\Tests\Unit\Course\Application\CourseApplicationTestCase;
 
 /**

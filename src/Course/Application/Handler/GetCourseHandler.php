@@ -8,17 +8,17 @@ use SovereignStack\Lms\Course\Application\Query\GetCourseQuery;
 use SovereignStack\Lms\Course\Application\Security\CourseAccessPolicy;
 use SovereignStack\Lms\Course\Application\Support\CourseVersionResolver;
 use SovereignStack\Lms\Course\Application\Support\Identifiers;
-use SovereignStack\Lms\Course\Domain\Entity\Course;
-use SovereignStack\Lms\Course\Domain\Entity\CourseModule;
-use SovereignStack\Lms\Course\Domain\Entity\CourseVersion;
-use SovereignStack\Lms\Course\Domain\Entity\Lesson;
-use SovereignStack\Lms\Course\Domain\Exception\CourseNotFoundException;
-use SovereignStack\Lms\Course\Domain\Repository\CourseModuleRepositoryInterface;
-use SovereignStack\Lms\Course\Domain\Repository\CourseRepositoryInterface;
-use SovereignStack\Lms\Course\Domain\Repository\CourseVersionRepositoryInterface;
-use SovereignStack\Lms\Course\Domain\Repository\LessonContentRepositoryInterface;
-use SovereignStack\Lms\Course\Domain\Repository\LessonRepositoryInterface;
-use SovereignStack\Lms\Course\Domain\ValueObject\CourseVersionId;
+use SovereignStack\Lms\Model\Course\Entity\Course;
+use SovereignStack\Lms\Model\Course\Entity\CourseModule;
+use SovereignStack\Lms\Model\Course\Entity\CourseVersion;
+use SovereignStack\Lms\Model\Course\Entity\Lesson;
+use SovereignStack\Lms\Model\Course\Exception\CourseNotFoundException;
+use SovereignStack\Lms\Model\Course\ValueObject\CourseVersionId;
+use SovereignStack\Lms\Repository\Course\CourseModuleRepositoryInterface;
+use SovereignStack\Lms\Repository\Course\CourseRepositoryInterface;
+use SovereignStack\Lms\Repository\Course\CourseVersionRepositoryInterface;
+use SovereignStack\Lms\Repository\Course\LessonContentRepositoryInterface;
+use SovereignStack\Lms\Repository\Course\LessonRepositoryInterface;
 
 final readonly class GetCourseHandler
 {

@@ -6,8 +6,8 @@ namespace SovereignStack\Lms\Tests\Unit\Course\Application\Handler;
 
 use SovereignStack\Lms\Course\Application\Command\UpdateCourseCommand;
 use SovereignStack\Lms\Course\Application\Handler\UpdateCourseHandler;
-use SovereignStack\Lms\Course\Domain\Enum\CourseVisibility;
-use SovereignStack\Lms\Course\Domain\Exception\CourseNotEditableException;
+use SovereignStack\Lms\Model\Course\Enum\CourseVisibility;
+use SovereignStack\Lms\Model\Course\Exception\CourseNotEditableException;
 use SovereignStack\Lms\Tests\Unit\Course\Application\CourseApplicationTestCase;
 
 /**

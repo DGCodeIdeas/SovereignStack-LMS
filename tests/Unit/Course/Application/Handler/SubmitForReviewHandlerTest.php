@@ -6,8 +6,8 @@ namespace SovereignStack\Lms\Tests\Unit\Course\Application\Handler;
 
 use SovereignStack\Lms\Course\Application\Command\SubmitForReviewCommand;
 use SovereignStack\Lms\Course\Application\Handler\SubmitForReviewHandler;
-use SovereignStack\Lms\Course\Domain\Entity\CourseModule;
-use SovereignStack\Lms\Course\Domain\Enum\CourseVersionStatus;
+use SovereignStack\Lms\Model\Course\Entity\CourseModule;
+use SovereignStack\Lms\Model\Course\Enum\CourseVersionStatus;
 use SovereignStack\Lms\Shared\Application\Exception\ValidationException;
 use SovereignStack\Lms\Tests\Support\Fakes\FakeTransactionManager;
 use SovereignStack\Lms\Tests\Unit\Course\Application\CourseApplicationTestCase;
