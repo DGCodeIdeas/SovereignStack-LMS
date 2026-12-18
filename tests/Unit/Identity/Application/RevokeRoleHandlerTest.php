@@ -6,7 +6,6 @@ namespace SovereignStack\Lms\Tests\Unit\Identity\Application;
 
 use PHPUnit\Framework\TestCase;
 use SovereignStack\Lms\Identity\Application\Command\RevokeRoleCommand;
-use SovereignStack\Lms\Identity\Application\Handler\RevokeRoleHandler;
 use SovereignStack\Lms\Model\Identity\Entity\User;
 use SovereignStack\Lms\Model\Identity\Exception\LastPlatformAdministratorException;
 use SovereignStack\Lms\Model\Identity\Exception\UserNotFoundException;
@@ -14,12 +13,15 @@ use SovereignStack\Lms\Model\Identity\ValueObject\Email;
 use SovereignStack\Lms\Model\Identity\ValueObject\RoleIdentifier;
 use SovereignStack\Lms\Model\Identity\ValueObject\UserId;
 use SovereignStack\Lms\Model\Shared\ValueObject\OrganisationIdReference;
+use SovereignStack\Lms\Service\Identity\AdminService;
 use SovereignStack\Lms\Shared\Application\Exception\ForbiddenException;
 use SovereignStack\Lms\Shared\Application\Exception\ValidationException;
 use SovereignStack\Lms\Tests\Support\Fakes\FakePermissionChecker;
 use SovereignStack\Lms\Tests\Support\Fakes\FakeTransactionManager;
+use SovereignStack\Lms\Tests\Support\Fakes\FakeUserOrganisations;
 use SovereignStack\Lms\Tests\Support\Fakes\FixedClock;
 use SovereignStack\Lms\Tests\Support\Fakes\InMemoryRoleRepository;
+use SovereignStack\Lms\Tests\Support\Fakes\InMemoryUserProfileRepository;
 use SovereignStack\Lms\Tests\Support\Fakes\InMemoryUserRepository;
 use SovereignStack\Lms\Tests\Support\Fakes\RecordingAuditLogger;
 
@@ -68,7 +70,7 @@ final class RevokeRoleHandlerTest extends TestCase
             $this->clock->now(),
         );
 
-        ($this->handler())(new RevokeRoleCommand(self::ACTOR, self::TARGET, RoleIdentifier::LMS_LEARNER, null));
+        $this->handler()->revokeRole(new RevokeRoleCommand(self::ACTOR, self::TARGET, RoleIdentifier::LMS_LEARNER, null));
 
         self::assertCount(0, $this->roles->assignments);
         self::assertTrue($this->audit->hasEvent('user.role_revoked'));
@@ -83,7 +85,7 @@ final class RevokeRoleHandlerTest extends TestCase
         $this->roles->assign($this->targetId, $role, null, null, $this->clock->now());
         $this->roles->assign($this->targetId, $role, $organisation, null, $this->clock->now());
 
-        ($this->handler())(new RevokeRoleCommand(self::ACTOR, self::TARGET, RoleIdentifier::LMS_INSTRUCTOR, self::ORGANISATION));
+        $this->handler()->revokeRole(new RevokeRoleCommand(self::ACTOR, self::TARGET, RoleIdentifier::LMS_INSTRUCTOR, self::ORGANISATION));
 
         self::assertCount(1, $this->roles->assignments);
         self::assertNull($this->roles->assignments[0]['organisationId']);
@@ -94,8 +96,8 @@ final class RevokeRoleHandlerTest extends TestCase
         $handler = $this->handler();
         $command = new RevokeRoleCommand(self::ACTOR, self::TARGET, RoleIdentifier::LMS_LEARNER, null);
 
-        ($handler)($command);
-        ($handler)($command);
+        $handler->revokeRole($command);
+        $handler->revokeRole($command);
 
         self::assertCount(0, $this->roles->assignments);
         self::assertSame([], $this->audit->records);
@@ -113,7 +115,7 @@ final class RevokeRoleHandlerTest extends TestCase
 
         $this->expectException(LastPlatformAdministratorException::class);
 
-        ($this->handler())(new RevokeRoleCommand(self::ACTOR, self::TARGET, RoleIdentifier::PLATFORM_ADMIN, null));
+        $this->handler()->revokeRole(new RevokeRoleCommand(self::ACTOR, self::TARGET, RoleIdentifier::PLATFORM_ADMIN, null));
     }
 
     public function testRevokingPlatformAdminFromInactiveAccountIsAllowed(): void
@@ -131,7 +133,7 @@ final class RevokeRoleHandlerTest extends TestCase
         $user->suspend($this->clock->now());
         $this->users->save($user);
 
-        ($this->handler())(new RevokeRoleCommand(self::ACTOR, self::TARGET, RoleIdentifier::PLATFORM_ADMIN, null));
+        $this->handler()->revokeRole(new RevokeRoleCommand(self::ACTOR, self::TARGET, RoleIdentifier::PLATFORM_ADMIN, null));
 
         self::assertCount(0, $this->roles->assignments);
         self::assertTrue($this->audit->hasEvent('user.role_revoked'));
@@ -148,7 +150,7 @@ final class RevokeRoleHandlerTest extends TestCase
         );
 
         try {
-            ($this->handler())(new RevokeRoleCommand(self::ACTOR, self::TARGET, RoleIdentifier::PLATFORM_ADMIN, null));
+            $this->handler()->revokeRole(new RevokeRoleCommand(self::ACTOR, self::TARGET, RoleIdentifier::PLATFORM_ADMIN, null));
         } catch (LastPlatformAdministratorException) {
         }
 
@@ -157,38 +159,32 @@ final class RevokeRoleHandlerTest extends TestCase
 
     public function testRevokeRequiresAssignPermission(): void
     {
-        $handler = new RevokeRoleHandler(
-            new FakePermissionChecker(['user.roles.assign']),
-            $this->users,
-            $this->roles,
-            $this->audit,
-            new FakeTransactionManager(),
-        );
+        $handler = $this->handler(new FakePermissionChecker(['user.roles.assign']));
 
         $this->expectException(ForbiddenException::class);
 
-        ($handler)(new RevokeRoleCommand(self::ACTOR, self::TARGET, RoleIdentifier::LMS_LEARNER, null));
+        $handler->revokeRole(new RevokeRoleCommand(self::ACTOR, self::TARGET, RoleIdentifier::LMS_LEARNER, null));
     }
 
     public function testInvalidRoleCodeIsRejected(): void
     {
         $this->expectException(ValidationException::class);
 
-        ($this->handler())(new RevokeRoleCommand(self::ACTOR, self::TARGET, 'not a role', null));
+        $this->handler()->revokeRole(new RevokeRoleCommand(self::ACTOR, self::TARGET, 'not a role', null));
     }
 
     public function testInvalidOrganisationIdIsRejected(): void
     {
         $this->expectException(ValidationException::class);
 
-        ($this->handler())(new RevokeRoleCommand(self::ACTOR, self::TARGET, RoleIdentifier::LMS_LEARNER, '  '));
+        $this->handler()->revokeRole(new RevokeRoleCommand(self::ACTOR, self::TARGET, RoleIdentifier::LMS_LEARNER, '  '));
     }
 
     public function testUnknownTargetIsRejected(): void
     {
         $this->expectException(UserNotFoundException::class);
 
-        ($this->handler())(new RevokeRoleCommand(
+        $this->handler()->revokeRole(new RevokeRoleCommand(
             self::ACTOR,
             '01900000-0000-7000-8000-0000000000ff',
             RoleIdentifier::LMS_LEARNER,
@@ -196,14 +192,17 @@ final class RevokeRoleHandlerTest extends TestCase
         ));
     }
 
-    private function handler(): RevokeRoleHandler
+    private function handler(?FakePermissionChecker $permissions = null): AdminService
     {
-        return new RevokeRoleHandler(
-            new FakePermissionChecker(),
+        return new AdminService(
+            $permissions ?? new FakePermissionChecker(),
             $this->users,
+            new InMemoryUserProfileRepository(),
             $this->roles,
+            new FakeUserOrganisations(),
             $this->audit,
             new FakeTransactionManager(),
+            $this->clock,
         );
     }
 }

@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace SovereignStack\Lms\Identity\Presentation\Controller;
+namespace SovereignStack\Lms\Controller\Identity;
 
 use SovereignStack\Lms\Identity\Application\Command\ChangePasswordCommand;
-use SovereignStack\Lms\Identity\Application\Handler\ChangePasswordHandler;
 use SovereignStack\Lms\Identity\Infrastructure\Security\SecurityUser;
+use SovereignStack\Lms\Service\Identity\AccountService;
 use SovereignStack\Lms\Shared\Application\Exception\ForbiddenException;
 use SovereignStack\Lms\Shared\Application\Exception\ValidationException;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -17,7 +17,7 @@ use Symfony\Component\Routing\Attribute\Route;
 final class ChangePasswordController extends AbstractController
 {
     #[Route('/account/password', name: 'app_change_password', methods: ['GET', 'POST'])]
-    public function __invoke(Request $request, ChangePasswordHandler $handler): Response
+    public function __invoke(Request $request, AccountService $account): Response
     {
         $securityUser = $this->getUser();
 
@@ -39,7 +39,7 @@ final class ChangePasswordController extends AbstractController
                 $errors = ['new_password_confirmation' => ['The password confirmation does not match.']];
             } else {
                 try {
-                    $handler(new ChangePasswordCommand(
+                    $account->changePassword(new ChangePasswordCommand(
                         $securityUser->getDomainUser()->id()->value(),
                         $request->request->getString('current_password'),
                         $newPassword,

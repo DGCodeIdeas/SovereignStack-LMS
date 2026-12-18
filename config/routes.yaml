@@ -6,8 +6,14 @@ controllers:
 
 identity_controllers:
     resource:
-        path: ../src/Identity/Presentation/Controller/
-        namespace: SovereignStack\Lms\Identity\Presentation\Controller
+        path: ../src/Controller/Identity/
+        namespace: SovereignStack\Lms\Controller\Identity
+    type: attribute
+
+admin_controllers:
+    resource:
+        path: ../src/Controller/Admin/
+        namespace: SovereignStack\Lms\Controller\Admin
     type: attribute
 
 organisation_controllers:

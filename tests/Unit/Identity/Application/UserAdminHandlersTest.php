@@ -9,21 +9,21 @@ use SovereignStack\Lms\Identity\Application\Command\AssignRoleCommand;
 use SovereignStack\Lms\Identity\Application\Command\DeactivateUserCommand;
 use SovereignStack\Lms\Identity\Application\Command\SuspendUserCommand;
 use SovereignStack\Lms\Identity\Application\Enum\StatusChangeResult;
-use SovereignStack\Lms\Identity\Application\Handler\AssignRoleHandler;
-use SovereignStack\Lms\Identity\Application\Handler\DeactivateUserHandler;
-use SovereignStack\Lms\Identity\Application\Handler\SuspendUserHandler;
 use SovereignStack\Lms\Model\Identity\Entity\User;
 use SovereignStack\Lms\Model\Identity\Enum\UserStatus;
 use SovereignStack\Lms\Model\Identity\Exception\LastPlatformAdministratorException;
 use SovereignStack\Lms\Model\Identity\ValueObject\Email;
 use SovereignStack\Lms\Model\Identity\ValueObject\RoleIdentifier;
 use SovereignStack\Lms\Model\Identity\ValueObject\UserId;
+use SovereignStack\Lms\Service\Identity\AdminService;
 use SovereignStack\Lms\Shared\Application\Exception\ForbiddenException;
 use SovereignStack\Lms\Shared\Application\Exception\ValidationException;
 use SovereignStack\Lms\Tests\Support\Fakes\FakePermissionChecker;
 use SovereignStack\Lms\Tests\Support\Fakes\FakeTransactionManager;
+use SovereignStack\Lms\Tests\Support\Fakes\FakeUserOrganisations;
 use SovereignStack\Lms\Tests\Support\Fakes\FixedClock;
 use SovereignStack\Lms\Tests\Support\Fakes\InMemoryRoleRepository;
+use SovereignStack\Lms\Tests\Support\Fakes\InMemoryUserProfileRepository;
 use SovereignStack\Lms\Tests\Support\Fakes\InMemoryUserRepository;
 use SovereignStack\Lms\Tests\Support\Fakes\RecordingAuditLogger;
 
@@ -61,32 +61,18 @@ final class UserAdminHandlersTest extends TestCase
 
     public function testSuspendRequiresPermission(): void
     {
-        $handler = new SuspendUserHandler(
-            new FakePermissionChecker(['user.manage']),
-            $this->users,
-            new InMemoryRoleRepository(),
-            $this->audit,
-            new FakeTransactionManager(),
-            $this->clock,
-        );
+        $handler = $this->adminService(new FakePermissionChecker(['user.manage']), new InMemoryRoleRepository(), new FakeTransactionManager());
 
         $this->expectException(ForbiddenException::class);
 
-        ($handler)(new SuspendUserCommand(self::ACTOR, self::TARGET));
+        $handler->suspendUser(new SuspendUserCommand(self::ACTOR, self::TARGET));
     }
 
     public function testSuspendSucceedsAndAudits(): void
     {
-        $handler = new SuspendUserHandler(
-            new FakePermissionChecker(),
-            $this->users,
-            new InMemoryRoleRepository(),
-            $this->audit,
-            new FakeTransactionManager(),
-            $this->clock,
-        );
+        $handler = $this->adminService(new FakePermissionChecker(), new InMemoryRoleRepository(), new FakeTransactionManager());
 
-        $changed = ($handler)(new SuspendUserCommand(self::ACTOR, self::TARGET));
+        $changed = $handler->suspendUser(new SuspendUserCommand(self::ACTOR, self::TARGET));
 
         self::assertSame(StatusChangeResult::CHANGED, $changed);
         $user = $this->users->findById($this->targetId);
@@ -97,32 +83,18 @@ final class UserAdminHandlersTest extends TestCase
 
     public function testDeactivateRequiresPermission(): void
     {
-        $handler = new DeactivateUserHandler(
-            new FakePermissionChecker(['user.manage']),
-            $this->users,
-            new InMemoryRoleRepository(),
-            $this->audit,
-            new FakeTransactionManager(),
-            $this->clock,
-        );
+        $handler = $this->adminService(new FakePermissionChecker(['user.manage']), new InMemoryRoleRepository(), new FakeTransactionManager());
 
         $this->expectException(ForbiddenException::class);
 
-        ($handler)(new DeactivateUserCommand(self::ACTOR, self::TARGET));
+        $handler->deactivateUser(new DeactivateUserCommand(self::ACTOR, self::TARGET));
     }
 
     public function testDeactivateSucceedsAndAudits(): void
     {
-        $handler = new DeactivateUserHandler(
-            new FakePermissionChecker(),
-            $this->users,
-            new InMemoryRoleRepository(),
-            $this->audit,
-            new FakeTransactionManager(),
-            $this->clock,
-        );
+        $handler = $this->adminService(new FakePermissionChecker(), new InMemoryRoleRepository(), new FakeTransactionManager());
 
-        $changed = ($handler)(new DeactivateUserCommand(self::ACTOR, self::TARGET));
+        $changed = $handler->deactivateUser(new DeactivateUserCommand(self::ACTOR, self::TARGET));
 
         self::assertSame(StatusChangeResult::CHANGED, $changed);
         $user = $this->users->findById($this->targetId);
@@ -136,18 +108,11 @@ final class UserAdminHandlersTest extends TestCase
         $roles = new InMemoryRoleRepository();
         $roles->assign($this->targetId, RoleIdentifier::fromString(RoleIdentifier::PLATFORM_ADMIN), null, null, $this->clock->now());
 
-        $handler = new SuspendUserHandler(
-            new FakePermissionChecker(),
-            $this->users,
-            $roles,
-            $this->audit,
-            new FakeTransactionManager(),
-            $this->clock,
-        );
+        $handler = $this->adminService(new FakePermissionChecker(), $roles, new FakeTransactionManager());
 
         $this->expectException(LastPlatformAdministratorException::class);
 
-        ($handler)(new SuspendUserCommand(self::ACTOR, self::TARGET));
+        $handler->suspendUser(new SuspendUserCommand(self::ACTOR, self::TARGET));
     }
 
     public function testSuspendingNonLastPlatformAdminSucceeds(): void
@@ -161,16 +126,9 @@ final class UserAdminHandlersTest extends TestCase
         $roles->assign($otherId, RoleIdentifier::fromString(RoleIdentifier::PLATFORM_ADMIN), null, null, $this->clock->now());
 
         $transactions = new FakeTransactionManager();
-        $handler = new SuspendUserHandler(
-            new FakePermissionChecker(),
-            $this->users,
-            $roles,
-            $this->audit,
-            $transactions,
-            $this->clock,
-        );
+        $handler = $this->adminService(new FakePermissionChecker(), $roles, $transactions);
 
-        ($handler)(new SuspendUserCommand(self::ACTOR, self::TARGET));
+        $handler->suspendUser(new SuspendUserCommand(self::ACTOR, self::TARGET));
 
         $user = $this->users->findById($this->targetId);
         self::assertNotNull($user);
@@ -185,17 +143,10 @@ final class UserAdminHandlersTest extends TestCase
         $roles->assign($this->targetId, RoleIdentifier::fromString(RoleIdentifier::PLATFORM_ADMIN), null, null, $this->clock->now());
 
         $transactions = new FakeTransactionManager();
-        $handler = new SuspendUserHandler(
-            new FakePermissionChecker(),
-            $this->users,
-            $roles,
-            $this->audit,
-            $transactions,
-            $this->clock,
-        );
+        $handler = $this->adminService(new FakePermissionChecker(), $roles, $transactions);
 
         try {
-            ($handler)(new SuspendUserCommand(self::ACTOR, self::TARGET));
+            $handler->suspendUser(new SuspendUserCommand(self::ACTOR, self::TARGET));
             self::fail('Expected LastPlatformAdministratorException.');
         } catch (LastPlatformAdministratorException) {
         }
@@ -215,16 +166,9 @@ final class UserAdminHandlersTest extends TestCase
         $this->users->save($user);
 
         $transactions = new FakeTransactionManager();
-        $handler = new SuspendUserHandler(
-            new FakePermissionChecker(),
-            $this->users,
-            new InMemoryRoleRepository(),
-            $this->audit,
-            $transactions,
-            $this->clock,
-        );
+        $handler = $this->adminService(new FakePermissionChecker(), new InMemoryRoleRepository(), $transactions);
 
-        $changed = ($handler)(new SuspendUserCommand(self::ACTOR, self::TARGET));
+        $changed = $handler->suspendUser(new SuspendUserCommand(self::ACTOR, self::TARGET));
 
         self::assertSame(StatusChangeResult::ALREADY_TARGET, $changed);
         self::assertSame([], $this->audit->records);
@@ -240,16 +184,9 @@ final class UserAdminHandlersTest extends TestCase
         $this->users->save($user);
 
         $transactions = new FakeTransactionManager();
-        $handler = new DeactivateUserHandler(
-            new FakePermissionChecker(),
-            $this->users,
-            new InMemoryRoleRepository(),
-            $this->audit,
-            $transactions,
-            $this->clock,
-        );
+        $handler = $this->adminService(new FakePermissionChecker(), new InMemoryRoleRepository(), $transactions);
 
-        $changed = ($handler)(new DeactivateUserCommand(self::ACTOR, self::TARGET));
+        $changed = $handler->deactivateUser(new DeactivateUserCommand(self::ACTOR, self::TARGET));
 
         self::assertSame(StatusChangeResult::ALREADY_TARGET, $changed);
         self::assertSame([], $this->audit->records);
@@ -262,18 +199,11 @@ final class UserAdminHandlersTest extends TestCase
         $roles = new InMemoryRoleRepository();
         $roles->assign($this->targetId, RoleIdentifier::fromString(RoleIdentifier::PLATFORM_ADMIN), null, null, $this->clock->now());
 
-        $handler = new DeactivateUserHandler(
-            new FakePermissionChecker(),
-            $this->users,
-            $roles,
-            $this->audit,
-            new FakeTransactionManager(),
-            $this->clock,
-        );
+        $handler = $this->adminService(new FakePermissionChecker(), $roles, new FakeTransactionManager());
 
         $this->expectException(LastPlatformAdministratorException::class);
 
-        ($handler)(new DeactivateUserCommand(self::ACTOR, self::TARGET));
+        $handler->deactivateUser(new DeactivateUserCommand(self::ACTOR, self::TARGET));
     }
 
     public function testDeactivatingLastActivePlatformAdminKeepsAccountActiveAndUnaudited(): void
@@ -282,17 +212,10 @@ final class UserAdminHandlersTest extends TestCase
         $roles->assign($this->targetId, RoleIdentifier::fromString(RoleIdentifier::PLATFORM_ADMIN), null, null, $this->clock->now());
 
         $transactions = new FakeTransactionManager();
-        $handler = new DeactivateUserHandler(
-            new FakePermissionChecker(),
-            $this->users,
-            $roles,
-            $this->audit,
-            $transactions,
-            $this->clock,
-        );
+        $handler = $this->adminService(new FakePermissionChecker(), $roles, $transactions);
 
         try {
-            ($handler)(new DeactivateUserCommand(self::ACTOR, self::TARGET));
+            $handler->deactivateUser(new DeactivateUserCommand(self::ACTOR, self::TARGET));
             self::fail('Expected LastPlatformAdministratorException.');
         } catch (LastPlatformAdministratorException) {
         }
@@ -315,16 +238,9 @@ final class UserAdminHandlersTest extends TestCase
         $roles->assign($otherId, RoleIdentifier::fromString(RoleIdentifier::PLATFORM_ADMIN), null, null, $this->clock->now());
 
         $transactions = new FakeTransactionManager();
-        $handler = new DeactivateUserHandler(
-            new FakePermissionChecker(),
-            $this->users,
-            $roles,
-            $this->audit,
-            $transactions,
-            $this->clock,
-        );
+        $handler = $this->adminService(new FakePermissionChecker(), $roles, $transactions);
 
-        ($handler)(new DeactivateUserCommand(self::ACTOR, self::TARGET));
+        $handler->deactivateUser(new DeactivateUserCommand(self::ACTOR, self::TARGET));
 
         $user = $this->users->findById($this->targetId);
         self::assertNotNull($user);
@@ -336,18 +252,11 @@ final class UserAdminHandlersTest extends TestCase
     public function testPlatformAdminRoleCannotBeAssignedToOrganisation(): void
     {
         $roles = new InMemoryRoleRepository();
-        $handler = new AssignRoleHandler(
-            new FakePermissionChecker(),
-            $this->users,
-            $roles,
-            $this->audit,
-            $this->clock,
-            new FakeTransactionManager(),
-        );
+        $handler = $this->adminService(new FakePermissionChecker(), $roles, new FakeTransactionManager());
 
         $this->expectException(ValidationException::class);
 
-        ($handler)(new AssignRoleCommand(
+        $handler->assignRole(new AssignRoleCommand(
             self::ACTOR,
             self::TARGET,
             RoleIdentifier::PLATFORM_ADMIN,
@@ -359,16 +268,9 @@ final class UserAdminHandlersTest extends TestCase
     {
         $roles = new InMemoryRoleRepository();
         $transactions = new FakeTransactionManager();
-        $handler = new AssignRoleHandler(
-            new FakePermissionChecker(),
-            $this->users,
-            $roles,
-            $this->audit,
-            $this->clock,
-            $transactions,
-        );
+        $handler = $this->adminService(new FakePermissionChecker(), $roles, $transactions);
 
-        ($handler)(new AssignRoleCommand(self::ACTOR, self::TARGET, 'lms:learner', null));
+        $handler->assignRole(new AssignRoleCommand(self::ACTOR, self::TARGET, 'lms:learner', null));
 
         self::assertSame(['lms:learner'], $roles->lockRoleCalls);
         self::assertSame(1, $transactions->calls);
@@ -377,35 +279,21 @@ final class UserAdminHandlersTest extends TestCase
     public function testAssignRoleRequiresPermission(): void
     {
         $roles = new InMemoryRoleRepository();
-        $handler = new AssignRoleHandler(
-            new FakePermissionChecker(['user.roles.assign']),
-            $this->users,
-            $roles,
-            $this->audit,
-            $this->clock,
-            new FakeTransactionManager(),
-        );
+        $handler = $this->adminService(new FakePermissionChecker(['user.roles.assign']), $roles, new FakeTransactionManager());
 
         $this->expectException(ForbiddenException::class);
 
-        ($handler)(new AssignRoleCommand(self::ACTOR, self::TARGET, 'lms:learner', null));
+        $handler->assignRole(new AssignRoleCommand(self::ACTOR, self::TARGET, 'lms:learner', null));
     }
 
     public function testAssignRoleIsIdempotentAndAuditsOnce(): void
     {
         $roles = new InMemoryRoleRepository();
-        $handler = new AssignRoleHandler(
-            new FakePermissionChecker(),
-            $this->users,
-            $roles,
-            $this->audit,
-            $this->clock,
-            new FakeTransactionManager(),
-        );
+        $handler = $this->adminService(new FakePermissionChecker(), $roles, new FakeTransactionManager());
         $command = new AssignRoleCommand(self::ACTOR, self::TARGET, 'lms:learner', null);
 
-        ($handler)($command);
-        ($handler)($command);
+        $handler->assignRole($command);
+        $handler->assignRole($command);
 
         self::assertCount(1, $roles->assignments);
         self::assertCount(1, array_filter(
@@ -415,5 +303,22 @@ final class UserAdminHandlersTest extends TestCase
         self::assertSame('lms:learner', $roles->assignments[0]['role']);
         self::assertNull($roles->assignments[0]['organisationId']);
         self::assertTrue($this->audit->hasEvent('user.role_assigned'));
+    }
+
+    private function adminService(
+        ?FakePermissionChecker $permissions = null,
+        ?InMemoryRoleRepository $roles = null,
+        ?FakeTransactionManager $transactions = null,
+    ): AdminService {
+        return new AdminService(
+            $permissions ?? new FakePermissionChecker(),
+            $this->users,
+            new InMemoryUserProfileRepository(),
+            $roles ?? new InMemoryRoleRepository(),
+            new FakeUserOrganisations(),
+            $this->audit,
+            $transactions ?? new FakeTransactionManager(),
+            $this->clock,
+        );
     }
 }

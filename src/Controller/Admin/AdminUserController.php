@@ -2,25 +2,17 @@
 
 declare(strict_types=1);
 
-namespace SovereignStack\Lms\Identity\Presentation\Controller;
+namespace SovereignStack\Lms\Controller\Admin;
 
 use SovereignStack\Lms\Identity\Application\Command\AssignRoleCommand;
 use SovereignStack\Lms\Identity\Application\Command\DeactivateUserCommand;
 use SovereignStack\Lms\Identity\Application\Command\ReactivateUserCommand;
 use SovereignStack\Lms\Identity\Application\Command\RevokeRoleCommand;
-use SovereignStack\Lms\Identity\Application\Contract\UserOrganisationsInterface;
 use SovereignStack\Lms\Identity\Application\Enum\StatusChangeResult;
-use SovereignStack\Lms\Identity\Application\Handler\AssignRoleHandler;
-use SovereignStack\Lms\Identity\Application\Handler\DeactivateUserHandler;
-use SovereignStack\Lms\Identity\Application\Handler\ReactivateUserHandler;
-use SovereignStack\Lms\Identity\Application\Handler\RevokeRoleHandler;
 use SovereignStack\Lms\Identity\Infrastructure\Security\SecurityUser;
 use SovereignStack\Lms\Model\Identity\Exception\InvalidAccountStateException;
 use SovereignStack\Lms\Model\Identity\Exception\UserNotFoundException;
-use SovereignStack\Lms\Model\Identity\ValueObject\UserId;
-use SovereignStack\Lms\Repository\Identity\RoleRepositoryInterface;
-use SovereignStack\Lms\Repository\Identity\UserProfileRepositoryInterface;
-use SovereignStack\Lms\Repository\Identity\UserRepositoryInterface;
+use SovereignStack\Lms\Service\Identity\AdminService;
 use SovereignStack\Lms\Shared\Application\Exception\ConflictException;
 use SovereignStack\Lms\Shared\Application\Exception\ForbiddenException;
 use SovereignStack\Lms\Shared\Application\Exception\ValidationException;
@@ -37,14 +29,7 @@ final class AdminUserController extends AbstractController
     private const PAGE_SIZE = 50;
 
     public function __construct(
-        private readonly UserRepositoryInterface $users,
-        private readonly UserProfileRepositoryInterface $profiles,
-        private readonly RoleRepositoryInterface $roles,
-        private readonly AssignRoleHandler $assignRole,
-        private readonly RevokeRoleHandler $revokeRole,
-        private readonly DeactivateUserHandler $deactivate,
-        private readonly ReactivateUserHandler $reactivate,
-        private readonly UserOrganisationsInterface $organisations,
+        private readonly AdminService $admin,
     ) {}
 
     #[Route('', name: 'app_admin_users', methods: ['GET'])]
@@ -58,23 +43,21 @@ final class AdminUserController extends AbstractController
         $page = max(1, $request->query->getInt('page', 1));
         $offset = ($page - 1) * self::PAGE_SIZE;
 
+        $data = $this->admin->searchUsers(
+            $query,
+            self::PAGE_SIZE,
+            $offset,
+            '' === $status ? null : $status,
+            '' === $role ? null : $role,
+        );
+
         return $this->render('admin/users/index.html.twig', [
-            'users' => $this->users->search(
-                $query,
-                self::PAGE_SIZE,
-                $offset,
-                '' === $status ? null : $status,
-                '' === $role ? null : $role,
-            ),
-            'total' => $this->users->countSearch(
-                $query,
-                '' === $status ? null : $status,
-                '' === $role ? null : $role,
-            ),
+            'users' => $data['users'],
+            'total' => $data['total'],
             'query' => $query,
             'status' => $status,
             'role' => $role,
-            'roles' => $this->roles->listAll(),
+            'roles' => $data['roles'],
             'page' => $page,
             'pageSize' => self::PAGE_SIZE,
         ]);
@@ -85,18 +68,9 @@ final class AdminUserController extends AbstractController
     {
         $this->denyUnlessPlatformAdmin();
 
-        $userId = $this->userId($id);
-        $user = $this->users->findById($userId) ?? throw new NotFoundHttpException('User not found.');
-        $profile = $this->profiles->findByUserId($userId);
+        $detail = $this->admin->userDetail($id, $this->actorId());
 
-        return $this->render('admin/users/show.html.twig', [
-            'user' => $user,
-            'profile' => $profile,
-            'assignments' => $this->roles->assignmentsForUser($userId),
-            'roles' => $this->roles->listAll(),
-            'organisations' => $this->organisations->forUser($userId->value()),
-            'is_self' => $this->actorId() === $userId->value(),
-        ]);
+        return $this->render('admin/users/show.html.twig', $detail);
     }
 
     #[Route('/{id}/roles', name: 'app_admin_user_role_assign', methods: ['POST'], requirements: ['id' => '[0-9a-fA-F-]{36}'])]
@@ -112,18 +86,7 @@ final class AdminUserController extends AbstractController
             $organisationId = $request->request->getString('organisation_id');
             $organisationId = '' === $organisationId ? null : $organisationId;
 
-            if (null !== $organisationId) {
-                $targetId = $this->userId($id);
-                $allowed = array_column($this->organisations->forUser($targetId->value()), 'id');
-
-                if (!in_array($organisationId, $allowed, true)) {
-                    $this->addFlash('error', 'The user is not a member of that organisation.');
-
-                    return $this->redirectToRoute('app_admin_user_show', ['id' => $id]);
-                }
-            }
-
-            $assigned = ($this->assignRole)(new AssignRoleCommand(
+            $assigned = $this->admin->assignRole(new AssignRoleCommand(
                 $this->actorId(),
                 $id,
                 $request->request->getString('role_code'),
@@ -158,30 +121,17 @@ final class AdminUserController extends AbstractController
             return new Response('Invalid CSRF token.', Response::HTTP_BAD_REQUEST);
         }
 
-        $userId = $this->userId($id);
         $roleCode = $request->request->getString('role_code');
         $organisationId = $request->request->getString('organisation_id');
         $organisationId = '' === $organisationId ? null : $organisationId;
 
-        $assignmentExists = false;
-
-        foreach ($this->roles->assignmentsForUser($userId) as $assignment) {
-            if ($assignment['roleCode'] === $roleCode
-                && $assignment['organisationId'] === $organisationId) {
-                $assignmentExists = true;
-
-                break;
-            }
-        }
-
-        if (!$assignmentExists) {
-            $this->addFlash('error', 'The role assignment no longer exists.');
-
-            return $this->redirectToRoute('app_admin_user_show', ['id' => $id]);
-        }
-
         try {
-            ($this->revokeRole)(new RevokeRoleCommand($this->actorId(), $id, $roleCode, $organisationId));
+            $revoked = $this->admin->revokeRole(new RevokeRoleCommand(
+                $this->actorId(),
+                $id,
+                $roleCode,
+                $organisationId,
+            ));
         } catch (ConflictException $exception) {
             $this->addFlash('error', $exception->getMessage());
 
@@ -194,7 +144,10 @@ final class AdminUserController extends AbstractController
             throw new AccessDeniedHttpException('You are not allowed to revoke roles.');
         }
 
-        $this->addFlash('success', 'Role revoked.');
+        $this->addFlash(
+            $revoked ? 'success' : 'error',
+            $revoked ? 'Role revoked.' : 'The role assignment no longer exists.',
+        );
 
         return $this->redirectToRoute('app_admin_user_show', ['id' => $id]);
     }
@@ -213,7 +166,7 @@ final class AdminUserController extends AbstractController
         }
 
         try {
-            $result = ($this->deactivate)(new DeactivateUserCommand($this->actorId(), $id));
+            $result = $this->admin->deactivateUser(new DeactivateUserCommand($this->actorId(), $id));
         } catch (ConflictException $exception) {
             $this->addFlash('error', $exception->getMessage());
 
@@ -246,7 +199,7 @@ final class AdminUserController extends AbstractController
         }
 
         try {
-            $changed = ($this->reactivate)(new ReactivateUserCommand($this->actorId(), $id));
+            $changed = $this->admin->reactivateUser(new ReactivateUserCommand($this->actorId(), $id));
         } catch (ForbiddenException) {
             throw new AccessDeniedHttpException('You are not allowed to reactivate users.');
         } catch (UserNotFoundException $exception) {
@@ -281,15 +234,6 @@ final class AdminUserController extends AbstractController
         }
 
         return $user->getDomainUser()->id()->value();
-    }
-
-    private function userId(string $value): UserId
-    {
-        try {
-            return UserId::fromString($value);
-        } catch (\InvalidArgumentException $exception) {
-            throw new NotFoundHttpException('User not found.', $exception);
-        }
     }
 
     private function addValidationFlash(ValidationException $exception): void

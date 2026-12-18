@@ -5,24 +5,27 @@ declare(strict_types=1);
 namespace SovereignStack\Lms\Tests\Unit\Identity\Application;
 
 use PHPUnit\Framework\TestCase;
+use Psr\Log\LoggerInterface;
 use Psr\Log\NullLogger;
 use SovereignStack\Lms\Identity\Application\Command\ChangePasswordCommand;
 use SovereignStack\Lms\Identity\Application\Command\RequestPasswordResetCommand;
 use SovereignStack\Lms\Identity\Application\Command\ResetPasswordCommand;
-use SovereignStack\Lms\Identity\Application\Handler\ChangePasswordHandler;
-use SovereignStack\Lms\Identity\Application\Handler\RequestPasswordResetHandler;
-use SovereignStack\Lms\Identity\Application\Handler\ResetPasswordHandler;
-use SovereignStack\Lms\Identity\Application\Security\UserTokenService;
 use SovereignStack\Lms\Model\Identity\Entity\User;
 use SovereignStack\Lms\Model\Identity\ValueObject\Email;
 use SovereignStack\Lms\Model\Identity\ValueObject\UserId;
+use SovereignStack\Lms\Service\Identity\AccountService;
+use SovereignStack\Lms\Service\Identity\AuthService;
+use SovereignStack\Lms\Service\Identity\UserTokenService;
 use SovereignStack\Lms\Shared\Application\Exception\ForbiddenException;
 use SovereignStack\Lms\Shared\Application\Exception\ValidationException;
+use SovereignStack\Lms\Support\Mail\AccountMailerInterface;
 use SovereignStack\Lms\Tests\Support\Fakes\FailingAccountMailer;
 use SovereignStack\Lms\Tests\Support\Fakes\FakePasswordHasher;
 use SovereignStack\Lms\Tests\Support\Fakes\FakeTokenGenerator;
 use SovereignStack\Lms\Tests\Support\Fakes\FakeTransactionManager;
 use SovereignStack\Lms\Tests\Support\Fakes\FixedClock;
+use SovereignStack\Lms\Tests\Support\Fakes\InMemoryRoleRepository;
+use SovereignStack\Lms\Tests\Support\Fakes\InMemoryUserProfileRepository;
 use SovereignStack\Lms\Tests\Support\Fakes\InMemoryUserRepository;
 use SovereignStack\Lms\Tests\Support\Fakes\InMemoryUserTokenRepository;
 use SovereignStack\Lms\Tests\Support\Fakes\RecordingAccountMailer;
@@ -67,9 +70,9 @@ final class PasswordResetHandlerTest extends TestCase
 
     public function testRequestForUnknownEmailIsSilent(): void
     {
-        $handler = new RequestPasswordResetHandler($this->users, $this->tokenService, $this->mailer, new NullLogger());
+        $handler = $this->authService();
 
-        ($handler)(new RequestPasswordResetCommand('missing@example.com'));
+        $handler->requestPasswordReset(new RequestPasswordResetCommand('missing@example.com'));
 
         self::assertCount(0, $this->mailer->resets);
         self::assertSame(0, $this->tokens->count());
@@ -78,9 +81,9 @@ final class PasswordResetHandlerTest extends TestCase
     public function testRequestForInactiveUserIsSilent(): void
     {
         $this->seedUser(false);
-        $handler = new RequestPasswordResetHandler($this->users, $this->tokenService, $this->mailer, new NullLogger());
+        $handler = $this->authService();
 
-        ($handler)(new RequestPasswordResetCommand(self::EMAIL));
+        $handler->requestPasswordReset(new RequestPasswordResetCommand(self::EMAIL));
 
         self::assertCount(0, $this->mailer->resets);
     }
@@ -89,14 +92,9 @@ final class PasswordResetHandlerTest extends TestCase
     {
         $this->seedUser(true);
         $logger = new RecordingLogger();
-        $handler = new RequestPasswordResetHandler(
-            $this->users,
-            $this->tokenService,
-            new FailingAccountMailer(),
-            $logger,
-        );
+        $handler = $this->authService(new FailingAccountMailer(), $logger);
 
-        ($handler)(new RequestPasswordResetCommand(self::EMAIL));
+        $handler->requestPasswordReset(new RequestPasswordResetCommand(self::EMAIL));
 
         self::assertSame(1, $this->tokens->count());
         self::assertTrue($logger->hasError('Password reset email delivery failed after token issuance.'));
@@ -105,14 +103,14 @@ final class PasswordResetHandlerTest extends TestCase
     public function testValidPasswordResetChangesPasswordAndAudits(): void
     {
         $this->seedUser(true);
-        $request = new RequestPasswordResetHandler($this->users, $this->tokenService, $this->mailer, new NullLogger());
-        ($request)(new RequestPasswordResetCommand(self::EMAIL));
+        $request = $this->authService();
+        $request->requestPasswordReset(new RequestPasswordResetCommand(self::EMAIL));
 
         self::assertCount(1, $this->mailer->resets);
         $rawToken = $this->mailer->resets[0]['token'];
 
-        $reset = new ResetPasswordHandler($this->tokenService, $this->users, $this->hasher, $this->audit, $this->transactions, $this->clock);
-        ($reset)(new ResetPasswordCommand($rawToken, self::NEW_PASSWORD));
+        $reset = $this->authService();
+        $reset->resetPassword(new ResetPasswordCommand($rawToken, self::NEW_PASSWORD));
 
         $user = $this->users->findById($this->userId);
         self::assertNotNull($user);
@@ -124,14 +122,14 @@ final class PasswordResetHandlerTest extends TestCase
     public function testWeakPasswordResetFailsInsideTransaction(): void
     {
         $this->seedUser(true);
-        $request = new RequestPasswordResetHandler($this->users, $this->tokenService, $this->mailer, new NullLogger());
-        ($request)(new RequestPasswordResetCommand(self::EMAIL));
+        $request = $this->authService();
+        $request->requestPasswordReset(new RequestPasswordResetCommand(self::EMAIL));
 
         $rawToken = $this->mailer->resets[0]['token'];
-        $reset = new ResetPasswordHandler($this->tokenService, $this->users, $this->hasher, $this->audit, $this->transactions, $this->clock);
+        $reset = $this->authService();
 
         try {
-            ($reset)(new ResetPasswordCommand($rawToken, 'short'));
+            $reset->resetPassword(new ResetPasswordCommand($rawToken, 'short'));
             self::fail('Expected a validation exception for the weak password.');
         } catch (ValidationException) {
             self::assertSame(1, $this->transactions->calls);
@@ -142,19 +140,19 @@ final class PasswordResetHandlerTest extends TestCase
     public function testChangePasswordWithWrongCurrentPasswordIsForbidden(): void
     {
         $this->seedUser(true);
-        $handler = new ChangePasswordHandler($this->users, $this->hasher, $this->audit, $this->clock, new FakeTransactionManager());
+        $handler = $this->accountService();
 
         $this->expectException(ForbiddenException::class);
 
-        ($handler)(new ChangePasswordCommand($this->userId->value(), 'wrong-password-value', self::NEW_PASSWORD));
+        $handler->changePassword(new ChangePasswordCommand($this->userId->value(), 'wrong-password-value', self::NEW_PASSWORD));
     }
 
     public function testChangePasswordSucceedsAndAudits(): void
     {
         $this->seedUser(true);
-        $handler = new ChangePasswordHandler($this->users, $this->hasher, $this->audit, $this->clock, new FakeTransactionManager());
+        $handler = $this->accountService();
 
-        ($handler)(new ChangePasswordCommand($this->userId->value(), self::CURRENT, self::NEW_PASSWORD));
+        $handler->changePassword(new ChangePasswordCommand($this->userId->value(), self::CURRENT, self::NEW_PASSWORD));
 
         $user = $this->users->findById($this->userId);
         self::assertNotNull($user);
@@ -176,5 +174,33 @@ final class PasswordResetHandlerTest extends TestCase
         }
 
         $this->users->save($user);
+    }
+
+    private function authService(?AccountMailerInterface $mailer = null, ?LoggerInterface $logger = null): AuthService
+    {
+        return new AuthService(
+            $this->users,
+            new InMemoryUserProfileRepository(),
+            $this->hasher,
+            $this->tokenService,
+            $mailer ?? $this->mailer,
+            $this->audit,
+            $this->transactions,
+            new SequentialUuidGenerator(),
+            $this->clock,
+            new InMemoryRoleRepository(),
+            $logger ?? new NullLogger(),
+        );
+    }
+
+    private function accountService(): AccountService
+    {
+        return new AccountService(
+            $this->users,
+            $this->hasher,
+            $this->audit,
+            $this->clock,
+            new FakeTransactionManager(),
+        );
     }
 }

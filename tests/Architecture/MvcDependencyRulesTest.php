@@ -50,7 +50,10 @@ final class MvcDependencyRulesTest extends TestCase
         foreach ([
             'Identity/Domain',
             'Organisation/Domain',
+            'Identity/Application/Handler',
+            'Identity/Application/Query',
             'Identity/Infrastructure/Persistence',
+            'Identity/Presentation/Controller',
             'Organisation/Infrastructure/Persistence',
         ] as $directory) {
             self::assertDirectoryDoesNotExist(
@@ -134,7 +137,11 @@ final class MvcDependencyRulesTest extends TestCase
 
     public function testControllersDoNotUseDbalOrLegacyRepositories(): void
     {
-        $patterns = ['use Doctrine\DBAL'];
+        $patterns = [
+            'use Doctrine\DBAL',
+            'use SovereignStack\Lms\Repository\\',
+            'use SovereignStack\Lms\Identity\Application\Handler',
+        ];
 
         foreach (['Course', 'Enrollment', 'Identity', 'Learning', 'Organisation'] as $module) {
             $patterns[] = 'use SovereignStack\Lms\\'.$module.'\Domain\Repository';

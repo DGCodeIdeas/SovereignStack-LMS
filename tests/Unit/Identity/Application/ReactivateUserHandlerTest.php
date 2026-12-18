@@ -6,15 +6,17 @@ namespace SovereignStack\Lms\Tests\Unit\Identity\Application;
 
 use PHPUnit\Framework\TestCase;
 use SovereignStack\Lms\Identity\Application\Command\ReactivateUserCommand;
-use SovereignStack\Lms\Identity\Application\Handler\ReactivateUserHandler;
 use SovereignStack\Lms\Model\Identity\Entity\User;
 use SovereignStack\Lms\Model\Identity\Enum\UserStatus;
 use SovereignStack\Lms\Model\Identity\ValueObject\Email;
 use SovereignStack\Lms\Model\Identity\ValueObject\UserId;
+use SovereignStack\Lms\Service\Identity\AdminService;
 use SovereignStack\Lms\Tests\Support\Fakes\FakePermissionChecker;
 use SovereignStack\Lms\Tests\Support\Fakes\FakeTransactionManager;
+use SovereignStack\Lms\Tests\Support\Fakes\FakeUserOrganisations;
 use SovereignStack\Lms\Tests\Support\Fakes\FixedClock;
 use SovereignStack\Lms\Tests\Support\Fakes\InMemoryRoleRepository;
+use SovereignStack\Lms\Tests\Support\Fakes\InMemoryUserProfileRepository;
 use SovereignStack\Lms\Tests\Support\Fakes\InMemoryUserRepository;
 use SovereignStack\Lms\Tests\Support\Fakes\RecordingAuditLogger;
 
@@ -40,16 +42,18 @@ final class ReactivateUserHandlerTest extends TestCase
         $user->suspend($clock->now());
         $users->save($user);
 
-        $handler = new ReactivateUserHandler(
+        $handler = new AdminService(
             new FakePermissionChecker([]),
             $users,
+            new InMemoryUserProfileRepository(),
             new InMemoryRoleRepository(),
+            new FakeUserOrganisations(),
             $audit,
-            $clock,
             new FakeTransactionManager(),
+            $clock,
         );
 
-        $handler(new ReactivateUserCommand(self::ACTOR, self::TARGET));
+        $handler->reactivateUser(new ReactivateUserCommand(self::ACTOR, self::TARGET));
 
         $reloaded = $users->findById($userId);
         self::assertNotNull($reloaded);
@@ -71,16 +75,18 @@ final class ReactivateUserHandlerTest extends TestCase
 
         self::assertFalse($user->canAuthenticate($clock->now()));
 
-        $handler = new ReactivateUserHandler(
+        $handler = new AdminService(
             new FakePermissionChecker([]),
             $users,
+            new InMemoryUserProfileRepository(),
             new InMemoryRoleRepository(),
+            new FakeUserOrganisations(),
             $audit,
-            $clock,
             new FakeTransactionManager(),
+            $clock,
         );
 
-        $handler(new ReactivateUserCommand(self::ACTOR, self::TARGET));
+        $handler->reactivateUser(new ReactivateUserCommand(self::ACTOR, self::TARGET));
 
         $reloaded = $users->findById($userId);
         self::assertNotNull($reloaded);
@@ -100,16 +106,18 @@ final class ReactivateUserHandlerTest extends TestCase
         $user->verifyEmail($clock->now());
         $users->save($user);
 
-        $handler = new ReactivateUserHandler(
+        $handler = new AdminService(
             new FakePermissionChecker([]),
             $users,
+            new InMemoryUserProfileRepository(),
             new InMemoryRoleRepository(),
+            new FakeUserOrganisations(),
             $audit,
-            $clock,
             new FakeTransactionManager(),
+            $clock,
         );
 
-        $changed = $handler(new ReactivateUserCommand(self::ACTOR, self::TARGET));
+        $changed = $handler->reactivateUser(new ReactivateUserCommand(self::ACTOR, self::TARGET));
 
         self::assertFalse($changed);
         self::assertSame([], $audit->records);

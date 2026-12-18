@@ -457,6 +457,8 @@ tests/
   Architecture/
 ```
 
+**Implementation status (2026-12-18, Phase 3B1):** Identity is on the MVC path: `AuthService`, `AccountService`, `AdminService` and `UserTokenService` live in `src/Service/Identity`; auth/account/admin controllers live in `src/Controller/{Identity,Admin}`; the Identity handler layer is deleted. Organisation still uses its legacy handlers/controller until Phase 3B2.
+
 **Implementation status (2026-12-18, Phase 3A):** Identity and Organisation models/enums/value objects/exceptions now live in `src/Model/{Identity,Organisation}`, shared IDs in `src/Model/Shared/ValueObject`, and their repository interfaces + DBAL implementations in `src/Repository/{Identity,Organisation}`. Handlers, controllers and contracts remain in the legacy modules until Phase 3B.
 
 **Implementation status (2026-12-18):** `src/Support/{Audit,Clock,Correlation,Database,Identifier,Mail,Outbox,Storage}` is implemented. `Shared` retains the exception hierarchy, `Result`/`Error` types, shared IDs/value objects, the security marker interface, messenger prototypes and health/problem presentation until their slices move.

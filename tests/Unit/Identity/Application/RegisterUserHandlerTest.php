@@ -7,13 +7,13 @@ namespace SovereignStack\Lms\Tests\Unit\Identity\Application;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\NullLogger;
 use SovereignStack\Lms\Identity\Application\Command\RegisterUserCommand;
-use SovereignStack\Lms\Identity\Application\Handler\RegisterUserHandler;
-use SovereignStack\Lms\Identity\Application\Security\UserTokenService;
 use SovereignStack\Lms\Model\Identity\Entity\User;
 use SovereignStack\Lms\Model\Identity\Enum\UserStatus;
 use SovereignStack\Lms\Model\Identity\Exception\EmailAlreadyRegisteredException;
 use SovereignStack\Lms\Model\Identity\ValueObject\Email;
 use SovereignStack\Lms\Model\Identity\ValueObject\UserId;
+use SovereignStack\Lms\Service\Identity\AuthService;
+use SovereignStack\Lms\Service\Identity\UserTokenService;
 use SovereignStack\Lms\Shared\Application\Exception\ValidationException;
 use SovereignStack\Lms\Tests\Support\Fakes\FailingAccountMailer;
 use SovereignStack\Lms\Tests\Support\Fakes\FakePasswordHasher;
@@ -47,7 +47,7 @@ final class RegisterUserHandlerTest extends TestCase
     private RecordingAuditLogger $audit;
     private FakeTransactionManager $transactions;
     private InMemoryRoleRepository $roles;
-    private RegisterUserHandler $handler;
+    private AuthService $handler;
 
     protected function setUp(): void
     {
@@ -62,7 +62,7 @@ final class RegisterUserHandlerTest extends TestCase
 
         $tokenService = new UserTokenService($this->tokens, new FakeTokenGenerator(), new SequentialUuidGenerator(), $this->clock);
 
-        $this->handler = new RegisterUserHandler(
+        $this->handler = new AuthService(
             $this->users,
             $this->profiles,
             new FakePasswordHasher(),
@@ -79,7 +79,7 @@ final class RegisterUserHandlerTest extends TestCase
 
     public function testRegistrationCreatesUserProfileTokenMailAuditAndTransaction(): void
     {
-        $userId = ($this->handler)(new RegisterUserCommand(self::EMAIL, self::PASSWORD, 'Jane Doe'));
+        $userId = $this->handler->register(new RegisterUserCommand(self::EMAIL, self::PASSWORD, 'Jane Doe'));
 
         $stored = $this->users->findById($userId);
         self::assertNotNull($stored);
@@ -114,7 +114,7 @@ final class RegisterUserHandlerTest extends TestCase
         $audit = new RecordingAuditLogger();
         $transactions = new FakeTransactionManager();
         $logger = new RecordingLogger();
-        $handler = new RegisterUserHandler(
+        $handler = new AuthService(
             $this->users,
             $this->profiles,
             new FakePasswordHasher(),
@@ -128,7 +128,7 @@ final class RegisterUserHandlerTest extends TestCase
             $logger,
         );
 
-        $userId = ($handler)(new RegisterUserCommand(self::EMAIL, self::PASSWORD, 'Jane Doe'));
+        $userId = $handler->register(new RegisterUserCommand(self::EMAIL, self::PASSWORD, 'Jane Doe'));
 
         self::assertNotNull($this->users->findById($userId));
         self::assertTrue($audit->hasEvent('user.registered'));
@@ -138,7 +138,7 @@ final class RegisterUserHandlerTest extends TestCase
 
     public function testRegistrationFallsBackToEmailLocalPartForDisplayName(): void
     {
-        $userId = ($this->handler)(new RegisterUserCommand(self::EMAIL, self::PASSWORD, '   '));
+        $userId = $this->handler->register(new RegisterUserCommand(self::EMAIL, self::PASSWORD, '   '));
 
         $profile = $this->profiles->findByUserId($userId);
         self::assertNotNull($profile);
@@ -157,20 +157,20 @@ final class RegisterUserHandlerTest extends TestCase
 
         $this->expectException(EmailAlreadyRegisteredException::class);
 
-        ($this->handler)(new RegisterUserCommand(self::EMAIL, self::PASSWORD, 'Jane Doe'));
+        $this->handler->register(new RegisterUserCommand(self::EMAIL, self::PASSWORD, 'Jane Doe'));
     }
 
     public function testShortPasswordIsRejected(): void
     {
         $this->expectException(ValidationException::class);
 
-        ($this->handler)(new RegisterUserCommand(self::EMAIL, 'short', 'Jane Doe'));
+        $this->handler->register(new RegisterUserCommand(self::EMAIL, 'short', 'Jane Doe'));
     }
 
     public function testPasswordEqualToEmailIsRejected(): void
     {
         $this->expectException(ValidationException::class);
 
-        ($this->handler)(new RegisterUserCommand(self::EMAIL, self::EMAIL, 'Jane Doe'));
+        $this->handler->register(new RegisterUserCommand(self::EMAIL, self::EMAIL, 'Jane Doe'));
     }
 }

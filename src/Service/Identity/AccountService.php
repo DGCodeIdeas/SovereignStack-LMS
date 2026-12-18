@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace SovereignStack\Lms\Identity\Application\Handler;
+namespace SovereignStack\Lms\Service\Identity;
 
 use SovereignStack\Lms\Identity\Application\Command\ChangePasswordCommand;
 use SovereignStack\Lms\Identity\Application\Contract\PasswordHasherInterface;
@@ -15,7 +15,7 @@ use SovereignStack\Lms\Support\Audit\AuditLoggerInterface;
 use SovereignStack\Lms\Support\Clock\ClockInterface;
 use SovereignStack\Lms\Support\Database\TransactionManagerInterface;
 
-final readonly class ChangePasswordHandler
+final readonly class AccountService
 {
     public function __construct(
         private UserRepositoryInterface $users,
@@ -25,7 +25,7 @@ final readonly class ChangePasswordHandler
         private TransactionManagerInterface $transactions,
     ) {}
 
-    public function __invoke(ChangePasswordCommand $command): void
+    public function changePassword(ChangePasswordCommand $command): void
     {
         $userId = $this->stringToUserId($command->userId);
         $user = $this->users->findById($userId) ?? throw UserNotFoundException::forId($command->userId);

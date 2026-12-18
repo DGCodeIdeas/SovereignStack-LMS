@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace SovereignStack\Lms\Identity\Presentation\Controller;
+namespace SovereignStack\Lms\Controller\Identity;
 
 use SovereignStack\Lms\Identity\Application\Command\ResetPasswordCommand;
-use SovereignStack\Lms\Identity\Application\Handler\ResetPasswordHandler;
 use SovereignStack\Lms\Model\Identity\Exception\TokenExpiredException;
 use SovereignStack\Lms\Model\Identity\Exception\TokenInvalidException;
 use SovereignStack\Lms\Model\Identity\Exception\UserNotFoundException;
+use SovereignStack\Lms\Service\Identity\AuthService;
 use SovereignStack\Lms\Shared\Application\Exception\ValidationException;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -18,7 +18,7 @@ use Symfony\Component\Routing\Attribute\Route;
 final class ResetPasswordController extends AbstractController
 {
     #[Route('/reset-password/{token}', name: 'app_reset_password', methods: ['GET', 'POST'])]
-    public function __invoke(string $token, Request $request, ResetPasswordHandler $handler): Response
+    public function __invoke(string $token, Request $request, AuthService $auth): Response
     {
         $errors = [];
 
@@ -34,7 +34,7 @@ final class ResetPasswordController extends AbstractController
                 $errors = ['password_confirmation' => ['The password confirmation does not match.']];
             } else {
                 try {
-                    $handler(new ResetPasswordCommand($token, $password));
+                    $auth->resetPassword(new ResetPasswordCommand($token, $password));
 
                     $this->addFlash('success', 'Your password has been reset. You can now sign in.');
 
