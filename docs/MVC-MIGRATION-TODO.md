@@ -115,7 +115,7 @@ Phase 3B2 — Organisation and contracts. Phase 3B1 is merged (PR #18). This bra
 - [x] Delete the organisation handler layer.
 - [x] Existing tenant isolation and auth regression tests pass.
 - [ ] Deduplicate the per-module identity/organisation adapters (deferred to Phase 8 cleanup).
-- [ ] Open the Phase 3B2 PR.
+- [x] Open the Phase 3B2 PR: https://github.com/DGCodeIdeas/SovereignStack-LMS/pull/19 (head `541bd4e`).
 
 **Exit condition:** registration, verification, login, logout, reset, password change, organisation/membership and tenant negative tests pass.
 
