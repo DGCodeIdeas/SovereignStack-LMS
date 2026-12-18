@@ -8,10 +8,10 @@ use SovereignStack\Lms\Course\Application\Command\RejectReviewCommand;
 use SovereignStack\Lms\Course\Application\Security\CourseAccessPolicy;
 use SovereignStack\Lms\Course\Application\Support\CourseVersionResolver;
 use SovereignStack\Lms\Course\Application\Support\Identifiers;
-use SovereignStack\Lms\Course\Domain\Exception\CourseNotFoundException;
-use SovereignStack\Lms\Course\Domain\Exception\CourseVersionNotFoundException;
-use SovereignStack\Lms\Course\Domain\Repository\CourseRepositoryInterface;
-use SovereignStack\Lms\Course\Domain\Repository\CourseVersionRepositoryInterface;
+use SovereignStack\Lms\Model\Course\Exception\CourseNotFoundException;
+use SovereignStack\Lms\Model\Course\Exception\CourseVersionNotFoundException;
+use SovereignStack\Lms\Repository\Course\CourseRepositoryInterface;
+use SovereignStack\Lms\Repository\Course\CourseVersionRepositoryInterface;
 use SovereignStack\Lms\Support\Audit\AuditLoggerInterface;
 use SovereignStack\Lms\Support\Database\TransactionManagerInterface;
 

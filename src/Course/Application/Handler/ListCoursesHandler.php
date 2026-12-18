@@ -6,9 +6,9 @@ namespace SovereignStack\Lms\Course\Application\Handler;
 
 use SovereignStack\Lms\Course\Application\Query\ListCoursesQuery;
 use SovereignStack\Lms\Course\Application\Security\CourseAccessPolicy;
-use SovereignStack\Lms\Course\Domain\Entity\Course;
-use SovereignStack\Lms\Course\Domain\Repository\CourseRepositoryInterface;
+use SovereignStack\Lms\Model\Course\Entity\Course;
 use SovereignStack\Lms\Model\Shared\ValueObject\OrganisationIdReference;
+use SovereignStack\Lms\Repository\Course\CourseRepositoryInterface;
 use SovereignStack\Lms\Shared\Application\Exception\ValidationException;
 
 final readonly class ListCoursesHandler

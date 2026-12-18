@@ -8,7 +8,7 @@ use SovereignStack\Lms\Course\Application\Contract\CourseContentProviderInterfac
 use SovereignStack\Lms\Course\Application\Contract\PublishedCourseVersion;
 use SovereignStack\Lms\Course\Application\Contract\PublishedLesson;
 use SovereignStack\Lms\Course\Application\Contract\PublishedModule;
-use SovereignStack\Lms\Course\Domain\Exception\LessonNotFoundException;
+use SovereignStack\Lms\Model\Course\Exception\LessonNotFoundException;
 
 final class FakePublishedContentProvider implements CourseContentProviderInterface
 {

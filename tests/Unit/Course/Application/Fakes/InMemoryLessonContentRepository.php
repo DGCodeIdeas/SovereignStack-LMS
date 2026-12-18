@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Tests\Unit\Course\Application\Fakes;
 
-use SovereignStack\Lms\Course\Domain\Entity\LessonContent;
-use SovereignStack\Lms\Course\Domain\Repository\LessonContentRepositoryInterface;
-use SovereignStack\Lms\Course\Domain\ValueObject\LessonId;
+use SovereignStack\Lms\Model\Course\Entity\LessonContent;
+use SovereignStack\Lms\Model\Course\ValueObject\LessonId;
+use SovereignStack\Lms\Repository\Course\LessonContentRepositoryInterface;
 
 final class InMemoryLessonContentRepository implements LessonContentRepositoryInterface
 {

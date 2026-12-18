@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Tests\Unit\Course\Application\Fakes;
 
-use SovereignStack\Lms\Course\Domain\Entity\Course;
-use SovereignStack\Lms\Course\Domain\Repository\CourseRepositoryInterface;
-use SovereignStack\Lms\Course\Domain\ValueObject\CourseId;
+use SovereignStack\Lms\Model\Course\Entity\Course;
+use SovereignStack\Lms\Model\Course\ValueObject\CourseId;
 use SovereignStack\Lms\Model\Shared\ValueObject\OrganisationIdInterface;
+use SovereignStack\Lms\Repository\Course\CourseRepositoryInterface;
 
 final class InMemoryCourseRepository implements CourseRepositoryInterface
 {

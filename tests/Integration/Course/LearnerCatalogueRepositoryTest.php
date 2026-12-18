@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Tests\Integration\Course;
 
-use SovereignStack\Lms\Course\Infrastructure\Persistence\DBALCourseRepository;
+use SovereignStack\Lms\Repository\Course\DBALCourseRepository;
 use SovereignStack\Lms\Tests\Integration\DatabaseIntegrationTestCase;
 
 /**
