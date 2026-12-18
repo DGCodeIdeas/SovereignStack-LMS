@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace SovereignStack\Lms\Enrollment\Domain\Entity;
 
 use SovereignStack\Lms\Enrollment\Domain\ValueObject\CourseCompletionId;
-use SovereignStack\Lms\Shared\Domain\ValueObject\UserIdInterface;
+use SovereignStack\Lms\Model\Shared\ValueObject\UserIdInterface;
 
 final class CourseCompletion
 {

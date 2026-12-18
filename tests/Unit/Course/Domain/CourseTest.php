@@ -8,8 +8,8 @@ use PHPUnit\Framework\TestCase;
 use SovereignStack\Lms\Course\Domain\Entity\Course;
 use SovereignStack\Lms\Course\Domain\Enum\CourseVisibility;
 use SovereignStack\Lms\Course\Domain\ValueObject\CourseId;
-use SovereignStack\Lms\Shared\Domain\ValueObject\OrganisationIdReference;
-use SovereignStack\Lms\Shared\Domain\ValueObject\UserIdReference;
+use SovereignStack\Lms\Model\Shared\ValueObject\OrganisationIdReference;
+use SovereignStack\Lms\Model\Shared\ValueObject\UserIdReference;
 
 /**
  * @internal

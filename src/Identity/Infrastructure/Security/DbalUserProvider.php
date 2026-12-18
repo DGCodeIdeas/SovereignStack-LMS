@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Identity\Infrastructure\Security;
 
-use SovereignStack\Lms\Identity\Domain\Entity\User;
-use SovereignStack\Lms\Identity\Domain\Enum\UserStatus;
-use SovereignStack\Lms\Identity\Domain\Repository\RoleRepositoryInterface;
-use SovereignStack\Lms\Identity\Domain\Repository\UserRepositoryInterface;
-use SovereignStack\Lms\Identity\Domain\ValueObject\Email;
+use SovereignStack\Lms\Model\Identity\Entity\User;
+use SovereignStack\Lms\Model\Identity\Enum\UserStatus;
+use SovereignStack\Lms\Model\Identity\ValueObject\Email;
+use SovereignStack\Lms\Repository\Identity\RoleRepositoryInterface;
+use SovereignStack\Lms\Repository\Identity\UserRepositoryInterface;
 use SovereignStack\Lms\Support\Clock\ClockInterface;
 use Symfony\Component\Security\Core\Exception\CustomUserMessageAccountStatusException;
 use Symfony\Component\Security\Core\Exception\UnsupportedUserException;

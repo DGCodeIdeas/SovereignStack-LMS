@@ -8,9 +8,9 @@ use PHPUnit\Framework\TestCase;
 use SovereignStack\Lms\Enrollment\Application\Security\EnrollmentAccessPolicy;
 use SovereignStack\Lms\Enrollment\Domain\Entity\Enrollment;
 use SovereignStack\Lms\Enrollment\Domain\ValueObject\EnrollmentId;
+use SovereignStack\Lms\Model\Shared\ValueObject\OrganisationIdReference;
+use SovereignStack\Lms\Model\Shared\ValueObject\UserIdReference;
 use SovereignStack\Lms\Shared\Application\Exception\ForbiddenException;
-use SovereignStack\Lms\Shared\Domain\ValueObject\OrganisationIdReference;
-use SovereignStack\Lms\Shared\Domain\ValueObject\UserIdReference;
 use SovereignStack\Lms\Tests\Support\Fakes\FakePermissionChecker;
 
 /**

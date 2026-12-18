@@ -7,10 +7,10 @@ namespace SovereignStack\Lms\Identity\Application\Handler;
 use Psr\Log\LoggerInterface;
 use SovereignStack\Lms\Identity\Application\Command\RequestPasswordResetCommand;
 use SovereignStack\Lms\Identity\Application\Security\UserTokenService;
-use SovereignStack\Lms\Identity\Domain\Enum\TokenPurpose;
-use SovereignStack\Lms\Identity\Domain\Enum\UserStatus;
-use SovereignStack\Lms\Identity\Domain\Repository\UserRepositoryInterface;
-use SovereignStack\Lms\Identity\Domain\ValueObject\Email;
+use SovereignStack\Lms\Model\Identity\Enum\TokenPurpose;
+use SovereignStack\Lms\Model\Identity\Enum\UserStatus;
+use SovereignStack\Lms\Model\Identity\ValueObject\Email;
+use SovereignStack\Lms\Repository\Identity\UserRepositoryInterface;
 use SovereignStack\Lms\Support\Mail\AccountMailerInterface;
 use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 

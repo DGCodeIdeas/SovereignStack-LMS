@@ -9,8 +9,8 @@ use SovereignStack\Lms\Course\Domain\Entity\CourseInstructor;
 use SovereignStack\Lms\Course\Domain\Repository\CourseInstructorRepositoryInterface;
 use SovereignStack\Lms\Course\Domain\ValueObject\CourseId;
 use SovereignStack\Lms\Course\Domain\ValueObject\CourseInstructorId;
-use SovereignStack\Lms\Shared\Domain\ValueObject\UserIdInterface;
-use SovereignStack\Lms\Shared\Domain\ValueObject\UserIdReference;
+use SovereignStack\Lms\Model\Shared\ValueObject\UserIdInterface;
+use SovereignStack\Lms\Model\Shared\ValueObject\UserIdReference;
 use SovereignStack\Lms\Support\Database\DatabaseValue;
 use SovereignStack\Lms\Support\Database\DateTimeCodec;
 

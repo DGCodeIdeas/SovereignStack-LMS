@@ -6,7 +6,7 @@ namespace SovereignStack\Lms\Identity\Presentation\Controller;
 
 use SovereignStack\Lms\Identity\Application\Command\RegisterUserCommand;
 use SovereignStack\Lms\Identity\Application\Handler\RegisterUserHandler;
-use SovereignStack\Lms\Identity\Domain\Exception\EmailAlreadyRegisteredException;
+use SovereignStack\Lms\Model\Identity\Exception\EmailAlreadyRegisteredException;
 use SovereignStack\Lms\Shared\Application\Exception\ValidationException;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;

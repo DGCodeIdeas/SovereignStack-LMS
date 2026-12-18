@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Identity\Application\Security;
 
-use SovereignStack\Lms\Identity\Domain\Entity\UserToken;
-use SovereignStack\Lms\Identity\Domain\Enum\TokenPurpose;
-use SovereignStack\Lms\Identity\Domain\Exception\TokenInvalidException;
-use SovereignStack\Lms\Identity\Domain\Repository\UserTokenRepositoryInterface;
-use SovereignStack\Lms\Identity\Domain\ValueObject\UserId;
+use SovereignStack\Lms\Model\Identity\Entity\UserToken;
+use SovereignStack\Lms\Model\Identity\Enum\TokenPurpose;
+use SovereignStack\Lms\Model\Identity\Exception\TokenInvalidException;
+use SovereignStack\Lms\Model\Identity\ValueObject\UserId;
+use SovereignStack\Lms\Repository\Identity\UserTokenRepositoryInterface;
 use SovereignStack\Lms\Support\Clock\ClockInterface;
 use SovereignStack\Lms\Support\Identifier\TokenGeneratorInterface;
 use SovereignStack\Lms\Support\Identifier\UuidGeneratorInterface;

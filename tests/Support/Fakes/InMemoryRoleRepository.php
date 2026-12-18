@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Tests\Support\Fakes;
 
-use SovereignStack\Lms\Identity\Domain\Repository\RoleRepositoryInterface;
-use SovereignStack\Lms\Identity\Domain\ValueObject\PermissionCode;
-use SovereignStack\Lms\Identity\Domain\ValueObject\RoleIdentifier;
-use SovereignStack\Lms\Identity\Domain\ValueObject\UserId;
-use SovereignStack\Lms\Shared\Domain\ValueObject\OrganisationIdInterface;
+use SovereignStack\Lms\Model\Identity\ValueObject\PermissionCode;
+use SovereignStack\Lms\Model\Identity\ValueObject\RoleIdentifier;
+use SovereignStack\Lms\Model\Identity\ValueObject\UserId;
+use SovereignStack\Lms\Model\Shared\ValueObject\OrganisationIdInterface;
+use SovereignStack\Lms\Repository\Identity\RoleRepositoryInterface;
 
 final class InMemoryRoleRepository implements RoleRepositoryInterface
 {

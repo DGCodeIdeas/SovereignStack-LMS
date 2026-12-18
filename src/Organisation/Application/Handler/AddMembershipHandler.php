@@ -4,16 +4,16 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Organisation\Application\Handler;
 
+use SovereignStack\Lms\Model\Organisation\Entity\Membership;
+use SovereignStack\Lms\Model\Organisation\Enum\MembershipStatus;
+use SovereignStack\Lms\Model\Organisation\Exception\DuplicateMembershipException;
+use SovereignStack\Lms\Model\Organisation\Exception\OrganisationNotFoundException;
+use SovereignStack\Lms\Model\Organisation\ValueObject\OrganisationId;
+use SovereignStack\Lms\Model\Shared\ValueObject\UserIdReference;
 use SovereignStack\Lms\Organisation\Application\Command\AddMembershipCommand;
 use SovereignStack\Lms\Organisation\Application\Contract\PermissionCheckerInterface;
-use SovereignStack\Lms\Organisation\Domain\Entity\Membership;
-use SovereignStack\Lms\Organisation\Domain\Enum\MembershipStatus;
-use SovereignStack\Lms\Organisation\Domain\Exception\DuplicateMembershipException;
-use SovereignStack\Lms\Organisation\Domain\Exception\OrganisationNotFoundException;
-use SovereignStack\Lms\Organisation\Domain\Repository\MembershipRepositoryInterface;
-use SovereignStack\Lms\Organisation\Domain\Repository\OrganisationRepositoryInterface;
-use SovereignStack\Lms\Organisation\Domain\ValueObject\OrganisationId;
-use SovereignStack\Lms\Shared\Domain\ValueObject\UserIdReference;
+use SovereignStack\Lms\Repository\Organisation\MembershipRepositoryInterface;
+use SovereignStack\Lms\Repository\Organisation\OrganisationRepositoryInterface;
 use SovereignStack\Lms\Support\Audit\AuditLoggerInterface;
 use SovereignStack\Lms\Support\Clock\ClockInterface;
 use SovereignStack\Lms\Support\Database\TransactionManagerInterface;

@@ -6,7 +6,7 @@ namespace SovereignStack\Lms\Enrollment\Domain\Repository;
 
 use SovereignStack\Lms\Enrollment\Domain\Entity\Enrollment;
 use SovereignStack\Lms\Enrollment\Domain\ValueObject\EnrollmentId;
-use SovereignStack\Lms\Shared\Domain\ValueObject\UserIdInterface;
+use SovereignStack\Lms\Model\Shared\ValueObject\UserIdInterface;
 
 interface EnrollmentRepositoryInterface
 {

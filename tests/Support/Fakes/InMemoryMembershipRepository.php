@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Tests\Support\Fakes;
 
-use SovereignStack\Lms\Organisation\Domain\Entity\Membership;
-use SovereignStack\Lms\Organisation\Domain\Repository\MembershipRepositoryInterface;
-use SovereignStack\Lms\Organisation\Domain\ValueObject\OrganisationId;
-use SovereignStack\Lms\Shared\Domain\ValueObject\UserIdInterface;
+use SovereignStack\Lms\Model\Organisation\Entity\Membership;
+use SovereignStack\Lms\Model\Organisation\ValueObject\OrganisationId;
+use SovereignStack\Lms\Model\Shared\ValueObject\UserIdInterface;
+use SovereignStack\Lms\Repository\Organisation\MembershipRepositoryInterface;
 
 final class InMemoryMembershipRepository implements MembershipRepositoryInterface
 {

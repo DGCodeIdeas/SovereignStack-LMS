@@ -6,9 +6,9 @@ namespace SovereignStack\Lms\Identity\Application\Handler;
 
 use SovereignStack\Lms\Identity\Application\Command\VerifyEmailCommand;
 use SovereignStack\Lms\Identity\Application\Security\UserTokenService;
-use SovereignStack\Lms\Identity\Domain\Enum\TokenPurpose;
-use SovereignStack\Lms\Identity\Domain\Exception\UserNotFoundException;
-use SovereignStack\Lms\Identity\Domain\Repository\UserRepositoryInterface;
+use SovereignStack\Lms\Model\Identity\Enum\TokenPurpose;
+use SovereignStack\Lms\Model\Identity\Exception\UserNotFoundException;
+use SovereignStack\Lms\Repository\Identity\UserRepositoryInterface;
 use SovereignStack\Lms\Support\Audit\AuditLoggerInterface;
 use SovereignStack\Lms\Support\Clock\ClockInterface;
 use SovereignStack\Lms\Support\Database\TransactionManagerInterface;

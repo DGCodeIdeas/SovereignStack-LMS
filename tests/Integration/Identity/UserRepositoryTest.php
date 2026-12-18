@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Tests\Integration\Identity;
 
-use SovereignStack\Lms\Identity\Domain\Entity\User;
-use SovereignStack\Lms\Identity\Domain\Enum\UserStatus;
-use SovereignStack\Lms\Identity\Domain\Exception\EmailAlreadyRegisteredException;
-use SovereignStack\Lms\Identity\Domain\ValueObject\Email;
-use SovereignStack\Lms\Identity\Domain\ValueObject\UserId;
-use SovereignStack\Lms\Identity\Infrastructure\Persistence\DBALUserRepository;
+use SovereignStack\Lms\Model\Identity\Entity\User;
+use SovereignStack\Lms\Model\Identity\Enum\UserStatus;
+use SovereignStack\Lms\Model\Identity\Exception\EmailAlreadyRegisteredException;
+use SovereignStack\Lms\Model\Identity\ValueObject\Email;
+use SovereignStack\Lms\Model\Identity\ValueObject\UserId;
+use SovereignStack\Lms\Repository\Identity\DBALUserRepository;
 use SovereignStack\Lms\Tests\Integration\DatabaseIntegrationTestCase;
 use SovereignStack\Lms\Tests\Integration\IdentityOrganisationFixtures;
 use Symfony\Component\Uid\Uuid;

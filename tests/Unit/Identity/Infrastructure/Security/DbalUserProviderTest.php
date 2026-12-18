@@ -5,12 +5,12 @@ declare(strict_types=1);
 namespace SovereignStack\Lms\Tests\Unit\Identity\Infrastructure\Security;
 
 use PHPUnit\Framework\TestCase;
-use SovereignStack\Lms\Identity\Domain\Entity\User;
-use SovereignStack\Lms\Identity\Domain\Enum\UserStatus;
-use SovereignStack\Lms\Identity\Domain\ValueObject\Email;
-use SovereignStack\Lms\Identity\Domain\ValueObject\UserId;
 use SovereignStack\Lms\Identity\Infrastructure\Security\DbalUserProvider;
 use SovereignStack\Lms\Identity\Infrastructure\Security\SecurityUser;
+use SovereignStack\Lms\Model\Identity\Entity\User;
+use SovereignStack\Lms\Model\Identity\Enum\UserStatus;
+use SovereignStack\Lms\Model\Identity\ValueObject\Email;
+use SovereignStack\Lms\Model\Identity\ValueObject\UserId;
 use SovereignStack\Lms\Tests\Support\Fakes\FixedClock;
 use SovereignStack\Lms\Tests\Support\Fakes\InMemoryRoleRepository;
 use SovereignStack\Lms\Tests\Support\Fakes\InMemoryUserRepository;

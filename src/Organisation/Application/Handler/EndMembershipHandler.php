@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Organisation\Application\Handler;
 
+use SovereignStack\Lms\Model\Organisation\Exception\MembershipNotFoundException;
+use SovereignStack\Lms\Model\Organisation\Exception\OrganisationNotFoundException;
+use SovereignStack\Lms\Model\Organisation\ValueObject\OrganisationId;
+use SovereignStack\Lms\Model\Shared\ValueObject\UserIdReference;
 use SovereignStack\Lms\Organisation\Application\Command\EndMembershipCommand;
 use SovereignStack\Lms\Organisation\Application\Contract\PermissionCheckerInterface;
-use SovereignStack\Lms\Organisation\Domain\Exception\MembershipNotFoundException;
-use SovereignStack\Lms\Organisation\Domain\Exception\OrganisationNotFoundException;
-use SovereignStack\Lms\Organisation\Domain\Repository\MembershipRepositoryInterface;
-use SovereignStack\Lms\Organisation\Domain\ValueObject\OrganisationId;
-use SovereignStack\Lms\Shared\Domain\ValueObject\UserIdReference;
+use SovereignStack\Lms\Repository\Organisation\MembershipRepositoryInterface;
 use SovereignStack\Lms\Support\Audit\AuditLoggerInterface;
 use SovereignStack\Lms\Support\Clock\ClockInterface;
 use SovereignStack\Lms\Support\Database\TransactionManagerInterface;

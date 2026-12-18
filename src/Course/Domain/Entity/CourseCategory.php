@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace SovereignStack\Lms\Course\Domain\Entity;
 
 use SovereignStack\Lms\Course\Domain\ValueObject\CourseCategoryId;
-use SovereignStack\Lms\Shared\Domain\ValueObject\OrganisationIdInterface;
+use SovereignStack\Lms\Model\Shared\ValueObject\OrganisationIdInterface;
 
 final class CourseCategory
 {

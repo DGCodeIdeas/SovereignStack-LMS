@@ -6,10 +6,10 @@ namespace SovereignStack\Lms\Tests\Unit\Identity\Application;
 
 use PHPUnit\Framework\TestCase;
 use SovereignStack\Lms\Identity\Application\Security\UserTokenService;
-use SovereignStack\Lms\Identity\Domain\Enum\TokenPurpose;
-use SovereignStack\Lms\Identity\Domain\Exception\TokenExpiredException;
-use SovereignStack\Lms\Identity\Domain\Exception\TokenInvalidException;
-use SovereignStack\Lms\Identity\Domain\ValueObject\UserId;
+use SovereignStack\Lms\Model\Identity\Enum\TokenPurpose;
+use SovereignStack\Lms\Model\Identity\Exception\TokenExpiredException;
+use SovereignStack\Lms\Model\Identity\Exception\TokenInvalidException;
+use SovereignStack\Lms\Model\Identity\ValueObject\UserId;
 use SovereignStack\Lms\Tests\Support\Fakes\FakeTokenGenerator;
 use SovereignStack\Lms\Tests\Support\Fakes\FixedClock;
 use SovereignStack\Lms\Tests\Support\Fakes\InMemoryUserTokenRepository;

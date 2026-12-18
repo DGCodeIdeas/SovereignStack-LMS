@@ -14,6 +14,18 @@ use Symfony\Component\Finder\Finder;
  */
 final class ModuleBoundariesTest extends TestCase
 {
+    private const NON_MODULE_ROOTS = [
+        'Shared',
+        'Support',
+        'Controller',
+        'Model',
+        'Service',
+        'Repository',
+        'Form',
+        'Security',
+        'Integration',
+    ];
+
     public function testDomainLayerHasNoFrameworkOrMutableClockDependencies(): void
     {
         $violations = [];
@@ -106,7 +118,7 @@ final class ModuleBoundariesTest extends TestCase
         $modules = [];
 
         foreach (self::entries($src) as $entry) {
-            if ('Shared' === $entry || 'Support' === $entry || !is_dir($src.'/'.$entry)) {
+            if (\in_array($entry, self::NON_MODULE_ROOTS, true) || !is_dir($src.'/'.$entry)) {
                 continue;
             }
 
@@ -122,7 +134,7 @@ final class ModuleBoundariesTest extends TestCase
                 }
 
                 foreach (array_unique($matches[1]) as $referencedModule) {
-                    if (!is_string($referencedModule) || $referencedModule === $module || 'Shared' === $referencedModule || 'Support' === $referencedModule) {
+                    if (!is_string($referencedModule) || $referencedModule === $module || \in_array($referencedModule, self::NON_MODULE_ROOTS, true)) {
                         continue;
                     }
 

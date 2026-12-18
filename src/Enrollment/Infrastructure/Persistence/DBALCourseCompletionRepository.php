@@ -8,7 +8,7 @@ use Doctrine\DBAL\Connection;
 use SovereignStack\Lms\Enrollment\Domain\Entity\CourseCompletion;
 use SovereignStack\Lms\Enrollment\Domain\Repository\CourseCompletionRepositoryInterface;
 use SovereignStack\Lms\Enrollment\Domain\ValueObject\CourseCompletionId;
-use SovereignStack\Lms\Shared\Domain\ValueObject\UserIdReference;
+use SovereignStack\Lms\Model\Shared\ValueObject\UserIdReference;
 use SovereignStack\Lms\Support\Database\DatabaseValue;
 use SovereignStack\Lms\Support\Database\DateTimeCodec;
 

@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Tests\Support\Fakes;
 
-use SovereignStack\Lms\Identity\Domain\Entity\UserProfile;
-use SovereignStack\Lms\Identity\Domain\Repository\UserProfileRepositoryInterface;
-use SovereignStack\Lms\Identity\Domain\ValueObject\UserId;
+use SovereignStack\Lms\Model\Identity\Entity\UserProfile;
+use SovereignStack\Lms\Model\Identity\ValueObject\UserId;
+use SovereignStack\Lms\Repository\Identity\UserProfileRepositoryInterface;
 
 final class InMemoryUserProfileRepository implements UserProfileRepositoryInterface
 {

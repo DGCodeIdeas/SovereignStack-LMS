@@ -8,7 +8,7 @@ use PHPUnit\Framework\TestCase;
 use SovereignStack\Lms\Course\Domain\Entity\CourseInstructor;
 use SovereignStack\Lms\Course\Domain\ValueObject\CourseId;
 use SovereignStack\Lms\Course\Domain\ValueObject\CourseInstructorId;
-use SovereignStack\Lms\Shared\Domain\ValueObject\UserIdReference;
+use SovereignStack\Lms\Model\Shared\ValueObject\UserIdReference;
 
 /**
  * @internal

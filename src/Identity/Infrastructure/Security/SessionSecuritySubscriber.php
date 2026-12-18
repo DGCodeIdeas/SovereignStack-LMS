@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Identity\Infrastructure\Security;
 
-use SovereignStack\Lms\Identity\Domain\Enum\UserStatus;
+use SovereignStack\Lms\Model\Identity\Enum\UserStatus;
 use SovereignStack\Lms\Support\Audit\AuditLoggerInterface;
 use SovereignStack\Lms\Support\Clock\ClockInterface;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;

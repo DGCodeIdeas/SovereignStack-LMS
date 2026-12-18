@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Identity\Infrastructure\Security;
 
-use SovereignStack\Lms\Identity\Domain\Entity\User;
-use SovereignStack\Lms\Identity\Domain\ValueObject\PermissionCode;
-use SovereignStack\Lms\Identity\Domain\ValueObject\RoleIdentifier;
+use SovereignStack\Lms\Model\Identity\Entity\User;
+use SovereignStack\Lms\Model\Identity\ValueObject\PermissionCode;
+use SovereignStack\Lms\Model\Identity\ValueObject\RoleIdentifier;
 use SovereignStack\Lms\Shared\Domain\Security\DomainUserAwareInterface;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
