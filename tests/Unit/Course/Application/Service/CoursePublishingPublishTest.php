@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace SovereignStack\Lms\Tests\Unit\Course\Application\Handler;
+namespace SovereignStack\Lms\Tests\Unit\Course\Application\Service;
 
 use SovereignStack\Lms\Course\Application\Command\PublishCourseCommand;
-use SovereignStack\Lms\Course\Application\Handler\PublishCourseHandler;
 use SovereignStack\Lms\Model\Course\Enum\CourseVersionStatus;
 use SovereignStack\Lms\Model\Course\Exception\InvalidCourseTransitionException;
+use SovereignStack\Lms\Service\Course\CoursePublishingService;
 use SovereignStack\Lms\Shared\Application\Exception\ValidationException;
 use SovereignStack\Lms\Tests\Unit\Course\Application\CourseApplicationTestCase;
 
@@ -16,7 +16,7 @@ use SovereignStack\Lms\Tests\Unit\Course\Application\CourseApplicationTestCase;
  *
  * @coversNothing
  */
-final class PublishCourseHandlerTest extends CourseApplicationTestCase
+final class CoursePublishingPublishTest extends CourseApplicationTestCase
 {
     public function testPublishesReviewVersionAndLinksCourse(): void
     {
@@ -27,7 +27,7 @@ final class PublishCourseHandlerTest extends CourseApplicationTestCase
         $version->submitForReview();
         $this->versions->save($version);
 
-        $this->handler()(new PublishCourseCommand(self::OWNER_ID, $course->id()->value()));
+        $this->handler()->publish(new PublishCourseCommand(self::OWNER_ID, $course->id()->value()));
 
         self::assertSame(CourseVersionStatus::PUBLISHED, $version->status());
         self::assertNotNull($version->publishedAt());
@@ -39,6 +39,7 @@ final class PublishCourseHandlerTest extends CourseApplicationTestCase
         self::assertSame('course.published', $record['eventType']);
         self::assertSame($version->id()->value(), $record['data']['version_id']);
         self::assertSame(1, $record['data']['version_number']);
+        self::assertSame(1, $this->versions->lockCalls);
     }
 
     public function testRejectsRequiredModuleWithoutContent(): void
@@ -50,7 +51,7 @@ final class PublishCourseHandlerTest extends CourseApplicationTestCase
         $this->versions->save($version);
 
         try {
-            $this->handler()(new PublishCourseCommand(self::OWNER_ID, $course->id()->value()));
+            $this->handler()->publish(new PublishCourseCommand(self::OWNER_ID, $course->id()->value()));
             self::fail('A required module without content must block publishing.');
         } catch (ValidationException $exception) {
             self::assertArrayHasKey('modules', $exception->errors());
@@ -65,22 +66,11 @@ final class PublishCourseHandlerTest extends CourseApplicationTestCase
 
         $this->expectException(InvalidCourseTransitionException::class);
 
-        $this->handler()(new PublishCourseCommand(self::OWNER_ID, $course->id()->value()));
+        $this->handler()->publish(new PublishCourseCommand(self::OWNER_ID, $course->id()->value()));
     }
 
-    private function handler(): PublishCourseHandler
+    private function handler(): CoursePublishingService
     {
-        return new PublishCourseHandler(
-            $this->policy,
-            $this->versionResolver,
-            $this->courses,
-            $this->versions,
-            $this->modules,
-            $this->lessons,
-            $this->contents,
-            $this->audit,
-            $this->transactions,
-            $this->clock,
-        );
+        return $this->publishingService();
     }
 }

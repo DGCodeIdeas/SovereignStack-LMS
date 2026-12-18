@@ -10,7 +10,7 @@ Status legend: `[ ]` not started · `[~]` in progress · `[x]` complete · `[!]`
 
 ## Current focus
 
-Phase 4B1 — Course services and controllers. Phase 4A is merged (PR #20). This branch adds `CourseAuthoringService` and `CoursePublishingService` as the controller boundary, moves `CourseController` to `src/Controller/Course`, and moves `LearnerCourseController` to `src/Controller/Learning`. The services currently delegate to the existing handlers; 4B2 inlines and deletes them.
+Phase 4B2 — Course handler inlining and concurrency. Phase 4B1 is merged (PR #21). This branch inlines the 17 Course handlers into `CourseAuthoringService` and `CoursePublishingService`, deletes the handler layer, adds the publish row lock, keeps the category repository with a documented rationale, and moves the service tests. Phase 5 (Enrollment and Learning) follows.
 
 ---
 
@@ -138,14 +138,18 @@ Phase 4B1 — Course services and controllers. Phase 4A is merged (PR #20). This
 - [x] Move `LearnerCourseController` to `src/Controller/Learning`.
 - [x] Update routes, container wiring and MVC guards.
 - [x] Preserve draft editing, review transitions, version snapshots, archive and sanitisation behaviour (functional suite passes).
-- [x] Open the Phase 4B1 PR: https://github.com/DGCodeIdeas/SovereignStack-LMS/pull/21 (head `d7fc9c7`).
+- [x] Merge the Phase 4B1 PR: https://github.com/DGCodeIdeas/SovereignStack-LMS/pull/21 (`4fe52ac`).
 
 ### Phase 4B2 — Inline handlers and concurrency coverage
 
-- [ ] Inline the 17 Course handlers into the two services and delete the handler layer.
-- [ ] Add concurrent edit/publish and version-immutability tests.
-- [ ] Decide the dead `CourseCategoryRepositoryInterface` (delete or fold into `CourseRepository`).
-- [ ] Note: no Symfony Course form types exist; controller form handling stays as-is.
+- [x] Inline the 17 Course handlers into the two services and delete the handler layer.
+- [x] Add the publish row lock (`CourseVersionRepositoryInterface::findLatestForUpdate`) with in-memory lock-usage coverage.
+- [x] Version immutability is covered by `CourseVersionTest` and the update-without-draft service test.
+- [x] Keep `CourseCategoryRepositoryInterface`: categories are specified and schema-backed; repository coverage remains.
+- [x] Note: no Symfony Course form types exist; controller form handling stays as-is.
+- [x] Move the service tests to `tests/Unit/Course/Application/Service` and rename them away from Handler terminology.
+- [ ] Add a forked two-connection publish concurrency test (follow-up hardening).
+- [x] Open the Phase 4B2 PR: https://github.com/DGCodeIdeas/SovereignStack-LMS/pull/22 (head `ac1646a`).
 
 **Exit condition:** authoring/publishing, version immutability, sanitisation and concurrency tests pass on both engines.
 
@@ -235,4 +239,4 @@ Phase 4B1 — Course services and controllers. Phase 4A is merged (PR #20). This
 |---|---|
 | 2026-12-13 | Tracker created; architecture v2.0 written; baseline metrics/tests/CI captured; admin-closure tree committed as `6429f26` and opened as PR #11; baseline evidence bundle added and opened as PR #12; Twig/Symfony security patch added to PR #11 and all CI checks pass. |
 | 2026-12-14 | PR #11 merged as `c8cd087`; PR #12 merged as `5b7748c`; baseline tag `mvc-baseline-2026-12-13` created; PR #13 merged as `f64ff65`; PR #14 merged as `f42fcfa` (Phase 2A audit/mail correctness). |
-| 2026-12-18 | Phase 2B merged as `e803903`; Phase 3A merged as `b0bf668`; Phase 3B1 merged as `b3f07a9`; Phase 3B2 merged as `ee83824`; Phase 4A merged as `147e58c`; Phase 4B1 course service/controller boundary implemented on `refactor/mvc-course-services`. |
+| 2026-12-18 | Phase 2B merged as `e803903`; Phase 3A merged as `b0bf668`; Phase 3B1 merged as `b3f07a9`; Phase 3B2 merged as `ee83824`; Phase 4A merged as `147e58c`; Phase 4B1 merged as `4fe52ac`; Phase 4B2 course handler inlining and publish locking implemented on `refactor/mvc-course-inlining`. |

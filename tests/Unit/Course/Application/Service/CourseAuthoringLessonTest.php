@@ -2,19 +2,16 @@
 
 declare(strict_types=1);
 
-namespace SovereignStack\Lms\Tests\Unit\Course\Application\Handler;
+namespace SovereignStack\Lms\Tests\Unit\Course\Application\Service;
 
 use SovereignStack\Lms\Course\Application\Command\AddLessonCommand;
 use SovereignStack\Lms\Course\Application\Command\RemoveLessonCommand;
 use SovereignStack\Lms\Course\Application\Command\ReorderLessonsCommand;
-use SovereignStack\Lms\Course\Application\Handler\AddLessonHandler;
-use SovereignStack\Lms\Course\Application\Handler\RemoveLessonHandler;
-use SovereignStack\Lms\Course\Application\Handler\ReorderLessonsHandler;
 use SovereignStack\Lms\Model\Course\Entity\Lesson;
 use SovereignStack\Lms\Model\Course\Exception\CourseModuleNotFoundException;
 use SovereignStack\Lms\Model\Course\Exception\CourseNotEditableException;
+use SovereignStack\Lms\Service\Course\CourseAuthoringService;
 use SovereignStack\Lms\Shared\Application\Exception\ValidationException;
-use SovereignStack\Lms\Tests\Support\Fakes\FakeTransactionManager;
 use SovereignStack\Lms\Tests\Unit\Course\Application\CourseApplicationTestCase;
 
 /**
@@ -22,7 +19,7 @@ use SovereignStack\Lms\Tests\Unit\Course\Application\CourseApplicationTestCase;
  *
  * @coversNothing
  */
-final class LessonHandlersTest extends CourseApplicationTestCase
+final class CourseAuthoringLessonTest extends CourseApplicationTestCase
 {
     public function testAddLessonAppendsAtNextPosition(): void
     {
@@ -30,7 +27,7 @@ final class LessonHandlersTest extends CourseApplicationTestCase
         $module = $this->addModule($version);
         $this->addLesson($module, 'Existing');
 
-        $lessonId = $this->addHandler()(new AddLessonCommand(
+        $lessonId = $this->addHandler()->addLesson(new AddLessonCommand(
             self::OWNER_ID,
             $course->id()->value(),
             $module->id()->value(),
@@ -52,7 +49,7 @@ final class LessonHandlersTest extends CourseApplicationTestCase
 
         $this->expectException(CourseModuleNotFoundException::class);
 
-        $this->addHandler()(new AddLessonCommand(
+        $this->addHandler()->addLesson(new AddLessonCommand(
             self::OWNER_ID,
             $course->id()->value(),
             $foreignModule->id()->value(),
@@ -66,7 +63,7 @@ final class LessonHandlersTest extends CourseApplicationTestCase
 
         $this->expectException(CourseNotEditableException::class);
 
-        $this->addHandler()(new AddLessonCommand(
+        $this->addHandler()->addLesson(new AddLessonCommand(
             self::OWNER_ID,
             $course->id()->value(),
             '01900000-0000-7000-8000-000000000099',
@@ -82,7 +79,7 @@ final class LessonHandlersTest extends CourseApplicationTestCase
         $second = $this->addLesson($module, 'Second');
         $third = $this->addLesson($module, 'Third');
 
-        $this->removeHandler()(new RemoveLessonCommand(
+        $this->removeHandler()->removeLesson(new RemoveLessonCommand(
             self::OWNER_ID,
             $course->id()->value(),
             $module->id()->value(),
@@ -103,7 +100,7 @@ final class LessonHandlersTest extends CourseApplicationTestCase
         $second = $this->addLesson($module, 'Second');
         $third = $this->addLesson($module, 'Third');
 
-        $ordered = $this->reorderHandler()(new ReorderLessonsCommand(
+        $ordered = $this->reorderHandler()->reorderLessons(new ReorderLessonsCommand(
             self::OWNER_ID,
             $course->id()->value(),
             $module->id()->value(),
@@ -125,7 +122,7 @@ final class LessonHandlersTest extends CourseApplicationTestCase
         $this->lessons->delete($foreign->id());
 
         try {
-            $this->reorderHandler()(new ReorderLessonsCommand(
+            $this->reorderHandler()->reorderLessons(new ReorderLessonsCommand(
                 self::OWNER_ID,
                 $course->id()->value(),
                 $module->id()->value(),
@@ -137,46 +134,19 @@ final class LessonHandlersTest extends CourseApplicationTestCase
         }
     }
 
-    private function addHandler(): AddLessonHandler
+    private function addHandler(): CourseAuthoringService
     {
-        return new AddLessonHandler(
-            $this->policy,
-            $this->versionResolver,
-            $this->courses,
-            $this->modules,
-            $this->lessons,
-            $this->audit,
-            $this->uuid,
-            $this->clock,
-            new FakeTransactionManager(),
-        );
+        return $this->authoringService();
     }
 
-    private function removeHandler(): RemoveLessonHandler
+    private function removeHandler(): CourseAuthoringService
     {
-        return new RemoveLessonHandler(
-            $this->policy,
-            $this->versionResolver,
-            $this->courses,
-            $this->modules,
-            $this->lessons,
-            $this->audit,
-            $this->transactions,
-            $this->clock,
-        );
+        return $this->authoringService();
     }
 
-    private function reorderHandler(): ReorderLessonsHandler
+    private function reorderHandler(): CourseAuthoringService
     {
-        return new ReorderLessonsHandler(
-            $this->policy,
-            $this->versionResolver,
-            $this->courses,
-            $this->modules,
-            $this->lessons,
-            $this->audit,
-            $this->transactions,
-        );
+        return $this->authoringService();
     }
 
     /**

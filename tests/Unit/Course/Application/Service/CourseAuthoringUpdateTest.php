@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace SovereignStack\Lms\Tests\Unit\Course\Application\Handler;
+namespace SovereignStack\Lms\Tests\Unit\Course\Application\Service;
 
 use SovereignStack\Lms\Course\Application\Command\UpdateCourseCommand;
-use SovereignStack\Lms\Course\Application\Handler\UpdateCourseHandler;
 use SovereignStack\Lms\Model\Course\Enum\CourseVisibility;
 use SovereignStack\Lms\Model\Course\Exception\CourseNotEditableException;
+use SovereignStack\Lms\Service\Course\CourseAuthoringService;
 use SovereignStack\Lms\Tests\Unit\Course\Application\CourseApplicationTestCase;
 
 /**
@@ -15,13 +15,13 @@ use SovereignStack\Lms\Tests\Unit\Course\Application\CourseApplicationTestCase;
  *
  * @coversNothing
  */
-final class UpdateCourseHandlerTest extends CourseApplicationTestCase
+final class CourseAuthoringUpdateTest extends CourseApplicationTestCase
 {
     public function testUpdatesCourseAndDraftDetails(): void
     {
         [$course, $version] = $this->draftCourse();
 
-        $this->handler()(new UpdateCourseCommand(
+        $this->handler()->update(new UpdateCourseCommand(
             self::OWNER_ID,
             $course->id()->value(),
             '  Renamed course ',
@@ -44,7 +44,7 @@ final class UpdateCourseHandlerTest extends CourseApplicationTestCase
         [$course] = $this->publishedCourse();
 
         try {
-            $this->handler()(new UpdateCourseCommand(
+            $this->handler()->update(new UpdateCourseCommand(
                 self::OWNER_ID,
                 $course->id()->value(),
                 'Changed',
@@ -59,16 +59,8 @@ final class UpdateCourseHandlerTest extends CourseApplicationTestCase
         }
     }
 
-    private function handler(): UpdateCourseHandler
+    private function handler(): CourseAuthoringService
     {
-        return new UpdateCourseHandler(
-            $this->policy,
-            $this->versionResolver,
-            $this->courses,
-            $this->versions,
-            $this->audit,
-            $this->transactions,
-            $this->clock,
-        );
+        return $this->authoringService();
     }
 }

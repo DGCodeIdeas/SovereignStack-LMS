@@ -17,6 +17,8 @@ final class InMemoryCourseVersionRepository implements CourseVersionRepositoryIn
      */
     public array $versions = [];
 
+    public int $lockCalls = 0;
+
     public function save(CourseVersion $version): void
     {
         $this->versions[$version->id()->value()] = $version;
@@ -42,6 +44,15 @@ final class InMemoryCourseVersionRepository implements CourseVersionRepositoryIn
         }
 
         return $draft;
+    }
+
+    public function findLatestForUpdate(CourseId $courseId): ?CourseVersion
+    {
+        ++$this->lockCalls;
+
+        $versions = $this->listByCourse($courseId);
+
+        return [] === $versions ? null : $versions[\count($versions) - 1];
     }
 
     public function nextVersionNumber(CourseId $courseId): int

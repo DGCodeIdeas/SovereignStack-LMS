@@ -2,14 +2,13 @@
 
 declare(strict_types=1);
 
-namespace SovereignStack\Lms\Tests\Unit\Course\Application\Handler;
+namespace SovereignStack\Lms\Tests\Unit\Course\Application\Service;
 
 use SovereignStack\Lms\Course\Application\Command\AssignInstructorCommand;
-use SovereignStack\Lms\Course\Application\Handler\AssignInstructorHandler;
 use SovereignStack\Lms\Course\Application\Security\CourseAccessPolicy;
 use SovereignStack\Lms\Model\Shared\ValueObject\UserIdReference;
+use SovereignStack\Lms\Service\Course\CourseAuthoringService;
 use SovereignStack\Lms\Shared\Application\Exception\ForbiddenException;
-use SovereignStack\Lms\Tests\Support\Fakes\FakeTransactionManager;
 use SovereignStack\Lms\Tests\Unit\Course\Application\CourseApplicationTestCase;
 use SovereignStack\Lms\Tests\Unit\Course\Application\Fakes\FakeCoursePermissionChecker;
 
@@ -18,13 +17,13 @@ use SovereignStack\Lms\Tests\Unit\Course\Application\Fakes\FakeCoursePermissionC
  *
  * @coversNothing
  */
-final class AssignInstructorHandlerTest extends CourseApplicationTestCase
+final class CourseAuthoringInstructorTest extends CourseApplicationTestCase
 {
     public function testAssignsInstructorWithValidityWindow(): void
     {
         [$course] = $this->draftCourse();
 
-        $instructorId = $this->handler()(new AssignInstructorCommand(
+        $instructorId = $this->handler()->assignInstructor(new AssignInstructorCommand(
             self::ACTOR_ID,
             $course->id()->value(),
             self::INSTRUCTOR_ID,
@@ -49,7 +48,7 @@ final class AssignInstructorHandlerTest extends CourseApplicationTestCase
 
         $this->expectException(ForbiddenException::class);
 
-        $this->handler()(new AssignInstructorCommand(
+        $this->handler()->assignInstructor(new AssignInstructorCommand(
             self::ACTOR_ID,
             $course->id()->value(),
             self::INSTRUCTOR_ID,
@@ -57,16 +56,8 @@ final class AssignInstructorHandlerTest extends CourseApplicationTestCase
         ));
     }
 
-    private function handler(): AssignInstructorHandler
+    private function handler(): CourseAuthoringService
     {
-        return new AssignInstructorHandler(
-            $this->policy,
-            $this->courses,
-            $this->instructors,
-            $this->audit,
-            $this->uuid,
-            $this->clock,
-            new FakeTransactionManager(),
-        );
+        return $this->authoringService();
     }
 }

@@ -2,13 +2,12 @@
 
 declare(strict_types=1);
 
-namespace SovereignStack\Lms\Tests\Unit\Course\Application\Handler;
+namespace SovereignStack\Lms\Tests\Unit\Course\Application\Service;
 
 use SovereignStack\Lms\Course\Application\Command\CreateDraftVersionCommand;
-use SovereignStack\Lms\Course\Application\Handler\CreateDraftVersionHandler;
 use SovereignStack\Lms\Model\Course\Enum\CourseVersionStatus;
+use SovereignStack\Lms\Service\Course\CoursePublishingService;
 use SovereignStack\Lms\Shared\Application\Exception\ConflictException;
-use SovereignStack\Lms\Tests\Support\Fakes\FakeTransactionManager;
 use SovereignStack\Lms\Tests\Unit\Course\Application\CourseApplicationTestCase;
 
 /**
@@ -16,13 +15,13 @@ use SovereignStack\Lms\Tests\Unit\Course\Application\CourseApplicationTestCase;
  *
  * @coversNothing
  */
-final class CreateDraftVersionHandlerTest extends CourseApplicationTestCase
+final class CoursePublishingDraftVersionTest extends CourseApplicationTestCase
 {
     public function testCreatesNextDraftVersionFromPublishedVersion(): void
     {
         [$course, $published] = $this->publishedCourse();
 
-        $versionId = $this->handler()(new CreateDraftVersionCommand(self::OWNER_ID, $course->id()->value()));
+        $versionId = $this->handler()->createDraftVersion(new CreateDraftVersionCommand(self::OWNER_ID, $course->id()->value()));
 
         $draft = $this->versions->findById($versionId);
         self::assertNotNull($draft);
@@ -40,19 +39,11 @@ final class CreateDraftVersionHandlerTest extends CourseApplicationTestCase
 
         $this->expectException(ConflictException::class);
 
-        $this->handler()(new CreateDraftVersionCommand(self::OWNER_ID, $course->id()->value()));
+        $this->handler()->createDraftVersion(new CreateDraftVersionCommand(self::OWNER_ID, $course->id()->value()));
     }
 
-    private function handler(): CreateDraftVersionHandler
+    private function handler(): CoursePublishingService
     {
-        return new CreateDraftVersionHandler(
-            $this->policy,
-            $this->courses,
-            $this->versions,
-            $this->audit,
-            $this->uuid,
-            $this->clock,
-            new FakeTransactionManager(),
-        );
+        return $this->publishingService();
     }
 }

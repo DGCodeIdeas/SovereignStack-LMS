@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace SovereignStack\Lms\Tests\Unit\Course\Application;
 
 use PHPUnit\Framework\TestCase;
+use SovereignStack\Lms\Course\Application\Contract\UserOrganisationsInterface;
+use SovereignStack\Lms\Course\Application\Contract\UserSearchInterface;
 use SovereignStack\Lms\Course\Application\Security\CourseAccessPolicy;
 use SovereignStack\Lms\Course\Application\Support\CourseVersionResolver;
 use SovereignStack\Lms\Model\Course\Entity\Course;
@@ -19,6 +21,8 @@ use SovereignStack\Lms\Model\Course\ValueObject\CourseVersionId;
 use SovereignStack\Lms\Model\Course\ValueObject\LessonId;
 use SovereignStack\Lms\Model\Shared\ValueObject\OrganisationIdReference;
 use SovereignStack\Lms\Model\Shared\ValueObject\UserIdReference;
+use SovereignStack\Lms\Service\Course\CourseAuthoringService;
+use SovereignStack\Lms\Service\Course\CoursePublishingService;
 use SovereignStack\Lms\Tests\Support\Fakes\FakeTransactionManager;
 use SovereignStack\Lms\Tests\Support\Fakes\FixedClock;
 use SovereignStack\Lms\Tests\Support\Fakes\RecordingAuditLogger;
@@ -171,5 +175,43 @@ abstract class CourseApplicationTestCase extends TestCase
         $this->contents->save($content);
 
         return $content;
+    }
+
+    protected function authoringService(): CourseAuthoringService
+    {
+        return new CourseAuthoringService(
+            $this->createStub(UserOrganisationsInterface::class),
+            $this->createStub(UserSearchInterface::class),
+            $this->policy,
+            $this->versionResolver,
+            $this->courses,
+            $this->versions,
+            $this->modules,
+            $this->lessons,
+            $this->contents,
+            $this->instructors,
+            $this->sanitizer,
+            $this->audit,
+            $this->uuid,
+            $this->clock,
+            $this->transactions,
+        );
+    }
+
+    protected function publishingService(): CoursePublishingService
+    {
+        return new CoursePublishingService(
+            $this->policy,
+            $this->versionResolver,
+            $this->courses,
+            $this->versions,
+            $this->modules,
+            $this->lessons,
+            $this->contents,
+            $this->audit,
+            $this->transactions,
+            $this->clock,
+            $this->uuid,
+        );
     }
 }

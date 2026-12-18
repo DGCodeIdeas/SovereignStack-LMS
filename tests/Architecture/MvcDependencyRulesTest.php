@@ -49,6 +49,7 @@ final class MvcDependencyRulesTest extends TestCase
     {
         foreach ([
             'Course/Domain',
+            'Course/Application/Handler',
             'Course/Infrastructure/Persistence',
             'Course/Presentation/Controller',
             'Identity/Domain',
