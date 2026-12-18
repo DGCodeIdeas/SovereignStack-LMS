@@ -10,7 +10,7 @@ Status legend: `[ ]` not started · `[~]` in progress · `[x]` complete · `[!]`
 
 ## Current focus
 
-Phase 3A — Identity and Organisation models and repositories. Phase 0–2 are complete. This branch moves Identity/Organisation models, enums, value objects, exceptions and repositories into `src/Model` and `src/Repository`, including the shared ID value objects. Phase 3B folds handlers/controllers into services and moves the controllers.
+Phase 3B1 — Identity services and controllers. Phase 3A is merged (PR #17). This branch folds the Identity handlers into `AuthService`, `AccountService` and `AdminService`, moves `UserTokenService`, moves auth/account/admin controllers into `src/Controller`, updates routes and tests, and deletes the Identity handler layer. Organisation services/controllers and contract consolidation follow in 3B2.
 
 ---
 
@@ -97,14 +97,21 @@ Phase 3A — Identity and Organisation models and repositories. Phase 0–2 are 
 - [x] Add an architecture guard that the old Identity/Organisation domain and persistence trees are gone.
 - [x] Open the Phase 3A PR: https://github.com/DGCodeIdeas/SovereignStack-LMS/pull/17 (head `3d62701`).
 
-### Phase 3B — Services and controllers
+### Phase 3B1 — Identity services and controllers
 
-- [ ] Fold Identity handlers into `AuthService`, `AccountService`, `UserTokenService`.
-- [ ] Move auth/account controllers to `Controller/Identity`.
-- [ ] Move admin controllers to `Controller/Admin`.
+- [x] Fold Identity handlers into `AuthService`, `AccountService` and `AdminService`; move `UserTokenService` to `src/Service/Identity`.
+- [x] Move auth/account controllers to `src/Controller/Identity`.
+- [x] Move admin controllers to `src/Controller/Admin`.
+- [x] Delete the Identity handler layer and the dead `GetUserHandler`/`GetUserQuery`.
+- [x] Update routes, unit tests, the admin concurrency test and MVC architecture guards.
+- [x] Preserve session, CSRF, throttling, verification and reset behaviour (functional suite passes).
+- [ ] Open the Phase 3B1 PR.
+
+### Phase 3B2 — Organisation and contracts
+
 - [ ] Move Organisation handlers into `OrganisationService`.
+- [ ] Move `OrganisationController` to `src/Controller/Organisation`.
 - [ ] Consolidate cross-module identity/organisation contracts.
-- [ ] Preserve session, CSRF, throttling, verification and reset behaviour.
 - [ ] Add/extend tenant isolation and auth regression tests.
 
 **Exit condition:** registration, verification, login, logout, reset, password change, organisation/membership and tenant negative tests pass.
@@ -209,4 +216,4 @@ Phase 3A — Identity and Organisation models and repositories. Phase 0–2 are 
 |---|---|
 | 2026-12-13 | Tracker created; architecture v2.0 written; baseline metrics/tests/CI captured; admin-closure tree committed as `6429f26` and opened as PR #11; baseline evidence bundle added and opened as PR #12; Twig/Symfony security patch added to PR #11 and all CI checks pass. |
 | 2026-12-14 | PR #11 merged as `c8cd087`; PR #12 merged as `5b7748c`; baseline tag `mvc-baseline-2026-12-13` created; PR #13 merged as `f64ff65`; PR #14 merged as `f42fcfa` (Phase 2A audit/mail correctness). |
-| 2026-12-18 | Phase 2B shared-support extraction merged as `e803903`; 21 classes moved to `src/Support/`, config and tests updated. Phase 3A model/repository extraction implemented on `refactor/mvc-identity-organisation-models`. |
+| 2026-12-18 | Phase 2B merged as `e803903`; Phase 3A merged as `b0bf668`; Phase 3B1 Identity services/controllers implemented on `refactor/mvc-identity-services`. |

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace SovereignStack\Lms\Identity\Application\Security;
+namespace SovereignStack\Lms\Service\Identity;
 
 use SovereignStack\Lms\Model\Identity\Entity\UserToken;
 use SovereignStack\Lms\Model\Identity\Enum\TokenPurpose;

@@ -2,17 +2,21 @@
 
 declare(strict_types=1);
 
-namespace SovereignStack\Lms\Identity\Application\Handler;
+namespace SovereignStack\Lms\Service\Identity;
 
 use Psr\Log\LoggerInterface;
 use SovereignStack\Lms\Identity\Application\Command\RegisterUserCommand;
+use SovereignStack\Lms\Identity\Application\Command\RequestPasswordResetCommand;
+use SovereignStack\Lms\Identity\Application\Command\ResetPasswordCommand;
+use SovereignStack\Lms\Identity\Application\Command\VerifyEmailCommand;
 use SovereignStack\Lms\Identity\Application\Contract\PasswordHasherInterface;
 use SovereignStack\Lms\Identity\Application\Policy\PasswordPolicy;
-use SovereignStack\Lms\Identity\Application\Security\UserTokenService;
 use SovereignStack\Lms\Model\Identity\Entity\User;
 use SovereignStack\Lms\Model\Identity\Entity\UserProfile;
 use SovereignStack\Lms\Model\Identity\Enum\TokenPurpose;
+use SovereignStack\Lms\Model\Identity\Enum\UserStatus;
 use SovereignStack\Lms\Model\Identity\Exception\EmailAlreadyRegisteredException;
+use SovereignStack\Lms\Model\Identity\Exception\UserNotFoundException;
 use SovereignStack\Lms\Model\Identity\ValueObject\Email;
 use SovereignStack\Lms\Model\Identity\ValueObject\RoleIdentifier;
 use SovereignStack\Lms\Model\Identity\ValueObject\UserId;
@@ -27,7 +31,7 @@ use SovereignStack\Lms\Support\Identifier\UuidGeneratorInterface;
 use SovereignStack\Lms\Support\Mail\AccountMailerInterface;
 use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 
-final readonly class RegisterUserHandler
+final readonly class AuthService
 {
     public function __construct(
         private UserRepositoryInterface $users,
@@ -43,7 +47,7 @@ final readonly class RegisterUserHandler
         private LoggerInterface $logger,
     ) {}
 
-    public function __invoke(RegisterUserCommand $command): UserId
+    public function register(RegisterUserCommand $command): UserId
     {
         $email = $this->normalizeEmail($command->email);
         PasswordPolicy::assertValid($command->plainPassword, $email->value());
@@ -93,6 +97,60 @@ final readonly class RegisterUserHandler
         }
 
         return $userId;
+    }
+
+    public function verifyEmail(VerifyEmailCommand $command): void
+    {
+        $this->transactions->transactional(function () use ($command): void {
+            $userId = $this->tokens->consume($command->rawToken, TokenPurpose::EMAIL_VERIFICATION);
+            $user = $this->users->findById($userId) ?? throw UserNotFoundException::forId($userId->value());
+
+            $user->verifyEmail($this->clock->now());
+            $this->users->save($user);
+
+            $this->audit->record('user.email_verified', $userId->value(), null, 'user', $userId->value());
+        });
+    }
+
+    public function requestPasswordReset(RequestPasswordResetCommand $command): void
+    {
+        try {
+            $email = Email::fromString($command->email);
+        } catch (\InvalidArgumentException) {
+            return;
+        }
+
+        $user = $this->users->findByEmail($email);
+
+        if (null === $user || UserStatus::ACTIVE !== $user->status()) {
+            return;
+        }
+
+        $rawToken = $this->tokens->issue($user->id(), TokenPurpose::PASSWORD_RESET);
+
+        try {
+            $this->mailer->sendPasswordReset($email, $rawToken);
+        } catch (TransportExceptionInterface $exception) {
+            $this->logger->error('Password reset email delivery failed after token issuance.', [
+                'user_id' => $user->id()->value(),
+                'exception' => $exception,
+            ]);
+        }
+    }
+
+    public function resetPassword(ResetPasswordCommand $command): void
+    {
+        $this->transactions->transactional(function () use ($command): void {
+            $userId = $this->tokens->consume($command->rawToken, TokenPurpose::PASSWORD_RESET);
+            $user = $this->users->findById($userId) ?? throw UserNotFoundException::forId($userId->value());
+
+            PasswordPolicy::assertValid($command->plainPassword, $user->email()->value());
+
+            $user->changePassword($this->hasher->hash($command->plainPassword), $this->clock->now());
+            $this->users->save($user);
+
+            $this->audit->record('user.password_reset', $userId->value(), null, 'user', $userId->value());
+        });
     }
 
     private function normalizeEmail(string $email): Email

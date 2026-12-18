@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace SovereignStack\Lms\Identity\Presentation\Controller;
+namespace SovereignStack\Lms\Controller\Identity;
 
 use SovereignStack\Lms\Identity\Application\Command\RegisterUserCommand;
-use SovereignStack\Lms\Identity\Application\Handler\RegisterUserHandler;
 use SovereignStack\Lms\Model\Identity\Exception\EmailAlreadyRegisteredException;
+use SovereignStack\Lms\Service\Identity\AuthService;
 use SovereignStack\Lms\Shared\Application\Exception\ValidationException;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -16,7 +16,7 @@ use Symfony\Component\Routing\Attribute\Route;
 final class RegistrationController extends AbstractController
 {
     #[Route('/register', name: 'app_register', methods: ['GET', 'POST'])]
-    public function __invoke(Request $request, RegisterUserHandler $handler): Response
+    public function __invoke(Request $request, AuthService $auth): Response
     {
         $errors = [];
         $email = '';
@@ -36,7 +36,7 @@ final class RegistrationController extends AbstractController
                 $errors = ['password_confirmation' => ['The password confirmation does not match.']];
             } else {
                 try {
-                    $handler(new RegisterUserCommand($email, $password, $displayName));
+                    $auth->register(new RegisterUserCommand($email, $password, $displayName));
 
                     $this->addFlash('success', 'Your account has been created. Check your email to verify your address.');
 

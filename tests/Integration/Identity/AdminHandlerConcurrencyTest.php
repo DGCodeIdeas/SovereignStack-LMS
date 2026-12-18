@@ -9,8 +9,6 @@ use Doctrine\DBAL\DriverManager;
 use Doctrine\DBAL\Tools\DsnParser;
 use SovereignStack\Lms\Identity\Application\Command\RevokeRoleCommand;
 use SovereignStack\Lms\Identity\Application\Command\SuspendUserCommand;
-use SovereignStack\Lms\Identity\Application\Handler\RevokeRoleHandler;
-use SovereignStack\Lms\Identity\Application\Handler\SuspendUserHandler;
 use SovereignStack\Lms\Model\Identity\Entity\User;
 use SovereignStack\Lms\Model\Identity\Exception\LastPlatformAdministratorException;
 use SovereignStack\Lms\Model\Identity\ValueObject\Email;
@@ -18,11 +16,14 @@ use SovereignStack\Lms\Model\Identity\ValueObject\RoleIdentifier;
 use SovereignStack\Lms\Model\Identity\ValueObject\UserId;
 use SovereignStack\Lms\Repository\Identity\DBALRoleRepository;
 use SovereignStack\Lms\Repository\Identity\DBALUserRepository;
+use SovereignStack\Lms\Service\Identity\AdminService;
 use SovereignStack\Lms\Support\Clock\SystemClock;
 use SovereignStack\Lms\Support\Database\DbalTransactionManager;
 use SovereignStack\Lms\Support\Identifier\SymfonyUidUuidGenerator;
 use SovereignStack\Lms\Tests\Integration\DatabaseIntegrationTestCase;
 use SovereignStack\Lms\Tests\Support\Fakes\FakePermissionChecker;
+use SovereignStack\Lms\Tests\Support\Fakes\FakeUserOrganisations;
+use SovereignStack\Lms\Tests\Support\Fakes\InMemoryUserProfileRepository;
 use SovereignStack\Lms\Tests\Support\Fakes\RecordingAuditLogger;
 
 /**
@@ -85,7 +86,7 @@ final class AdminHandlerConcurrencyTest extends DatabaseIntegrationTestCase
                     }
 
                     $child = $this->newConnection();
-                    $this->suspendHandler($child)(new SuspendUserCommand(self::ADMIN_B, self::ADMIN_A));
+                    $this->adminService($child)->suspendUser(new SuspendUserCommand(self::ADMIN_B, self::ADMIN_A));
                 } catch (LastPlatformAdministratorException) {
                     // Expected when the competing revocation wins the role lock.
                 } catch (\Throwable $exception) {
@@ -107,7 +108,7 @@ final class AdminHandlerConcurrencyTest extends DatabaseIntegrationTestCase
             usleep(100000);
 
             try {
-                $this->revokeHandler($parent)(new RevokeRoleCommand(
+                $this->adminService($parent)->revokeRole(new RevokeRoleCommand(
                     self::ADMIN_A,
                     self::ADMIN_B,
                     RoleIdentifier::PLATFORM_ADMIN,
@@ -186,26 +187,17 @@ final class AdminHandlerConcurrencyTest extends DatabaseIntegrationTestCase
         return DriverManager::getConnection((new DsnParser(['mysql' => 'pdo_mysql']))->parse($url));
     }
 
-    private function suspendHandler(Connection $connection): SuspendUserHandler
+    private function adminService(Connection $connection): AdminService
     {
-        return new SuspendUserHandler(
+        return new AdminService(
             new FakePermissionChecker([]),
             new DBALUserRepository($connection),
+            new InMemoryUserProfileRepository(),
             new DBALRoleRepository($connection, new SymfonyUidUuidGenerator()),
+            new FakeUserOrganisations(),
             new RecordingAuditLogger(),
             new DbalTransactionManager($connection),
             new SystemClock(),
-        );
-    }
-
-    private function revokeHandler(Connection $connection): RevokeRoleHandler
-    {
-        return new RevokeRoleHandler(
-            new FakePermissionChecker([]),
-            new DBALUserRepository($connection),
-            new DBALRoleRepository($connection, new SymfonyUidUuidGenerator()),
-            new RecordingAuditLogger(),
-            new DbalTransactionManager($connection),
         );
     }
 }
