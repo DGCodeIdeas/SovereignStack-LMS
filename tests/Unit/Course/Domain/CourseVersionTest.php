@@ -12,7 +12,7 @@ use SovereignStack\Lms\Course\Domain\Exception\InvalidCourseContentException;
 use SovereignStack\Lms\Course\Domain\Exception\InvalidCourseTransitionException;
 use SovereignStack\Lms\Course\Domain\ValueObject\CourseId;
 use SovereignStack\Lms\Course\Domain\ValueObject\CourseVersionId;
-use SovereignStack\Lms\Shared\Domain\ValueObject\UserIdReference;
+use SovereignStack\Lms\Model\Shared\ValueObject\UserIdReference;
 
 /**
  * @internal

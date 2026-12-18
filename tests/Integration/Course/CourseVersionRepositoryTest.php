@@ -9,7 +9,7 @@ use SovereignStack\Lms\Course\Domain\Enum\CourseVersionStatus;
 use SovereignStack\Lms\Course\Domain\ValueObject\CourseId;
 use SovereignStack\Lms\Course\Domain\ValueObject\CourseVersionId;
 use SovereignStack\Lms\Course\Infrastructure\Persistence\DBALCourseVersionRepository;
-use SovereignStack\Lms\Shared\Domain\ValueObject\UserIdReference;
+use SovereignStack\Lms\Model\Shared\ValueObject\UserIdReference;
 use SovereignStack\Lms\Tests\Integration\DatabaseIntegrationTestCase;
 use Symfony\Component\Uid\Uuid;
 

@@ -9,9 +9,9 @@ use SovereignStack\Lms\Enrollment\Domain\Entity\Enrollment;
 use SovereignStack\Lms\Enrollment\Domain\Enum\EnrollmentStatus;
 use SovereignStack\Lms\Enrollment\Domain\Repository\EnrollmentRepositoryInterface;
 use SovereignStack\Lms\Enrollment\Domain\ValueObject\EnrollmentId;
-use SovereignStack\Lms\Shared\Domain\ValueObject\OrganisationIdReference;
-use SovereignStack\Lms\Shared\Domain\ValueObject\UserIdInterface;
-use SovereignStack\Lms\Shared\Domain\ValueObject\UserIdReference;
+use SovereignStack\Lms\Model\Shared\ValueObject\OrganisationIdReference;
+use SovereignStack\Lms\Model\Shared\ValueObject\UserIdInterface;
+use SovereignStack\Lms\Model\Shared\ValueObject\UserIdReference;
 use SovereignStack\Lms\Support\Database\DatabaseValue;
 use SovereignStack\Lms\Support\Database\DateTimeCodec;
 

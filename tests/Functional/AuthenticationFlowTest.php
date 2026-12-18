@@ -6,8 +6,8 @@ namespace SovereignStack\Lms\Tests\Functional;
 
 use Doctrine\DBAL\DriverManager;
 use Doctrine\DBAL\Tools\DsnParser;
-use SovereignStack\Lms\Identity\Domain\Repository\UserRepositoryInterface;
-use SovereignStack\Lms\Identity\Domain\ValueObject\Email;
+use SovereignStack\Lms\Model\Identity\ValueObject\Email;
+use SovereignStack\Lms\Repository\Identity\UserRepositoryInterface;
 use SovereignStack\Lms\Support\Clock\ClockInterface;
 use SovereignStack\Lms\Tests\Functional\Fixtures\DeterministicTokenGenerator;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;

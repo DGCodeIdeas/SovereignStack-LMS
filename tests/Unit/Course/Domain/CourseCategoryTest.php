@@ -7,7 +7,7 @@ namespace SovereignStack\Lms\Tests\Unit\Course\Domain;
 use PHPUnit\Framework\TestCase;
 use SovereignStack\Lms\Course\Domain\Entity\CourseCategory;
 use SovereignStack\Lms\Course\Domain\ValueObject\CourseCategoryId;
-use SovereignStack\Lms\Shared\Domain\ValueObject\OrganisationIdReference;
+use SovereignStack\Lms\Model\Shared\ValueObject\OrganisationIdReference;
 
 /**
  * @internal

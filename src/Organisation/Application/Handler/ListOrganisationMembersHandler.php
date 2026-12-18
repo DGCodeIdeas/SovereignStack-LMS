@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Organisation\Application\Handler;
 
+use SovereignStack\Lms\Model\Organisation\Entity\Membership;
+use SovereignStack\Lms\Model\Organisation\Exception\OrganisationNotFoundException;
+use SovereignStack\Lms\Model\Organisation\ValueObject\OrganisationId;
 use SovereignStack\Lms\Organisation\Application\Contract\PermissionCheckerInterface;
 use SovereignStack\Lms\Organisation\Application\Query\ListOrganisationMembersQuery;
-use SovereignStack\Lms\Organisation\Domain\Entity\Membership;
-use SovereignStack\Lms\Organisation\Domain\Exception\OrganisationNotFoundException;
-use SovereignStack\Lms\Organisation\Domain\Repository\MembershipRepositoryInterface;
-use SovereignStack\Lms\Organisation\Domain\Repository\OrganisationRepositoryInterface;
-use SovereignStack\Lms\Organisation\Domain\ValueObject\OrganisationId;
+use SovereignStack\Lms\Repository\Organisation\MembershipRepositoryInterface;
+use SovereignStack\Lms\Repository\Organisation\OrganisationRepositoryInterface;
 
 final readonly class ListOrganisationMembersHandler
 {

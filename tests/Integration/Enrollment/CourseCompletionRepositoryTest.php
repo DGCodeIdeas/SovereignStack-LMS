@@ -8,7 +8,7 @@ use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 use SovereignStack\Lms\Enrollment\Domain\Entity\CourseCompletion;
 use SovereignStack\Lms\Enrollment\Domain\ValueObject\CourseCompletionId;
 use SovereignStack\Lms\Enrollment\Infrastructure\Persistence\DBALCourseCompletionRepository;
-use SovereignStack\Lms\Shared\Domain\ValueObject\UserIdReference;
+use SovereignStack\Lms\Model\Shared\ValueObject\UserIdReference;
 use SovereignStack\Lms\Tests\Integration\DatabaseIntegrationTestCase;
 use Symfony\Component\Uid\Uuid;
 

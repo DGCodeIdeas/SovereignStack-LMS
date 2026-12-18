@@ -17,6 +17,7 @@ services:
         exclude:
             - '../src/Shared/Domain/'
             - '../src/Shared/Application/Exception/'
+            - '../src/Model/'
             - '../src/Shared/Infrastructure/Messenger/Message/'
             - '../src/Support/Audit/AuditLoggerInterface.php'
             - '../src/Support/Clock/ClockInterface.php'
@@ -47,17 +48,17 @@ services:
             $rootDirectory: '%app.file_storage_root%'
             $maxBytes: '%app.file_storage_max_bytes%'
 
-    SovereignStack\Lms\Identity\Domain\Repository\UserRepositoryInterface:
-        alias: SovereignStack\Lms\Identity\Infrastructure\Persistence\DBALUserRepository
+    SovereignStack\Lms\Repository\Identity\UserRepositoryInterface:
+        alias: SovereignStack\Lms\Repository\Identity\DBALUserRepository
 
-    SovereignStack\Lms\Identity\Domain\Repository\UserProfileRepositoryInterface:
-        alias: SovereignStack\Lms\Identity\Infrastructure\Persistence\DBALUserProfileRepository
+    SovereignStack\Lms\Repository\Identity\UserProfileRepositoryInterface:
+        alias: SovereignStack\Lms\Repository\Identity\DBALUserProfileRepository
 
-    SovereignStack\Lms\Identity\Domain\Repository\UserTokenRepositoryInterface:
-        alias: SovereignStack\Lms\Identity\Infrastructure\Persistence\DBALUserTokenRepository
+    SovereignStack\Lms\Repository\Identity\UserTokenRepositoryInterface:
+        alias: SovereignStack\Lms\Repository\Identity\DBALUserTokenRepository
 
-    SovereignStack\Lms\Identity\Domain\Repository\RoleRepositoryInterface:
-        alias: SovereignStack\Lms\Identity\Infrastructure\Persistence\DBALRoleRepository
+    SovereignStack\Lms\Repository\Identity\RoleRepositoryInterface:
+        alias: SovereignStack\Lms\Repository\Identity\DBALRoleRepository
 
     SovereignStack\Lms\Identity\Application\Contract\UserOrganisationsInterface:
         alias: SovereignStack\Lms\Identity\Application\Contract\UserOrganisationsAdapter
@@ -165,11 +166,11 @@ services:
     SovereignStack\Lms\Course\Application\Contract\UserSearchInterface:
         alias: SovereignStack\Lms\Course\Application\Contract\UserSearchAdapter
 
-    SovereignStack\Lms\Organisation\Domain\Repository\OrganisationRepositoryInterface:
-        alias: SovereignStack\Lms\Organisation\Infrastructure\Persistence\DBALOrganisationRepository
+    SovereignStack\Lms\Repository\Organisation\OrganisationRepositoryInterface:
+        alias: SovereignStack\Lms\Repository\Organisation\DBALOrganisationRepository
 
-    SovereignStack\Lms\Organisation\Domain\Repository\MembershipRepositoryInterface:
-        alias: SovereignStack\Lms\Organisation\Infrastructure\Persistence\DBALMembershipRepository
+    SovereignStack\Lms\Repository\Organisation\MembershipRepositoryInterface:
+        alias: SovereignStack\Lms\Repository\Organisation\DBALMembershipRepository
 
     SovereignStack\Lms\Support\Audit\AuditLoggerInterface:
         alias: SovereignStack\Lms\Support\Audit\DbalAuditLogger

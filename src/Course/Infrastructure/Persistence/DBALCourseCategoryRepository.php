@@ -8,8 +8,8 @@ use Doctrine\DBAL\Connection;
 use SovereignStack\Lms\Course\Domain\Entity\CourseCategory;
 use SovereignStack\Lms\Course\Domain\Repository\CourseCategoryRepositoryInterface;
 use SovereignStack\Lms\Course\Domain\ValueObject\CourseCategoryId;
-use SovereignStack\Lms\Shared\Domain\ValueObject\OrganisationIdInterface;
-use SovereignStack\Lms\Shared\Domain\ValueObject\OrganisationIdReference;
+use SovereignStack\Lms\Model\Shared\ValueObject\OrganisationIdInterface;
+use SovereignStack\Lms\Model\Shared\ValueObject\OrganisationIdReference;
 use SovereignStack\Lms\Support\Database\DatabaseValue;
 use SovereignStack\Lms\Support\Database\DateTimeCodec;
 

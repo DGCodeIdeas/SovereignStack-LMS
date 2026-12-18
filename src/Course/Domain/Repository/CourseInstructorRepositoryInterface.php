@@ -6,7 +6,7 @@ namespace SovereignStack\Lms\Course\Domain\Repository;
 
 use SovereignStack\Lms\Course\Domain\Entity\CourseInstructor;
 use SovereignStack\Lms\Course\Domain\ValueObject\CourseId;
-use SovereignStack\Lms\Shared\Domain\ValueObject\UserIdInterface;
+use SovereignStack\Lms\Model\Shared\ValueObject\UserIdInterface;
 
 interface CourseInstructorRepositoryInterface
 {

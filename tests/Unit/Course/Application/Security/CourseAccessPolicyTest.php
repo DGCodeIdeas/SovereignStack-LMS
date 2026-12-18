@@ -8,8 +8,8 @@ use SovereignStack\Lms\Course\Application\Security\CourseAccessPolicy;
 use SovereignStack\Lms\Course\Domain\Entity\CourseInstructor;
 use SovereignStack\Lms\Course\Domain\ValueObject\CourseId;
 use SovereignStack\Lms\Course\Domain\ValueObject\CourseInstructorId;
+use SovereignStack\Lms\Model\Shared\ValueObject\UserIdReference;
 use SovereignStack\Lms\Shared\Application\Exception\ForbiddenException;
-use SovereignStack\Lms\Shared\Domain\ValueObject\UserIdReference;
 use SovereignStack\Lms\Tests\Unit\Course\Application\CourseApplicationTestCase;
 use SovereignStack\Lms\Tests\Unit\Course\Application\Fakes\FakeCoursePermissionChecker;
 

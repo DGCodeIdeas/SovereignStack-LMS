@@ -6,11 +6,11 @@ namespace SovereignStack\Lms\Identity\Application\Handler;
 
 use SovereignStack\Lms\Identity\Application\Command\ReactivateUserCommand;
 use SovereignStack\Lms\Identity\Application\Contract\PermissionCheckerInterface;
-use SovereignStack\Lms\Identity\Domain\Exception\UserNotFoundException;
-use SovereignStack\Lms\Identity\Domain\Repository\RoleRepositoryInterface;
-use SovereignStack\Lms\Identity\Domain\Repository\UserRepositoryInterface;
-use SovereignStack\Lms\Identity\Domain\ValueObject\RoleIdentifier;
-use SovereignStack\Lms\Identity\Domain\ValueObject\UserId;
+use SovereignStack\Lms\Model\Identity\Exception\UserNotFoundException;
+use SovereignStack\Lms\Model\Identity\ValueObject\RoleIdentifier;
+use SovereignStack\Lms\Model\Identity\ValueObject\UserId;
+use SovereignStack\Lms\Repository\Identity\RoleRepositoryInterface;
+use SovereignStack\Lms\Repository\Identity\UserRepositoryInterface;
 use SovereignStack\Lms\Support\Audit\AuditLoggerInterface;
 use SovereignStack\Lms\Support\Clock\ClockInterface;
 use SovereignStack\Lms\Support\Database\TransactionManagerInterface;

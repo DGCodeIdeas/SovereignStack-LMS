@@ -4,16 +4,16 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Organisation\Application\Handler;
 
+use SovereignStack\Lms\Model\Organisation\Entity\Membership;
+use SovereignStack\Lms\Model\Organisation\Entity\Organisation;
+use SovereignStack\Lms\Model\Organisation\Exception\DuplicateOrganisationSlugException;
+use SovereignStack\Lms\Model\Organisation\ValueObject\OrganisationId;
+use SovereignStack\Lms\Model\Shared\ValueObject\UserIdReference;
 use SovereignStack\Lms\Organisation\Application\Command\CreateOrganisationCommand;
 use SovereignStack\Lms\Organisation\Application\Contract\PermissionCheckerInterface;
-use SovereignStack\Lms\Organisation\Domain\Entity\Membership;
-use SovereignStack\Lms\Organisation\Domain\Entity\Organisation;
-use SovereignStack\Lms\Organisation\Domain\Exception\DuplicateOrganisationSlugException;
-use SovereignStack\Lms\Organisation\Domain\Repository\MembershipRepositoryInterface;
-use SovereignStack\Lms\Organisation\Domain\Repository\OrganisationRepositoryInterface;
-use SovereignStack\Lms\Organisation\Domain\ValueObject\OrganisationId;
+use SovereignStack\Lms\Repository\Organisation\MembershipRepositoryInterface;
+use SovereignStack\Lms\Repository\Organisation\OrganisationRepositoryInterface;
 use SovereignStack\Lms\Shared\Application\Exception\ValidationException;
-use SovereignStack\Lms\Shared\Domain\ValueObject\UserIdReference;
 use SovereignStack\Lms\Support\Audit\AuditLoggerInterface;
 use SovereignStack\Lms\Support\Clock\ClockInterface;
 use SovereignStack\Lms\Support\Database\TransactionManagerInterface;

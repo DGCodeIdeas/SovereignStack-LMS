@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Organisation\Presentation\Controller;
 
+use SovereignStack\Lms\Model\Organisation\Entity\Organisation;
+use SovereignStack\Lms\Model\Organisation\ValueObject\OrganisationId;
+use SovereignStack\Lms\Model\Shared\ValueObject\UserIdReference;
 use SovereignStack\Lms\Organisation\Application\Command\AddMembershipCommand;
 use SovereignStack\Lms\Organisation\Application\Command\CreateOrganisationCommand;
 use SovereignStack\Lms\Organisation\Application\Command\EndMembershipCommand;
@@ -12,16 +15,13 @@ use SovereignStack\Lms\Organisation\Application\Handler\CreateOrganisationHandle
 use SovereignStack\Lms\Organisation\Application\Handler\EndMembershipHandler;
 use SovereignStack\Lms\Organisation\Application\Handler\ListOrganisationMembersHandler;
 use SovereignStack\Lms\Organisation\Application\Query\ListOrganisationMembersQuery;
-use SovereignStack\Lms\Organisation\Domain\Entity\Organisation;
-use SovereignStack\Lms\Organisation\Domain\Repository\MembershipRepositoryInterface;
-use SovereignStack\Lms\Organisation\Domain\Repository\OrganisationRepositoryInterface;
-use SovereignStack\Lms\Organisation\Domain\ValueObject\OrganisationId;
+use SovereignStack\Lms\Repository\Organisation\MembershipRepositoryInterface;
+use SovereignStack\Lms\Repository\Organisation\OrganisationRepositoryInterface;
 use SovereignStack\Lms\Shared\Application\Exception\ConflictException;
 use SovereignStack\Lms\Shared\Application\Exception\ForbiddenException;
 use SovereignStack\Lms\Shared\Application\Exception\NotFoundException;
 use SovereignStack\Lms\Shared\Application\Exception\ValidationException;
 use SovereignStack\Lms\Shared\Domain\Security\DomainUserAwareInterface;
-use SovereignStack\Lms\Shared\Domain\ValueObject\UserIdReference;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;

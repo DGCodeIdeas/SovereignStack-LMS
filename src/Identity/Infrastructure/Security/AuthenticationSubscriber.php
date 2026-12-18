@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Identity\Infrastructure\Security;
 
-use SovereignStack\Lms\Identity\Domain\Repository\UserRepositoryInterface;
-use SovereignStack\Lms\Identity\Domain\ValueObject\Email;
+use SovereignStack\Lms\Model\Identity\ValueObject\Email;
+use SovereignStack\Lms\Repository\Identity\UserRepositoryInterface;
 use SovereignStack\Lms\Support\Audit\AuditLoggerInterface;
 use SovereignStack\Lms\Support\Clock\ClockInterface;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;

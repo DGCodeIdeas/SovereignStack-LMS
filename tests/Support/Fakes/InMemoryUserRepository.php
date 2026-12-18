@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Tests\Support\Fakes;
 
-use SovereignStack\Lms\Identity\Domain\Entity\User;
-use SovereignStack\Lms\Identity\Domain\Repository\UserRepositoryInterface;
-use SovereignStack\Lms\Identity\Domain\ValueObject\Email;
-use SovereignStack\Lms\Identity\Domain\ValueObject\UserId;
+use SovereignStack\Lms\Model\Identity\Entity\User;
+use SovereignStack\Lms\Model\Identity\ValueObject\Email;
+use SovereignStack\Lms\Model\Identity\ValueObject\UserId;
+use SovereignStack\Lms\Repository\Identity\UserRepositoryInterface;
 
 final class InMemoryUserRepository implements UserRepositoryInterface
 {

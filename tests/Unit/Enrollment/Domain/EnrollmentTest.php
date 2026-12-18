@@ -9,8 +9,8 @@ use SovereignStack\Lms\Enrollment\Domain\Entity\Enrollment;
 use SovereignStack\Lms\Enrollment\Domain\Enum\EnrollmentStatus;
 use SovereignStack\Lms\Enrollment\Domain\Exception\InvalidEnrollmentTransitionException;
 use SovereignStack\Lms\Enrollment\Domain\ValueObject\EnrollmentId;
-use SovereignStack\Lms\Shared\Domain\ValueObject\OrganisationIdReference;
-use SovereignStack\Lms\Shared\Domain\ValueObject\UserIdReference;
+use SovereignStack\Lms\Model\Shared\ValueObject\OrganisationIdReference;
+use SovereignStack\Lms\Model\Shared\ValueObject\UserIdReference;
 
 /**
  * @internal

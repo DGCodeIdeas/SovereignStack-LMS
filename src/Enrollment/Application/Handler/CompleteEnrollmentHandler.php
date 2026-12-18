@@ -16,7 +16,7 @@ use SovereignStack\Lms\Enrollment\Domain\Exception\EnrollmentNotFoundException;
 use SovereignStack\Lms\Enrollment\Domain\Repository\CourseCompletionRepositoryInterface;
 use SovereignStack\Lms\Enrollment\Domain\Repository\EnrollmentRepositoryInterface;
 use SovereignStack\Lms\Enrollment\Domain\ValueObject\CourseCompletionId;
-use SovereignStack\Lms\Shared\Domain\ValueObject\UserIdReference;
+use SovereignStack\Lms\Model\Shared\ValueObject\UserIdReference;
 use SovereignStack\Lms\Support\Audit\AuditLoggerInterface;
 use SovereignStack\Lms\Support\Clock\ClockInterface;
 use SovereignStack\Lms\Support\Database\TransactionManagerInterface;

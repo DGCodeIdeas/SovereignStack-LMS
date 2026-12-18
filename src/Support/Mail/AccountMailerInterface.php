@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Support\Mail;
 
-use SovereignStack\Lms\Identity\Domain\ValueObject\Email;
+use SovereignStack\Lms\Model\Identity\ValueObject\Email;
 
 interface AccountMailerInterface
 {

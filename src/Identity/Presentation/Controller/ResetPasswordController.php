@@ -6,9 +6,9 @@ namespace SovereignStack\Lms\Identity\Presentation\Controller;
 
 use SovereignStack\Lms\Identity\Application\Command\ResetPasswordCommand;
 use SovereignStack\Lms\Identity\Application\Handler\ResetPasswordHandler;
-use SovereignStack\Lms\Identity\Domain\Exception\TokenExpiredException;
-use SovereignStack\Lms\Identity\Domain\Exception\TokenInvalidException;
-use SovereignStack\Lms\Identity\Domain\Exception\UserNotFoundException;
+use SovereignStack\Lms\Model\Identity\Exception\TokenExpiredException;
+use SovereignStack\Lms\Model\Identity\Exception\TokenInvalidException;
+use SovereignStack\Lms\Model\Identity\Exception\UserNotFoundException;
 use SovereignStack\Lms\Shared\Application\Exception\ValidationException;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;

@@ -6,17 +6,17 @@ namespace SovereignStack\Lms\Identity\Application\Handler;
 
 use SovereignStack\Lms\Identity\Application\Command\RevokeRoleCommand;
 use SovereignStack\Lms\Identity\Application\Contract\PermissionCheckerInterface;
-use SovereignStack\Lms\Identity\Domain\Enum\UserStatus;
-use SovereignStack\Lms\Identity\Domain\Exception\LastPlatformAdministratorException;
-use SovereignStack\Lms\Identity\Domain\Exception\UserNotFoundException;
-use SovereignStack\Lms\Identity\Domain\Repository\RoleRepositoryInterface;
-use SovereignStack\Lms\Identity\Domain\Repository\UserRepositoryInterface;
-use SovereignStack\Lms\Identity\Domain\ValueObject\PermissionCode;
-use SovereignStack\Lms\Identity\Domain\ValueObject\RoleIdentifier;
-use SovereignStack\Lms\Identity\Domain\ValueObject\UserId;
+use SovereignStack\Lms\Model\Identity\Enum\UserStatus;
+use SovereignStack\Lms\Model\Identity\Exception\LastPlatformAdministratorException;
+use SovereignStack\Lms\Model\Identity\Exception\UserNotFoundException;
+use SovereignStack\Lms\Model\Identity\ValueObject\PermissionCode;
+use SovereignStack\Lms\Model\Identity\ValueObject\RoleIdentifier;
+use SovereignStack\Lms\Model\Identity\ValueObject\UserId;
+use SovereignStack\Lms\Model\Shared\ValueObject\OrganisationIdInterface;
+use SovereignStack\Lms\Model\Shared\ValueObject\OrganisationIdReference;
+use SovereignStack\Lms\Repository\Identity\RoleRepositoryInterface;
+use SovereignStack\Lms\Repository\Identity\UserRepositoryInterface;
 use SovereignStack\Lms\Shared\Application\Exception\ValidationException;
-use SovereignStack\Lms\Shared\Domain\ValueObject\OrganisationIdInterface;
-use SovereignStack\Lms\Shared\Domain\ValueObject\OrganisationIdReference;
 use SovereignStack\Lms\Support\Audit\AuditLoggerInterface;
 use SovereignStack\Lms\Support\Database\TransactionManagerInterface;
 

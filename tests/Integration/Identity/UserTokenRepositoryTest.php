@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Tests\Integration\Identity;
 
-use SovereignStack\Lms\Identity\Domain\Entity\UserToken;
-use SovereignStack\Lms\Identity\Domain\Enum\TokenPurpose;
-use SovereignStack\Lms\Identity\Domain\ValueObject\UserId;
-use SovereignStack\Lms\Identity\Infrastructure\Persistence\DBALUserTokenRepository;
+use SovereignStack\Lms\Model\Identity\Entity\UserToken;
+use SovereignStack\Lms\Model\Identity\Enum\TokenPurpose;
+use SovereignStack\Lms\Model\Identity\ValueObject\UserId;
+use SovereignStack\Lms\Repository\Identity\DBALUserTokenRepository;
 use SovereignStack\Lms\Support\Clock\SystemClock;
 use SovereignStack\Lms\Tests\Integration\DatabaseIntegrationTestCase;
 use SovereignStack\Lms\Tests\Integration\IdentityOrganisationFixtures;

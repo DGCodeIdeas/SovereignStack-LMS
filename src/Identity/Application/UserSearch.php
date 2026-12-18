@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace SovereignStack\Lms\Identity\Application;
 
 use SovereignStack\Lms\Identity\Application\Contract\UserSearchInterface;
-use SovereignStack\Lms\Identity\Domain\Repository\UserRepositoryInterface;
+use SovereignStack\Lms\Repository\Identity\UserRepositoryInterface;
 
 final readonly class UserSearch implements UserSearchInterface
 {

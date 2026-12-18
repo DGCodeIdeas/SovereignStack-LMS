@@ -45,6 +45,21 @@ final class MvcDependencyRulesTest extends TestCase
         }
     }
 
+    public function testIdentityAndOrganisationLegacyDomainTreesAreGone(): void
+    {
+        foreach ([
+            'Identity/Domain',
+            'Organisation/Domain',
+            'Identity/Infrastructure/Persistence',
+            'Organisation/Infrastructure/Persistence',
+        ] as $directory) {
+            self::assertDirectoryDoesNotExist(
+                self::root().'/src/'.$directory,
+                sprintf('Legacy path "src/%s" must be removed after the model/repository extraction.', $directory),
+            );
+        }
+    }
+
     public function testNoSStackOrDglabNamespacesAreImported(): void
     {
         $violations = [];

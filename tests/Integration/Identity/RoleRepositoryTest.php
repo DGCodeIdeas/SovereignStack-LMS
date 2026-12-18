@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Tests\Integration\Identity;
 
-use SovereignStack\Lms\Identity\Domain\Exception\RoleNotFoundException;
-use SovereignStack\Lms\Identity\Domain\ValueObject\PermissionCode;
-use SovereignStack\Lms\Identity\Domain\ValueObject\RoleIdentifier;
-use SovereignStack\Lms\Identity\Domain\ValueObject\UserId;
-use SovereignStack\Lms\Identity\Infrastructure\Persistence\DBALRoleRepository;
-use SovereignStack\Lms\Organisation\Domain\ValueObject\OrganisationId;
+use SovereignStack\Lms\Model\Identity\Exception\RoleNotFoundException;
+use SovereignStack\Lms\Model\Identity\ValueObject\PermissionCode;
+use SovereignStack\Lms\Model\Identity\ValueObject\RoleIdentifier;
+use SovereignStack\Lms\Model\Identity\ValueObject\UserId;
+use SovereignStack\Lms\Model\Organisation\ValueObject\OrganisationId;
+use SovereignStack\Lms\Repository\Identity\DBALRoleRepository;
 use SovereignStack\Lms\Support\Identifier\SymfonyUidUuidGenerator;
 use SovereignStack\Lms\Tests\Integration\DatabaseIntegrationTestCase;
 use SovereignStack\Lms\Tests\Integration\IdentityOrganisationFixtures;

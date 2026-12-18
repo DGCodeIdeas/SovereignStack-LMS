@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Organisation\Application;
 
+use SovereignStack\Lms\Model\Organisation\Enum\MembershipStatus;
+use SovereignStack\Lms\Model\Organisation\ValueObject\OrganisationId;
+use SovereignStack\Lms\Model\Shared\ValueObject\UserIdReference;
 use SovereignStack\Lms\Organisation\Application\Contract\MembershipCheckerInterface;
-use SovereignStack\Lms\Organisation\Domain\Enum\MembershipStatus;
-use SovereignStack\Lms\Organisation\Domain\Repository\MembershipRepositoryInterface;
-use SovereignStack\Lms\Organisation\Domain\ValueObject\OrganisationId;
-use SovereignStack\Lms\Shared\Domain\ValueObject\UserIdReference;
+use SovereignStack\Lms\Repository\Organisation\MembershipRepositoryInterface;
 
 final readonly class MembershipChecker implements MembershipCheckerInterface
 {

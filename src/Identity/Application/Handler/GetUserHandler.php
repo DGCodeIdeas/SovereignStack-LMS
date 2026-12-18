@@ -5,12 +5,12 @@ declare(strict_types=1);
 namespace SovereignStack\Lms\Identity\Application\Handler;
 
 use SovereignStack\Lms\Identity\Application\Query\GetUserQuery;
-use SovereignStack\Lms\Identity\Domain\Exception\UserNotFoundException;
-use SovereignStack\Lms\Identity\Domain\Repository\RoleRepositoryInterface;
-use SovereignStack\Lms\Identity\Domain\Repository\UserProfileRepositoryInterface;
-use SovereignStack\Lms\Identity\Domain\Repository\UserRepositoryInterface;
-use SovereignStack\Lms\Identity\Domain\ValueObject\RoleIdentifier;
-use SovereignStack\Lms\Identity\Domain\ValueObject\UserId;
+use SovereignStack\Lms\Model\Identity\Exception\UserNotFoundException;
+use SovereignStack\Lms\Model\Identity\ValueObject\RoleIdentifier;
+use SovereignStack\Lms\Model\Identity\ValueObject\UserId;
+use SovereignStack\Lms\Repository\Identity\RoleRepositoryInterface;
+use SovereignStack\Lms\Repository\Identity\UserProfileRepositoryInterface;
+use SovereignStack\Lms\Repository\Identity\UserRepositoryInterface;
 
 final readonly class GetUserHandler
 {

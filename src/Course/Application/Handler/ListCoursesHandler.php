@@ -8,8 +8,8 @@ use SovereignStack\Lms\Course\Application\Query\ListCoursesQuery;
 use SovereignStack\Lms\Course\Application\Security\CourseAccessPolicy;
 use SovereignStack\Lms\Course\Domain\Entity\Course;
 use SovereignStack\Lms\Course\Domain\Repository\CourseRepositoryInterface;
+use SovereignStack\Lms\Model\Shared\ValueObject\OrganisationIdReference;
 use SovereignStack\Lms\Shared\Application\Exception\ValidationException;
-use SovereignStack\Lms\Shared\Domain\ValueObject\OrganisationIdReference;
 
 final readonly class ListCoursesHandler
 {

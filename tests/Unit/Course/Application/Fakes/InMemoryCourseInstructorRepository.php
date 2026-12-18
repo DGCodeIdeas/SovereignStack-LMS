@@ -7,7 +7,7 @@ namespace SovereignStack\Lms\Tests\Unit\Course\Application\Fakes;
 use SovereignStack\Lms\Course\Domain\Entity\CourseInstructor;
 use SovereignStack\Lms\Course\Domain\Repository\CourseInstructorRepositoryInterface;
 use SovereignStack\Lms\Course\Domain\ValueObject\CourseId;
-use SovereignStack\Lms\Shared\Domain\ValueObject\UserIdInterface;
+use SovereignStack\Lms\Model\Shared\ValueObject\UserIdInterface;
 
 final class InMemoryCourseInstructorRepository implements CourseInstructorRepositoryInterface
 {

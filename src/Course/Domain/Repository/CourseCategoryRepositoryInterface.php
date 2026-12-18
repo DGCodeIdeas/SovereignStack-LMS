@@ -6,7 +6,7 @@ namespace SovereignStack\Lms\Course\Domain\Repository;
 
 use SovereignStack\Lms\Course\Domain\Entity\CourseCategory;
 use SovereignStack\Lms\Course\Domain\ValueObject\CourseCategoryId;
-use SovereignStack\Lms\Shared\Domain\ValueObject\OrganisationIdInterface;
+use SovereignStack\Lms\Model\Shared\ValueObject\OrganisationIdInterface;
 
 interface CourseCategoryRepositoryInterface
 {

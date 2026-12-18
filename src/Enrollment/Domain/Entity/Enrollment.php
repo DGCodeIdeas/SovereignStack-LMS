@@ -7,8 +7,8 @@ namespace SovereignStack\Lms\Enrollment\Domain\Entity;
 use SovereignStack\Lms\Enrollment\Domain\Enum\EnrollmentStatus;
 use SovereignStack\Lms\Enrollment\Domain\Exception\InvalidEnrollmentTransitionException;
 use SovereignStack\Lms\Enrollment\Domain\ValueObject\EnrollmentId;
-use SovereignStack\Lms\Shared\Domain\ValueObject\OrganisationIdInterface;
-use SovereignStack\Lms\Shared\Domain\ValueObject\UserIdInterface;
+use SovereignStack\Lms\Model\Shared\ValueObject\OrganisationIdInterface;
+use SovereignStack\Lms\Model\Shared\ValueObject\UserIdInterface;
 
 final class Enrollment
 {
