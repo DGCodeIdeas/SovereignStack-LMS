@@ -163,7 +163,7 @@ Phase 5A — Enrollment and Learning models and repositories. Phase 4 is complet
 - [x] Move Learning entities/enums/value objects/exceptions to `src/Model/Learning`.
 - [x] Move Enrollment/Learning repository interfaces and DBAL implementations to `src/Repository`.
 - [x] Update service aliases, imports, domain tests and MVC removal guards.
-- [ ] Open the Phase 5A PR.
+- [x] Open the Phase 5A PR: https://github.com/DGCodeIdeas/SovereignStack-LMS/pull/23 (head `37121f1`).
 
 ### Phase 5B — Services and controllers
 
