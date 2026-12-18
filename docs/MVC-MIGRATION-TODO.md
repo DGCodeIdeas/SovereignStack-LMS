@@ -95,7 +95,7 @@ Phase 3A — Identity and Organisation models and repositories. Phase 0–2 are 
 - [x] Move Organisation repository interfaces and DBAL implementations to `src/Repository/Organisation`.
 - [x] Update service aliases, model exclusions, test namespaces and controller/handler imports.
 - [x] Add an architecture guard that the old Identity/Organisation domain and persistence trees are gone.
-- [ ] Open the Phase 3A PR.
+- [x] Open the Phase 3A PR: https://github.com/DGCodeIdeas/SovereignStack-LMS/pull/17 (head `3d62701`).
 
 ### Phase 3B — Services and controllers
 
