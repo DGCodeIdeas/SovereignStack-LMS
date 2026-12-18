@@ -2,18 +2,15 @@
 
 declare(strict_types=1);
 
-namespace SovereignStack\Lms\Tests\Unit\Course\Application\Handler;
+namespace SovereignStack\Lms\Tests\Unit\Course\Application\Service;
 
 use SovereignStack\Lms\Course\Application\Command\AddModuleCommand;
 use SovereignStack\Lms\Course\Application\Command\RemoveModuleCommand;
 use SovereignStack\Lms\Course\Application\Command\ReorderModulesCommand;
-use SovereignStack\Lms\Course\Application\Handler\AddModuleHandler;
-use SovereignStack\Lms\Course\Application\Handler\RemoveModuleHandler;
-use SovereignStack\Lms\Course\Application\Handler\ReorderModulesHandler;
 use SovereignStack\Lms\Model\Course\Entity\CourseModule;
 use SovereignStack\Lms\Model\Course\Exception\CourseNotEditableException;
+use SovereignStack\Lms\Service\Course\CourseAuthoringService;
 use SovereignStack\Lms\Shared\Application\Exception\ValidationException;
-use SovereignStack\Lms\Tests\Support\Fakes\FakeTransactionManager;
 use SovereignStack\Lms\Tests\Unit\Course\Application\CourseApplicationTestCase;
 
 /**
@@ -21,14 +18,14 @@ use SovereignStack\Lms\Tests\Unit\Course\Application\CourseApplicationTestCase;
  *
  * @coversNothing
  */
-final class CourseModuleHandlersTest extends CourseApplicationTestCase
+final class CourseAuthoringModuleTest extends CourseApplicationTestCase
 {
     public function testAddModuleAppendsAtNextPosition(): void
     {
         [$course, $version] = $this->draftCourse();
         $this->addModule($version, 'Existing');
 
-        $moduleId = $this->addHandler()(new AddModuleCommand(
+        $moduleId = $this->addHandler()->addModule(new AddModuleCommand(
             self::OWNER_ID,
             $course->id()->value(),
             '  New module ',
@@ -51,7 +48,7 @@ final class CourseModuleHandlersTest extends CourseApplicationTestCase
 
         $this->expectException(CourseNotEditableException::class);
 
-        $this->addHandler()(new AddModuleCommand(self::OWNER_ID, $course->id()->value(), 'Module', '', true));
+        $this->addHandler()->addModule(new AddModuleCommand(self::OWNER_ID, $course->id()->value(), 'Module', '', true));
     }
 
     public function testRemoveModuleCompactsPositions(): void
@@ -61,7 +58,7 @@ final class CourseModuleHandlersTest extends CourseApplicationTestCase
         $second = $this->addModule($version, 'Second');
         $third = $this->addModule($version, 'Third');
 
-        $this->removeHandler()(new RemoveModuleCommand(
+        $this->removeHandler()->removeModule(new RemoveModuleCommand(
             self::OWNER_ID,
             $course->id()->value(),
             $second->id()->value(),
@@ -80,7 +77,7 @@ final class CourseModuleHandlersTest extends CourseApplicationTestCase
         $second = $this->addModule($version, 'Second');
         $third = $this->addModule($version, 'Third');
 
-        $ordered = $this->reorderHandler()(new ReorderModulesCommand(
+        $ordered = $this->reorderHandler()->reorderModules(new ReorderModulesCommand(
             self::OWNER_ID,
             $course->id()->value(),
             [$third->id()->value(), $first->id()->value(), $second->id()->value()],
@@ -99,7 +96,7 @@ final class CourseModuleHandlersTest extends CourseApplicationTestCase
         $this->addModule($version, 'Third');
 
         try {
-            $this->reorderHandler()(new ReorderModulesCommand(
+            $this->reorderHandler()->reorderModules(new ReorderModulesCommand(
                 self::OWNER_ID,
                 $course->id()->value(),
                 [$second->id()->value(), $first->id()->value()],
@@ -111,43 +108,19 @@ final class CourseModuleHandlersTest extends CourseApplicationTestCase
         }
     }
 
-    private function addHandler(): AddModuleHandler
+    private function addHandler(): CourseAuthoringService
     {
-        return new AddModuleHandler(
-            $this->policy,
-            $this->versionResolver,
-            $this->courses,
-            $this->modules,
-            $this->audit,
-            $this->uuid,
-            $this->clock,
-            new FakeTransactionManager(),
-        );
+        return $this->authoringService();
     }
 
-    private function removeHandler(): RemoveModuleHandler
+    private function removeHandler(): CourseAuthoringService
     {
-        return new RemoveModuleHandler(
-            $this->policy,
-            $this->versionResolver,
-            $this->courses,
-            $this->modules,
-            $this->audit,
-            $this->transactions,
-            $this->clock,
-        );
+        return $this->authoringService();
     }
 
-    private function reorderHandler(): ReorderModulesHandler
+    private function reorderHandler(): CourseAuthoringService
     {
-        return new ReorderModulesHandler(
-            $this->policy,
-            $this->versionResolver,
-            $this->courses,
-            $this->modules,
-            $this->audit,
-            $this->transactions,
-        );
+        return $this->authoringService();
     }
 
     /**

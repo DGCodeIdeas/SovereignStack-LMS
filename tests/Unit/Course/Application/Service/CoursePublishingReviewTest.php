@@ -2,14 +2,13 @@
 
 declare(strict_types=1);
 
-namespace SovereignStack\Lms\Tests\Unit\Course\Application\Handler;
+namespace SovereignStack\Lms\Tests\Unit\Course\Application\Service;
 
 use SovereignStack\Lms\Course\Application\Command\SubmitForReviewCommand;
-use SovereignStack\Lms\Course\Application\Handler\SubmitForReviewHandler;
 use SovereignStack\Lms\Model\Course\Entity\CourseModule;
 use SovereignStack\Lms\Model\Course\Enum\CourseVersionStatus;
+use SovereignStack\Lms\Service\Course\CoursePublishingService;
 use SovereignStack\Lms\Shared\Application\Exception\ValidationException;
-use SovereignStack\Lms\Tests\Support\Fakes\FakeTransactionManager;
 use SovereignStack\Lms\Tests\Unit\Course\Application\CourseApplicationTestCase;
 
 /**
@@ -17,14 +16,14 @@ use SovereignStack\Lms\Tests\Unit\Course\Application\CourseApplicationTestCase;
  *
  * @coversNothing
  */
-final class SubmitForReviewHandlerTest extends CourseApplicationTestCase
+final class CoursePublishingReviewTest extends CourseApplicationTestCase
 {
     public function testRejectsCourseWithoutModules(): void
     {
         [$course, $version] = $this->draftCourse();
 
         try {
-            $this->handler()(new SubmitForReviewCommand(self::OWNER_ID, $course->id()->value()));
+            $this->handler()->submitForReview(new SubmitForReviewCommand(self::OWNER_ID, $course->id()->value()));
             self::fail('A course without modules must not be submittable.');
         } catch (ValidationException $exception) {
             self::assertArrayHasKey('modules', $exception->errors());
@@ -40,7 +39,7 @@ final class SubmitForReviewHandlerTest extends CourseApplicationTestCase
 
         $this->expectException(ValidationException::class);
 
-        $this->handler()(new SubmitForReviewCommand(self::OWNER_ID, $course->id()->value()));
+        $this->handler()->submitForReview(new SubmitForReviewCommand(self::OWNER_ID, $course->id()->value()));
     }
 
     public function testSubmitsDraftWithModulesForReview(): void
@@ -49,22 +48,14 @@ final class SubmitForReviewHandlerTest extends CourseApplicationTestCase
         $module = $this->addModule($version);
         $this->addLesson($module);
 
-        $this->handler()(new SubmitForReviewCommand(self::OWNER_ID, $course->id()->value()));
+        $this->handler()->submitForReview(new SubmitForReviewCommand(self::OWNER_ID, $course->id()->value()));
 
         self::assertSame(CourseVersionStatus::REVIEW, $version->status());
         self::assertTrue($this->audit->hasEvent('course.submitted_for_review'));
     }
 
-    private function handler(): SubmitForReviewHandler
+    private function handler(): CoursePublishingService
     {
-        return new SubmitForReviewHandler(
-            $this->policy,
-            $this->versionResolver,
-            $this->courses,
-            $this->modules,
-            $this->versions,
-            $this->audit,
-            new FakeTransactionManager(),
-        );
+        return $this->publishingService();
     }
 }

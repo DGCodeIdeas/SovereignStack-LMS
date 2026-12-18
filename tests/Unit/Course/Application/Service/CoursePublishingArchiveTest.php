@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace SovereignStack\Lms\Tests\Unit\Course\Application\Handler;
+namespace SovereignStack\Lms\Tests\Unit\Course\Application\Service;
 
 use SovereignStack\Lms\Course\Application\Command\ArchiveCourseCommand;
-use SovereignStack\Lms\Course\Application\Handler\ArchiveCourseHandler;
 use SovereignStack\Lms\Model\Course\Enum\CourseVersionStatus;
 use SovereignStack\Lms\Model\Course\Exception\CourseVersionNotFoundException;
+use SovereignStack\Lms\Service\Course\CoursePublishingService;
 use SovereignStack\Lms\Tests\Unit\Course\Application\CourseApplicationTestCase;
 
 /**
@@ -15,13 +15,13 @@ use SovereignStack\Lms\Tests\Unit\Course\Application\CourseApplicationTestCase;
  *
  * @coversNothing
  */
-final class ArchiveCourseHandlerTest extends CourseApplicationTestCase
+final class CoursePublishingArchiveTest extends CourseApplicationTestCase
 {
     public function testArchivesPublishedVersionAndClearsReferences(): void
     {
         [$course, $version] = $this->publishedCourse();
 
-        $this->handler()(new ArchiveCourseCommand(self::ACTOR_ID, $course->id()->value()));
+        $this->handler()->archive(new ArchiveCourseCommand(self::ACTOR_ID, $course->id()->value()));
 
         self::assertSame(CourseVersionStatus::ARCHIVED, $version->status());
         self::assertNull($course->currentPublishedVersionId());
@@ -36,18 +36,11 @@ final class ArchiveCourseHandlerTest extends CourseApplicationTestCase
 
         $this->expectException(CourseVersionNotFoundException::class);
 
-        $this->handler()(new ArchiveCourseCommand(self::ACTOR_ID, $course->id()->value()));
+        $this->handler()->archive(new ArchiveCourseCommand(self::ACTOR_ID, $course->id()->value()));
     }
 
-    private function handler(): ArchiveCourseHandler
+    private function handler(): CoursePublishingService
     {
-        return new ArchiveCourseHandler(
-            $this->policy,
-            $this->courses,
-            $this->versions,
-            $this->audit,
-            $this->transactions,
-            $this->clock,
-        );
+        return $this->publishingService();
     }
 }

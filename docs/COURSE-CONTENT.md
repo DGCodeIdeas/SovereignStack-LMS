@@ -72,9 +72,9 @@ transaction:
    (`position = -position - 1`).
 2. Rows receive their final zero-based positions in the requested order.
 
-This avoids transient unique-key collisions when an order is reversed. Handlers
-also verify that the submitted id list is exactly the current child set with no
-duplicates.
+This avoids transient unique-key collisions when an order is reversed. The
+authoring service also verifies that the submitted id list is exactly the current
+child set with no duplicates.
 
 ## Organisation ownership and authorisation
 
@@ -89,12 +89,12 @@ duplicates.
   archive, as covered by the functional tests.
 
 The presentation layer resolves the current user's organisations through the
-`Organisation\Application\Contract\UserOrganisationsInterface` contract. The
-course module exposes an equivalent `Course\Application\Contract` facade so a
-course controller never imports the organisation module directly (architecture
-boundary). The controller lists each organisation the user belongs to, asks
-`ListCoursesHandler` per organisation, skips organisations where listing is
-forbidden, merges results and de-duplicates by course id.
+`Service\Organisation\Contract\UserOrganisationsInterface` contract. The course
+module exposes an equivalent `Course\Application\Contract` facade so a course
+controller never imports the organisation module directly (architecture
+boundary). `CourseAuthoringService::listVisibleCourses()` lists each organisation
+the user belongs to, asks `listCourses()` per organisation, skips organisations
+where listing is forbidden, merges results and de-duplicates by course id.
 
 ## HTML sanitisation
 

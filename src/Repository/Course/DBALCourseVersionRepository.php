@@ -66,6 +66,20 @@ final readonly class DBALCourseVersionRepository implements CourseVersionReposit
         return false === $row ? null : $this->hydrate($row);
     }
 
+    public function findLatestForUpdate(CourseId $courseId): ?CourseVersion
+    {
+        $row = $this->connection->fetchAssociative(
+            'SELECT * FROM course_versions
+             WHERE course_id = :course_id
+             ORDER BY version_number DESC
+             LIMIT 1
+             FOR UPDATE',
+            ['course_id' => $courseId->value()],
+        );
+
+        return false === $row ? null : $this->hydrate($row);
+    }
+
     public function nextVersionNumber(CourseId $courseId): int
     {
         $value = $this->connection->fetchOne(

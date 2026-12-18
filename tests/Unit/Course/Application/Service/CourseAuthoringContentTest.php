@@ -2,12 +2,11 @@
 
 declare(strict_types=1);
 
-namespace SovereignStack\Lms\Tests\Unit\Course\Application\Handler;
+namespace SovereignStack\Lms\Tests\Unit\Course\Application\Service;
 
 use SovereignStack\Lms\Course\Application\Command\SaveLessonContentCommand;
-use SovereignStack\Lms\Course\Application\Handler\SaveLessonContentHandler;
 use SovereignStack\Lms\Model\Course\Exception\LessonNotFoundException;
-use SovereignStack\Lms\Tests\Support\Fakes\FakeTransactionManager;
+use SovereignStack\Lms\Service\Course\CourseAuthoringService;
 use SovereignStack\Lms\Tests\Unit\Course\Application\CourseApplicationTestCase;
 
 /**
@@ -15,7 +14,7 @@ use SovereignStack\Lms\Tests\Unit\Course\Application\CourseApplicationTestCase;
  *
  * @coversNothing
  */
-final class SaveLessonContentHandlerTest extends CourseApplicationTestCase
+final class CourseAuthoringContentTest extends CourseApplicationTestCase
 {
     public function testStoresSanitisedContentAndMetadata(): void
     {
@@ -23,7 +22,7 @@ final class SaveLessonContentHandlerTest extends CourseApplicationTestCase
         $module = $this->addModule($version);
         $lesson = $this->addLesson($module);
 
-        $this->handler()(new SaveLessonContentCommand(
+        $this->handler()->saveLessonContent(new SaveLessonContentCommand(
             self::OWNER_ID,
             $course->id()->value(),
             $lesson->id()->value(),
@@ -50,7 +49,7 @@ final class SaveLessonContentHandlerTest extends CourseApplicationTestCase
         $lesson = $this->addLesson($module);
         $existing = $this->addContent($lesson, '<p>Old</p>');
 
-        $this->handler()(new SaveLessonContentCommand(
+        $this->handler()->saveLessonContent(new SaveLessonContentCommand(
             self::OWNER_ID,
             $course->id()->value(),
             $lesson->id()->value(),
@@ -70,7 +69,7 @@ final class SaveLessonContentHandlerTest extends CourseApplicationTestCase
 
         $this->expectException(LessonNotFoundException::class);
 
-        $this->handler()(new SaveLessonContentCommand(
+        $this->handler()->saveLessonContent(new SaveLessonContentCommand(
             self::OWNER_ID,
             $course->id()->value(),
             '01900000-0000-7000-8000-000000000099',
@@ -78,20 +77,8 @@ final class SaveLessonContentHandlerTest extends CourseApplicationTestCase
         ));
     }
 
-    private function handler(): SaveLessonContentHandler
+    private function handler(): CourseAuthoringService
     {
-        return new SaveLessonContentHandler(
-            $this->policy,
-            $this->versionResolver,
-            $this->courses,
-            $this->modules,
-            $this->lessons,
-            $this->contents,
-            $this->sanitizer,
-            $this->audit,
-            $this->uuid,
-            $this->clock,
-            new FakeTransactionManager(),
-        );
+        return $this->authoringService();
     }
 }

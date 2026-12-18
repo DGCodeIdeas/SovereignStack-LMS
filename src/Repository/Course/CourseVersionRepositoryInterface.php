@@ -16,6 +16,8 @@ interface CourseVersionRepositoryInterface
 
     public function findDraftByCourse(CourseId $courseId): ?CourseVersion;
 
+    public function findLatestForUpdate(CourseId $courseId): ?CourseVersion;
+
     public function nextVersionNumber(CourseId $courseId): int;
 
     /**

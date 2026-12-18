@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace SovereignStack\Lms\Tests\Unit\Course\Application\Handler;
+namespace SovereignStack\Lms\Tests\Unit\Course\Application\Service;
 
 use SovereignStack\Lms\Course\Application\Command\CreateCourseCommand;
-use SovereignStack\Lms\Course\Application\Handler\CreateCourseHandler;
 use SovereignStack\Lms\Course\Application\Security\CourseAccessPolicy;
 use SovereignStack\Lms\Model\Course\Enum\CourseVersionStatus;
 use SovereignStack\Lms\Model\Course\Enum\CourseVisibility;
 use SovereignStack\Lms\Model\Course\Exception\DuplicateCourseSlugException;
+use SovereignStack\Lms\Service\Course\CourseAuthoringService;
 use SovereignStack\Lms\Shared\Application\Exception\ForbiddenException;
 use SovereignStack\Lms\Tests\Unit\Course\Application\CourseApplicationTestCase;
 use SovereignStack\Lms\Tests\Unit\Course\Application\Fakes\FakeCoursePermissionChecker;
@@ -19,13 +19,13 @@ use SovereignStack\Lms\Tests\Unit\Course\Application\Fakes\FakeCoursePermissionC
  *
  * @coversNothing
  */
-final class CreateCourseHandlerTest extends CourseApplicationTestCase
+final class CourseAuthoringCreateTest extends CourseApplicationTestCase
 {
     public function testCreatesCourseWithInitialDraftVersion(): void
     {
         $handler = $this->handler();
 
-        $courseId = $handler(new CreateCourseCommand(
+        $courseId = $handler->create(new CreateCourseCommand(
             self::OWNER_ID,
             self::ORGANISATION_ID,
             '  Introduction to LMS  ',
@@ -57,7 +57,7 @@ final class CreateCourseHandlerTest extends CourseApplicationTestCase
 
         $this->expectException(DuplicateCourseSlugException::class);
 
-        $handler(new CreateCourseCommand(self::OWNER_ID, self::ORGANISATION_ID, 'Another', '', 'intro'));
+        $handler->create(new CreateCourseCommand(self::OWNER_ID, self::ORGANISATION_ID, 'Another', '', 'intro'));
     }
 
     public function testRejectsWhenActorCannotCreateCourses(): void
@@ -67,19 +67,11 @@ final class CreateCourseHandlerTest extends CourseApplicationTestCase
 
         $this->expectException(ForbiddenException::class);
 
-        $this->handler()(new CreateCourseCommand(self::ACTOR_ID, self::ORGANISATION_ID, 'Course', '', 'course'));
+        $this->handler()->create(new CreateCourseCommand(self::ACTOR_ID, self::ORGANISATION_ID, 'Course', '', 'course'));
     }
 
-    private function handler(): CreateCourseHandler
+    private function handler(): CourseAuthoringService
     {
-        return new CreateCourseHandler(
-            $this->policy,
-            $this->courses,
-            $this->versions,
-            $this->audit,
-            $this->transactions,
-            $this->uuid,
-            $this->clock,
-        );
+        return $this->authoringService();
     }
 }

@@ -2,13 +2,12 @@
 
 declare(strict_types=1);
 
-namespace SovereignStack\Lms\Tests\Unit\Course\Application\Handler;
+namespace SovereignStack\Lms\Tests\Unit\Course\Application\Service;
 
-use SovereignStack\Lms\Course\Application\Handler\GetCourseHandler;
-use SovereignStack\Lms\Course\Application\Handler\ListCoursesHandler;
 use SovereignStack\Lms\Course\Application\Query\GetCourseQuery;
 use SovereignStack\Lms\Course\Application\Query\ListCoursesQuery;
 use SovereignStack\Lms\Course\Application\Security\CourseAccessPolicy;
+use SovereignStack\Lms\Service\Course\CourseAuthoringService;
 use SovereignStack\Lms\Shared\Application\Exception\ForbiddenException;
 use SovereignStack\Lms\Tests\Unit\Course\Application\CourseApplicationTestCase;
 use SovereignStack\Lms\Tests\Unit\Course\Application\Fakes\FakeCoursePermissionChecker;
@@ -18,14 +17,14 @@ use SovereignStack\Lms\Tests\Unit\Course\Application\Fakes\FakeCoursePermissionC
  *
  * @coversNothing
  */
-final class CourseQueryHandlersTest extends CourseApplicationTestCase
+final class CourseAuthoringQueryTest extends CourseApplicationTestCase
 {
     public function testListsCoursesForOrganisation(): void
     {
         $this->draftCourse('first');
         $this->draftCourse('second', '01900000-0000-7000-8000-000000000021');
 
-        $rows = $this->listHandler()(new ListCoursesQuery(self::OWNER_ID, self::ORGANISATION_ID));
+        $rows = $this->listHandler()->listCourses(new ListCoursesQuery(self::OWNER_ID, self::ORGANISATION_ID));
 
         self::assertCount(2, $rows);
         self::assertSame(['id', 'slug', 'currentPublishedVersionId', 'visibility', 'updatedAt'], array_keys($rows[0]));
@@ -41,7 +40,7 @@ final class CourseQueryHandlersTest extends CourseApplicationTestCase
 
         $this->expectException(ForbiddenException::class);
 
-        $this->listHandler()(new ListCoursesQuery(self::ACTOR_ID, self::ORGANISATION_ID));
+        $this->listHandler()->listCourses(new ListCoursesQuery(self::ACTOR_ID, self::ORGANISATION_ID));
     }
 
     public function testReturnsCourseContentForEditing(): void
@@ -51,7 +50,7 @@ final class CourseQueryHandlersTest extends CourseApplicationTestCase
         $lesson = $this->addLesson($module, 'Lesson one');
         $this->addContent($lesson, '<p>Body</p>');
 
-        $payload = $this->getHandler()(new GetCourseQuery(self::OWNER_ID, $course->id()->value()));
+        $payload = $this->getHandler()->getCourse(new GetCourseQuery(self::OWNER_ID, $course->id()->value()));
 
         self::assertSame($course->id()->value(), $payload['id']);
         self::assertSame('intro', $payload['slug']);
@@ -74,24 +73,16 @@ final class CourseQueryHandlersTest extends CourseApplicationTestCase
 
         $this->expectException(ForbiddenException::class);
 
-        $this->getHandler()(new GetCourseQuery(self::ACTOR_ID, $course->id()->value()));
+        $this->getHandler()->getCourse(new GetCourseQuery(self::ACTOR_ID, $course->id()->value()));
     }
 
-    private function listHandler(): ListCoursesHandler
+    private function listHandler(): CourseAuthoringService
     {
-        return new ListCoursesHandler($this->policy, $this->courses);
+        return $this->authoringService();
     }
 
-    private function getHandler(): GetCourseHandler
+    private function getHandler(): CourseAuthoringService
     {
-        return new GetCourseHandler(
-            $this->policy,
-            $this->versionResolver,
-            $this->courses,
-            $this->versions,
-            $this->modules,
-            $this->lessons,
-            $this->contents,
-        );
+        return $this->authoringService();
     }
 }
