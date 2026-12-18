@@ -129,7 +129,7 @@ Phase 4A — Course models and repositories. Phase 3 is complete (PR #19). This 
 - [x] Move Course repository interfaces and DBAL implementations to `src/Repository/Course`.
 - [x] Update service aliases, model imports, domain tests and MVC removal guards.
 - [ ] Decide the dead `CourseCategoryRepositoryInterface` (delete or fold into `CourseRepository`).
-- [ ] Open the Phase 4A PR.
+- [x] Open the Phase 4A PR: https://github.com/DGCodeIdeas/SovereignStack-LMS/pull/20 (head `00581d3`).
 
 ### Phase 4B — Authoring, publishing and controllers
 
