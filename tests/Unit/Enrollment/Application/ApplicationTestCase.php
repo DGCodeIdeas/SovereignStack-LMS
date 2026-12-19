@@ -13,14 +13,9 @@ use SovereignStack\Lms\Enrollment\Application\Contract\LearningProgressAdapter;
 use SovereignStack\Lms\Enrollment\Application\Contract\LessonProgressRecorderAdapter;
 use SovereignStack\Lms\Enrollment\Application\Contract\PermissionCheckerAdapter;
 use SovereignStack\Lms\Enrollment\Application\Contract\ProgressStatusAdapter;
-use SovereignStack\Lms\Enrollment\Application\Handler\CancelEnrollmentHandler;
-use SovereignStack\Lms\Enrollment\Application\Handler\CompleteEnrollmentHandler;
-use SovereignStack\Lms\Enrollment\Application\Handler\EnrollHandler;
-use SovereignStack\Lms\Enrollment\Application\Handler\RecordLessonProgressHandler;
 use SovereignStack\Lms\Enrollment\Application\Security\EnrollmentAccessPolicy;
 use SovereignStack\Lms\Identity\Application\Contract\PermissionCheckerInterface;
 use SovereignStack\Lms\Learning\Application\Contract\RequiredModulesAdapter;
-use SovereignStack\Lms\Learning\Application\LessonProgressRecorder;
 use SovereignStack\Lms\Learning\Application\Progress;
 use SovereignStack\Lms\Learning\Infrastructure\LearningProgress;
 use SovereignStack\Lms\Model\Enrollment\Entity\CourseCompletion;
@@ -34,6 +29,9 @@ use SovereignStack\Lms\Model\Learning\ValueObject\LessonProgressId;
 use SovereignStack\Lms\Model\Learning\ValueObject\ModuleProgressId;
 use SovereignStack\Lms\Model\Shared\ValueObject\OrganisationIdReference;
 use SovereignStack\Lms\Model\Shared\ValueObject\UserIdReference;
+use SovereignStack\Lms\Service\Enrollment\EnrollmentService;
+use SovereignStack\Lms\Service\Learning\LearningService;
+use SovereignStack\Lms\Service\Learning\LessonProgressRecorder;
 use SovereignStack\Lms\Tests\Support\Fakes\FakePermissionChecker;
 use SovereignStack\Lms\Tests\Support\Fakes\FakeTransactionManager;
 use SovereignStack\Lms\Tests\Support\Fakes\FixedClock;
@@ -216,74 +214,24 @@ abstract class ApplicationTestCase extends TestCase
         return $completion;
     }
 
-    protected function enrollHandler(): EnrollHandler
+    protected function enrollHandler(): EnrollmentService
     {
-        return new EnrollHandler(
-            $this->policy,
-            $this->content,
-            $this->memberships,
-            $this->enrollments,
-            $this->audit,
-            $this->outbox,
-            $this->transactions,
-            $this->uuid,
-            $this->clock,
-        );
+        return $this->enrollmentService();
     }
 
-    protected function cancelHandler(): CancelEnrollmentHandler
+    protected function cancelHandler(): EnrollmentService
     {
-        return new CancelEnrollmentHandler(
-            $this->policy,
-            $this->enrollments,
-            $this->audit,
-            $this->outbox,
-            $this->transactions,
-            $this->clock,
-        );
+        return $this->enrollmentService();
     }
 
-    protected function recordProgressHandler(): RecordLessonProgressHandler
+    protected function recordProgressHandler(): LearningService
     {
-        return new RecordLessonProgressHandler(
-            $this->policy,
-            $this->content,
-            new LessonProgressRecorderAdapter(
-                new LessonProgressRecorder(
-                    $this->lessonProgress,
-                    $this->moduleProgress,
-                    $this->audit,
-                    $this->uuid,
-                ),
-            ),
-            $this->enrollments,
-            $this->transactions,
-            $this->clock,
-            new ProgressStatusAdapter(new Progress()),
-        );
+        return $this->learningService();
     }
 
-    protected function completeHandler(): CompleteEnrollmentHandler
+    protected function completeHandler(): LearningService
     {
-        return new CompleteEnrollmentHandler(
-            $this->policy,
-            $this->content,
-            new CompletionErrorsAdapter(),
-            new LearningProgressAdapter(
-                new LearningProgress(
-                    new RequiredModulesAdapter($this->content),
-                    $this->lessonProgress,
-                    $this->moduleProgress,
-                ),
-            ),
-            $this->enrollments,
-            $this->completions,
-            $this->audit,
-            $this->outbox,
-            $this->transactions,
-            $this->uuid,
-            $this->clock,
-        );
+        return $this->learningService();
     }
 
     protected function setPermissions(PermissionCheckerInterface $permissions): void
@@ -303,5 +251,59 @@ abstract class ApplicationTestCase extends TestCase
         }
 
         return $count;
+    }
+
+    private function enrollmentService(): EnrollmentService
+    {
+        return new EnrollmentService(
+            $this->policy,
+            $this->content,
+            $this->memberships,
+            $this->enrollments,
+            $this->completions,
+            $this->learningProgress(),
+            $this->audit,
+            $this->outbox,
+            $this->transactions,
+            $this->uuid,
+            $this->clock,
+        );
+    }
+
+    private function learningService(): LearningService
+    {
+        return new LearningService(
+            $this->policy,
+            $this->content,
+            new LessonProgressRecorderAdapter(
+                new LessonProgressRecorder(
+                    $this->lessonProgress,
+                    $this->moduleProgress,
+                    $this->audit,
+                    $this->uuid,
+                ),
+            ),
+            new ProgressStatusAdapter(new Progress()),
+            new CompletionErrorsAdapter(),
+            $this->learningProgress(),
+            $this->enrollments,
+            $this->completions,
+            $this->audit,
+            $this->outbox,
+            $this->transactions,
+            $this->uuid,
+            $this->clock,
+        );
+    }
+
+    private function learningProgress(): LearningProgressAdapter
+    {
+        return new LearningProgressAdapter(
+            new LearningProgress(
+                new RequiredModulesAdapter($this->content),
+                $this->lessonProgress,
+                $this->moduleProgress,
+            ),
+        );
     }
 }

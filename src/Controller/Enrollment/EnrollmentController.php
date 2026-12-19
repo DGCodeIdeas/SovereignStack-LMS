@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace SovereignStack\Lms\Enrollment\Presentation\Controller;
+namespace SovereignStack\Lms\Controller\Enrollment;
 
 use SovereignStack\Lms\Enrollment\Application\Command\CancelEnrollmentCommand;
 use SovereignStack\Lms\Enrollment\Application\Command\CompleteEnrollmentCommand;
@@ -10,14 +10,10 @@ use SovereignStack\Lms\Enrollment\Application\Command\EnrollCommand;
 use SovereignStack\Lms\Enrollment\Application\Command\RecordLessonProgressCommand;
 use SovereignStack\Lms\Enrollment\Application\Contract\EnrollmentCourseView;
 use SovereignStack\Lms\Enrollment\Application\Contract\EnrollmentCourseViewProviderInterface;
-use SovereignStack\Lms\Enrollment\Application\Handler\CancelEnrollmentHandler;
-use SovereignStack\Lms\Enrollment\Application\Handler\CompleteEnrollmentHandler;
-use SovereignStack\Lms\Enrollment\Application\Handler\EnrollHandler;
-use SovereignStack\Lms\Enrollment\Application\Handler\GetEnrollmentHandler;
-use SovereignStack\Lms\Enrollment\Application\Handler\ListEnrollmentsHandler;
-use SovereignStack\Lms\Enrollment\Application\Handler\RecordLessonProgressHandler;
 use SovereignStack\Lms\Enrollment\Application\Query\GetEnrollmentQuery;
 use SovereignStack\Lms\Enrollment\Application\Query\ListEnrollmentsQuery;
+use SovereignStack\Lms\Service\Enrollment\EnrollmentService;
+use SovereignStack\Lms\Service\Learning\LearningService;
 use SovereignStack\Lms\Shared\Application\Exception\ConflictException;
 use SovereignStack\Lms\Shared\Application\Exception\ForbiddenException;
 use SovereignStack\Lms\Shared\Application\Exception\NotFoundException;
@@ -36,19 +32,15 @@ final class EnrollmentController extends AbstractController
     private const ID_REQUIREMENT = '[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}';
 
     public function __construct(
-        private readonly ListEnrollmentsHandler $listEnrollments,
-        private readonly GetEnrollmentHandler $getEnrollment,
-        private readonly EnrollHandler $enroll,
-        private readonly RecordLessonProgressHandler $recordLessonProgress,
-        private readonly CompleteEnrollmentHandler $completeEnrollment,
-        private readonly CancelEnrollmentHandler $cancelEnrollment,
+        private readonly EnrollmentService $enrollments,
+        private readonly LearningService $learning,
         private readonly EnrollmentCourseViewProviderInterface $content,
     ) {}
 
     #[Route('/enrollments', name: 'app_enrollments', methods: ['GET'])]
     public function index(): Response
     {
-        $enrollments = ($this->listEnrollments)(new ListEnrollmentsQuery($this->actorId()));
+        $enrollments = $this->enrollments->listEnrollments(new ListEnrollmentsQuery($this->actorId()));
 
         foreach ($enrollments as $index => $enrollment) {
             $course = $this->courseContent($enrollment['courseId'], $enrollment['courseVersionId']);
@@ -75,7 +67,7 @@ final class EnrollmentController extends AbstractController
         $actorId = $this->actorId();
 
         try {
-            $enrollmentId = ($this->enroll)(new EnrollCommand($actorId, $actorId, $courseId));
+            $enrollmentId = $this->enrollments->enrol(new EnrollCommand($actorId, $actorId, $courseId));
         } catch (\Throwable $exception) {
             return $this->failure($exception, 'app_learn_course', ['courseId' => $courseId]);
         }
@@ -94,7 +86,7 @@ final class EnrollmentController extends AbstractController
     public function show(string $enrollmentId): Response
     {
         try {
-            $enrollment = ($this->getEnrollment)(new GetEnrollmentQuery($this->actorId(), $enrollmentId));
+            $enrollment = $this->enrollments->getEnrollment(new GetEnrollmentQuery($this->actorId(), $enrollmentId));
         } catch (ForbiddenException $exception) {
             throw new AccessDeniedHttpException('You are not allowed to view this enrollment.', $exception);
         } catch (NotFoundException $exception) {
@@ -136,7 +128,7 @@ final class EnrollmentController extends AbstractController
         }
 
         try {
-            ($this->recordLessonProgress)(new RecordLessonProgressCommand(
+            $this->learning->recordLessonProgress(new RecordLessonProgressCommand(
                 $this->actorId(),
                 $enrollmentId,
                 $lessonId,
@@ -164,7 +156,7 @@ final class EnrollmentController extends AbstractController
         }
 
         try {
-            ($this->completeEnrollment)(new CompleteEnrollmentCommand($this->actorId(), $enrollmentId));
+            $this->learning->completeEnrollment(new CompleteEnrollmentCommand($this->actorId(), $enrollmentId));
         } catch (\Throwable $exception) {
             return $this->failure($exception, 'app_enrollment_show', ['enrollmentId' => $enrollmentId]);
         }
@@ -187,7 +179,7 @@ final class EnrollmentController extends AbstractController
         }
 
         try {
-            ($this->cancelEnrollment)(new CancelEnrollmentCommand($this->actorId(), $enrollmentId));
+            $this->enrollments->cancel(new CancelEnrollmentCommand($this->actorId(), $enrollmentId));
         } catch (\Throwable $exception) {
             return $this->failure($exception, 'app_enrollment_show', ['enrollmentId' => $enrollmentId]);
         }

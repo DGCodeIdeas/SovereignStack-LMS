@@ -2,12 +2,15 @@
 
 declare(strict_types=1);
 
-namespace SovereignStack\Lms\Enrollment\Application\Handler;
+namespace SovereignStack\Lms\Service\Learning;
 
 use SovereignStack\Lms\Enrollment\Application\Command\CompleteEnrollmentCommand;
+use SovereignStack\Lms\Enrollment\Application\Command\RecordLessonProgressCommand;
 use SovereignStack\Lms\Enrollment\Application\Contract\CompletionErrorsInterface;
 use SovereignStack\Lms\Enrollment\Application\Contract\EnrollmentCourseContentInterface;
 use SovereignStack\Lms\Enrollment\Application\Contract\LearningProgressInterface;
+use SovereignStack\Lms\Enrollment\Application\Contract\LessonProgressRecorderInterface;
+use SovereignStack\Lms\Enrollment\Application\Contract\ProgressStatusInterface;
 use SovereignStack\Lms\Enrollment\Application\Security\EnrollmentAccessPolicy;
 use SovereignStack\Lms\Enrollment\Application\Support\Identifiers;
 use SovereignStack\Lms\Model\Enrollment\Entity\CourseCompletion;
@@ -17,17 +20,23 @@ use SovereignStack\Lms\Model\Enrollment\ValueObject\CourseCompletionId;
 use SovereignStack\Lms\Model\Shared\ValueObject\UserIdReference;
 use SovereignStack\Lms\Repository\Enrollment\CourseCompletionRepositoryInterface;
 use SovereignStack\Lms\Repository\Enrollment\EnrollmentRepositoryInterface;
+use SovereignStack\Lms\Shared\Application\Exception\ConflictException;
 use SovereignStack\Lms\Support\Audit\AuditLoggerInterface;
 use SovereignStack\Lms\Support\Clock\ClockInterface;
 use SovereignStack\Lms\Support\Database\TransactionManagerInterface;
 use SovereignStack\Lms\Support\Identifier\UuidGeneratorInterface;
 use SovereignStack\Lms\Support\Outbox\OutboxWriterInterface;
 
-final readonly class CompleteEnrollmentHandler
+final readonly class LearningService
 {
+    private const MAX_ATTEMPTS = 3;
+    private const RETRY_DELAYS = [10, 50, 100];
+
     public function __construct(
         private EnrollmentAccessPolicy $policy,
         private EnrollmentCourseContentInterface $content,
+        private LessonProgressRecorderInterface $recorder,
+        private ProgressStatusInterface $progress,
         private CompletionErrorsInterface $completionErrors,
         private LearningProgressInterface $learningProgress,
         private EnrollmentRepositoryInterface $enrollments,
@@ -39,7 +48,50 @@ final readonly class CompleteEnrollmentHandler
         private ClockInterface $clock,
     ) {}
 
-    public function __invoke(CompleteEnrollmentCommand $command): CourseCompletionId
+    public function recordLessonProgress(RecordLessonProgressCommand $command): void
+    {
+        $enrollmentId = Identifiers::enrollmentId($command->enrollmentId);
+        $target = $this->progress->parse($command->status);
+
+        for ($attempt = 1; $attempt <= self::MAX_ATTEMPTS; ++$attempt) {
+            try {
+                $this->transactions->transactional(function () use ($command, $enrollmentId, $target): void {
+                    $enrollment = $this->enrollments->findForUpdate($enrollmentId)
+                        ?? throw EnrollmentNotFoundException::forId($command->enrollmentId);
+
+                    $enrollment->assertActive();
+                    $this->policy->requireSelfOrManager($command->actorUserId, $enrollment);
+
+                    $moduleId = $this->content->moduleIdForLesson($command->lessonId, $enrollment->courseVersionId());
+
+                    if (null === $moduleId) {
+                        throw $this->content->lessonNotFound($command->lessonId);
+                    }
+
+                    $this->recorder->recordLessonProgress(
+                        $command->actorUserId,
+                        $enrollmentId->value(),
+                        $command->lessonId,
+                        $target,
+                        $enrollment->organisationId()->value(),
+                        $moduleId,
+                        $this->content->lessonIdsForModule($enrollment->courseVersionId(), $moduleId),
+                        $this->clock->now(),
+                    );
+                });
+
+                return;
+            } catch (ConflictException $exception) {
+                if (self::MAX_ATTEMPTS === $attempt) {
+                    throw $exception;
+                }
+
+                usleep(self::RETRY_DELAYS[$attempt - 1] * 1000);
+            }
+        }
+    }
+
+    public function completeEnrollment(CompleteEnrollmentCommand $command): CourseCompletionId
     {
         $enrollmentId = Identifiers::enrollmentId($command->enrollmentId);
 

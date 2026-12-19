@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace SovereignStack\Lms\Tests\Unit\Enrollment\Application\Handler;
+namespace SovereignStack\Lms\Tests\Unit\Enrollment\Application\Service;
 
 use SovereignStack\Lms\Enrollment\Application\Command\EnrollCommand;
 use SovereignStack\Lms\Model\Enrollment\Exception\AlreadyEnrolledException;
@@ -18,13 +18,13 @@ use SovereignStack\Lms\Tests\Unit\Enrollment\Application\Fakes\FakeMembershipChe
  *
  * @coversNothing
  */
-final class EnrollHandlerTest extends ApplicationTestCase
+final class EnrollmentServiceEnrollTest extends ApplicationTestCase
 {
     public function testLearnerCanEnrollInPublishedCourse(): void
     {
         $this->publishedCourse();
 
-        $enrollmentId = ($this->enrollHandler())(new EnrollCommand(
+        $enrollmentId = $this->enrollHandler()->enrol(new EnrollCommand(
             self::LEARNER_ID,
             self::LEARNER_ID,
             self::COURSE_ID,
@@ -49,7 +49,7 @@ final class EnrollHandlerTest extends ApplicationTestCase
         );
         $this->memberships = new FakeMembershipChecker([]);
 
-        $enrollmentId = ($this->enrollHandler())(new EnrollCommand(
+        $enrollmentId = $this->enrollHandler()->enrol(new EnrollCommand(
             self::LEARNER_ID,
             self::LEARNER_ID,
             self::COURSE_ID,
@@ -69,7 +69,7 @@ final class EnrollHandlerTest extends ApplicationTestCase
 
         $this->expectException(ForbiddenException::class);
 
-        ($this->enrollHandler())(new EnrollCommand(
+        $this->enrollHandler()->enrol(new EnrollCommand(
             self::LEARNER_ID,
             self::LEARNER_ID,
             self::COURSE_ID,
@@ -84,7 +84,7 @@ final class EnrollHandlerTest extends ApplicationTestCase
         );
         $this->memberships = new FakeMembershipChecker([self::LEARNER_ID]);
 
-        $enrollmentId = ($this->enrollHandler())(new EnrollCommand(
+        $enrollmentId = $this->enrollHandler()->enrol(new EnrollCommand(
             self::MANAGER_ID,
             self::LEARNER_ID,
             self::COURSE_ID,
@@ -98,18 +98,18 @@ final class EnrollHandlerTest extends ApplicationTestCase
         $this->publishedCourse();
         $this->enrollments->enforceUniqueActive = true;
         $handler = $this->enrollHandler();
-        $handler(new EnrollCommand(self::LEARNER_ID, self::LEARNER_ID, self::COURSE_ID));
+        $handler->enrol(new EnrollCommand(self::LEARNER_ID, self::LEARNER_ID, self::COURSE_ID));
 
         $this->expectException(AlreadyEnrolledException::class);
 
-        $handler(new EnrollCommand(self::LEARNER_ID, self::LEARNER_ID, self::COURSE_ID));
+        $handler->enrol(new EnrollCommand(self::LEARNER_ID, self::LEARNER_ID, self::COURSE_ID));
     }
 
     public function testEnrollmentRequiresPublishedCourse(): void
     {
         $this->expectException(CourseNotPublishedException::class);
 
-        ($this->enrollHandler())(new EnrollCommand(self::LEARNER_ID, self::LEARNER_ID, self::COURSE_ID));
+        $this->enrollHandler()->enrol(new EnrollCommand(self::LEARNER_ID, self::LEARNER_ID, self::COURSE_ID));
     }
 
     public function testLearnerMustBeAnActiveMember(): void
@@ -120,7 +120,7 @@ final class EnrollHandlerTest extends ApplicationTestCase
 
         $this->expectException(ForbiddenException::class);
 
-        ($this->enrollHandler())(new EnrollCommand(self::LEARNER_ID, self::LEARNER_ID, self::COURSE_ID));
+        $this->enrollHandler()->enrol(new EnrollCommand(self::LEARNER_ID, self::LEARNER_ID, self::COURSE_ID));
     }
 
     public function testNonSelfActorNeedsUserManage(): void
@@ -131,7 +131,7 @@ final class EnrollHandlerTest extends ApplicationTestCase
 
         $this->expectException(ForbiddenException::class);
 
-        ($this->enrollHandler())(new EnrollCommand(self::MANAGER_ID, self::LEARNER_ID, self::COURSE_ID));
+        $this->enrollHandler()->enrol(new EnrollCommand(self::MANAGER_ID, self::LEARNER_ID, self::COURSE_ID));
     }
 
     public function testAdminCanEnrollAnotherLearnerWithoutMembership(): void
@@ -140,7 +140,7 @@ final class EnrollHandlerTest extends ApplicationTestCase
         $this->memberships = new FakeMembershipChecker([]);
         $this->setPermissions(new FakePermissionChecker());
 
-        $enrollmentId = ($this->enrollHandler())(new EnrollCommand(
+        $enrollmentId = $this->enrollHandler()->enrol(new EnrollCommand(
             self::ADMIN_ID,
             self::LEARNER_ID,
             self::COURSE_ID,

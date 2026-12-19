@@ -466,7 +466,8 @@ tests/
 - **Phase 4A:** Course entities/enums/value objects/exceptions live in `src/Model/Course`; Course repository interfaces + DBAL implementations live in `src/Repository/Course`.
 - **Phase 4B1:** `CourseAuthoringService` and `CoursePublishingService` are the controller boundary; `CourseController` lives in `src/Controller/Course` and `LearnerCourseController` in `src/Controller/Learning`.
 - **Phase 4B2:** The 17 Course handlers are inlined and deleted. `CoursePublishingService::publish()` locks the latest course version inside the transaction before validation; version immutability and service tests cover the workflow. `CourseCategoryRepositoryInterface` is retained because categories are specified and schema-backed.
-- **Phase 5A:** Enrollment and Learning models/enums/value objects/exceptions live in `src/Model/{Enrollment,Learning}`; their repository interfaces + DBAL implementations live in `src/Repository/{Enrollment,Learning}`. Handlers, services and controllers remain until Phase 5B.
+- **Phase 5A:** Enrollment and Learning models/enums/value objects/exceptions live in `src/Model/{Enrollment,Learning}`; their repository interfaces + DBAL implementations live in `src/Repository/{Enrollment,Learning}`.
+- **Phase 5B:** The six Enrollment handlers are folded into `EnrollmentService` and `LearningService`; `EnrollmentController` lives in `src/Controller/Enrollment`; `LessonProgressRecorder` and `LearnerCourseCatalog` live in `src/Service`. Enrollment handler/controller trees are deleted.
 
 **Naming decision:** keep `Identity` as the feature name for models, services and repositories (matching the existing entity vocabulary and tests). Use `Controller/Identity` for auth and account screens and `Controller/Admin` only for platform-admin screens. This avoids the v1.0 inconsistency of `Controller/Auth` vs `Model/Identity` while still separating the admin journey. If a later team prefers `Auth`, it is a folder rename, not an architecture change.
 
@@ -1275,7 +1276,7 @@ Note: `AdminUserController` uses a class-level `/admin/users` prefix; the table 
 | 37 | `Enrollment/Application/Handler/RecordLessonProgressHandler` | `LearningService::recordLessonProgress(...)` | Optimistic lock; required content; idempotency. |
 | 38 | `Enrollment/Application/Handler/CompleteEnrollmentHandler` | `LearningService::completeEnrollment(...)` | Required items; exactly-once completion row. |
 
-`Learning` currently has no handlers; its progress recorder is invoked through the enrollment workflow and should become `LearningService`/`LessonProgressRecorder` in the target tree.
+`Learning` owns `LearningService` and `LessonProgressRecorder`; the service coordinates the enrollment row lock, progress retries and exactly-once completion.
 
 ---
 

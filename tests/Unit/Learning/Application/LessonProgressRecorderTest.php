@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace SovereignStack\Lms\Tests\Unit\Learning\Application;
 
 use PHPUnit\Framework\TestCase;
-use SovereignStack\Lms\Learning\Application\LessonProgressRecorder;
 use SovereignStack\Lms\Model\Learning\Enum\ProgressStatus;
+use SovereignStack\Lms\Service\Learning\LessonProgressRecorder;
 use SovereignStack\Lms\Tests\Support\Fakes\RecordingAuditLogger;
 use SovereignStack\Lms\Tests\Support\Fakes\SequentialUuidGenerator;
 use SovereignStack\Lms\Tests\Unit\Enrollment\Application\Fakes\InMemoryLessonProgressRepository;

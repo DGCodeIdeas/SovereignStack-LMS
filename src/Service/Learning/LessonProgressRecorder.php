@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace SovereignStack\Lms\Learning\Application;
+namespace SovereignStack\Lms\Service\Learning;
 
 use SovereignStack\Lms\Learning\Application\Contract\LessonProgressRecorderInterface;
 use SovereignStack\Lms\Model\Learning\Entity\LessonProgress;

@@ -6,12 +6,8 @@ namespace SovereignStack\Lms\Tests\Integration\Enrollment;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use Psr\Container\ContainerInterface;
-use SovereignStack\Lms\Enrollment\Application\Handler\CancelEnrollmentHandler;
-use SovereignStack\Lms\Enrollment\Application\Handler\CompleteEnrollmentHandler;
-use SovereignStack\Lms\Enrollment\Application\Handler\EnrollHandler;
-use SovereignStack\Lms\Enrollment\Application\Handler\GetEnrollmentHandler;
-use SovereignStack\Lms\Enrollment\Application\Handler\ListEnrollmentsHandler;
-use SovereignStack\Lms\Enrollment\Application\Handler\RecordLessonProgressHandler;
+use SovereignStack\Lms\Service\Enrollment\EnrollmentService;
+use SovereignStack\Lms\Service\Learning\LearningService;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 
 /**
@@ -22,33 +18,25 @@ use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 final class EnrollmentWiringTest extends KernelTestCase
 {
     /**
-     * @param class-string $handler
+     * @param class-string $service
      */
-    #[DataProvider('handlerProvider')]
-    public function testHandlerIsFullyWired(string $handler): void
+    #[DataProvider('serviceProvider')]
+    public function testServiceIsFullyWired(string $service): void
     {
         self::bootKernel();
 
         $container = self::getContainer();
         self::assertInstanceOf(ContainerInterface::class, $container);
-        self::assertInstanceOf($handler, $container->get($handler));
+        self::assertInstanceOf($service, $container->get($service));
     }
 
     /**
      * @return iterable<string, array{class-string}>
      */
-    public static function handlerProvider(): iterable
+    public static function serviceProvider(): iterable
     {
-        yield 'enroll' => [EnrollHandler::class];
+        yield 'enrollment' => [EnrollmentService::class];
 
-        yield 'cancel' => [CancelEnrollmentHandler::class];
-
-        yield 'record progress' => [RecordLessonProgressHandler::class];
-
-        yield 'complete' => [CompleteEnrollmentHandler::class];
-
-        yield 'get' => [GetEnrollmentHandler::class];
-
-        yield 'list' => [ListEnrollmentsHandler::class];
+        yield 'learning' => [LearningService::class];
     }
 }
