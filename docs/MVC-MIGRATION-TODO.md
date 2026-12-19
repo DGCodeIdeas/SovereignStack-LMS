@@ -172,7 +172,7 @@ Phase 5B — Enrollment and Learning services. Phase 5A is merged (PR #23). This
 - [x] Move `EnrollmentController` to `src/Controller/Enrollment`.
 - [x] Move `LearnerCourseCatalog` to `src/Service/Course` and `LessonProgressRecorder` to `src/Service/Learning`.
 - [x] Preserve unique active enrolment, version binding, optimistic locking and completion idempotency (functional suite passes).
-- [ ] Open the Phase 5B PR.
+- [x] Open the Phase 5B PR: https://github.com/DGCodeIdeas/SovereignStack-LMS/pull/24 (head `7e02a3c`).
 
 ### Phase 5C — Concurrency and isolation tests
 
