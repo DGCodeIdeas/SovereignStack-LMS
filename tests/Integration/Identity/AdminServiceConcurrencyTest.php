@@ -16,7 +16,7 @@ use SovereignStack\Lms\Model\Identity\ValueObject\RoleIdentifier;
 use SovereignStack\Lms\Model\Identity\ValueObject\UserId;
 use SovereignStack\Lms\Repository\Identity\DBALRoleRepository;
 use SovereignStack\Lms\Repository\Identity\DBALUserRepository;
-use SovereignStack\Lms\Service\Identity\AdminService;
+use SovereignStack\Lms\Service\Admin\AdminService;
 use SovereignStack\Lms\Support\Clock\SystemClock;
 use SovereignStack\Lms\Support\Database\DbalTransactionManager;
 use SovereignStack\Lms\Support\Identifier\SymfonyUidUuidGenerator;
@@ -31,7 +31,7 @@ use SovereignStack\Lms\Tests\Support\Fakes\RecordingAuditLogger;
  *
  * @coversNothing
  */
-final class AdminHandlerConcurrencyTest extends DatabaseIntegrationTestCase
+final class AdminServiceConcurrencyTest extends DatabaseIntegrationTestCase
 {
     private const ADMIN_A = '01900000-0000-7000-8000-00000000a001';
     private const ADMIN_B = '01900000-0000-7000-8000-00000000a002';

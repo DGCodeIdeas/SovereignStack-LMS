@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace SovereignStack\Lms\Service\Identity;
+namespace SovereignStack\Lms\Service\Admin;
 
 use SovereignStack\Lms\Identity\Application\Command\AssignRoleCommand;
 use SovereignStack\Lms\Identity\Application\Command\DeactivateUserCommand;
@@ -11,9 +11,9 @@ use SovereignStack\Lms\Identity\Application\Command\RevokeRoleCommand;
 use SovereignStack\Lms\Identity\Application\Command\SuspendUserCommand;
 use SovereignStack\Lms\Identity\Application\Contract\PermissionCheckerInterface;
 use SovereignStack\Lms\Identity\Application\Contract\UserOrganisationsInterface;
-use SovereignStack\Lms\Identity\Application\Enum\StatusChangeResult;
 use SovereignStack\Lms\Model\Identity\Entity\User;
 use SovereignStack\Lms\Model\Identity\Entity\UserProfile;
+use SovereignStack\Lms\Model\Identity\Enum\StatusChangeResult;
 use SovereignStack\Lms\Model\Identity\Enum\UserStatus;
 use SovereignStack\Lms\Model\Identity\Exception\LastPlatformAdministratorException;
 use SovereignStack\Lms\Model\Identity\Exception\UserNotFoundException;

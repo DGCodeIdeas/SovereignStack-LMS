@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-namespace SovereignStack\Lms\Tests\Unit\Identity\Application;
+namespace SovereignStack\Lms\Tests\Unit\Identity\Application\Service;
 
 use PHPUnit\Framework\TestCase;
 use SovereignStack\Lms\Identity\Application\Command\AssignRoleCommand;
 use SovereignStack\Lms\Identity\Application\Command\DeactivateUserCommand;
 use SovereignStack\Lms\Identity\Application\Command\SuspendUserCommand;
-use SovereignStack\Lms\Identity\Application\Enum\StatusChangeResult;
 use SovereignStack\Lms\Model\Identity\Entity\User;
+use SovereignStack\Lms\Model\Identity\Enum\StatusChangeResult;
 use SovereignStack\Lms\Model\Identity\Enum\UserStatus;
 use SovereignStack\Lms\Model\Identity\Exception\LastPlatformAdministratorException;
 use SovereignStack\Lms\Model\Identity\ValueObject\Email;
 use SovereignStack\Lms\Model\Identity\ValueObject\RoleIdentifier;
 use SovereignStack\Lms\Model\Identity\ValueObject\UserId;
-use SovereignStack\Lms\Service\Identity\AdminService;
+use SovereignStack\Lms\Service\Admin\AdminService;
 use SovereignStack\Lms\Shared\Application\Exception\ForbiddenException;
 use SovereignStack\Lms\Shared\Application\Exception\ValidationException;
 use SovereignStack\Lms\Tests\Support\Fakes\FakePermissionChecker;
@@ -32,7 +32,7 @@ use SovereignStack\Lms\Tests\Support\Fakes\RecordingAuditLogger;
  *
  * @coversNothing
  */
-final class UserAdminHandlersTest extends TestCase
+final class AdminServiceTest extends TestCase
 {
     private const ACTOR = '01900000-0000-7000-8000-000000000900';
     private const TARGET = '01900000-0000-7000-8000-000000000001';

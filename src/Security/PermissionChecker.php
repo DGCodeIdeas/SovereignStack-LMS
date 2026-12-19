@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace SovereignStack\Lms\Identity\Application\Security;
+namespace SovereignStack\Lms\Security;
 
 use SovereignStack\Lms\Identity\Application\Contract\PermissionCheckerInterface;
 use SovereignStack\Lms\Model\Identity\ValueObject\PermissionCode;

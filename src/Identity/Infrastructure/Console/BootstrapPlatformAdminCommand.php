@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace SovereignStack\Lms\Identity\Infrastructure\Console;
 
 use SovereignStack\Lms\Identity\Application\Contract\PasswordHasherInterface;
-use SovereignStack\Lms\Identity\Application\Policy\PasswordPolicy;
 use SovereignStack\Lms\Model\Identity\Entity\User;
 use SovereignStack\Lms\Model\Identity\Entity\UserProfile;
 use SovereignStack\Lms\Model\Identity\Exception\EmailAlreadyRegisteredException;
@@ -15,6 +14,7 @@ use SovereignStack\Lms\Model\Identity\ValueObject\UserId;
 use SovereignStack\Lms\Repository\Identity\RoleRepositoryInterface;
 use SovereignStack\Lms\Repository\Identity\UserProfileRepositoryInterface;
 use SovereignStack\Lms\Repository\Identity\UserRepositoryInterface;
+use SovereignStack\Lms\Service\Identity\PasswordPolicy;
 use SovereignStack\Lms\Shared\Application\Exception\ConflictException;
 use SovereignStack\Lms\Shared\Application\Exception\ValidationException;
 use SovereignStack\Lms\Support\Audit\AuditLoggerInterface;

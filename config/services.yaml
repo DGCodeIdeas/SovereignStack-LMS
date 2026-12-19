@@ -190,7 +190,7 @@ services:
         alias: SovereignStack\Lms\Identity\Infrastructure\Security\SymfonyPasswordHasher
 
     SovereignStack\Lms\Identity\Application\Contract\PermissionCheckerInterface:
-        alias: SovereignStack\Lms\Identity\Application\Security\PermissionChecker
+        alias: SovereignStack\Lms\Security\PermissionChecker
 
     SovereignStack\Lms\Service\Organisation\Contract\PermissionCheckerInterface:
         alias: SovereignStack\Lms\Service\Organisation\Contract\PermissionCheckerAdapter

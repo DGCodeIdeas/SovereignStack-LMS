@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace SovereignStack\Lms\Identity\Application\Policy;
+namespace SovereignStack\Lms\Service\Identity;
 
 use SovereignStack\Lms\Shared\Application\Exception\ValidationException;
 

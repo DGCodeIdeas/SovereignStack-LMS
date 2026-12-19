@@ -6,7 +6,6 @@ namespace SovereignStack\Lms\Service\Identity;
 
 use SovereignStack\Lms\Identity\Application\Command\ChangePasswordCommand;
 use SovereignStack\Lms\Identity\Application\Contract\PasswordHasherInterface;
-use SovereignStack\Lms\Identity\Application\Policy\PasswordPolicy;
 use SovereignStack\Lms\Model\Identity\Exception\UserNotFoundException;
 use SovereignStack\Lms\Model\Identity\ValueObject\UserId;
 use SovereignStack\Lms\Repository\Identity\UserRepositoryInterface;
