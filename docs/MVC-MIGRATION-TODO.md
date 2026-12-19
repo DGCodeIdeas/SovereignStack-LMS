@@ -10,7 +10,7 @@ Status legend: `[ ]` not started · `[~]` in progress · `[x]` complete · `[!]`
 
 ## Current focus
 
-Phase 5B — Enrollment and Learning services. Phase 5A is merged (PR #23). This branch folds the six Enrollment handlers into `EnrollmentService` and `LearningService`, moves `EnrollmentController` to `src/Controller/Enrollment`, moves `LessonProgressRecorder` and `LearnerCourseCatalog` into `src/Service`, and preserves enrolment/progress/completion invariants. Phase 5C (concurrency/isolation tests) follows.
+Phase 5C — Enrollment/Learning concurrency and isolation tests. Phase 5B is merged (PR #24). This branch adds HTTP-level foreign-learner read/mutation denial coverage and a second-connection stale progress conflict test. Phase 6 (Administration verification/consolidation) follows.
 
 ---
 
@@ -176,7 +176,10 @@ Phase 5B — Enrollment and Learning services. Phase 5A is merged (PR #23). This
 
 ### Phase 5C — Concurrency and isolation tests
 
-- [ ] Extend concurrency and cross-learner isolation tests.
+- [x] Add HTTP-level coverage that a foreign learner cannot list, read, progress, complete or cancel another learner's enrollment.
+- [x] Add a second-connection stale `lesson_progress` save test proving optimistic conflict across connections.
+- [x] Existing unit/integration coverage for progress retries, completion idempotency, duplicate active enrolment and foreign actor denial remains green.
+- [x] Open the Phase 5C PR: https://github.com/DGCodeIdeas/SovereignStack-LMS/pull/25 (head `5fd8bb1`).
 
 **Exit condition:** all enrolment/progress/completion tests pass on MySQL 8.4 and MariaDB 12.3.
 
@@ -253,4 +256,4 @@ Phase 5B — Enrollment and Learning services. Phase 5A is merged (PR #23). This
 |---|---|
 | 2026-12-13 | Tracker created; architecture v2.0 written; baseline metrics/tests/CI captured; admin-closure tree committed as `6429f26` and opened as PR #11; baseline evidence bundle added and opened as PR #12; Twig/Symfony security patch added to PR #11 and all CI checks pass. |
 | 2026-12-14 | PR #11 merged as `c8cd087`; PR #12 merged as `5b7748c`; baseline tag `mvc-baseline-2026-12-13` created; PR #13 merged as `f64ff65`; PR #14 merged as `f42fcfa` (Phase 2A audit/mail correctness). |
-| 2026-12-18 | Phase 2B merged as `e803903`; Phase 3A merged as `b0bf668`; Phase 3B1 merged as `b3f07a9`; Phase 3B2 merged as `ee83824`; Phase 4A merged as `147e58c`; Phase 4B1 merged as `4fe52ac`; Phase 4B2 merged as `13fa2df`; Phase 5A merged as `7df816f`; Phase 5B enrollment/learning services implemented on `refactor/mvc-enrollment-services`. |
+| 2026-12-18 | Phase 2B merged as `e803903`; Phase 3A merged as `b0bf668`; Phase 3B1 merged as `b3f07a9`; Phase 3B2 merged as `ee83824`; Phase 4A merged as `147e58c`; Phase 4B1 merged as `4fe52ac`; Phase 4B2 merged as `13fa2df`; Phase 5A merged as `7df816f`; Phase 5B merged as `09e051e`; Phase 5C concurrency/isolation tests added. |

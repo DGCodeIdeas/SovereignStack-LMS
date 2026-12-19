@@ -419,6 +419,43 @@ final class EnrollmentLearningFlowTest extends DatabaseWebTestCase
         self::assertSame(200, $ownerClient->getResponse()->getStatusCode());
     }
 
+    public function testForeignLearnerCannotReadOrMutateAnotherLearnersEnrollment(): void
+    {
+        $context = $this->seedPublishedCourse('foreign-mutate', true, 1, false);
+        $otherLearnerId = $this->createVerifiedUser('foreign-mutate-other@example.com', 'lms:learner');
+        $this->addMembershipDirect($context['organisationId'], $otherLearnerId);
+
+        $ownerClient = $this->client();
+        $this->login($ownerClient, 'foreign-mutate-learner@example.com');
+        $enrollmentId = $this->enroll($ownerClient, $context['courseId']);
+        $lessonId = $context['requiredLessonIds'][0];
+
+        $otherClient = $this->client();
+        $this->login($otherClient, 'foreign-mutate-other@example.com');
+
+        $otherClient->request('GET', '/enrollments');
+        self::assertSame(200, $otherClient->getResponse()->getStatusCode());
+        self::assertStringNotContainsString('/enrollments/'.$enrollmentId, $this->content($otherClient));
+
+        $token = $this->csrfToken($otherClient, 'lesson_progress');
+        $otherClient->request('POST', '/enrollments/'.$enrollmentId.'/lessons/'.$lessonId.'/progress', [
+            'status' => 'completed',
+            '_csrf_token' => $token,
+        ]);
+        self::assertSame(403, $otherClient->getResponse()->getStatusCode());
+        self::assertSame(0, $this->countRows('lesson_progress'));
+
+        $token = $this->csrfToken($otherClient, 'complete_enrollment');
+        $otherClient->request('POST', '/enrollments/'.$enrollmentId.'/complete', ['_csrf_token' => $token]);
+        self::assertSame(403, $otherClient->getResponse()->getStatusCode());
+        self::assertSame(0, $this->countRows('course_completions'));
+
+        $token = $this->csrfToken($otherClient, 'cancel_enrollment');
+        $otherClient->request('POST', '/enrollments/'.$enrollmentId.'/cancel', ['_csrf_token' => $token]);
+        self::assertSame(403, $otherClient->getResponse()->getStatusCode());
+        self::assertSame('active', $this->enrollmentRow($enrollmentId)['status']);
+    }
+
     public function testCsrfIsRequiredForEnrollmentMutations(): void
     {
         $context = $this->seedPublishedCourse('csrf', true, 1, false);
