@@ -179,7 +179,7 @@ Phase 5C — Enrollment/Learning concurrency and isolation tests. Phase 5B is me
 - [x] Add HTTP-level coverage that a foreign learner cannot list, read, progress, complete or cancel another learner's enrollment.
 - [x] Add a second-connection stale `lesson_progress` save test proving optimistic conflict across connections.
 - [x] Existing unit/integration coverage for progress retries, completion idempotency, duplicate active enrolment and foreign actor denial remains green.
-- [ ] Open the Phase 5C PR.
+- [x] Open the Phase 5C PR: https://github.com/DGCodeIdeas/SovereignStack-LMS/pull/25 (head `5fd8bb1`).
 
 **Exit condition:** all enrolment/progress/completion tests pass on MySQL 8.4 and MariaDB 12.3.
 
