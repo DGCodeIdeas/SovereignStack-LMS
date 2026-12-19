@@ -36,6 +36,6 @@ learning_controllers:
 
 enrollment_controllers:
     resource:
-        path: ../src/Enrollment/Presentation/Controller/
-        namespace: SovereignStack\Lms\Enrollment\Presentation\Controller
+        path: ../src/Controller/Enrollment/
+        namespace: SovereignStack\Lms\Controller\Enrollment
     type: attribute

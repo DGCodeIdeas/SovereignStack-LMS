@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace SovereignStack\Lms\Tests\Unit\Enrollment\Application\Handler;
+namespace SovereignStack\Lms\Tests\Unit\Enrollment\Application\Service;
 
 use SovereignStack\Lms\Enrollment\Application\Command\CancelEnrollmentCommand;
 use SovereignStack\Lms\Model\Enrollment\Enum\EnrollmentStatus;
@@ -17,13 +17,13 @@ use SovereignStack\Lms\Tests\Unit\Enrollment\Application\ApplicationTestCase;
  *
  * @coversNothing
  */
-final class CancelEnrollmentHandlerTest extends ApplicationTestCase
+final class EnrollmentServiceCancelTest extends ApplicationTestCase
 {
     public function testLearnerCanCancelOwnEnrollment(): void
     {
         $enrollment = $this->activeEnrollment();
 
-        ($this->cancelHandler())(new CancelEnrollmentCommand(self::LEARNER_ID, $enrollment->id()->value()));
+        $this->cancelHandler()->cancel(new CancelEnrollmentCommand(self::LEARNER_ID, $enrollment->id()->value()));
 
         $stored = $this->enrollments->findById($enrollment->id());
         self::assertNotNull($stored);
@@ -37,7 +37,7 @@ final class CancelEnrollmentHandlerTest extends ApplicationTestCase
     {
         $enrollment = $this->activeEnrollment();
 
-        ($this->cancelHandler())(new CancelEnrollmentCommand(self::MANAGER_ID, $enrollment->id()->value()));
+        $this->cancelHandler()->cancel(new CancelEnrollmentCommand(self::MANAGER_ID, $enrollment->id()->value()));
 
         self::assertSame(EnrollmentStatus::CANCELLED, $this->enrollments->findById($enrollment->id())?->status());
     }
@@ -49,25 +49,25 @@ final class CancelEnrollmentHandlerTest extends ApplicationTestCase
 
         $this->expectException(ForbiddenException::class);
 
-        ($this->cancelHandler())(new CancelEnrollmentCommand(self::OTHER_ID, $enrollment->id()->value()));
+        $this->cancelHandler()->cancel(new CancelEnrollmentCommand(self::OTHER_ID, $enrollment->id()->value()));
     }
 
     public function testCancelledEnrollmentCannotBeCancelledAgain(): void
     {
         $enrollment = $this->activeEnrollment();
         $handler = $this->cancelHandler();
-        $handler(new CancelEnrollmentCommand(self::LEARNER_ID, $enrollment->id()->value()));
+        $handler->cancel(new CancelEnrollmentCommand(self::LEARNER_ID, $enrollment->id()->value()));
 
         $this->expectException(InvalidEnrollmentTransitionException::class);
 
-        $handler(new CancelEnrollmentCommand(self::LEARNER_ID, $enrollment->id()->value()));
+        $handler->cancel(new CancelEnrollmentCommand(self::LEARNER_ID, $enrollment->id()->value()));
     }
 
     public function testMissingEnrollmentIsNotFound(): void
     {
         $this->expectException(EnrollmentNotFoundException::class);
 
-        ($this->cancelHandler())(new CancelEnrollmentCommand(
+        $this->cancelHandler()->cancel(new CancelEnrollmentCommand(
             self::LEARNER_ID,
             '01900000-0000-7000-8000-000000000098',
         ));

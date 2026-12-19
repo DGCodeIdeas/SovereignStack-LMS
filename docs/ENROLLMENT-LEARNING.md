@@ -83,16 +83,16 @@ Domain rules:
 - `lesson_progress` and `module_progress` carry a `version` column for
   optimistic locking. Updates use `WHERE id = ? AND version = ?`; a stale write
   raises `ProgressConflictException::versionMismatch`.
-- `RecordLessonProgressHandler` retries a conflicting transaction up to three
-  times with short backoff. The retry count is deliberately capped so divergent
+- `LearningService::recordLessonProgress()` retries a conflicting transaction up
+  to three times with short backoff. The retry count is deliberately capped so divergent
   clients receive a conflict instead of spinning.
-- Lock order: the handler locks the enrollment row (`SELECT ... FOR UPDATE`)
+- Lock order: the service locks the enrollment row (`SELECT ... FOR UPDATE`)
   before reading/writing progress. Completion also locks the enrollment first
   and then reads progress and completions, preventing lock inversion.
 
 ### Completion
 
-`CompleteEnrollmentHandler`:
+`LearningService::completeEnrollment()`:
 
 1. Locks the enrollment and authorises the actor.
 2. Returns the existing completion immediately when the enrollment is already

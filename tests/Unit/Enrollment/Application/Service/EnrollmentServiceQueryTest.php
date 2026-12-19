@@ -2,33 +2,29 @@
 
 declare(strict_types=1);
 
-namespace SovereignStack\Lms\Tests\Unit\Enrollment\Application;
+namespace SovereignStack\Lms\Tests\Unit\Enrollment\Application\Service;
 
-use SovereignStack\Lms\Enrollment\Application\Contract\LearningProgressAdapter;
-use SovereignStack\Lms\Enrollment\Application\Handler\GetEnrollmentHandler;
-use SovereignStack\Lms\Enrollment\Application\Handler\ListEnrollmentsHandler;
 use SovereignStack\Lms\Enrollment\Application\Query\GetEnrollmentQuery;
 use SovereignStack\Lms\Enrollment\Application\Query\ListEnrollmentsQuery;
-use SovereignStack\Lms\Learning\Application\Contract\RequiredModulesAdapter;
-use SovereignStack\Lms\Learning\Infrastructure\LearningProgress;
 use SovereignStack\Lms\Model\Enrollment\Enum\EnrollmentStatus;
 use SovereignStack\Lms\Model\Learning\Enum\ProgressStatus;
 use SovereignStack\Lms\Shared\Application\Exception\ForbiddenException;
 use SovereignStack\Lms\Tests\Support\Fakes\FakePermissionChecker;
+use SovereignStack\Lms\Tests\Unit\Enrollment\Application\ApplicationTestCase;
 
 /**
  * @internal
  *
  * @coversNothing
  */
-final class EnrollmentQueryHandlerTest extends ApplicationTestCase
+final class EnrollmentServiceQueryTest extends ApplicationTestCase
 {
     public function testListReturnsOnlyTheActorsEnrollments(): void
     {
         $this->activeEnrollment();
         $this->activeEnrollment('01900000-0000-7000-8000-000000000031', self::OTHER_ID);
 
-        $result = (new ListEnrollmentsHandler($this->enrollments))(new ListEnrollmentsQuery(self::LEARNER_ID));
+        $result = $this->enrollHandler()->listEnrollments(new ListEnrollmentsQuery(self::LEARNER_ID));
 
         self::assertCount(1, $result);
         self::assertSame(EnrollmentStatus::ACTIVE->value, $result[0]['status']);
@@ -44,13 +40,11 @@ final class EnrollmentQueryHandlerTest extends ApplicationTestCase
             $enrollment->id()->value(),
             self::LESSON_ID,
             self::MODULE_ID,
-            ProgressStatus::COMPLETED,
+            ProgressStatus::COMPLETED
         );
         $this->seedCompletion($enrollment);
 
-        $result = $this->getHandler()(
-            new GetEnrollmentQuery(self::LEARNER_ID, $enrollment->id()->value()),
-        );
+        $result = $this->enrollHandler()->getEnrollment(new GetEnrollmentQuery(self::LEARNER_ID, $enrollment->id()->value()));
 
         self::assertSame($enrollment->id()->value(), $result['id']);
         self::assertCount(1, $result['lessonProgress']);
@@ -64,9 +58,7 @@ final class EnrollmentQueryHandlerTest extends ApplicationTestCase
     {
         $enrollment = $this->activeEnrollment();
 
-        $result = $this->getHandler()(
-            new GetEnrollmentQuery(self::MANAGER_ID, $enrollment->id()->value()),
-        );
+        $result = $this->enrollHandler()->getEnrollment(new GetEnrollmentQuery(self::MANAGER_ID, $enrollment->id()->value()));
 
         self::assertSame($enrollment->id()->value(), $result['id']);
     }
@@ -78,24 +70,6 @@ final class EnrollmentQueryHandlerTest extends ApplicationTestCase
 
         $this->expectException(ForbiddenException::class);
 
-        $this->getHandler()(
-            new GetEnrollmentQuery(self::OTHER_ID, $enrollment->id()->value()),
-        );
-    }
-
-    private function getHandler(): GetEnrollmentHandler
-    {
-        return new GetEnrollmentHandler(
-            $this->policy,
-            $this->enrollments,
-            new LearningProgressAdapter(
-                new LearningProgress(
-                    new RequiredModulesAdapter($this->content),
-                    $this->lessonProgress,
-                    $this->moduleProgress,
-                ),
-            ),
-            $this->completions,
-        );
+        $this->enrollHandler()->getEnrollment(new GetEnrollmentQuery(self::OTHER_ID, $enrollment->id()->value()));
     }
 }

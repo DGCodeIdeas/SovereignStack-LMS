@@ -10,7 +10,7 @@ Status legend: `[ ]` not started · `[~]` in progress · `[x]` complete · `[!]`
 
 ## Current focus
 
-Phase 5A — Enrollment and Learning models and repositories. Phase 4 is complete (PR #22). This branch moves Enrollment/Learning entities, enums, value objects, exceptions and repository interfaces/DBAL implementations into `src/Model` and `src/Repository`, updates config/tests and adds removal guards. Phase 5B (services/controllers) follows.
+Phase 5B — Enrollment and Learning services. Phase 5A is merged (PR #23). This branch folds the six Enrollment handlers into `EnrollmentService` and `LearningService`, moves `EnrollmentController` to `src/Controller/Enrollment`, moves `LessonProgressRecorder` and `LearnerCourseCatalog` into `src/Service`, and preserves enrolment/progress/completion invariants. Phase 5C (concurrency/isolation tests) follows.
 
 ---
 
@@ -167,11 +167,12 @@ Phase 5A — Enrollment and Learning models and repositories. Phase 4 is complet
 
 ### Phase 5B — Services and controllers
 
-- [ ] Fold enrolment handlers into `EnrollmentService`.
-- [ ] Fold progress/completion into `LearningService`/`LessonProgressRecorder`.
-- [ ] Move `EnrollmentController` to `src/Controller/Enrollment`.
-- [ ] Move `LearnerCourseCatalog` to `src/Service/Course` (or Learning) and preserve the learner catalogue.
-- [ ] Preserve unique active enrolment, version binding, optimistic locking and completion idempotency.
+- [x] Fold enrolment handlers into `EnrollmentService`.
+- [x] Fold progress/completion into `LearningService`/`LessonProgressRecorder`.
+- [x] Move `EnrollmentController` to `src/Controller/Enrollment`.
+- [x] Move `LearnerCourseCatalog` to `src/Service/Course` and `LessonProgressRecorder` to `src/Service/Learning`.
+- [x] Preserve unique active enrolment, version binding, optimistic locking and completion idempotency (functional suite passes).
+- [x] Open the Phase 5B PR: https://github.com/DGCodeIdeas/SovereignStack-LMS/pull/24 (head `7e02a3c`).
 
 ### Phase 5C — Concurrency and isolation tests
 
@@ -252,4 +253,4 @@ Phase 5A — Enrollment and Learning models and repositories. Phase 4 is complet
 |---|---|
 | 2026-12-13 | Tracker created; architecture v2.0 written; baseline metrics/tests/CI captured; admin-closure tree committed as `6429f26` and opened as PR #11; baseline evidence bundle added and opened as PR #12; Twig/Symfony security patch added to PR #11 and all CI checks pass. |
 | 2026-12-14 | PR #11 merged as `c8cd087`; PR #12 merged as `5b7748c`; baseline tag `mvc-baseline-2026-12-13` created; PR #13 merged as `f64ff65`; PR #14 merged as `f42fcfa` (Phase 2A audit/mail correctness). |
-| 2026-12-18 | Phase 2B merged as `e803903`; Phase 3A merged as `b0bf668`; Phase 3B1 merged as `b3f07a9`; Phase 3B2 merged as `ee83824`; Phase 4A merged as `147e58c`; Phase 4B1 merged as `4fe52ac`; Phase 4B2 merged as `13fa2df`; Phase 5A Enrollment/Learning model extraction implemented on `refactor/mvc-enrollment-learning-models`. |
+| 2026-12-18 | Phase 2B merged as `e803903`; Phase 3A merged as `b0bf668`; Phase 3B1 merged as `b3f07a9`; Phase 3B2 merged as `ee83824`; Phase 4A merged as `147e58c`; Phase 4B1 merged as `4fe52ac`; Phase 4B2 merged as `13fa2df`; Phase 5A merged as `7df816f`; Phase 5B enrollment/learning services implemented on `refactor/mvc-enrollment-services`. |

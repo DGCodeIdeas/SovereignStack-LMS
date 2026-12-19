@@ -2,19 +2,23 @@
 
 declare(strict_types=1);
 
-namespace SovereignStack\Lms\Tests\Unit\Enrollment\Application\Handler;
+namespace SovereignStack\Lms\Tests\Unit\Enrollment\Application\Service;
 
 use SovereignStack\Lms\Enrollment\Application\Command\RecordLessonProgressCommand;
+use SovereignStack\Lms\Enrollment\Application\Contract\CompletionErrorsAdapter;
+use SovereignStack\Lms\Enrollment\Application\Contract\LearningProgressAdapter;
 use SovereignStack\Lms\Enrollment\Application\Contract\LessonProgressRecorderAdapter;
 use SovereignStack\Lms\Enrollment\Application\Contract\LessonProgressRecorderInterface;
 use SovereignStack\Lms\Enrollment\Application\Contract\ProgressStatusAdapter;
-use SovereignStack\Lms\Enrollment\Application\Handler\RecordLessonProgressHandler;
-use SovereignStack\Lms\Learning\Application\LessonProgressRecorder;
+use SovereignStack\Lms\Learning\Application\Contract\RequiredModulesAdapter;
 use SovereignStack\Lms\Learning\Application\Progress;
+use SovereignStack\Lms\Learning\Infrastructure\LearningProgress;
 use SovereignStack\Lms\Model\Course\Exception\LessonNotFoundException;
 use SovereignStack\Lms\Model\Enrollment\Exception\InvalidEnrollmentTransitionException;
 use SovereignStack\Lms\Model\Learning\Enum\ProgressStatus;
 use SovereignStack\Lms\Model\Learning\Exception\ProgressConflictException;
+use SovereignStack\Lms\Service\Learning\LearningService;
+use SovereignStack\Lms\Service\Learning\LessonProgressRecorder;
 use SovereignStack\Lms\Shared\Application\Exception\ForbiddenException;
 use SovereignStack\Lms\Tests\Support\Fakes\FakePermissionChecker;
 use SovereignStack\Lms\Tests\Unit\Enrollment\Application\ApplicationTestCase;
@@ -25,7 +29,7 @@ use SovereignStack\Lms\Tests\Unit\Enrollment\Application\Fakes\FlakyLessonProgre
  *
  * @coversNothing
  */
-final class RecordLessonProgressHandlerTest extends ApplicationTestCase
+final class LearningServiceProgressTest extends ApplicationTestCase
 {
     private const SECOND_LESSON_ID = '01900000-0000-7000-8000-000000000014';
 
@@ -36,7 +40,7 @@ final class RecordLessonProgressHandlerTest extends ApplicationTestCase
         $this->lessonProgress->lessonModules[self::LESSON_ID] = self::MODULE_ID;
         $handler = $this->recordProgressHandler();
 
-        $handler(new RecordLessonProgressCommand(self::LEARNER_ID, $enrollment->id()->value(), self::LESSON_ID, 'in_progress'));
+        $handler->recordLessonProgress(new RecordLessonProgressCommand(self::LEARNER_ID, $enrollment->id()->value(), self::LESSON_ID, 'in_progress'));
 
         $progress = $this->lessonProgress->findByEnrollmentAndLesson($enrollment->id()->value(), self::LESSON_ID);
         self::assertNotNull($progress);
@@ -47,7 +51,7 @@ final class RecordLessonProgressHandlerTest extends ApplicationTestCase
         self::assertSame(ProgressStatus::IN_PROGRESS, $module->status());
         self::assertSame(1, $this->auditCount('learning.lesson_progressed'));
 
-        $handler(new RecordLessonProgressCommand(self::LEARNER_ID, $enrollment->id()->value(), self::LESSON_ID, 'completed'));
+        $handler->recordLessonProgress(new RecordLessonProgressCommand(self::LEARNER_ID, $enrollment->id()->value(), self::LESSON_ID, 'completed'));
 
         $progress = $this->lessonProgress->findByEnrollmentAndLesson($enrollment->id()->value(), self::LESSON_ID);
         self::assertNotNull($progress);
@@ -72,7 +76,7 @@ final class RecordLessonProgressHandlerTest extends ApplicationTestCase
         $this->lessonProgress->lessonModules[self::SECOND_LESSON_ID] = self::MODULE_ID;
         $handler = $this->recordProgressHandler();
 
-        $handler(new RecordLessonProgressCommand(self::LEARNER_ID, $enrollment->id()->value(), self::LESSON_ID, 'completed'));
+        $handler->recordLessonProgress(new RecordLessonProgressCommand(self::LEARNER_ID, $enrollment->id()->value(), self::LESSON_ID, 'completed'));
 
         $module = $this->moduleProgress->findByEnrollmentAndModule($enrollment->id()->value(), self::MODULE_ID);
         self::assertNotNull($module);
@@ -81,7 +85,7 @@ final class RecordLessonProgressHandlerTest extends ApplicationTestCase
             $this->lessonProgress->findByEnrollmentAndLesson($enrollment->id()->value(), self::SECOND_LESSON_ID),
         );
 
-        $handler(new RecordLessonProgressCommand(self::LEARNER_ID, $enrollment->id()->value(), self::SECOND_LESSON_ID, 'completed'));
+        $handler->recordLessonProgress(new RecordLessonProgressCommand(self::LEARNER_ID, $enrollment->id()->value(), self::SECOND_LESSON_ID, 'completed'));
 
         $module = $this->moduleProgress->findByEnrollmentAndModule($enrollment->id()->value(), self::MODULE_ID);
         self::assertNotNull($module);
@@ -95,10 +99,10 @@ final class RecordLessonProgressHandlerTest extends ApplicationTestCase
         $enrollment = $this->activeEnrollment();
         $handler = $this->recordProgressHandler();
 
-        $handler(new RecordLessonProgressCommand(self::LEARNER_ID, $enrollment->id()->value(), self::LESSON_ID, 'in_progress'));
+        $handler->recordLessonProgress(new RecordLessonProgressCommand(self::LEARNER_ID, $enrollment->id()->value(), self::LESSON_ID, 'in_progress'));
         $savesAfterFirst = $this->lessonProgress->saveCount;
 
-        $handler(new RecordLessonProgressCommand(self::LEARNER_ID, $enrollment->id()->value(), self::LESSON_ID, 'in_progress'));
+        $handler->recordLessonProgress(new RecordLessonProgressCommand(self::LEARNER_ID, $enrollment->id()->value(), self::LESSON_ID, 'in_progress'));
 
         self::assertSame($savesAfterFirst, $this->lessonProgress->saveCount);
         self::assertSame(1, $this->auditCount('learning.lesson_progressed'));
@@ -110,11 +114,11 @@ final class RecordLessonProgressHandlerTest extends ApplicationTestCase
         $enrollment = $this->activeEnrollment();
         $handler = $this->recordProgressHandler();
 
-        $handler(new RecordLessonProgressCommand(self::LEARNER_ID, $enrollment->id()->value(), self::LESSON_ID, 'completed'));
+        $handler->recordLessonProgress(new RecordLessonProgressCommand(self::LEARNER_ID, $enrollment->id()->value(), self::LESSON_ID, 'completed'));
 
         $this->expectException(ProgressConflictException::class);
 
-        $handler(new RecordLessonProgressCommand(self::LEARNER_ID, $enrollment->id()->value(), self::LESSON_ID, 'in_progress'));
+        $handler->recordLessonProgress(new RecordLessonProgressCommand(self::LEARNER_ID, $enrollment->id()->value(), self::LESSON_ID, 'in_progress'));
     }
 
     public function testUnknownLessonIsRejected(): void
@@ -124,7 +128,7 @@ final class RecordLessonProgressHandlerTest extends ApplicationTestCase
 
         $this->expectException(LessonNotFoundException::class);
 
-        ($this->recordProgressHandler())(new RecordLessonProgressCommand(
+        $this->recordProgressHandler()->recordLessonProgress(new RecordLessonProgressCommand(
             self::LEARNER_ID,
             $enrollment->id()->value(),
             '01900000-0000-7000-8000-000000000099',
@@ -140,7 +144,7 @@ final class RecordLessonProgressHandlerTest extends ApplicationTestCase
 
         $this->expectException(LessonNotFoundException::class);
 
-        ($this->recordProgressHandler())(new RecordLessonProgressCommand(
+        $this->recordProgressHandler()->recordLessonProgress(new RecordLessonProgressCommand(
             self::LEARNER_ID,
             $enrollment->id()->value(),
             self::LESSON_ID,
@@ -157,7 +161,7 @@ final class RecordLessonProgressHandlerTest extends ApplicationTestCase
 
         $this->expectException(InvalidEnrollmentTransitionException::class);
 
-        ($this->recordProgressHandler())(new RecordLessonProgressCommand(
+        $this->recordProgressHandler()->recordLessonProgress(new RecordLessonProgressCommand(
             self::LEARNER_ID,
             $enrollment->id()->value(),
             self::LESSON_ID,
@@ -170,9 +174,9 @@ final class RecordLessonProgressHandlerTest extends ApplicationTestCase
         $this->publishedCourse();
         $enrollment = $this->activeEnrollment();
         $recorder = new FlakyLessonProgressRecorder($this->realRecorder(), 2);
-        $handler = $this->handlerWith($recorder);
+        $handler = $this->serviceWith($recorder);
 
-        $handler(new RecordLessonProgressCommand(self::LEARNER_ID, $enrollment->id()->value(), self::LESSON_ID, 'in_progress'));
+        $handler->recordLessonProgress(new RecordLessonProgressCommand(self::LEARNER_ID, $enrollment->id()->value(), self::LESSON_ID, 'in_progress'));
 
         self::assertSame(3, $recorder->attempts);
         self::assertSame(3, $this->transactions->calls);
@@ -188,10 +192,10 @@ final class RecordLessonProgressHandlerTest extends ApplicationTestCase
         $this->publishedCourse();
         $enrollment = $this->activeEnrollment();
         $recorder = new FlakyLessonProgressRecorder($this->realRecorder(), \PHP_INT_MAX);
-        $handler = $this->handlerWith($recorder);
+        $handler = $this->serviceWith($recorder);
 
         try {
-            $handler(new RecordLessonProgressCommand(self::LEARNER_ID, $enrollment->id()->value(), self::LESSON_ID, 'in_progress'));
+            $handler->recordLessonProgress(new RecordLessonProgressCommand(self::LEARNER_ID, $enrollment->id()->value(), self::LESSON_ID, 'in_progress'));
             self::fail('A persistent conflict must be rethrown.');
         } catch (ProgressConflictException) {
             self::assertSame(3, $recorder->attempts);
@@ -207,7 +211,7 @@ final class RecordLessonProgressHandlerTest extends ApplicationTestCase
 
         $this->expectException(ForbiddenException::class);
 
-        ($this->recordProgressHandler())(new RecordLessonProgressCommand(
+        $this->recordProgressHandler()->recordLessonProgress(new RecordLessonProgressCommand(
             self::OTHER_ID,
             $enrollment->id()->value(),
             self::LESSON_ID,
@@ -227,16 +231,28 @@ final class RecordLessonProgressHandlerTest extends ApplicationTestCase
         );
     }
 
-    private function handlerWith(LessonProgressRecorderInterface $recorder): RecordLessonProgressHandler
+    private function serviceWith(LessonProgressRecorderInterface $recorder): LearningService
     {
-        return new RecordLessonProgressHandler(
+        return new LearningService(
             $this->policy,
             $this->content,
             $recorder,
-            $this->enrollments,
-            $this->transactions,
-            $this->clock,
             new ProgressStatusAdapter(new Progress()),
+            new CompletionErrorsAdapter(),
+            new LearningProgressAdapter(
+                new LearningProgress(
+                    new RequiredModulesAdapter($this->content),
+                    $this->lessonProgress,
+                    $this->moduleProgress,
+                ),
+            ),
+            $this->enrollments,
+            $this->completions,
+            $this->audit,
+            $this->outbox,
+            $this->transactions,
+            $this->uuid,
+            $this->clock,
         );
     }
 }

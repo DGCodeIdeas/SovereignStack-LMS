@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace SovereignStack\Lms\Tests\Unit\Enrollment\Application\Handler;
+namespace SovereignStack\Lms\Tests\Unit\Enrollment\Application\Service;
 
 use SovereignStack\Lms\Enrollment\Application\Command\CompleteEnrollmentCommand;
 use SovereignStack\Lms\Learning\Application\Contract\CannotCompleteEmptyCourseException;
@@ -19,7 +19,7 @@ use SovereignStack\Lms\Tests\Unit\Enrollment\Application\ApplicationTestCase;
  *
  * @coversNothing
  */
-final class CompleteEnrollmentHandlerTest extends ApplicationTestCase
+final class LearningServiceCompletionTest extends ApplicationTestCase
 {
     private const OPTIONAL_MODULE_ID = '01900000-0000-7000-8000-000000000015';
     private const OPTIONAL_LESSON_ID = '01900000-0000-7000-8000-000000000016';
@@ -30,7 +30,7 @@ final class CompleteEnrollmentHandlerTest extends ApplicationTestCase
         $enrollment = $this->activeEnrollment();
         $this->seedModuleProgress($enrollment->id()->value(), self::MODULE_ID, ProgressStatus::COMPLETED);
 
-        $completionId = ($this->completeHandler())(new CompleteEnrollmentCommand(
+        $completionId = $this->completeHandler()->completeEnrollment(new CompleteEnrollmentCommand(
             self::LEARNER_ID,
             $enrollment->id()->value(),
         ));
@@ -48,8 +48,8 @@ final class CompleteEnrollmentHandlerTest extends ApplicationTestCase
         $this->seedModuleProgress($enrollment->id()->value(), self::MODULE_ID, ProgressStatus::COMPLETED);
 
         $handler = $this->completeHandler();
-        $first = $handler(new CompleteEnrollmentCommand(self::LEARNER_ID, $enrollment->id()->value()));
-        $second = $handler(new CompleteEnrollmentCommand(self::LEARNER_ID, $enrollment->id()->value()));
+        $first = $handler->completeEnrollment(new CompleteEnrollmentCommand(self::LEARNER_ID, $enrollment->id()->value()));
+        $second = $handler->completeEnrollment(new CompleteEnrollmentCommand(self::LEARNER_ID, $enrollment->id()->value()));
 
         self::assertSame($first, $second);
         self::assertSame(1, \count($this->completions->completions));
@@ -64,13 +64,13 @@ final class CompleteEnrollmentHandlerTest extends ApplicationTestCase
         $this->seedModuleProgress($enrollment->id()->value(), self::MODULE_ID, ProgressStatus::COMPLETED);
 
         $handler = $this->completeHandler();
-        $handler(new CompleteEnrollmentCommand(self::LEARNER_ID, $enrollment->id()->value()));
+        $handler->completeEnrollment(new CompleteEnrollmentCommand(self::LEARNER_ID, $enrollment->id()->value()));
 
         $this->setPermissions(new FakePermissionChecker(['user.manage']));
 
         $this->expectException(ForbiddenException::class);
 
-        ($this->completeHandler())(new CompleteEnrollmentCommand(self::OTHER_ID, $enrollment->id()->value()));
+        $this->completeHandler()->completeEnrollment(new CompleteEnrollmentCommand(self::OTHER_ID, $enrollment->id()->value()));
     }
 
     public function testEmptyCourseCannotBeCompleted(): void
@@ -80,7 +80,7 @@ final class CompleteEnrollmentHandlerTest extends ApplicationTestCase
 
         $this->expectException(CannotCompleteEmptyCourseException::class);
 
-        ($this->completeHandler())(new CompleteEnrollmentCommand(self::LEARNER_ID, $enrollment->id()->value()));
+        $this->completeHandler()->completeEnrollment(new CompleteEnrollmentCommand(self::LEARNER_ID, $enrollment->id()->value()));
     }
 
     public function testIncompleteRequiredModuleIsRejected(): void
@@ -90,7 +90,7 @@ final class CompleteEnrollmentHandlerTest extends ApplicationTestCase
 
         $this->expectException(IncompleteModulesException::class);
 
-        ($this->completeHandler())(new CompleteEnrollmentCommand(self::LEARNER_ID, $enrollment->id()->value()));
+        $this->completeHandler()->completeEnrollment(new CompleteEnrollmentCommand(self::LEARNER_ID, $enrollment->id()->value()));
     }
 
     public function testRequiredModuleWithoutLessonsRemainsIncomplete(): void
@@ -102,7 +102,7 @@ final class CompleteEnrollmentHandlerTest extends ApplicationTestCase
 
         $this->expectException(IncompleteModulesException::class);
 
-        ($this->completeHandler())(new CompleteEnrollmentCommand(self::LEARNER_ID, $enrollment->id()->value()));
+        $this->completeHandler()->completeEnrollment(new CompleteEnrollmentCommand(self::LEARNER_ID, $enrollment->id()->value()));
     }
 
     public function testIncompleteOptionalModuleDoesNotBlockCompletion(): void
@@ -114,7 +114,7 @@ final class CompleteEnrollmentHandlerTest extends ApplicationTestCase
         $enrollment = $this->activeEnrollment();
         $this->seedModuleProgress($enrollment->id()->value(), self::MODULE_ID, ProgressStatus::COMPLETED);
 
-        $completionId = ($this->completeHandler())(new CompleteEnrollmentCommand(
+        $completionId = $this->completeHandler()->completeEnrollment(new CompleteEnrollmentCommand(
             self::LEARNER_ID,
             $enrollment->id()->value(),
         ));
@@ -136,7 +136,7 @@ final class CompleteEnrollmentHandlerTest extends ApplicationTestCase
 
         $this->expectException(ForbiddenException::class);
 
-        ($this->completeHandler())(new CompleteEnrollmentCommand(self::OTHER_ID, $enrollment->id()->value()));
+        $this->completeHandler()->completeEnrollment(new CompleteEnrollmentCommand(self::OTHER_ID, $enrollment->id()->value()));
     }
 
     public function testCancelledEnrollmentCannotBeCompleted(): void
@@ -148,6 +148,6 @@ final class CompleteEnrollmentHandlerTest extends ApplicationTestCase
 
         $this->expectException(InvalidEnrollmentTransitionException::class);
 
-        ($this->completeHandler())(new CompleteEnrollmentCommand(self::LEARNER_ID, $enrollment->id()->value()));
+        $this->completeHandler()->completeEnrollment(new CompleteEnrollmentCommand(self::LEARNER_ID, $enrollment->id()->value()));
     }
 }
