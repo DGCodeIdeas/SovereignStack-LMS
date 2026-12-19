@@ -13,6 +13,7 @@ use SovereignStack\Lms\Model\Learning\ValueObject\LessonProgressId;
 use SovereignStack\Lms\Model\Learning\ValueObject\ModuleProgressId;
 use SovereignStack\Lms\Repository\Learning\DBALLessonProgressRepository;
 use SovereignStack\Lms\Repository\Learning\DBALModuleProgressRepository;
+use SovereignStack\Lms\Support\Database\DatabaseValue;
 use SovereignStack\Lms\Tests\Integration\DatabaseIntegrationTestCase;
 use SovereignStack\Lms\Tests\Integration\Enrollment\EnrollmentFixtures;
 use Symfony\Component\Uid\Uuid;
@@ -222,6 +223,54 @@ final class LearningProgressRepositoryTest extends DatabaseIntegrationTestCase
         $this->expectException(ProgressConflictException::class);
 
         $repository->save($stale);
+    }
+
+    public function testLessonProgressStaleConnectionSaveConflicts(): void
+    {
+        $context = $this->seedEnrollmentContext('stale-connection');
+        $enrollmentId = $this->insertEnrollmentRow(
+            $context['organisationId'],
+            $context['learnerUserId'],
+            $context['courseId'],
+            $context['courseVersionId'],
+        );
+        $content = $this->seedModuleAndLesson($context['courseVersionId'], 'stale-connection');
+        $repository = $this->lessonRepository();
+
+        $progress = $this->lessonProgress($enrollmentId, $content['lessonId']);
+        $repository->save($progress);
+
+        $secondConnection = $this->secondConnection();
+
+        try {
+            $staleRepository = new DBALLessonProgressRepository($secondConnection);
+            $stale = $staleRepository->findByEnrollmentAndLesson($enrollmentId, $content['lessonId']);
+            self::assertNotNull($stale);
+            self::assertSame($progress->version(), $stale->version());
+
+            $current = $repository->findById($progress->id());
+            self::assertNotNull($current);
+            $current->markStarted(new \DateTimeImmutable('2026-11-16T11:00:00+00:00'));
+            $repository->save($current);
+
+            $stale->markStarted(new \DateTimeImmutable('2026-11-16T11:01:00+00:00'));
+
+            try {
+                $staleRepository->save($stale);
+                self::fail('A save from a second stale connection must raise a conflict.');
+            } catch (ProgressConflictException) {
+            }
+
+            $row = $this->connection()->fetchAssociative(
+                'SELECT status, version FROM lesson_progress WHERE id = :id',
+                ['id' => $progress->id()->value()],
+            );
+            self::assertIsArray($row);
+            self::assertSame('in_progress', $row['status']);
+            self::assertSame(2, DatabaseValue::int($row, 'version'));
+        } finally {
+            $secondConnection->close();
+        }
     }
 
     public function testLessonProgressIsUniquePerEnrollmentAndLesson(): void
