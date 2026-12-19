@@ -194,7 +194,7 @@ Phase 6 — Administration consolidation. Phase 5 is complete (PR #25). This bra
 - [x] Add/clarify concurrent admin regression tests (`AdminServiceConcurrencyTest`).
 - [x] Move `StatusChangeResult` to `Model/Identity/Enum`, `PermissionChecker` to `Security`, `PasswordPolicy` to `Service/Identity`.
 - [x] Rename admin tests away from Handler terminology.
-- [ ] Open the Phase 6 PR.
+- [x] Open the Phase 6 PR: https://github.com/DGCodeIdeas/SovereignStack-LMS/pull/26 (head `9749fc5`).
 
 **Exit condition:** admin workflows and concurrency tests pass; no duplicate audit on no-op; last-admin invariant holds.
 
