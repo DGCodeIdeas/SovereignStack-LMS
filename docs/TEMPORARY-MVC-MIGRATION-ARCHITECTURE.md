@@ -469,6 +469,7 @@ tests/
 - **Phase 5A:** Enrollment and Learning models/enums/value objects/exceptions live in `src/Model/{Enrollment,Learning}`; their repository interfaces + DBAL implementations live in `src/Repository/{Enrollment,Learning}`.
 - **Phase 5B:** The six Enrollment handlers are folded into `EnrollmentService` and `LearningService`; `EnrollmentController` lives in `src/Controller/Enrollment`; `LessonProgressRecorder` and `LearnerCourseCatalog` live in `src/Service`. Enrollment handler/controller trees are deleted.
 - **Phase 5C:** HTTP-level foreign-learner read/mutation denial and a second-connection stale lesson-progress conflict test extend the enrollment/learning concurrency and isolation coverage.
+- **Phase 6:** `AdminService` lives in `src/Service/Admin`; `StatusChangeResult` in `src/Model/Identity/Enum`; `PermissionChecker` in `src/Security`; `PasswordPolicy` in `src/Service/Identity`. Admin tests use service terminology, with functional session revocation, no-op audit and last-administrator concurrency coverage.
 
 **Naming decision:** keep `Identity` as the feature name for models, services and repositories (matching the existing entity vocabulary and tests). Use `Controller/Identity` for auth and account screens and `Controller/Admin` only for platform-admin screens. This avoids the v1.0 inconsistency of `Controller/Auth` vs `Model/Identity` while still separating the admin journey. If a later team prefers `Auth`, it is a folder rename, not an architecture change.
 

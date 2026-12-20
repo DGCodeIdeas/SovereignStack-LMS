@@ -10,7 +10,6 @@ use SovereignStack\Lms\Identity\Application\Command\RequestPasswordResetCommand;
 use SovereignStack\Lms\Identity\Application\Command\ResetPasswordCommand;
 use SovereignStack\Lms\Identity\Application\Command\VerifyEmailCommand;
 use SovereignStack\Lms\Identity\Application\Contract\PasswordHasherInterface;
-use SovereignStack\Lms\Identity\Application\Policy\PasswordPolicy;
 use SovereignStack\Lms\Model\Identity\Entity\User;
 use SovereignStack\Lms\Model\Identity\Entity\UserProfile;
 use SovereignStack\Lms\Model\Identity\Enum\TokenPurpose;

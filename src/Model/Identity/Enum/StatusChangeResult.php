@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace SovereignStack\Lms\Identity\Application\Enum;
+namespace SovereignStack\Lms\Model\Identity\Enum;
 
 enum StatusChangeResult
 {

@@ -10,7 +10,7 @@ Status legend: `[ ]` not started · `[~]` in progress · `[x]` complete · `[!]`
 
 ## Current focus
 
-Phase 5C — Enrollment/Learning concurrency and isolation tests. Phase 5B is merged (PR #24). This branch adds HTTP-level foreign-learner read/mutation denial coverage and a second-connection stale progress conflict test. Phase 6 (Administration verification/consolidation) follows.
+Phase 6 — Administration consolidation. Phase 5 is complete (PR #25). This branch moves `AdminService` to `Service/Admin`, moves `StatusChangeResult` to `Model/Identity/Enum`, moves `PermissionChecker` to `Security`, moves `PasswordPolicy` to `Service/Identity`, and renames the admin tests. Phase 7 (views/routes cutover) follows.
 
 ---
 
@@ -187,11 +187,14 @@ Phase 5C — Enrollment/Learning concurrency and isolation tests. Phase 5B is me
 
 ## Phase 6 — Administration
 
-- [ ] Create `Service/Admin/AdminService` over Identity/Organisation repositories.
-- [ ] Move admin controllers to `Controller/Admin` (already started in Phase 3 if safe).
-- [ ] Preserve last-active-admin guard, role assignment/revocation, suspension, deactivation and reactivation.
-- [ ] Preserve session revocation and audit placement.
-- [ ] Add concurrent admin regression tests.
+- [x] Move `AdminService` to `Service/Admin` over Identity/Organisation repositories.
+- [x] Move admin controllers to `Controller/Admin`.
+- [x] Preserve last-active-admin guard, role assignment/revocation, suspension, deactivation and reactivation.
+- [x] Preserve session revocation and audit placement (`SessionSecuritySubscriber`; functional session tests).
+- [x] Add/clarify concurrent admin regression tests (`AdminServiceConcurrencyTest`).
+- [x] Move `StatusChangeResult` to `Model/Identity/Enum`, `PermissionChecker` to `Security`, `PasswordPolicy` to `Service/Identity`.
+- [x] Rename admin tests away from Handler terminology.
+- [x] Open the Phase 6 PR: https://github.com/DGCodeIdeas/SovereignStack-LMS/pull/26 (head `9749fc5`).
 
 **Exit condition:** admin workflows and concurrency tests pass; no duplicate audit on no-op; last-admin invariant holds.
 
@@ -256,4 +259,4 @@ Phase 5C — Enrollment/Learning concurrency and isolation tests. Phase 5B is me
 |---|---|
 | 2026-12-13 | Tracker created; architecture v2.0 written; baseline metrics/tests/CI captured; admin-closure tree committed as `6429f26` and opened as PR #11; baseline evidence bundle added and opened as PR #12; Twig/Symfony security patch added to PR #11 and all CI checks pass. |
 | 2026-12-14 | PR #11 merged as `c8cd087`; PR #12 merged as `5b7748c`; baseline tag `mvc-baseline-2026-12-13` created; PR #13 merged as `f64ff65`; PR #14 merged as `f42fcfa` (Phase 2A audit/mail correctness). |
-| 2026-12-18 | Phase 2B merged as `e803903`; Phase 3A merged as `b0bf668`; Phase 3B1 merged as `b3f07a9`; Phase 3B2 merged as `ee83824`; Phase 4A merged as `147e58c`; Phase 4B1 merged as `4fe52ac`; Phase 4B2 merged as `13fa2df`; Phase 5A merged as `7df816f`; Phase 5B merged as `09e051e`; Phase 5C concurrency/isolation tests added. |
+| 2026-12-18 | Phase 2B merged as `e803903`; Phase 3A merged as `b0bf668`; Phase 3B1 merged as `b3f07a9`; Phase 3B2 merged as `ee83824`; Phase 4A merged as `147e58c`; Phase 4B1 merged as `4fe52ac`; Phase 4B2 merged as `13fa2df`; Phase 5A merged as `7df816f`; Phase 5B merged as `09e051e`; Phase 5C merged as `839df29`; Phase 6 admin consolidation implemented. |

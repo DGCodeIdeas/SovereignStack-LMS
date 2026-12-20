@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace SovereignStack\Lms\Controller\Admin;
 
 use SovereignStack\Lms\Identity\Application\Command\SuspendUserCommand;
-use SovereignStack\Lms\Identity\Application\Enum\StatusChangeResult;
 use SovereignStack\Lms\Identity\Infrastructure\Security\SecurityUser;
+use SovereignStack\Lms\Model\Identity\Enum\StatusChangeResult;
 use SovereignStack\Lms\Model\Identity\Exception\UserNotFoundException;
-use SovereignStack\Lms\Service\Identity\AdminService;
+use SovereignStack\Lms\Service\Admin\AdminService;
 use SovereignStack\Lms\Shared\Application\Exception\ConflictException;
 use SovereignStack\Lms\Shared\Application\Exception\ForbiddenException;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
