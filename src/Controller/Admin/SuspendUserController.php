@@ -36,12 +36,12 @@ final class SuspendUserController extends AbstractController
             return new Response('Invalid CSRF token.', Response::HTTP_BAD_REQUEST);
         }
 
-        if ($securityUser->getDomainUser()->id()->value() === strtolower(trim($id))) {
+        if ($securityUser->getModelUser()->id()->value() === strtolower(trim($id))) {
             return new Response('You cannot suspend your own account.', Response::HTTP_BAD_REQUEST);
         }
 
         try {
-            $result = $admin->suspendUser(new SuspendUserCommand($securityUser->getDomainUser()->id()->value(), $id));
+            $result = $admin->suspendUser(new SuspendUserCommand($securityUser->getModelUser()->id()->value(), $id));
         } catch (ForbiddenException) {
             return new Response('Forbidden', Response::HTTP_FORBIDDEN);
         } catch (ConflictException $exception) {

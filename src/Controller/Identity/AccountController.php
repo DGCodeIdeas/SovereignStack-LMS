@@ -20,7 +20,7 @@ final class AccountController extends AbstractController
             return $this->redirectToRoute('app_login');
         }
 
-        $user = $securityUser->getDomainUser();
+        $user = $securityUser->getModelUser();
 
         return $this->render('identity/account/index.html.twig', [
             'email' => $user->email()->value(),

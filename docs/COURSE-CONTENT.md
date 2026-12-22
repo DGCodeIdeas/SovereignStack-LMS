@@ -33,7 +33,7 @@ draft ──submit──▶ review ──publish──▶ published ──archiv
 published / archived ──new draft──▶ draft (next version number)
 ```
 
-Rules enforced by the domain:
+Rules enforced by the model:
 
 - Only `draft` versions accept content mutations (module/lesson/content edits,
   course metadata updates).
@@ -89,10 +89,8 @@ child set with no duplicates.
   archive, as covered by the functional tests.
 
 The presentation layer resolves the current user's organisations through the
-`Service\Organisation\Contract\UserOrganisationsInterface` contract. The course
-module exposes an equivalent `Service\Course\Contract` facade so a course
-controller never imports the organisation module directly (architecture
-boundary). `CourseAuthoringService::listVisibleCourses()` lists each organisation
+canonical `Service\Organisation\Contract\UserOrganisationsInterface` contract.
+`CourseAuthoringService::listVisibleCourses()` lists each organisation
 the user belongs to, asks `listCourses()` per organisation, skips organisations
 where listing is forbidden, merges results and de-duplicates by course id.
 
@@ -128,7 +126,7 @@ happens in the application layer before `LessonContent` is persisted.
 | `/courses/{courseId}/draft` | POST | `app_course_new_draft` | `new_draft` |
 
 All mutations derive the actor from `SecurityUserAwareInterface`. Forbidden
-operations return `403`; validation, conflict and domain errors become flash
+operations return `403`; validation, conflict and model errors become flash
 messages followed by a redirect. Invalid CSRF tokens return `400`. Templates are
 server-rendered, use accessible labels, and contain no inline JavaScript.
 Reorder controls post the complete ordered id list from simple up/down buttons.

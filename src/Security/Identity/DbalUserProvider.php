@@ -52,7 +52,7 @@ final readonly class DbalUserProvider implements UserProviderInterface
             throw new UnsupportedUserException(sprintf('Unsupported user class "%s".', $user::class));
         }
 
-        $reloaded = $this->users->findById($user->getDomainUser()->id());
+        $reloaded = $this->users->findById($user->getModelUser()->id());
 
         if (null === $reloaded) {
             throw $this->notFound($user->getUserIdentifier());

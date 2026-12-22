@@ -44,7 +44,7 @@ final readonly class AuthenticationSubscriber implements EventSubscriberInterfac
             return;
         }
 
-        $user = $securityUser->getDomainUser();
+        $user = $securityUser->getModelUser();
         $now = $this->clock->now();
 
         $user->recordSuccessfulLogin($now);
@@ -96,7 +96,7 @@ final readonly class AuthenticationSubscriber implements EventSubscriberInterfac
             return;
         }
 
-        $user = $securityUser->getDomainUser();
+        $user = $securityUser->getModelUser();
 
         $this->audit->record('user.logged_out', $user->id()->value(), null, 'user', $user->id()->value());
     }

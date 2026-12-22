@@ -233,7 +233,7 @@ final class AdminUserController extends AbstractController
             throw new AccessDeniedHttpException('An authenticated user is required.');
         }
 
-        return $user->getDomainUser()->id()->value();
+        return $user->getModelUser()->id()->value();
     }
 
     private function addValidationFlash(ValidationException $exception): void

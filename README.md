@@ -6,7 +6,7 @@
 
 ## Status
 
-**Gates 2A–2F are merged and the temporary MVC migration is complete.** PRs #2–#28 are merged; PR #1 remains open but is superseded by the merged foundation work. The baseline is tagged `mvc-baseline-2026-12-13`; the migration is tracked in [`docs/MVC-MIGRATION-TODO.md`](docs/MVC-MIGRATION-TODO.md), the architecture is in [`docs/TEMPORARY-MVC-MIGRATION-ARCHITECTURE.md`](docs/TEMPORARY-MVC-MIGRATION-ARCHITECTURE.md), and the SStack seam is in [`docs/SSTACK-MVC-SERVICE-MANIFEST.md`](docs/SSTACK-MVC-SERVICE-MANIFEST.md).
+**Gates 2A–2F are merged and the temporary MVC + domain-derived cleanup migrations are complete.** PRs #2–#32 are merged; PR #1 remains open but is superseded by the merged foundation work. The baseline is tagged `mvc-baseline-2026-12-13`; the migration is tracked in [`docs/MVC-MIGRATION-TODO.md`](docs/MVC-MIGRATION-TODO.md), the architecture is in [`docs/TEMPORARY-MVC-MIGRATION-ARCHITECTURE.md`](docs/TEMPORARY-MVC-MIGRATION-ARCHITECTURE.md), and the SStack seam is in [`docs/SSTACK-MVC-SERVICE-MANIFEST.md`](docs/SSTACK-MVC-SERVICE-MANIFEST.md).
 
 - **Specification version:** 2.1 (revised)
 - **Architecture decisions:** 163 approved (A-001–A-040, D-001–D-040, E-001–E-040, ADR-001–ADR-040, DB-041–DB-043)

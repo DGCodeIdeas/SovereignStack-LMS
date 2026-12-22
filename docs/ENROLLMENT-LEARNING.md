@@ -57,7 +57,7 @@ deleted.
 cancelled / completed ──enroll (new row)──▶ active
 ```
 
-Domain rules:
+Model rules:
 
 - `Enrollment::complete()` and `Enrollment::cancel()` are only valid from
   `active`; other transitions raise `InvalidEnrollmentTransitionException`.
@@ -152,7 +152,7 @@ as HTTP 403. Unknown enrollments are presented as HTTP 404.
 | POST | `/enrollments/{enrollmentId}/cancel` | `app_cancel_enrollment` | `cancel_enrollment` |
 
 Invalid or missing CSRF tokens return HTTP 400 before any handler runs.
-Forbidden access raises HTTP 403; domain, validation and conflict errors become
+Forbidden access raises HTTP 403; model, validation and conflict errors become
 a flash message and a redirect, never an internal error page.
 
 Templates `templates/enrollment/index.html.twig` and

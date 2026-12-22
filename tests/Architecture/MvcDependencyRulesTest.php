@@ -118,6 +118,14 @@ final class MvcDependencyRulesTest extends TestCase
         }
     }
 
+    public function testNoDomainArtefactsRemainInProductionCode(): void
+    {
+        foreach (self::phpFiles(self::root().'/src') as $file) {
+            self::assertStringNotContainsString('Domain', $file->getBasename(), self::path($file).' must not retain Domain naming.');
+            self::assertStringNotContainsString('Domain', self::source($file), self::path($file).' must not reference Domain artefacts.');
+        }
+    }
+
     public function testCanonicalContractsHaveSingleDefinitions(): void
     {
         foreach ([
