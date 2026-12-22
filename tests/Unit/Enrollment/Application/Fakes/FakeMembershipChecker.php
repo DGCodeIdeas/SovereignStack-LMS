@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Tests\Unit\Enrollment\Application\Fakes;
 
-use SovereignStack\Lms\Enrollment\Application\Contract\MembershipInterface;
+use SovereignStack\Lms\Service\Enrollment\Contract\MembershipInterface;
 
 final class FakeMembershipChecker implements MembershipInterface
 {

@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Tests\Functional\Fixtures;
 
-use SovereignStack\Lms\Shared\Application\Exception\ConflictException;
-use SovereignStack\Lms\Shared\Application\Exception\ForbiddenException;
-use SovereignStack\Lms\Shared\Application\Exception\NotFoundException;
-use SovereignStack\Lms\Shared\Application\Exception\ValidationException;
-use SovereignStack\Lms\Shared\Domain\Exception\DomainException;
+use SovereignStack\Lms\Support\Exception\ConflictException;
+use SovereignStack\Lms\Support\Exception\DomainException;
+use SovereignStack\Lms\Support\Exception\ForbiddenException;
+use SovereignStack\Lms\Support\Exception\NotFoundException;
+use SovereignStack\Lms\Support\Exception\ValidationException;
 use Symfony\Component\Routing\Attribute\Route;
 
 final class ProblemProbeController

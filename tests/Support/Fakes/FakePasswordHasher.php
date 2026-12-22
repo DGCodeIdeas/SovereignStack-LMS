@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Tests\Support\Fakes;
 
-use SovereignStack\Lms\Identity\Application\Contract\PasswordHasherInterface;
+use SovereignStack\Lms\Service\Identity\Contract\PasswordHasherInterface;
 
 final class FakePasswordHasher implements PasswordHasherInterface
 {

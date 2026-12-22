@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Tests\Unit\Course\Application\Service;
 
-use SovereignStack\Lms\Course\Application\Command\CreateDraftVersionCommand;
 use SovereignStack\Lms\Model\Course\Enum\CourseVersionStatus;
+use SovereignStack\Lms\Service\Course\Command\CreateDraftVersionCommand;
 use SovereignStack\Lms\Service\Course\CoursePublishingService;
-use SovereignStack\Lms\Shared\Application\Exception\ConflictException;
+use SovereignStack\Lms\Support\Exception\ConflictException;
 use SovereignStack\Lms\Tests\Unit\Course\Application\CourseApplicationTestCase;
 
 /**

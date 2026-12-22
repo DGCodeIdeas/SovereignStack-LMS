@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Controller\Organisation;
 
-use SovereignStack\Lms\Organisation\Application\Command\AddMembershipCommand;
-use SovereignStack\Lms\Organisation\Application\Command\CreateOrganisationCommand;
-use SovereignStack\Lms\Organisation\Application\Command\EndMembershipCommand;
+use SovereignStack\Lms\Security\DomainUserAwareInterface;
+use SovereignStack\Lms\Service\Organisation\Command\AddMembershipCommand;
+use SovereignStack\Lms\Service\Organisation\Command\CreateOrganisationCommand;
+use SovereignStack\Lms\Service\Organisation\Command\EndMembershipCommand;
 use SovereignStack\Lms\Service\Organisation\OrganisationService;
-use SovereignStack\Lms\Shared\Application\Exception\ConflictException;
-use SovereignStack\Lms\Shared\Application\Exception\ForbiddenException;
-use SovereignStack\Lms\Shared\Application\Exception\NotFoundException;
-use SovereignStack\Lms\Shared\Application\Exception\ValidationException;
-use SovereignStack\Lms\Shared\Domain\Security\DomainUserAwareInterface;
+use SovereignStack\Lms\Support\Exception\ConflictException;
+use SovereignStack\Lms\Support\Exception\ForbiddenException;
+use SovereignStack\Lms\Support\Exception\NotFoundException;
+use SovereignStack\Lms\Support\Exception\ValidationException;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;

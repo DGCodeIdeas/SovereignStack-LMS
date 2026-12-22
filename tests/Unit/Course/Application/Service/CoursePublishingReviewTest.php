@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Tests\Unit\Course\Application\Service;
 
-use SovereignStack\Lms\Course\Application\Command\SubmitForReviewCommand;
 use SovereignStack\Lms\Model\Course\Entity\CourseModule;
 use SovereignStack\Lms\Model\Course\Enum\CourseVersionStatus;
+use SovereignStack\Lms\Service\Course\Command\SubmitForReviewCommand;
 use SovereignStack\Lms\Service\Course\CoursePublishingService;
-use SovereignStack\Lms\Shared\Application\Exception\ValidationException;
+use SovereignStack\Lms\Support\Exception\ValidationException;
 use SovereignStack\Lms\Tests\Unit\Course\Application\CourseApplicationTestCase;
 
 /**

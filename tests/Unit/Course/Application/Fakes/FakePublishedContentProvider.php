@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Tests\Unit\Course\Application\Fakes;
 
-use SovereignStack\Lms\Course\Application\Contract\CourseContentProviderInterface;
-use SovereignStack\Lms\Course\Application\Contract\PublishedCourseVersion;
-use SovereignStack\Lms\Course\Application\Contract\PublishedLesson;
-use SovereignStack\Lms\Course\Application\Contract\PublishedModule;
 use SovereignStack\Lms\Model\Course\Exception\LessonNotFoundException;
+use SovereignStack\Lms\Service\Course\Contract\CourseContentProviderInterface;
+use SovereignStack\Lms\Service\Course\Contract\PublishedCourseVersion;
+use SovereignStack\Lms\Service\Course\Contract\PublishedLesson;
+use SovereignStack\Lms\Service\Course\Contract\PublishedModule;
 
 final class FakePublishedContentProvider implements CourseContentProviderInterface
 {

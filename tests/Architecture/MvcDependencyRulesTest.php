@@ -48,6 +48,16 @@ final class MvcDependencyRulesTest extends TestCase
     public function testLegacyLayerTreesAreGone(): void
     {
         foreach ([
+            'Shared',
+            'Course/Application',
+            'Course/Infrastructure',
+            'Enrollment/Application',
+            'Enrollment/Infrastructure',
+            'Identity/Application',
+            'Identity/Infrastructure',
+            'Learning/Application',
+            'Learning/Infrastructure',
+            'Organisation/Application',
             'Course/Domain',
             'Course/Application/Handler',
             'Course/Infrastructure/Persistence',

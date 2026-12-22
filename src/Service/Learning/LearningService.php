@@ -4,15 +4,6 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Service\Learning;
 
-use SovereignStack\Lms\Enrollment\Application\Command\CompleteEnrollmentCommand;
-use SovereignStack\Lms\Enrollment\Application\Command\RecordLessonProgressCommand;
-use SovereignStack\Lms\Enrollment\Application\Contract\CompletionErrorsInterface;
-use SovereignStack\Lms\Enrollment\Application\Contract\EnrollmentCourseContentInterface;
-use SovereignStack\Lms\Enrollment\Application\Contract\LearningProgressInterface;
-use SovereignStack\Lms\Enrollment\Application\Contract\LessonProgressRecorderInterface;
-use SovereignStack\Lms\Enrollment\Application\Contract\ProgressStatusInterface;
-use SovereignStack\Lms\Enrollment\Application\Security\EnrollmentAccessPolicy;
-use SovereignStack\Lms\Enrollment\Application\Support\Identifiers;
 use SovereignStack\Lms\Model\Enrollment\Entity\CourseCompletion;
 use SovereignStack\Lms\Model\Enrollment\Enum\EnrollmentStatus;
 use SovereignStack\Lms\Model\Enrollment\Exception\EnrollmentNotFoundException;
@@ -20,10 +11,19 @@ use SovereignStack\Lms\Model\Enrollment\ValueObject\CourseCompletionId;
 use SovereignStack\Lms\Model\Shared\ValueObject\UserIdReference;
 use SovereignStack\Lms\Repository\Enrollment\CourseCompletionRepositoryInterface;
 use SovereignStack\Lms\Repository\Enrollment\EnrollmentRepositoryInterface;
-use SovereignStack\Lms\Shared\Application\Exception\ConflictException;
+use SovereignStack\Lms\Service\Enrollment\Command\CompleteEnrollmentCommand;
+use SovereignStack\Lms\Service\Enrollment\Command\RecordLessonProgressCommand;
+use SovereignStack\Lms\Service\Enrollment\Contract\CompletionErrorsInterface;
+use SovereignStack\Lms\Service\Enrollment\Contract\EnrollmentCourseContentInterface;
+use SovereignStack\Lms\Service\Enrollment\Contract\LearningProgressInterface;
+use SovereignStack\Lms\Service\Enrollment\Contract\LessonProgressRecorderInterface;
+use SovereignStack\Lms\Service\Enrollment\Contract\ProgressStatusInterface;
+use SovereignStack\Lms\Service\Enrollment\EnrollmentAccessPolicy;
+use SovereignStack\Lms\Service\Enrollment\Identifiers;
 use SovereignStack\Lms\Support\Audit\AuditLoggerInterface;
 use SovereignStack\Lms\Support\Clock\ClockInterface;
 use SovereignStack\Lms\Support\Database\TransactionManagerInterface;
+use SovereignStack\Lms\Support\Exception\ConflictException;
 use SovereignStack\Lms\Support\Identifier\UuidGeneratorInterface;
 use SovereignStack\Lms\Support\Outbox\OutboxWriterInterface;
 

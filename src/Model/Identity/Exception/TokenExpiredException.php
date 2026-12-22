@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Model\Identity\Exception;
 
-use SovereignStack\Lms\Shared\Domain\Exception\DomainException;
+use SovereignStack\Lms\Support\Exception\DomainException;
 
 final class TokenExpiredException extends DomainException
 {

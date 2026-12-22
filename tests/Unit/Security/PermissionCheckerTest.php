@@ -6,7 +6,7 @@ namespace SovereignStack\Lms\Tests\Unit\Security;
 
 use PHPUnit\Framework\TestCase;
 use SovereignStack\Lms\Security\PermissionChecker;
-use SovereignStack\Lms\Shared\Application\Exception\ForbiddenException;
+use SovereignStack\Lms\Support\Exception\ForbiddenException;
 use SovereignStack\Lms\Tests\Support\Fakes\InMemoryRoleRepository;
 
 /**

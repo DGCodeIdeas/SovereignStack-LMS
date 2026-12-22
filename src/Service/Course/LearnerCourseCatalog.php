@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Service\Course;
 
-use SovereignStack\Lms\Course\Application\Contract\CourseContentProviderInterface;
-use SovereignStack\Lms\Course\Application\Contract\LearnerCourseCatalogInterface;
-use SovereignStack\Lms\Course\Application\Contract\PublishedCourseVersion;
-use SovereignStack\Lms\Course\Application\Contract\PublishedModule;
 use SovereignStack\Lms\Model\Course\Enum\CourseVisibility;
 use SovereignStack\Lms\Model\Course\ValueObject\CourseId;
 use SovereignStack\Lms\Repository\Course\CourseRepositoryInterface;
+use SovereignStack\Lms\Service\Course\Contract\CourseContentProviderInterface;
+use SovereignStack\Lms\Service\Course\Contract\LearnerCourseCatalogInterface;
+use SovereignStack\Lms\Service\Course\Contract\PublishedCourseVersion;
+use SovereignStack\Lms\Service\Course\Contract\PublishedModule;
 
 /**
  * Learner-facing catalogue read model.

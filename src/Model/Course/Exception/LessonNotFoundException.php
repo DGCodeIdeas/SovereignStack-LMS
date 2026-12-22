@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Model\Course\Exception;
 
-use SovereignStack\Lms\Shared\Application\Exception\NotFoundException;
+use SovereignStack\Lms\Support\Exception\NotFoundException;
 
 final class LessonNotFoundException extends NotFoundException
 {

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Model\Identity\Exception;
 
-use SovereignStack\Lms\Shared\Application\Exception\ForbiddenException;
+use SovereignStack\Lms\Support\Exception\ForbiddenException;
 
 final class AccountLockedException extends ForbiddenException
 {

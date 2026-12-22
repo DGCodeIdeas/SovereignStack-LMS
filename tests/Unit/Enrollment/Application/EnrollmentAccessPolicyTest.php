@@ -5,12 +5,12 @@ declare(strict_types=1);
 namespace SovereignStack\Lms\Tests\Unit\Enrollment\Application;
 
 use PHPUnit\Framework\TestCase;
-use SovereignStack\Lms\Enrollment\Application\Security\EnrollmentAccessPolicy;
 use SovereignStack\Lms\Model\Enrollment\Entity\Enrollment;
 use SovereignStack\Lms\Model\Enrollment\ValueObject\EnrollmentId;
 use SovereignStack\Lms\Model\Shared\ValueObject\OrganisationIdReference;
 use SovereignStack\Lms\Model\Shared\ValueObject\UserIdReference;
-use SovereignStack\Lms\Shared\Application\Exception\ForbiddenException;
+use SovereignStack\Lms\Service\Enrollment\EnrollmentAccessPolicy;
+use SovereignStack\Lms\Support\Exception\ForbiddenException;
 use SovereignStack\Lms\Tests\Support\Fakes\FakePermissionChecker;
 
 /**

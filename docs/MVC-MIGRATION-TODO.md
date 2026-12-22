@@ -10,7 +10,7 @@ Status legend: `[ ]` not started · `[~]` in progress · `[x]` complete · `[!]`
 
 ## Current focus
 
-Phase 7 — Views and route cutover. Phase 6 is merged (PR #26). This branch reorganises templates by journey, moves the health controller to `Controller/Shared`, adds an executable 49-route parity test, and removes the old Shared presentation controller path. Phase 8 (final cleanup and SStack seam) follows.
+Phase 8 — Cleanup and SStack seam. Phase 7 is merged (PR #27). This branch removes the remaining module `Application`/`Infrastructure` and `Shared` trees, places commands/contracts/policies under `Service`, technical support under `Support`, and publishes the service manifest for the future SStack adapter. Final verification is green.
 
 ---
 
@@ -216,12 +216,14 @@ Phase 7 — Views and route cutover. Phase 6 is merged (PR #26). This branch reo
 
 ## Phase 8 — Cleanup and SStack seam
 
-- [ ] Delete unused abstractions and dead code.
-- [ ] Update README, architecture docs and contributor instructions.
-- [ ] Produce the service/API manifest for a future SStack adapter.
-- [ ] Document data ownership, identity/tenancy mapping and DB compatibility gates.
-- [ ] Confirm no SStack imports or SStack-specific code.
-- [ ] Final architecture tests and full CI matrix pass.
+- [x] Remove the remaining module `Application`/`Infrastructure`/`Presentation` and `Shared` trees; move commands, contracts, policies, adapters, security infrastructure and console commands to the MVC roots.
+- [x] Delete dead code (`GetUserHandler`/`GetUserQuery` removed earlier; unused category code retained by documented decision).
+- [x] Update README, architecture status, shared-infrastructure docs and the migration tracker.
+- [x] Produce `docs/SSTACK-MVC-SERVICE-MANIFEST.md` with the service/API inventory.
+- [x] Document data ownership, identity/tenancy mapping and MySQL/MariaDB compatibility gates.
+- [x] Confirm no SStack imports or SStack-specific code (`MvcDependencyRulesTest`).
+- [x] Final architecture tests, static analysis and separate integration/functional suites pass.
+- [x] Open the Phase 8 PR: https://github.com/DGCodeIdeas/SovereignStack-LMS/pull/28 (head `5404587`).
 
 **Exit condition:** final MVC architecture tests pass; no schema churn; SStack adapter seam documented; standalone release deployable.
 
@@ -229,16 +231,18 @@ Phase 7 — Views and route cutover. Phase 6 is merged (PR #26). This branch reo
 
 ## PR sequence
 
-- [ ] MVC-00 — docs: approve temporary MVC migration baseline
-- [ ] MVC-01 — refactor: add pragmatic MVC skeleton
-- [ ] MVC-02 — refactor: consolidate shared support and fix audit/mail side effects
-- [ ] MVC-03 — refactor: migrate identity and organisation to MVC
-- [ ] MVC-04 — refactor: migrate course authoring and publishing to MVC
-- [ ] MVC-05 — refactor: migrate enrollment and learning to MVC
-- [ ] MVC-06 — refactor: migrate platform administration to MVC
-- [ ] MVC-07 — refactor: cut over views and remove the old layer tree
-- [ ] MVC-08 — ci: enforce MVC boundaries and update architecture docs
-- [ ] MVC-09 — docs: define the SStack LMS integration contract
+All sequence outcomes were delivered through PRs #11–#28; labels are retained for traceability.
+
+- [x] MVC-00 — docs: approve temporary MVC migration baseline
+- [x] MVC-01 — refactor: add pragmatic MVC skeleton
+- [x] MVC-02 — refactor: consolidate shared support and fix audit/mail side effects
+- [x] MVC-03 — refactor: migrate identity and organisation to MVC
+- [x] MVC-04 — refactor: migrate course authoring and publishing to MVC
+- [x] MVC-05 — refactor: migrate enrollment and learning to MVC
+- [x] MVC-06 — refactor: migrate platform administration to MVC
+- [x] MVC-07 — refactor: cut over views and remove the old layer tree
+- [x] MVC-08 — ci: enforce MVC boundaries and update architecture docs
+- [x] MVC-09 — docs: define the SStack LMS integration contract
 
 ---
 
@@ -246,10 +250,10 @@ Phase 7 — Views and route cutover. Phase 6 is merged (PR #26). This branch reo
 
 | Item | Owner | Status |
 |---|---|---|
-| Merge the admin-closure PR so `main` is clean | Repository owner | Pending |
-| Baseline tag name/date | Repository owner | Pending; proposed `mvc-baseline-2026-12-13` |
-| Keep or delete `CourseCategoryRepositoryInterface` | Engineering | Deferred to Phase 4 |
-| Mail delivery guarantee (post-commit vs outbox worker) | Product/engineering | Deferred to Phase 2; default is post-commit + log + optional outbox |
+| Merge the admin-closure PR so `main` is clean | Repository owner | Completed (PR #11) |
+| Baseline tag name/date | Repository owner | Completed (`mvc-baseline-2026-12-13`) |
+| Keep or delete `CourseCategoryRepositoryInterface` | Engineering | Kept (specified, schema-backed, tested) in Phase 4B2 |
+| Mail delivery guarantee (post-commit vs outbox worker) | Product/engineering | Post-commit + log implemented; outbox worker deferred |
 | ESPOKE vs ISPOKE classification | SStack architecture authority | Deferred; not part of this migration |
 | SStack host contract acceptance | SStack owner | Deferred; do not import SStack code |
 
@@ -261,4 +265,4 @@ Phase 7 — Views and route cutover. Phase 6 is merged (PR #26). This branch reo
 |---|---|
 | 2026-12-13 | Tracker created; architecture v2.0 written; baseline metrics/tests/CI captured; admin-closure tree committed as `6429f26` and opened as PR #11; baseline evidence bundle added and opened as PR #12; Twig/Symfony security patch added to PR #11 and all CI checks pass. |
 | 2026-12-14 | PR #11 merged as `c8cd087`; PR #12 merged as `5b7748c`; baseline tag `mvc-baseline-2026-12-13` created; PR #13 merged as `f64ff65`; PR #14 merged as `f42fcfa` (Phase 2A audit/mail correctness). |
-| 2026-12-18 | Phase 2B merged as `e803903`; Phase 3A merged as `b0bf668`; Phase 3B1 merged as `b3f07a9`; Phase 3B2 merged as `ee83824`; Phase 4A merged as `147e58c`; Phase 4B1 merged as `4fe52ac`; Phase 4B2 merged as `13fa2df`; Phase 5A merged as `7df816f`; Phase 5B merged as `09e051e`; Phase 5C merged as `839df29`; Phase 6 merged as `6aa2372`; Phase 7 views/routes cutover implemented. |
+| 2026-12-18 | Phase 2B merged as `e803903`; Phase 3A merged as `b0bf668`; Phase 3B1 merged as `b3f07a9`; Phase 3B2 merged as `ee83824`; Phase 4A merged as `147e58c`; Phase 4B1 merged as `4fe52ac`; Phase 4B2 merged as `13fa2df`; Phase 5A merged as `7df816f`; Phase 5B merged as `09e051e`; Phase 5C merged as `839df29`; Phase 6 merged as `6aa2372`; Phase 7 merged as `d6993a4`; Phase 8 cleanup and SStack seam implemented. |

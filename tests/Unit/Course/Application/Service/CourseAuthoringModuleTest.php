@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Tests\Unit\Course\Application\Service;
 
-use SovereignStack\Lms\Course\Application\Command\AddModuleCommand;
-use SovereignStack\Lms\Course\Application\Command\RemoveModuleCommand;
-use SovereignStack\Lms\Course\Application\Command\ReorderModulesCommand;
 use SovereignStack\Lms\Model\Course\Entity\CourseModule;
 use SovereignStack\Lms\Model\Course\Exception\CourseNotEditableException;
+use SovereignStack\Lms\Service\Course\Command\AddModuleCommand;
+use SovereignStack\Lms\Service\Course\Command\RemoveModuleCommand;
+use SovereignStack\Lms\Service\Course\Command\ReorderModulesCommand;
 use SovereignStack\Lms\Service\Course\CourseAuthoringService;
-use SovereignStack\Lms\Shared\Application\Exception\ValidationException;
+use SovereignStack\Lms\Support\Exception\ValidationException;
 use SovereignStack\Lms\Tests\Unit\Course\Application\CourseApplicationTestCase;
 
 /**

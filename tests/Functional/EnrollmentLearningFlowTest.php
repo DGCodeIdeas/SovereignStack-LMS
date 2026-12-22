@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Tests\Functional;
 
-use SovereignStack\Lms\Identity\Application\Contract\PasswordHasherInterface;
 use SovereignStack\Lms\Model\Course\Entity\Course;
 use SovereignStack\Lms\Model\Course\Entity\CourseModule;
 use SovereignStack\Lms\Model\Course\Entity\CourseVersion;
@@ -35,6 +34,7 @@ use SovereignStack\Lms\Repository\Identity\UserRepositoryInterface;
 use SovereignStack\Lms\Repository\Learning\LessonProgressRepositoryInterface;
 use SovereignStack\Lms\Repository\Organisation\MembershipRepositoryInterface;
 use SovereignStack\Lms\Repository\Organisation\OrganisationRepositoryInterface;
+use SovereignStack\Lms\Service\Identity\Contract\PasswordHasherInterface;
 use SovereignStack\Lms\Support\Clock\ClockInterface;
 use SovereignStack\Lms\Support\Database\DatabaseValue;
 use SovereignStack\Lms\Support\Identifier\UuidGeneratorInterface;

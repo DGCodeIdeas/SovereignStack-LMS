@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Tests\Unit\Course\Application\Service;
 
-use SovereignStack\Lms\Course\Application\Command\SaveLessonContentCommand;
 use SovereignStack\Lms\Model\Course\Exception\LessonNotFoundException;
+use SovereignStack\Lms\Service\Course\Command\SaveLessonContentCommand;
 use SovereignStack\Lms\Service\Course\CourseAuthoringService;
 use SovereignStack\Lms\Tests\Unit\Course\Application\CourseApplicationTestCase;
 

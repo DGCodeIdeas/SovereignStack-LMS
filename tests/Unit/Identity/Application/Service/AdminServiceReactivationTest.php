@@ -5,12 +5,12 @@ declare(strict_types=1);
 namespace SovereignStack\Lms\Tests\Unit\Identity\Application\Service;
 
 use PHPUnit\Framework\TestCase;
-use SovereignStack\Lms\Identity\Application\Command\ReactivateUserCommand;
 use SovereignStack\Lms\Model\Identity\Entity\User;
 use SovereignStack\Lms\Model\Identity\Enum\UserStatus;
 use SovereignStack\Lms\Model\Identity\ValueObject\Email;
 use SovereignStack\Lms\Model\Identity\ValueObject\UserId;
 use SovereignStack\Lms\Service\Admin\AdminService;
+use SovereignStack\Lms\Service\Identity\Command\ReactivateUserCommand;
 use SovereignStack\Lms\Tests\Support\Fakes\FakePermissionChecker;
 use SovereignStack\Lms\Tests\Support\Fakes\FakeTransactionManager;
 use SovereignStack\Lms\Tests\Support\Fakes\FakeUserOrganisations;

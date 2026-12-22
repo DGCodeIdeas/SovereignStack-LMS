@@ -24,6 +24,7 @@ final class ModuleBoundariesTest extends TestCase
         'Form',
         'Security',
         'Integration',
+        'Command',
     ];
 
     public function testDomainLayerHasNoFrameworkOrMutableClockDependencies(): void

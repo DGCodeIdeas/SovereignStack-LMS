@@ -4,14 +4,6 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Service\Course;
 
-use SovereignStack\Lms\Course\Application\Command\ArchiveCourseCommand;
-use SovereignStack\Lms\Course\Application\Command\CreateDraftVersionCommand;
-use SovereignStack\Lms\Course\Application\Command\PublishCourseCommand;
-use SovereignStack\Lms\Course\Application\Command\RejectReviewCommand;
-use SovereignStack\Lms\Course\Application\Command\SubmitForReviewCommand;
-use SovereignStack\Lms\Course\Application\Security\CourseAccessPolicy;
-use SovereignStack\Lms\Course\Application\Support\CourseVersionResolver;
-use SovereignStack\Lms\Course\Application\Support\Identifiers;
 use SovereignStack\Lms\Model\Course\Entity\CourseModule;
 use SovereignStack\Lms\Model\Course\Entity\CourseVersion;
 use SovereignStack\Lms\Model\Course\Entity\Lesson;
@@ -25,11 +17,16 @@ use SovereignStack\Lms\Repository\Course\CourseRepositoryInterface;
 use SovereignStack\Lms\Repository\Course\CourseVersionRepositoryInterface;
 use SovereignStack\Lms\Repository\Course\LessonContentRepositoryInterface;
 use SovereignStack\Lms\Repository\Course\LessonRepositoryInterface;
-use SovereignStack\Lms\Shared\Application\Exception\ConflictException;
-use SovereignStack\Lms\Shared\Application\Exception\ValidationException;
+use SovereignStack\Lms\Service\Course\Command\ArchiveCourseCommand;
+use SovereignStack\Lms\Service\Course\Command\CreateDraftVersionCommand;
+use SovereignStack\Lms\Service\Course\Command\PublishCourseCommand;
+use SovereignStack\Lms\Service\Course\Command\RejectReviewCommand;
+use SovereignStack\Lms\Service\Course\Command\SubmitForReviewCommand;
 use SovereignStack\Lms\Support\Audit\AuditLoggerInterface;
 use SovereignStack\Lms\Support\Clock\ClockInterface;
 use SovereignStack\Lms\Support\Database\TransactionManagerInterface;
+use SovereignStack\Lms\Support\Exception\ConflictException;
+use SovereignStack\Lms\Support\Exception\ValidationException;
 use SovereignStack\Lms\Support\Identifier\UuidGeneratorInterface;
 
 final readonly class CoursePublishingService

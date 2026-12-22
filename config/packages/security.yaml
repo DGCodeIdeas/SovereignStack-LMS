@@ -1,11 +1,11 @@
 security:
     password_hashers:
-        SovereignStack\Lms\Identity\Infrastructure\Security\PasswordUser: 'auto'
-        SovereignStack\Lms\Identity\Infrastructure\Security\SecurityUser: 'auto'
+        SovereignStack\Lms\Security\Identity\PasswordUser: 'auto'
+        SovereignStack\Lms\Security\Identity\SecurityUser: 'auto'
 
     providers:
         app_user_provider:
-            id: SovereignStack\Lms\Identity\Infrastructure\Security\DbalUserProvider
+            id: SovereignStack\Lms\Security\Identity\DbalUserProvider
 
     firewalls:
         dev:

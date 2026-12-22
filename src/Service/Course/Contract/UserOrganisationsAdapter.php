@@ -1,0 +1,23 @@
+<?php
+
+declare(strict_types=1);
+
+namespace SovereignStack\Lms\Service\Course\Contract;
+
+use SovereignStack\Lms\Service\Organisation\Contract\UserOrganisationsInterface as OrganisationUserOrganisationsInterface;
+
+/**
+ * Bridges the organisation directory contract to the course-owned contract so
+ * course controllers never import the organisation module directly.
+ */
+final readonly class UserOrganisationsAdapter implements UserOrganisationsInterface
+{
+    public function __construct(
+        private OrganisationUserOrganisationsInterface $organisations,
+    ) {}
+
+    public function forUser(string $userId): array
+    {
+        return $this->organisations->forUser($userId);
+    }
+}
