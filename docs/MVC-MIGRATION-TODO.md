@@ -223,7 +223,7 @@ Phase 8 — Cleanup and SStack seam. Phase 7 is merged (PR #27). This branch rem
 - [x] Document data ownership, identity/tenancy mapping and MySQL/MariaDB compatibility gates.
 - [x] Confirm no SStack imports or SStack-specific code (`MvcDependencyRulesTest`).
 - [x] Final architecture tests, static analysis and separate integration/functional suites pass.
-- [ ] Open the Phase 8 PR.
+- [x] Open the Phase 8 PR: https://github.com/DGCodeIdeas/SovereignStack-LMS/pull/28 (head `5404587`).
 
 **Exit condition:** final MVC architecture tests pass; no schema churn; SStack adapter seam documented; standalone release deployable.
 
