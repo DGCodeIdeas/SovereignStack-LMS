@@ -7,7 +7,7 @@ namespace SovereignStack\Lms\Service\Course;
 use SovereignStack\Lms\Model\Course\Entity\Course;
 use SovereignStack\Lms\Model\Shared\ValueObject\UserIdReference;
 use SovereignStack\Lms\Repository\Course\CourseInstructorRepositoryInterface;
-use SovereignStack\Lms\Service\Course\Contract\PermissionCheckerInterface;
+use SovereignStack\Lms\Service\Identity\Contract\PermissionCheckerInterface;
 use SovereignStack\Lms\Support\Clock\ClockInterface;
 use SovereignStack\Lms\Support\Exception\ForbiddenException;
 

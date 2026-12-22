@@ -22,7 +22,6 @@ use SovereignStack\Lms\Service\Course\Contract\PublishedModule;
 use SovereignStack\Lms\Service\Enrollment\Contract\CompletionErrorsAdapter;
 use SovereignStack\Lms\Service\Enrollment\Contract\LearningProgressAdapter;
 use SovereignStack\Lms\Service\Enrollment\Contract\LessonProgressRecorderAdapter;
-use SovereignStack\Lms\Service\Enrollment\Contract\PermissionCheckerAdapter;
 use SovereignStack\Lms\Service\Enrollment\Contract\ProgressStatusAdapter;
 use SovereignStack\Lms\Service\Enrollment\EnrollmentAccessPolicy;
 use SovereignStack\Lms\Service\Enrollment\EnrollmentService;
@@ -85,7 +84,7 @@ abstract class ApplicationTestCase extends TestCase
         $this->moduleProgress = new InMemoryModuleProgressRepository();
         $this->content = new FakeCourseContentProvider();
         $this->memberships = new FakeMembershipChecker([]);
-        $this->policy = new EnrollmentAccessPolicy(new PermissionCheckerAdapter($this->permissions));
+        $this->policy = new EnrollmentAccessPolicy($this->permissions);
     }
 
     /**
@@ -237,7 +236,7 @@ abstract class ApplicationTestCase extends TestCase
     protected function setPermissions(PermissionCheckerInterface $permissions): void
     {
         $this->permissions = $permissions;
-        $this->policy = new EnrollmentAccessPolicy(new PermissionCheckerAdapter($permissions));
+        $this->policy = new EnrollmentAccessPolicy($permissions);
     }
 
     protected function auditCount(string $eventType): int

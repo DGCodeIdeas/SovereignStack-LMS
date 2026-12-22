@@ -4,11 +4,10 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Tests\Support\Fakes;
 
-use SovereignStack\Lms\Service\Enrollment\Contract\PermissionCheckerInterface as EnrollmentPermissionCheckerInterface;
-use SovereignStack\Lms\Service\Organisation\Contract\PermissionCheckerInterface;
+use SovereignStack\Lms\Service\Identity\Contract\PermissionCheckerInterface;
 use SovereignStack\Lms\Support\Exception\ForbiddenException;
 
-final class FakePermissionChecker implements EnrollmentPermissionCheckerInterface, PermissionCheckerInterface
+final class FakePermissionChecker implements PermissionCheckerInterface
 {
     /**
      * @param list<string> $denied

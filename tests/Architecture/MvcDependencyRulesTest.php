@@ -118,6 +118,21 @@ final class MvcDependencyRulesTest extends TestCase
         }
     }
 
+    public function testCanonicalIdentityContractsHaveSingleDefinitions(): void
+    {
+        foreach (['PermissionCheckerInterface', 'UserOrganisationsInterface', 'UserSearchInterface'] as $interface) {
+            $definitions = 0;
+
+            foreach (self::phpFiles(self::root().'/src') as $file) {
+                if (str_contains(self::source($file), 'interface '.$interface)) {
+                    ++$definitions;
+                }
+            }
+
+            self::assertSame(1, $definitions, sprintf('Expected exactly one canonical %s definition.', $interface));
+        }
+    }
+
     public function testNoSStackOrDglabNamespacesAreImported(): void
     {
         $violations = [];
