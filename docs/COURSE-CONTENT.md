@@ -90,7 +90,7 @@ child set with no duplicates.
 
 The presentation layer resolves the current user's organisations through the
 `Service\Organisation\Contract\UserOrganisationsInterface` contract. The course
-module exposes an equivalent `Course\Application\Contract` facade so a course
+module exposes an equivalent `Service\Course\Contract` facade so a course
 controller never imports the organisation module directly (architecture
 boundary). `CourseAuthoringService::listVisibleCourses()` lists each organisation
 the user belongs to, asks `listCourses()` per organisation, skips organisations

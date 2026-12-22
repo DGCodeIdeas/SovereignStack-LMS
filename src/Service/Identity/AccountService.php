@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Service\Identity;
 
-use SovereignStack\Lms\Identity\Application\Command\ChangePasswordCommand;
-use SovereignStack\Lms\Identity\Application\Contract\PasswordHasherInterface;
 use SovereignStack\Lms\Model\Identity\Exception\UserNotFoundException;
 use SovereignStack\Lms\Model\Identity\ValueObject\UserId;
 use SovereignStack\Lms\Repository\Identity\UserRepositoryInterface;
-use SovereignStack\Lms\Shared\Application\Exception\ForbiddenException;
+use SovereignStack\Lms\Service\Identity\Command\ChangePasswordCommand;
+use SovereignStack\Lms\Service\Identity\Contract\PasswordHasherInterface;
 use SovereignStack\Lms\Support\Audit\AuditLoggerInterface;
 use SovereignStack\Lms\Support\Clock\ClockInterface;
 use SovereignStack\Lms\Support\Database\TransactionManagerInterface;
+use SovereignStack\Lms\Support\Exception\ForbiddenException;
 
 final readonly class AccountService
 {

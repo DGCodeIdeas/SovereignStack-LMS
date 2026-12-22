@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Support\Storage;
 
-use SovereignStack\Lms\Shared\Application\Exception\FileNotFoundException;
-use SovereignStack\Lms\Shared\Application\Exception\FileValidationException;
 use SovereignStack\Lms\Support\Clock\ClockInterface;
+use SovereignStack\Lms\Support\Exception\FileNotFoundException;
+use SovereignStack\Lms\Support\Exception\FileValidationException;
 use SovereignStack\Lms\Support\Identifier\UuidGeneratorInterface;
 
 /**

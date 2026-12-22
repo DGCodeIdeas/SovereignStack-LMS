@@ -6,7 +6,7 @@
 
 ## Status
 
-**Gates 2A–2F are merged to `main`.** PRs #2–#12 are merged; PR #1 remains open but is superseded by the merged foundation work. The temporary MVC migration baseline is tagged `mvc-baseline-2026-12-13` and tracked in [`docs/MVC-MIGRATION-TODO.md`](docs/MVC-MIGRATION-TODO.md); the architecture is in [`docs/TEMPORARY-MVC-MIGRATION-ARCHITECTURE.md`](docs/TEMPORARY-MVC-MIGRATION-ARCHITECTURE.md).
+**Gates 2A–2F are merged and the temporary MVC migration is complete.** PRs #2–#28 are merged; PR #1 remains open but is superseded by the merged foundation work. The baseline is tagged `mvc-baseline-2026-12-13`; the migration is tracked in [`docs/MVC-MIGRATION-TODO.md`](docs/MVC-MIGRATION-TODO.md), the architecture is in [`docs/TEMPORARY-MVC-MIGRATION-ARCHITECTURE.md`](docs/TEMPORARY-MVC-MIGRATION-ARCHITECTURE.md), and the SStack seam is in [`docs/SSTACK-MVC-SERVICE-MANIFEST.md`](docs/SSTACK-MVC-SERVICE-MANIFEST.md).
 
 - **Specification version:** 2.1 (revised)
 - **Architecture decisions:** 163 approved (A-001–A-040, D-001–D-040, E-001–E-040, ADR-001–ADR-040, DB-041–DB-043)
@@ -95,6 +95,7 @@ The complete architecture specification and supporting deliverables are in [`doc
 - [`docs/TEMPORARY-MVC-MIGRATION-ARCHITECTURE.md`](docs/TEMPORARY-MVC-MIGRATION-ARCHITECTURE.md) — Temporary MVC migration and SStack reintegration plan (SS-LMS-ARCH-MVC-002 v2.0)
 - [`docs/MVC-MIGRATION-TODO.md`](docs/MVC-MIGRATION-TODO.md) — MVC migration progression tracker
 - [`docs/migration-baseline/BASELINE.md`](docs/migration-baseline/BASELINE.md) — Phase 0 baseline evidence and route parity checklist
+- [`docs/SSTACK-MVC-SERVICE-MANIFEST.md`](docs/SSTACK-MVC-SERVICE-MANIFEST.md) — MVC service/API manifest, data ownership and SStack integration seam
 - [`docs/SPEC-001-v2.1.md`](docs/SPEC-001-v2.1.md) — Complete architecture specification (160 + 3 decisions)
 - [`docs/DELIVERABLE-B-CHANGE-SUMMARY.md`](docs/DELIVERABLE-B-CHANGE-SUMMARY.md) — Change summary
 - [`docs/DELIVERABLE-C-TRACEABILITY-MATRIX.md`](docs/DELIVERABLE-C-TRACEABILITY-MATRIX.md) — Decision traceability matrix

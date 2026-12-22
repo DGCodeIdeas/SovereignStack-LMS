@@ -4,13 +4,6 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Service\Admin;
 
-use SovereignStack\Lms\Identity\Application\Command\AssignRoleCommand;
-use SovereignStack\Lms\Identity\Application\Command\DeactivateUserCommand;
-use SovereignStack\Lms\Identity\Application\Command\ReactivateUserCommand;
-use SovereignStack\Lms\Identity\Application\Command\RevokeRoleCommand;
-use SovereignStack\Lms\Identity\Application\Command\SuspendUserCommand;
-use SovereignStack\Lms\Identity\Application\Contract\PermissionCheckerInterface;
-use SovereignStack\Lms\Identity\Application\Contract\UserOrganisationsInterface;
 use SovereignStack\Lms\Model\Identity\Entity\User;
 use SovereignStack\Lms\Model\Identity\Entity\UserProfile;
 use SovereignStack\Lms\Model\Identity\Enum\StatusChangeResult;
@@ -25,10 +18,17 @@ use SovereignStack\Lms\Model\Shared\ValueObject\OrganisationIdReference;
 use SovereignStack\Lms\Repository\Identity\RoleRepositoryInterface;
 use SovereignStack\Lms\Repository\Identity\UserProfileRepositoryInterface;
 use SovereignStack\Lms\Repository\Identity\UserRepositoryInterface;
-use SovereignStack\Lms\Shared\Application\Exception\ValidationException;
+use SovereignStack\Lms\Service\Identity\Command\AssignRoleCommand;
+use SovereignStack\Lms\Service\Identity\Command\DeactivateUserCommand;
+use SovereignStack\Lms\Service\Identity\Command\ReactivateUserCommand;
+use SovereignStack\Lms\Service\Identity\Command\RevokeRoleCommand;
+use SovereignStack\Lms\Service\Identity\Command\SuspendUserCommand;
+use SovereignStack\Lms\Service\Identity\Contract\PermissionCheckerInterface;
+use SovereignStack\Lms\Service\Identity\Contract\UserOrganisationsInterface;
 use SovereignStack\Lms\Support\Audit\AuditLoggerInterface;
 use SovereignStack\Lms\Support\Clock\ClockInterface;
 use SovereignStack\Lms\Support\Database\TransactionManagerInterface;
+use SovereignStack\Lms\Support\Exception\ValidationException;
 
 final readonly class AdminService
 {

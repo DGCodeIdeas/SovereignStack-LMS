@@ -5,15 +5,15 @@ declare(strict_types=1);
 namespace SovereignStack\Lms\Tests\Unit\Shared\Exception;
 
 use PHPUnit\Framework\TestCase;
-use SovereignStack\Lms\Shared\Application\Exception\ApplicationException;
-use SovereignStack\Lms\Shared\Application\Exception\ConflictException;
-use SovereignStack\Lms\Shared\Application\Exception\FileNotFoundException;
-use SovereignStack\Lms\Shared\Application\Exception\FileValidationException;
-use SovereignStack\Lms\Shared\Application\Exception\ForbiddenException;
-use SovereignStack\Lms\Shared\Application\Exception\NotFoundException;
-use SovereignStack\Lms\Shared\Application\Exception\ValidationException;
-use SovereignStack\Lms\Shared\Domain\Exception\DomainException;
-use SovereignStack\Lms\Shared\Domain\Result\ErrorCode;
+use SovereignStack\Lms\Support\Exception\ApplicationException;
+use SovereignStack\Lms\Support\Exception\ConflictException;
+use SovereignStack\Lms\Support\Exception\DomainException;
+use SovereignStack\Lms\Support\Exception\FileNotFoundException;
+use SovereignStack\Lms\Support\Exception\FileValidationException;
+use SovereignStack\Lms\Support\Exception\ForbiddenException;
+use SovereignStack\Lms\Support\Exception\NotFoundException;
+use SovereignStack\Lms\Support\Exception\ValidationException;
+use SovereignStack\Lms\Support\Result\ErrorCode;
 
 /**
  * @internal

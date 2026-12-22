@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Tests\Unit\Course\Application\Service;
 
-use SovereignStack\Lms\Course\Application\Command\CreateCourseCommand;
-use SovereignStack\Lms\Course\Application\Security\CourseAccessPolicy;
 use SovereignStack\Lms\Model\Course\Enum\CourseVersionStatus;
 use SovereignStack\Lms\Model\Course\Enum\CourseVisibility;
 use SovereignStack\Lms\Model\Course\Exception\DuplicateCourseSlugException;
+use SovereignStack\Lms\Service\Course\Command\CreateCourseCommand;
+use SovereignStack\Lms\Service\Course\CourseAccessPolicy;
 use SovereignStack\Lms\Service\Course\CourseAuthoringService;
-use SovereignStack\Lms\Shared\Application\Exception\ForbiddenException;
+use SovereignStack\Lms\Support\Exception\ForbiddenException;
 use SovereignStack\Lms\Tests\Unit\Course\Application\CourseApplicationTestCase;
 use SovereignStack\Lms\Tests\Unit\Course\Application\Fakes\FakeCoursePermissionChecker;
 

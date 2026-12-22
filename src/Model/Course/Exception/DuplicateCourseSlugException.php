@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Model\Course\Exception;
 
-use SovereignStack\Lms\Shared\Application\Exception\ConflictException;
+use SovereignStack\Lms\Support\Exception\ConflictException;
 
 final class DuplicateCourseSlugException extends ConflictException
 {

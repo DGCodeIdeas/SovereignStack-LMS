@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Tests\Unit\Course\Application\Fakes;
 
-use SovereignStack\Lms\Course\Application\Contract\PermissionCheckerInterface;
-use SovereignStack\Lms\Shared\Application\Exception\ForbiddenException;
+use SovereignStack\Lms\Service\Course\Contract\PermissionCheckerInterface;
+use SovereignStack\Lms\Support\Exception\ForbiddenException;
 
 final class FakeCoursePermissionChecker implements PermissionCheckerInterface
 {

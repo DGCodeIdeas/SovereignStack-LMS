@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Service\Learning;
 
-use SovereignStack\Lms\Learning\Application\Contract\LessonProgressRecorderInterface;
 use SovereignStack\Lms\Model\Learning\Entity\LessonProgress;
 use SovereignStack\Lms\Model\Learning\Entity\ModuleProgress;
 use SovereignStack\Lms\Model\Learning\Enum\ProgressStatus;
@@ -12,6 +11,7 @@ use SovereignStack\Lms\Model\Learning\ValueObject\LessonProgressId;
 use SovereignStack\Lms\Model\Learning\ValueObject\ModuleProgressId;
 use SovereignStack\Lms\Repository\Learning\LessonProgressRepositoryInterface;
 use SovereignStack\Lms\Repository\Learning\ModuleProgressRepositoryInterface;
+use SovereignStack\Lms\Service\Learning\Contract\LessonProgressRecorderInterface;
 use SovereignStack\Lms\Support\Audit\AuditLoggerInterface;
 use SovereignStack\Lms\Support\Identifier\UuidGeneratorInterface;
 

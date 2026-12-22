@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Tests\Functional;
 
-use SovereignStack\Lms\Identity\Application\Contract\PasswordHasherInterface;
 use SovereignStack\Lms\Model\Identity\Entity\User;
 use SovereignStack\Lms\Model\Identity\ValueObject\Email;
 use SovereignStack\Lms\Model\Identity\ValueObject\RoleIdentifier;
@@ -17,6 +16,7 @@ use SovereignStack\Lms\Repository\Identity\RoleRepositoryInterface;
 use SovereignStack\Lms\Repository\Identity\UserRepositoryInterface;
 use SovereignStack\Lms\Repository\Organisation\MembershipRepositoryInterface;
 use SovereignStack\Lms\Repository\Organisation\OrganisationRepositoryInterface;
+use SovereignStack\Lms\Service\Identity\Contract\PasswordHasherInterface;
 use SovereignStack\Lms\Support\Clock\ClockInterface;
 use SovereignStack\Lms\Support\Identifier\UuidGeneratorInterface;
 use SovereignStack\Lms\Tests\Functional\Fixtures\DeterministicTokenGenerator;

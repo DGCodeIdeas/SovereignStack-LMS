@@ -4,18 +4,18 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Controller\Admin;
 
-use SovereignStack\Lms\Identity\Application\Command\AssignRoleCommand;
-use SovereignStack\Lms\Identity\Application\Command\DeactivateUserCommand;
-use SovereignStack\Lms\Identity\Application\Command\ReactivateUserCommand;
-use SovereignStack\Lms\Identity\Application\Command\RevokeRoleCommand;
-use SovereignStack\Lms\Identity\Infrastructure\Security\SecurityUser;
 use SovereignStack\Lms\Model\Identity\Enum\StatusChangeResult;
 use SovereignStack\Lms\Model\Identity\Exception\InvalidAccountStateException;
 use SovereignStack\Lms\Model\Identity\Exception\UserNotFoundException;
+use SovereignStack\Lms\Security\Identity\SecurityUser;
 use SovereignStack\Lms\Service\Admin\AdminService;
-use SovereignStack\Lms\Shared\Application\Exception\ConflictException;
-use SovereignStack\Lms\Shared\Application\Exception\ForbiddenException;
-use SovereignStack\Lms\Shared\Application\Exception\ValidationException;
+use SovereignStack\Lms\Service\Identity\Command\AssignRoleCommand;
+use SovereignStack\Lms\Service\Identity\Command\DeactivateUserCommand;
+use SovereignStack\Lms\Service\Identity\Command\ReactivateUserCommand;
+use SovereignStack\Lms\Service\Identity\Command\RevokeRoleCommand;
+use SovereignStack\Lms\Support\Exception\ConflictException;
+use SovereignStack\Lms\Support\Exception\ForbiddenException;
+use SovereignStack\Lms\Support\Exception\ValidationException;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;

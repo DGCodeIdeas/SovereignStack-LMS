@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Controller\Identity;
 
-use SovereignStack\Lms\Identity\Application\Command\VerifyEmailCommand;
 use SovereignStack\Lms\Model\Identity\Exception\TokenExpiredException;
 use SovereignStack\Lms\Model\Identity\Exception\TokenInvalidException;
 use SovereignStack\Lms\Model\Identity\Exception\UserNotFoundException;
 use SovereignStack\Lms\Service\Identity\AuthService;
+use SovereignStack\Lms\Service\Identity\Command\VerifyEmailCommand;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;

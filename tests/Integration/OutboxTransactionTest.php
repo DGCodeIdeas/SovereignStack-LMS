@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace SovereignStack\Lms\Tests\Integration;
 
 use Doctrine\DBAL\Connection;
-use SovereignStack\Lms\Shared\Infrastructure\Messenger\Message\PrototypeMessage;
+use SovereignStack\Lms\Support\Messenger\Message\PrototypeMessage;
 use Symfony\Component\Uid\Uuid;
 
 /**

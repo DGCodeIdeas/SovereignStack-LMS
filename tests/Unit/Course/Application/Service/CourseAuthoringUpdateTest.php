@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Tests\Unit\Course\Application\Service;
 
-use SovereignStack\Lms\Course\Application\Command\UpdateCourseCommand;
 use SovereignStack\Lms\Model\Course\Enum\CourseVisibility;
 use SovereignStack\Lms\Model\Course\Exception\CourseNotEditableException;
+use SovereignStack\Lms\Service\Course\Command\UpdateCourseCommand;
 use SovereignStack\Lms\Service\Course\CourseAuthoringService;
 use SovereignStack\Lms\Tests\Unit\Course\Application\CourseApplicationTestCase;
 

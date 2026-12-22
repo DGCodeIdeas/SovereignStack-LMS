@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Tests\Integration;
 
-use SovereignStack\Lms\Shared\Infrastructure\Messenger\Message\FailingPrototypeMessage;
-use SovereignStack\Lms\Shared\Infrastructure\Messenger\Message\PrototypeMessage;
+use SovereignStack\Lms\Support\Messenger\Message\FailingPrototypeMessage;
+use SovereignStack\Lms\Support\Messenger\Message\PrototypeMessage;
 use Symfony\Component\Process\Process;
 use Symfony\Component\Uid\Uuid;
 

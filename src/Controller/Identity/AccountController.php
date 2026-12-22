@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Controller\Identity;
 
-use SovereignStack\Lms\Identity\Infrastructure\Security\SecurityUser;
+use SovereignStack\Lms\Security\Identity\SecurityUser;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Tests\Unit\Course\Application\Fakes;
 
-use SovereignStack\Lms\Course\Application\Contract\HtmlSanitizerInterface;
+use SovereignStack\Lms\Service\Course\Contract\HtmlSanitizerInterface;
 
 final class FakeHtmlSanitizer implements HtmlSanitizerInterface
 {

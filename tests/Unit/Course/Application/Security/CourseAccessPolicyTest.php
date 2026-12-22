@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Tests\Unit\Course\Application\Security;
 
-use SovereignStack\Lms\Course\Application\Security\CourseAccessPolicy;
 use SovereignStack\Lms\Model\Course\Entity\CourseInstructor;
 use SovereignStack\Lms\Model\Course\ValueObject\CourseId;
 use SovereignStack\Lms\Model\Course\ValueObject\CourseInstructorId;
 use SovereignStack\Lms\Model\Shared\ValueObject\UserIdReference;
-use SovereignStack\Lms\Shared\Application\Exception\ForbiddenException;
+use SovereignStack\Lms\Service\Course\CourseAccessPolicy;
+use SovereignStack\Lms\Support\Exception\ForbiddenException;
 use SovereignStack\Lms\Tests\Unit\Course\Application\CourseApplicationTestCase;
 use SovereignStack\Lms\Tests\Unit\Course\Application\Fakes\FakeCoursePermissionChecker;
 

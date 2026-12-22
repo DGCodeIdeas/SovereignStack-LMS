@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Controller\Identity;
 
-use SovereignStack\Lms\Identity\Application\Command\ResetPasswordCommand;
 use SovereignStack\Lms\Model\Identity\Exception\TokenExpiredException;
 use SovereignStack\Lms\Model\Identity\Exception\TokenInvalidException;
 use SovereignStack\Lms\Model\Identity\Exception\UserNotFoundException;
 use SovereignStack\Lms\Service\Identity\AuthService;
-use SovereignStack\Lms\Shared\Application\Exception\ValidationException;
+use SovereignStack\Lms\Service\Identity\Command\ResetPasswordCommand;
+use SovereignStack\Lms\Support\Exception\ValidationException;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;

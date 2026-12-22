@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Security;
 
-use SovereignStack\Lms\Identity\Application\Contract\PermissionCheckerInterface;
 use SovereignStack\Lms\Model\Identity\ValueObject\PermissionCode;
 use SovereignStack\Lms\Model\Identity\ValueObject\UserId;
 use SovereignStack\Lms\Model\Shared\ValueObject\OrganisationIdReference;
 use SovereignStack\Lms\Repository\Identity\RoleRepositoryInterface;
-use SovereignStack\Lms\Shared\Application\Exception\ForbiddenException;
+use SovereignStack\Lms\Service\Identity\Contract\PermissionCheckerInterface;
+use SovereignStack\Lms\Support\Exception\ForbiddenException;
 
 final readonly class PermissionChecker implements PermissionCheckerInterface
 {

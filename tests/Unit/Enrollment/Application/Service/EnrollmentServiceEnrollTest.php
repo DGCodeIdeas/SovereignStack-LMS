@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Tests\Unit\Enrollment\Application\Service;
 
-use SovereignStack\Lms\Enrollment\Application\Command\EnrollCommand;
 use SovereignStack\Lms\Model\Enrollment\Exception\AlreadyEnrolledException;
 use SovereignStack\Lms\Model\Enrollment\Exception\CourseNotPublishedException;
 use SovereignStack\Lms\Model\Enrollment\ValueObject\EnrollmentId;
-use SovereignStack\Lms\Shared\Application\Exception\ForbiddenException;
+use SovereignStack\Lms\Service\Enrollment\Command\EnrollCommand;
+use SovereignStack\Lms\Support\Exception\ForbiddenException;
 use SovereignStack\Lms\Tests\Support\Fakes\FakePermissionChecker;
 use SovereignStack\Lms\Tests\Unit\Enrollment\Application\ApplicationTestCase;
 use SovereignStack\Lms\Tests\Unit\Enrollment\Application\Fakes\FakeMembershipChecker;

@@ -20,5 +20,5 @@ framework:
                     table_name: messenger_messages
                     auto_setup: false
         routing:
-            'SovereignStack\Lms\Shared\Infrastructure\Messenger\Message\PrototypeMessage': async
-            'SovereignStack\Lms\Shared\Infrastructure\Messenger\Message\FailingPrototypeMessage': async
+            'SovereignStack\Lms\Support\Messenger\Message\PrototypeMessage': async
+            'SovereignStack\Lms\Support\Messenger\Message\FailingPrototypeMessage': async

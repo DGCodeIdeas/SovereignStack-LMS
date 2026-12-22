@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Controller\Learning;
 
-use SovereignStack\Lms\Course\Application\Contract\LearnerCourseCatalogInterface;
-use SovereignStack\Lms\Course\Application\Contract\UserOrganisationsInterface;
-use SovereignStack\Lms\Shared\Domain\Security\DomainUserAwareInterface;
+use SovereignStack\Lms\Security\DomainUserAwareInterface;
+use SovereignStack\Lms\Service\Course\Contract\LearnerCourseCatalogInterface;
+use SovereignStack\Lms\Service\Course\Contract\UserOrganisationsInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;

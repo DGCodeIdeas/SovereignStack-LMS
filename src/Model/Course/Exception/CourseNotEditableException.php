@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace SovereignStack\Lms\Model\Course\Exception;
 
 use SovereignStack\Lms\Model\Course\Enum\CourseVersionStatus;
-use SovereignStack\Lms\Shared\Domain\Exception\DomainException;
+use SovereignStack\Lms\Support\Exception\DomainException;
 
 final class CourseNotEditableException extends DomainException
 {

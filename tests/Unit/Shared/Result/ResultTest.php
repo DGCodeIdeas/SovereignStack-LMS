@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace SovereignStack\Lms\Tests\Unit\Shared\Result;
 
 use PHPUnit\Framework\TestCase;
-use SovereignStack\Lms\Shared\Domain\Result\Error;
-use SovereignStack\Lms\Shared\Domain\Result\ErrorCode;
-use SovereignStack\Lms\Shared\Domain\Result\Result;
+use SovereignStack\Lms\Support\Result\Error;
+use SovereignStack\Lms\Support\Result\ErrorCode;
+use SovereignStack\Lms\Support\Result\Result;
 
 /**
  * @internal

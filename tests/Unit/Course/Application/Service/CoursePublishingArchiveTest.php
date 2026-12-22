@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Tests\Unit\Course\Application\Service;
 
-use SovereignStack\Lms\Course\Application\Command\ArchiveCourseCommand;
 use SovereignStack\Lms\Model\Course\Enum\CourseVersionStatus;
 use SovereignStack\Lms\Model\Course\Exception\CourseVersionNotFoundException;
+use SovereignStack\Lms\Service\Course\Command\ArchiveCourseCommand;
 use SovereignStack\Lms\Service\Course\CoursePublishingService;
 use SovereignStack\Lms\Tests\Unit\Course\Application\CourseApplicationTestCase;
 

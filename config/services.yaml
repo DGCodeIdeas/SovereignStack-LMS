@@ -15,10 +15,10 @@ services:
     SovereignStack\Lms\:
         resource: '../src/'
         exclude:
-            - '../src/Shared/Domain/'
-            - '../src/Shared/Application/Exception/'
             - '../src/Model/'
-            - '../src/Shared/Infrastructure/Messenger/Message/'
+            - '../src/Support/Exception/'
+            - '../src/Support/Result/'
+            - '../src/Support/Messenger/Message/'
             - '../src/Support/Audit/AuditLoggerInterface.php'
             - '../src/Support/Clock/ClockInterface.php'
             - '../src/Support/Database/TransactionManagerInterface.php'
@@ -60,11 +60,11 @@ services:
     SovereignStack\Lms\Repository\Identity\RoleRepositoryInterface:
         alias: SovereignStack\Lms\Repository\Identity\DBALRoleRepository
 
-    SovereignStack\Lms\Identity\Application\Contract\UserOrganisationsInterface:
-        alias: SovereignStack\Lms\Identity\Application\Contract\UserOrganisationsAdapter
+    SovereignStack\Lms\Service\Identity\Contract\UserOrganisationsInterface:
+        alias: SovereignStack\Lms\Service\Identity\Contract\UserOrganisationsAdapter
 
-    SovereignStack\Lms\Identity\Application\Contract\UserSearchInterface:
-        alias: SovereignStack\Lms\Identity\Application\UserSearch
+    SovereignStack\Lms\Service\Identity\Contract\UserSearchInterface:
+        alias: SovereignStack\Lms\Service\Identity\UserSearch
 
     SovereignStack\Lms\Repository\Course\CourseRepositoryInterface:
         alias: SovereignStack\Lms\Repository\Course\DBALCourseRepository
@@ -93,29 +93,29 @@ services:
     SovereignStack\Lms\Repository\Enrollment\CourseCompletionRepositoryInterface:
         alias: SovereignStack\Lms\Repository\Enrollment\DBALCourseCompletionRepository
 
-    SovereignStack\Lms\Enrollment\Application\Contract\EnrollmentCourseContentInterface:
-        alias: SovereignStack\Lms\Enrollment\Application\Contract\CourseContentAdapter
+    SovereignStack\Lms\Service\Enrollment\Contract\EnrollmentCourseContentInterface:
+        alias: SovereignStack\Lms\Service\Enrollment\Contract\CourseContentAdapter
 
-    SovereignStack\Lms\Enrollment\Application\Contract\EnrollmentCourseViewProviderInterface:
-        alias: SovereignStack\Lms\Enrollment\Application\Contract\EnrollmentCourseViewProvider
+    SovereignStack\Lms\Service\Enrollment\Contract\EnrollmentCourseViewProviderInterface:
+        alias: SovereignStack\Lms\Service\Enrollment\Contract\EnrollmentCourseViewProvider
 
-    SovereignStack\Lms\Enrollment\Application\Contract\MembershipInterface:
-        alias: SovereignStack\Lms\Enrollment\Application\Contract\MembershipCheckerAdapter
+    SovereignStack\Lms\Service\Enrollment\Contract\MembershipInterface:
+        alias: SovereignStack\Lms\Service\Enrollment\Contract\MembershipCheckerAdapter
 
-    SovereignStack\Lms\Enrollment\Application\Contract\LearningProgressInterface:
-        alias: SovereignStack\Lms\Enrollment\Application\Contract\LearningProgressAdapter
+    SovereignStack\Lms\Service\Enrollment\Contract\LearningProgressInterface:
+        alias: SovereignStack\Lms\Service\Enrollment\Contract\LearningProgressAdapter
 
-    SovereignStack\Lms\Enrollment\Application\Contract\LessonProgressRecorderInterface:
-        alias: SovereignStack\Lms\Enrollment\Application\Contract\LessonProgressRecorderAdapter
+    SovereignStack\Lms\Service\Enrollment\Contract\LessonProgressRecorderInterface:
+        alias: SovereignStack\Lms\Service\Enrollment\Contract\LessonProgressRecorderAdapter
 
-    SovereignStack\Lms\Enrollment\Application\Contract\ProgressStatusInterface:
-        alias: SovereignStack\Lms\Enrollment\Application\Contract\ProgressStatusAdapter
+    SovereignStack\Lms\Service\Enrollment\Contract\ProgressStatusInterface:
+        alias: SovereignStack\Lms\Service\Enrollment\Contract\ProgressStatusAdapter
 
-    SovereignStack\Lms\Enrollment\Application\Contract\CompletionErrorsInterface:
-        alias: SovereignStack\Lms\Enrollment\Application\Contract\CompletionErrorsAdapter
+    SovereignStack\Lms\Service\Enrollment\Contract\CompletionErrorsInterface:
+        alias: SovereignStack\Lms\Service\Enrollment\Contract\CompletionErrorsAdapter
 
-    SovereignStack\Lms\Enrollment\Application\Contract\PermissionCheckerInterface:
-        alias: SovereignStack\Lms\Enrollment\Application\Contract\PermissionCheckerAdapter
+    SovereignStack\Lms\Service\Enrollment\Contract\PermissionCheckerInterface:
+        alias: SovereignStack\Lms\Service\Enrollment\Contract\PermissionCheckerAdapter
 
     SovereignStack\Lms\Repository\Learning\LessonProgressRepositoryInterface:
         alias: SovereignStack\Lms\Repository\Learning\DBALLessonProgressRepository
@@ -123,28 +123,28 @@ services:
     SovereignStack\Lms\Repository\Learning\ModuleProgressRepositoryInterface:
         alias: SovereignStack\Lms\Repository\Learning\DBALModuleProgressRepository
 
-    SovereignStack\Lms\Learning\Application\Contract\RequiredModulesInterface:
-        alias: SovereignStack\Lms\Learning\Application\Contract\RequiredModulesAdapter
+    SovereignStack\Lms\Service\Learning\Contract\RequiredModulesInterface:
+        alias: SovereignStack\Lms\Service\Learning\Contract\RequiredModulesAdapter
 
-    SovereignStack\Lms\Learning\Application\Contract\ProgressInterface:
-        alias: SovereignStack\Lms\Learning\Application\Progress
+    SovereignStack\Lms\Service\Learning\Contract\ProgressInterface:
+        alias: SovereignStack\Lms\Service\Learning\Progress
 
-    SovereignStack\Lms\Learning\Application\Contract\LessonProgressRecorderInterface:
+    SovereignStack\Lms\Service\Learning\Contract\LessonProgressRecorderInterface:
         alias: SovereignStack\Lms\Service\Learning\LessonProgressRecorder
 
-    SovereignStack\Lms\Learning\Application\Contract\LearningProgressInterface:
-        alias: SovereignStack\Lms\Learning\Infrastructure\LearningProgress
+    SovereignStack\Lms\Service\Learning\Contract\LearningProgressInterface:
+        alias: SovereignStack\Lms\Service\Learning\LearningProgress
 
-    SovereignStack\Lms\Course\Application\Contract\HtmlSanitizerInterface:
-        alias: SovereignStack\Lms\Course\Infrastructure\Security\SymfonyHtmlSanitizer
+    SovereignStack\Lms\Service\Course\Contract\HtmlSanitizerInterface:
+        alias: SovereignStack\Lms\Service\Course\SymfonyHtmlSanitizer
 
-    SovereignStack\Lms\Course\Application\Contract\PermissionCheckerInterface:
-        alias: SovereignStack\Lms\Course\Application\Contract\PermissionCheckerAdapter
+    SovereignStack\Lms\Service\Course\Contract\PermissionCheckerInterface:
+        alias: SovereignStack\Lms\Service\Course\Contract\PermissionCheckerAdapter
 
-    SovereignStack\Lms\Course\Application\Contract\CourseContentProviderInterface:
-        alias: SovereignStack\Lms\Course\Infrastructure\CourseContentProvider
+    SovereignStack\Lms\Service\Course\Contract\CourseContentProviderInterface:
+        alias: SovereignStack\Lms\Service\Course\CourseContentProvider
 
-    SovereignStack\Lms\Course\Application\Contract\LearnerCourseCatalogInterface:
+    SovereignStack\Lms\Service\Course\Contract\LearnerCourseCatalogInterface:
         alias: SovereignStack\Lms\Service\Course\LearnerCourseCatalog
 
     SovereignStack\Lms\Service\Organisation\Contract\MembershipCheckerInterface:
@@ -153,18 +153,18 @@ services:
     SovereignStack\Lms\Support\Outbox\OutboxWriterInterface:
         alias: SovereignStack\Lms\Support\Outbox\DbalOutboxWriter
 
-    SovereignStack\Lms\Course\Infrastructure\Security\SymfonyHtmlSanitizer:
+    SovereignStack\Lms\Service\Course\SymfonyHtmlSanitizer:
         arguments:
             $forceHttps: '%app.html_sanitizer_force_https%'
 
     SovereignStack\Lms\Service\Organisation\Contract\UserOrganisationsInterface:
         alias: SovereignStack\Lms\Service\Organisation\UserOrganisationsAdapter
 
-    SovereignStack\Lms\Course\Application\Contract\UserOrganisationsInterface:
-        alias: SovereignStack\Lms\Course\Application\Contract\UserOrganisationsAdapter
+    SovereignStack\Lms\Service\Course\Contract\UserOrganisationsInterface:
+        alias: SovereignStack\Lms\Service\Course\Contract\UserOrganisationsAdapter
 
-    SovereignStack\Lms\Course\Application\Contract\UserSearchInterface:
-        alias: SovereignStack\Lms\Course\Application\Contract\UserSearchAdapter
+    SovereignStack\Lms\Service\Course\Contract\UserSearchInterface:
+        alias: SovereignStack\Lms\Service\Course\Contract\UserSearchAdapter
 
     SovereignStack\Lms\Repository\Organisation\OrganisationRepositoryInterface:
         alias: SovereignStack\Lms\Repository\Organisation\DBALOrganisationRepository
@@ -186,10 +186,10 @@ services:
             $baseUrl: '%app.base_url%'
             $mailFrom: '%app.mail_from%'
 
-    SovereignStack\Lms\Identity\Application\Contract\PasswordHasherInterface:
-        alias: SovereignStack\Lms\Identity\Infrastructure\Security\SymfonyPasswordHasher
+    SovereignStack\Lms\Service\Identity\Contract\PasswordHasherInterface:
+        alias: SovereignStack\Lms\Security\Identity\SymfonyPasswordHasher
 
-    SovereignStack\Lms\Identity\Application\Contract\PermissionCheckerInterface:
+    SovereignStack\Lms\Service\Identity\Contract\PermissionCheckerInterface:
         alias: SovereignStack\Lms\Security\PermissionChecker
 
     SovereignStack\Lms\Service\Organisation\Contract\PermissionCheckerInterface:

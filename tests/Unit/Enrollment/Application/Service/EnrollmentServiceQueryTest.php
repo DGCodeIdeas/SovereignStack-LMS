@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Tests\Unit\Enrollment\Application\Service;
 
-use SovereignStack\Lms\Enrollment\Application\Query\GetEnrollmentQuery;
-use SovereignStack\Lms\Enrollment\Application\Query\ListEnrollmentsQuery;
 use SovereignStack\Lms\Model\Enrollment\Enum\EnrollmentStatus;
 use SovereignStack\Lms\Model\Learning\Enum\ProgressStatus;
-use SovereignStack\Lms\Shared\Application\Exception\ForbiddenException;
+use SovereignStack\Lms\Service\Enrollment\Query\GetEnrollmentQuery;
+use SovereignStack\Lms\Service\Enrollment\Query\ListEnrollmentsQuery;
+use SovereignStack\Lms\Support\Exception\ForbiddenException;
 use SovereignStack\Lms\Tests\Support\Fakes\FakePermissionChecker;
 use SovereignStack\Lms\Tests\Unit\Enrollment\Application\ApplicationTestCase;
 

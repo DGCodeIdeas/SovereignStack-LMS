@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Service\Organisation\Contract;
 
-use SovereignStack\Lms\Identity\Application\Contract\PermissionCheckerInterface as IdentityPermissionCheckerInterface;
+use SovereignStack\Lms\Service\Identity\Contract\PermissionCheckerInterface as IdentityPermissionCheckerInterface;
 
 /**
  * Bridges the identity permission checker to the organisation-owned contract so

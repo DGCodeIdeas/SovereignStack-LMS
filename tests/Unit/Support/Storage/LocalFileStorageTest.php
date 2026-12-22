@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace SovereignStack\Lms\Tests\Unit\Support\Storage;
 
 use PHPUnit\Framework\TestCase;
-use SovereignStack\Lms\Shared\Application\Exception\FileNotFoundException;
-use SovereignStack\Lms\Shared\Application\Exception\FileValidationException;
 use SovereignStack\Lms\Support\Clock\SystemClock;
+use SovereignStack\Lms\Support\Exception\FileNotFoundException;
+use SovereignStack\Lms\Support\Exception\FileValidationException;
 use SovereignStack\Lms\Support\Identifier\SymfonyUidUuidGenerator;
 use SovereignStack\Lms\Support\Storage\LocalFileStorage;
 use Symfony\Component\Filesystem\Filesystem;

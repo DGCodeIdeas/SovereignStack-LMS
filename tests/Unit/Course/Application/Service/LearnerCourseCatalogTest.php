@@ -5,14 +5,14 @@ declare(strict_types=1);
 namespace SovereignStack\Lms\Tests\Unit\Course\Application\Service;
 
 use PHPUnit\Framework\TestCase;
-use SovereignStack\Lms\Course\Application\Contract\PublishedCourseVersion;
-use SovereignStack\Lms\Course\Application\Contract\PublishedLesson;
-use SovereignStack\Lms\Course\Application\Contract\PublishedModule;
 use SovereignStack\Lms\Model\Course\Entity\Course;
 use SovereignStack\Lms\Model\Course\Enum\CourseVisibility;
 use SovereignStack\Lms\Model\Course\ValueObject\CourseId;
 use SovereignStack\Lms\Model\Shared\ValueObject\OrganisationIdReference;
 use SovereignStack\Lms\Model\Shared\ValueObject\UserIdReference;
+use SovereignStack\Lms\Service\Course\Contract\PublishedCourseVersion;
+use SovereignStack\Lms\Service\Course\Contract\PublishedLesson;
+use SovereignStack\Lms\Service\Course\Contract\PublishedModule;
 use SovereignStack\Lms\Service\Course\LearnerCourseCatalog;
 use SovereignStack\Lms\Tests\Unit\Course\Application\Fakes\FakePublishedContentProvider;
 use SovereignStack\Lms\Tests\Unit\Course\Application\Fakes\InMemoryCourseRepository;
