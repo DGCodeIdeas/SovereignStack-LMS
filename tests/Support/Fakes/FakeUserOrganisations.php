@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Tests\Support\Fakes;
 
-use SovereignStack\Lms\Service\Identity\Contract\UserOrganisationsInterface;
+use SovereignStack\Lms\Service\Organisation\Contract\UserOrganisationsInterface;
 
 final class FakeUserOrganisations implements UserOrganisationsInterface
 {

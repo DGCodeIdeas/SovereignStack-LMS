@@ -24,7 +24,7 @@ use SovereignStack\Lms\Service\Identity\Command\ReactivateUserCommand;
 use SovereignStack\Lms\Service\Identity\Command\RevokeRoleCommand;
 use SovereignStack\Lms\Service\Identity\Command\SuspendUserCommand;
 use SovereignStack\Lms\Service\Identity\Contract\PermissionCheckerInterface;
-use SovereignStack\Lms\Service\Identity\Contract\UserOrganisationsInterface;
+use SovereignStack\Lms\Service\Organisation\Contract\UserOrganisationsInterface;
 use SovereignStack\Lms\Support\Audit\AuditLoggerInterface;
 use SovereignStack\Lms\Support\Clock\ClockInterface;
 use SovereignStack\Lms\Support\Database\TransactionManagerInterface;

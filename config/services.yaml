@@ -60,9 +60,6 @@ services:
     SovereignStack\Lms\Repository\Identity\RoleRepositoryInterface:
         alias: SovereignStack\Lms\Repository\Identity\DBALRoleRepository
 
-    SovereignStack\Lms\Service\Identity\Contract\UserOrganisationsInterface:
-        alias: SovereignStack\Lms\Service\Identity\Contract\UserOrganisationsAdapter
-
     SovereignStack\Lms\Service\Identity\Contract\UserSearchInterface:
         alias: SovereignStack\Lms\Service\Identity\UserSearch
 
@@ -114,9 +111,6 @@ services:
     SovereignStack\Lms\Service\Enrollment\Contract\CompletionErrorsInterface:
         alias: SovereignStack\Lms\Service\Enrollment\Contract\CompletionErrorsAdapter
 
-    SovereignStack\Lms\Service\Enrollment\Contract\PermissionCheckerInterface:
-        alias: SovereignStack\Lms\Service\Enrollment\Contract\PermissionCheckerAdapter
-
     SovereignStack\Lms\Repository\Learning\LessonProgressRepositoryInterface:
         alias: SovereignStack\Lms\Repository\Learning\DBALLessonProgressRepository
 
@@ -138,9 +132,6 @@ services:
     SovereignStack\Lms\Service\Course\Contract\HtmlSanitizerInterface:
         alias: SovereignStack\Lms\Service\Course\SymfonyHtmlSanitizer
 
-    SovereignStack\Lms\Service\Course\Contract\PermissionCheckerInterface:
-        alias: SovereignStack\Lms\Service\Course\Contract\PermissionCheckerAdapter
-
     SovereignStack\Lms\Service\Course\Contract\CourseContentProviderInterface:
         alias: SovereignStack\Lms\Service\Course\CourseContentProvider
 
@@ -159,12 +150,6 @@ services:
 
     SovereignStack\Lms\Service\Organisation\Contract\UserOrganisationsInterface:
         alias: SovereignStack\Lms\Service\Organisation\UserOrganisationsAdapter
-
-    SovereignStack\Lms\Service\Course\Contract\UserOrganisationsInterface:
-        alias: SovereignStack\Lms\Service\Course\Contract\UserOrganisationsAdapter
-
-    SovereignStack\Lms\Service\Course\Contract\UserSearchInterface:
-        alias: SovereignStack\Lms\Service\Course\Contract\UserSearchAdapter
 
     SovereignStack\Lms\Repository\Organisation\OrganisationRepositoryInterface:
         alias: SovereignStack\Lms\Repository\Organisation\DBALOrganisationRepository
@@ -191,9 +176,6 @@ services:
 
     SovereignStack\Lms\Service\Identity\Contract\PermissionCheckerInterface:
         alias: SovereignStack\Lms\Security\PermissionChecker
-
-    SovereignStack\Lms\Service\Organisation\Contract\PermissionCheckerInterface:
-        alias: SovereignStack\Lms\Service\Organisation\Contract\PermissionCheckerAdapter
 
     SovereignStack\Lms\Support\Correlation\CorrelationIdProcessor:
         autoconfigure: false

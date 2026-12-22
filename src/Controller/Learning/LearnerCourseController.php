@@ -6,7 +6,7 @@ namespace SovereignStack\Lms\Controller\Learning;
 
 use SovereignStack\Lms\Security\SecurityUserAwareInterface;
 use SovereignStack\Lms\Service\Course\Contract\LearnerCourseCatalogInterface;
-use SovereignStack\Lms\Service\Course\Contract\UserOrganisationsInterface;
+use SovereignStack\Lms\Service\Organisation\Contract\UserOrganisationsInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
