@@ -208,7 +208,7 @@ Phase 7 — Views and route cutover. Phase 6 is merged (PR #26). This branch reo
 - [x] Move `HealthController` to `Controller/Shared`; use `ConnectionHealthChecker` so controllers stay DBAL-free.
 - [x] Remove the old `Shared/Presentation/Controller` path and assert legacy template paths are gone.
 - [x] Confirm no old namespace imports remain for moved models/repositories/services/controllers.
-- [ ] Open the Phase 7 PR.
+- [x] Open the Phase 7 PR: https://github.com/DGCodeIdeas/SovereignStack-LMS/pull/27 (head `28c6a26`).
 
 **Exit condition:** all functional tests pass; route parity checklist is executable and green; old controller/template tree removed. Remaining legacy `Application`/`Infrastructure` contracts, commands and adapters are explicitly handled in Phase 8 cleanup.
 
