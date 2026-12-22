@@ -22,7 +22,7 @@ final class AccountController extends AbstractController
 
         $user = $securityUser->getDomainUser();
 
-        return $this->render('account/index.html.twig', [
+        return $this->render('identity/account/index.html.twig', [
             'email' => $user->email()->value(),
             'status' => $user->status()->value,
             'roles' => $securityUser->getRoles(),

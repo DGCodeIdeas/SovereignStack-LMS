@@ -1,7 +1,7 @@
-controllers:
+shared_controllers:
     resource:
-        path: ../src/Shared/Presentation/Controller/
-        namespace: SovereignStack\Lms\Shared\Presentation\Controller
+        path: ../src/Controller/Shared/
+        namespace: SovereignStack\Lms\Controller\Shared
     type: attribute
 
 identity_controllers:

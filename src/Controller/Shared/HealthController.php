@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace SovereignStack\Lms\Shared\Presentation\Controller;
+namespace SovereignStack\Lms\Controller\Shared;
 
-use Doctrine\DBAL\Connection;
 use Psr\Log\LoggerInterface;
+use SovereignStack\Lms\Support\Database\ConnectionHealthChecker;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\Routing\Attribute\Route;
 
@@ -21,12 +21,10 @@ final class HealthController
     }
 
     #[Route('/ready', name: 'app_ready', methods: ['GET'])]
-    public function ready(Connection $connection, LoggerInterface $logger): JsonResponse
+    public function ready(ConnectionHealthChecker $database, LoggerInterface $logger): JsonResponse
     {
-        try {
-            $connection->executeQuery('SELECT 1');
-        } catch (\Throwable $e) {
-            $logger->error('Readiness check failed: {error}', ['error' => $e->getMessage()]);
+        if (!$database->isHealthy()) {
+            $logger->error('Readiness check failed: database is not reachable.');
 
             return new JsonResponse([
                 'status' => 'not_ready',

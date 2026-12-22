@@ -49,7 +49,7 @@ final class ResetPasswordController extends AbstractController
             }
         }
 
-        return $this->render('security/reset.html.twig', [
+        return $this->render('identity/security/reset.html.twig', [
             'token' => $token,
             'errors' => $errors,
         ]);

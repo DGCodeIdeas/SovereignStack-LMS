@@ -37,7 +37,7 @@ final class LearnerCourseController extends AbstractController
             $organisationNames[$organisation['id']] = $organisation['name'];
         }
 
-        return $this->render('learn/index.html.twig', [
+        return $this->render('learning/index.html.twig', [
             'courses' => $this->catalog->list($userId, $organisationIds),
             'organisationNames' => $organisationNames,
         ]);
@@ -58,7 +58,7 @@ final class LearnerCourseController extends AbstractController
             throw new NotFoundHttpException('The course was not found.');
         }
 
-        return $this->render('learn/show.html.twig', [
+        return $this->render('learning/show.html.twig', [
             'course' => $course,
         ]);
     }

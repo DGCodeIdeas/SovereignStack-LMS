@@ -49,7 +49,7 @@ final class RegistrationController extends AbstractController
             }
         }
 
-        return $this->render('registration/register.html.twig', [
+        return $this->render('identity/registration/register.html.twig', [
             'errors' => $errors,
             'email' => $email,
             'display_name' => $displayName,

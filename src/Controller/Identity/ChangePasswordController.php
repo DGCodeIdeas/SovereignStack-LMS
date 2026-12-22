@@ -57,7 +57,7 @@ final class ChangePasswordController extends AbstractController
             }
         }
 
-        return $this->render('account/password.html.twig', [
+        return $this->render('identity/account/password.html.twig', [
             'errors' => $errors,
         ]);
     }

@@ -10,7 +10,7 @@ Status legend: `[ ]` not started · `[~]` in progress · `[x]` complete · `[!]`
 
 ## Current focus
 
-Phase 6 — Administration consolidation. Phase 5 is complete (PR #25). This branch moves `AdminService` to `Service/Admin`, moves `StatusChangeResult` to `Model/Identity/Enum`, moves `PermissionChecker` to `Security`, moves `PasswordPolicy` to `Service/Identity`, and renames the admin tests. Phase 7 (views/routes cutover) follows.
+Phase 7 — Views and route cutover. Phase 6 is merged (PR #26). This branch reorganises templates by journey, moves the health controller to `Controller/Shared`, adds an executable 49-route parity test, and removes the old Shared presentation controller path. Phase 8 (final cleanup and SStack seam) follows.
 
 ---
 
@@ -202,13 +202,15 @@ Phase 6 — Administration consolidation. Phase 5 is complete (PR #25). This bra
 
 ## Phase 7 — Views and route cutover
 
-- [ ] Reorganise `templates/` by journey.
-- [ ] Repoint controllers, forms and redirects.
-- [ ] Verify all 49 named routes in the route parity checklist.
-- [ ] Remove compatibility wrappers and old layer tree after all callers migrate.
-- [ ] Confirm no old namespace imports remain.
+- [x] Reorganise `templates/` by journey (`identity/account`, `identity/registration`, `identity/security`, `learning`).
+- [x] Repoint controller render paths; no form/redirect changes were needed.
+- [x] Add `RouteParityTest` asserting all 49 documented routes match the router path/name/methods.
+- [x] Move `HealthController` to `Controller/Shared`; use `ConnectionHealthChecker` so controllers stay DBAL-free.
+- [x] Remove the old `Shared/Presentation/Controller` path and assert legacy template paths are gone.
+- [x] Confirm no old namespace imports remain for moved models/repositories/services/controllers.
+- [x] Open the Phase 7 PR: https://github.com/DGCodeIdeas/SovereignStack-LMS/pull/27 (head `28c6a26`).
 
-**Exit condition:** all functional tests pass; route parity checklist is complete; old tree removed or documented.
+**Exit condition:** all functional tests pass; route parity checklist is executable and green; old controller/template tree removed. Remaining legacy `Application`/`Infrastructure` contracts, commands and adapters are explicitly handled in Phase 8 cleanup.
 
 ---
 
@@ -259,4 +261,4 @@ Phase 6 — Administration consolidation. Phase 5 is complete (PR #25). This bra
 |---|---|
 | 2026-12-13 | Tracker created; architecture v2.0 written; baseline metrics/tests/CI captured; admin-closure tree committed as `6429f26` and opened as PR #11; baseline evidence bundle added and opened as PR #12; Twig/Symfony security patch added to PR #11 and all CI checks pass. |
 | 2026-12-14 | PR #11 merged as `c8cd087`; PR #12 merged as `5b7748c`; baseline tag `mvc-baseline-2026-12-13` created; PR #13 merged as `f64ff65`; PR #14 merged as `f42fcfa` (Phase 2A audit/mail correctness). |
-| 2026-12-18 | Phase 2B merged as `e803903`; Phase 3A merged as `b0bf668`; Phase 3B1 merged as `b3f07a9`; Phase 3B2 merged as `ee83824`; Phase 4A merged as `147e58c`; Phase 4B1 merged as `4fe52ac`; Phase 4B2 merged as `13fa2df`; Phase 5A merged as `7df816f`; Phase 5B merged as `09e051e`; Phase 5C merged as `839df29`; Phase 6 admin consolidation implemented. |
+| 2026-12-18 | Phase 2B merged as `e803903`; Phase 3A merged as `b0bf668`; Phase 3B1 merged as `b3f07a9`; Phase 3B2 merged as `ee83824`; Phase 4A merged as `147e58c`; Phase 4B1 merged as `4fe52ac`; Phase 4B2 merged as `13fa2df`; Phase 5A merged as `7df816f`; Phase 5B merged as `09e051e`; Phase 5C merged as `839df29`; Phase 6 merged as `6aa2372`; Phase 7 views/routes cutover implemented. |
