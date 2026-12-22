@@ -40,7 +40,7 @@ final class ChangePasswordController extends AbstractController
             } else {
                 try {
                     $account->changePassword(new ChangePasswordCommand(
-                        $securityUser->getDomainUser()->id()->value(),
+                        $securityUser->getModelUser()->id()->value(),
                         $request->request->getString('current_password'),
                         $newPassword,
                     ));

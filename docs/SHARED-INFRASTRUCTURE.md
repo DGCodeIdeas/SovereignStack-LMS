@@ -15,7 +15,7 @@ DBAL only**.
 | DB value codecs | `src/Support/Database/DatabaseValue.php`, `DateTimeCodec.php` | Normalises database scalars, booleans and timestamps. |
 | Audit | `src/Support/Audit/AuditLoggerInterface.php`, `DbalAuditLogger.php` | Writes immutable audit events inside the service transaction. |
 | Outbox | `src/Support/Outbox/OutboxWriterInterface.php`, `DbalOutboxWriter.php` | Writes transactional event rows for later delivery. |
-| Result / Error types | `src/Support/Result/Result.php`, `Error.php`, `ErrorCode.php` | Explicit success/failure return values for domain and application code. |
+| Error codes | `src/Support/ErrorCode.php` | Stable machine-readable codes for typed failures. |
 | Exception hierarchy | `src/Support/Exception/ModelException.php`, `src/Support/Exception/*` | Typed failures mapped to stable HTTP problem responses. |
 | Problem responses | `src/Support/Http/ProblemDetailsFactory.php`, `ProblemResponseListener.php` | RFC 7807 responses with no internal detail leakage. |
 | Correlation IDs | `src/Support/Correlation/CorrelationIdHolder.php`, `CorrelationIdSubscriber.php` | Per-request request ID accepted, generated, propagated, and logged. |
@@ -40,7 +40,7 @@ on the Doctrine DBAL `Connection`:
   continue, or let it propagate and roll back everything.
 - **No partial commits:** a caller never observes a half-applied unit of work.
 
-Application and domain code must not call `beginTransaction()`/`commit()`
+Controllers, services and models must not call `beginTransaction()`/`commit()`
 directly. The manager is aliased from `TransactionManagerInterface` and marked
 public for tests.
 

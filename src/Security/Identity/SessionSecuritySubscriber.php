@@ -69,7 +69,7 @@ final readonly class SessionSecuritySubscriber implements EventSubscriberInterfa
             return;
         }
 
-        $user = $securityUser->getDomainUser();
+        $user = $securityUser->getModelUser();
 
         $this->tokenStorage->setToken(null);
         $session->invalidate();
@@ -99,7 +99,7 @@ final readonly class SessionSecuritySubscriber implements EventSubscriberInterfa
 
     private function revocationReason(SessionInterface $session, SecurityUser $securityUser): ?string
     {
-        $user = $securityUser->getDomainUser();
+        $user = $securityUser->getModelUser();
 
         if (UserStatus::ACTIVE !== $user->status()) {
             return 'status_inactive';

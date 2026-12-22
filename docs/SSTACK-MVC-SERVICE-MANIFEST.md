@@ -90,7 +90,7 @@ Repository interfaces remain where test doubles or cross-module seams require th
 
 - Inputs are typed commands/queries under `Service/<Feature>/Command` and `Service/<Feature>/Query`.
 - Outputs are entities, value objects, summaries or plain arrays documented on the service method.
-- Expected failures are typed exceptions under `Support\Exception` (for example `ValidationException`, `ForbiddenException`, `NotFoundException`, `ConflictException`) or domain exceptions under `Model/<Feature>/Exception`.
+- Expected failures are typed exceptions under `Support\Exception` (for example `ValidationException`, `ForbiddenException`, `NotFoundException`, `ConflictException`) or model exceptions under `Model/<Feature>/Exception`.
 - HTTP controllers translate failures to status codes/flash messages; services do not depend on HTTP.
 - A future SStack adapter must map host context into the same typed inputs and map typed exceptions to its own transport responses.
 

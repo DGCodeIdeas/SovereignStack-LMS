@@ -10,7 +10,7 @@ Status legend: `[ ]` not started · `[~]` in progress · `[x]` complete · `[!]`
 
 ## Current focus
 
-Phase 8 — Cleanup and SStack seam. Phase 7 is merged (PR #27). This branch removes the remaining module `Application`/`Infrastructure` and `Shared` trees, places commands/contracts/policies under `Service`, technical support under `Support`, and publishes the service manifest for the future SStack adapter. Final verification is green.
+Complete — standalone MVC application with SStack seam. All migration phases and the domain-derived cleanup (PRs #29–#32) are merged; remaining work is tracked as follow-ups in `docs/SSTACK-MVC-SERVICE-MANIFEST.md`.
 
 ---
 
@@ -228,6 +228,20 @@ Phase 8 — Cleanup and SStack seam. Phase 7 is merged (PR #27). This branch rem
 **Exit condition:** final MVC architecture tests pass; no schema churn; SStack adapter seam documented; standalone release deployable.
 
 ---
+
+
+## Complete domain-derived cleanup (2026-12-22)
+
+- [x] Rename `DomainException` → `ModelException` and `DomainUserAwareInterface`/`domainUserId()` → `SecurityUserAwareInterface`/`securityUserId()` (PR #29).
+- [x] Delete unused `Support\Result\Result`/`Error`; retain `ErrorCode` at `Support\ErrorCode` (PR #29).
+- [x] Delete stale `ModuleBoundariesTest` DDD layer scans; port the `Internal` guard to `MvcDependencyRulesTest` (PR #29).
+- [x] Canonicalise permission, user-organisation and user-search contracts (PR #30).
+- [x] Canonicalise learning/enrollment progress, recording, completion-error and membership contracts; delete the unused Course required-modules provider (PR #31).
+- [x] Rename `getDomainUser()` → `getModelUser()` and remove the domain-named lesson-not-found alias (this PR).
+- [x] Document retained rich models, typed commands/queries and canonical contracts as the temporary MVC/SStack seam.
+- [x] Open the domain-cleanup docs PR: https://github.com/DGCodeIdeas/SovereignStack-LMS/pull/32 (head `2da15dc`).
+
+Plan: `.kilo/plans/1797082059365-complete-domain-migration-cleanup.md`.
 
 ## PR sequence
 

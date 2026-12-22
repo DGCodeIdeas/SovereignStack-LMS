@@ -62,7 +62,7 @@ final class SecurityUser implements SecurityUserAwareInterface, PasswordAuthenti
         $this->passwordHash = null;
     }
 
-    public function getDomainUser(): User
+    public function getModelUser(): User
     {
         return $this->user;
     }

@@ -45,7 +45,7 @@ final class DbalUserProviderTest extends TestCase
         $refreshed = $this->provider->refreshUser(new SecurityUser($user, [], []));
 
         self::assertInstanceOf(SecurityUser::class, $refreshed);
-        self::assertSame(UserStatus::ACTIVE, $refreshed->getDomainUser()->status());
+        self::assertSame(UserStatus::ACTIVE, $refreshed->getModelUser()->status());
     }
 
     public function testRefreshReturnsSecurityUserForSuspendedAccountWithoutThrowing(): void
@@ -57,7 +57,7 @@ final class DbalUserProviderTest extends TestCase
         $refreshed = $this->provider->refreshUser(new SecurityUser($user, [], []));
 
         self::assertInstanceOf(SecurityUser::class, $refreshed);
-        self::assertSame(UserStatus::SUSPENDED, $refreshed->getDomainUser()->status());
+        self::assertSame(UserStatus::SUSPENDED, $refreshed->getModelUser()->status());
     }
 
     public function testRefreshReturnsSecurityUserForDeactivatedAccountWithoutThrowing(): void
@@ -69,7 +69,7 @@ final class DbalUserProviderTest extends TestCase
         $refreshed = $this->provider->refreshUser(new SecurityUser($user, [], []));
 
         self::assertInstanceOf(SecurityUser::class, $refreshed);
-        self::assertSame(UserStatus::DEACTIVATED, $refreshed->getDomainUser()->status());
+        self::assertSame(UserStatus::DEACTIVATED, $refreshed->getModelUser()->status());
     }
 
     public function testRefreshReturnsSecurityUserForLockedAccountWithoutThrowing(): void
@@ -85,7 +85,7 @@ final class DbalUserProviderTest extends TestCase
         $refreshed = $this->provider->refreshUser(new SecurityUser($user, [], []));
 
         self::assertInstanceOf(SecurityUser::class, $refreshed);
-        self::assertTrue($refreshed->getDomainUser()->isLocked($this->clock->now()));
+        self::assertTrue($refreshed->getModelUser()->isLocked($this->clock->now()));
     }
 
     public function testRefreshThrowsUserNotFoundForDeletedAccount(): void
