@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace SovereignStack\Lms\Tests\Unit\Course\Application\Security;
+namespace SovereignStack\Lms\Tests\Unit\Course\Application\Service;
 
 use SovereignStack\Lms\Model\Course\Entity\CourseInstructor;
 use SovereignStack\Lms\Model\Course\ValueObject\CourseId;

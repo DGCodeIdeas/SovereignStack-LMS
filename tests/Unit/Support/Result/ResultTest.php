@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace SovereignStack\Lms\Tests\Unit\Shared\Result;
+namespace SovereignStack\Lms\Tests\Unit\Support\Result;
 
 use PHPUnit\Framework\TestCase;
 use SovereignStack\Lms\Support\Result\Error;

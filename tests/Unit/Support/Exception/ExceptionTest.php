@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace SovereignStack\Lms\Tests\Unit\Shared\Exception;
+namespace SovereignStack\Lms\Tests\Unit\Support\Exception;
 
 use PHPUnit\Framework\TestCase;
 use SovereignStack\Lms\Support\Exception\ApplicationException;

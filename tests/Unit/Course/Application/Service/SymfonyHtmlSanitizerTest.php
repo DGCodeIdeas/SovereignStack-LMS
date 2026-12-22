@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace SovereignStack\Lms\Tests\Unit\Course\Infrastructure\Security;
+namespace SovereignStack\Lms\Tests\Unit\Course\Application\Service;
 
 use PHPUnit\Framework\TestCase;
 use SovereignStack\Lms\Service\Course\SymfonyHtmlSanitizer;
