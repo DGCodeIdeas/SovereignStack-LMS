@@ -239,7 +239,7 @@ Complete — standalone MVC application with SStack seam. All migration phases a
 - [x] Canonicalise learning/enrollment progress, recording, completion-error and membership contracts; delete the unused Course required-modules provider (PR #31).
 - [x] Rename `getDomainUser()` → `getModelUser()` and remove the domain-named lesson-not-found alias (this PR).
 - [x] Document retained rich models, typed commands/queries and canonical contracts as the temporary MVC/SStack seam.
-- [ ] Open the domain-cleanup docs PR.
+- [x] Open the domain-cleanup docs PR: https://github.com/DGCodeIdeas/SovereignStack-LMS/pull/32 (head `2da15dc`).
 
 Plan: `.kilo/plans/1797082059365-complete-domain-migration-cleanup.md`.
 
