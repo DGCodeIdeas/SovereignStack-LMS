@@ -118,9 +118,16 @@ final class MvcDependencyRulesTest extends TestCase
         }
     }
 
-    public function testCanonicalIdentityContractsHaveSingleDefinitions(): void
+    public function testCanonicalContractsHaveSingleDefinitions(): void
     {
-        foreach (['PermissionCheckerInterface', 'UserOrganisationsInterface', 'UserSearchInterface'] as $interface) {
+        foreach ([
+            'PermissionCheckerInterface',
+            'UserOrganisationsInterface',
+            'UserSearchInterface',
+            'LearningProgressInterface',
+            'LessonProgressRecorderInterface',
+            'MembershipCheckerInterface',
+        ] as $interface) {
             $definitions = 0;
 
             foreach (self::phpFiles(self::root().'/src') as $file) {

@@ -19,10 +19,6 @@ use SovereignStack\Lms\Model\Shared\ValueObject\UserIdReference;
 use SovereignStack\Lms\Service\Course\Contract\PublishedCourseVersion;
 use SovereignStack\Lms\Service\Course\Contract\PublishedLesson;
 use SovereignStack\Lms\Service\Course\Contract\PublishedModule;
-use SovereignStack\Lms\Service\Enrollment\Contract\CompletionErrorsAdapter;
-use SovereignStack\Lms\Service\Enrollment\Contract\LearningProgressAdapter;
-use SovereignStack\Lms\Service\Enrollment\Contract\LessonProgressRecorderAdapter;
-use SovereignStack\Lms\Service\Enrollment\Contract\ProgressStatusAdapter;
 use SovereignStack\Lms\Service\Enrollment\EnrollmentAccessPolicy;
 use SovereignStack\Lms\Service\Enrollment\EnrollmentService;
 use SovereignStack\Lms\Service\Identity\Contract\PermissionCheckerInterface;
@@ -274,16 +270,13 @@ abstract class ApplicationTestCase extends TestCase
         return new LearningService(
             $this->policy,
             $this->content,
-            new LessonProgressRecorderAdapter(
-                new LessonProgressRecorder(
-                    $this->lessonProgress,
-                    $this->moduleProgress,
-                    $this->audit,
-                    $this->uuid,
-                ),
+            new LessonProgressRecorder(
+                $this->lessonProgress,
+                $this->moduleProgress,
+                $this->audit,
+                $this->uuid,
             ),
-            new ProgressStatusAdapter(new Progress()),
-            new CompletionErrorsAdapter(),
+            new Progress(),
             $this->learningProgress(),
             $this->enrollments,
             $this->completions,
@@ -295,14 +288,12 @@ abstract class ApplicationTestCase extends TestCase
         );
     }
 
-    private function learningProgress(): LearningProgressAdapter
+    private function learningProgress(): LearningProgress
     {
-        return new LearningProgressAdapter(
-            new LearningProgress(
-                new RequiredModulesAdapter($this->content),
-                $this->lessonProgress,
-                $this->moduleProgress,
-            ),
+        return new LearningProgress(
+            new RequiredModulesAdapter($this->content),
+            $this->lessonProgress,
+            $this->moduleProgress,
         );
     }
 }

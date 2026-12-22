@@ -9,11 +9,7 @@ use SovereignStack\Lms\Model\Enrollment\Exception\InvalidEnrollmentTransitionExc
 use SovereignStack\Lms\Model\Learning\Enum\ProgressStatus;
 use SovereignStack\Lms\Model\Learning\Exception\ProgressConflictException;
 use SovereignStack\Lms\Service\Enrollment\Command\RecordLessonProgressCommand;
-use SovereignStack\Lms\Service\Enrollment\Contract\CompletionErrorsAdapter;
-use SovereignStack\Lms\Service\Enrollment\Contract\LearningProgressAdapter;
-use SovereignStack\Lms\Service\Enrollment\Contract\LessonProgressRecorderAdapter;
-use SovereignStack\Lms\Service\Enrollment\Contract\LessonProgressRecorderInterface;
-use SovereignStack\Lms\Service\Enrollment\Contract\ProgressStatusAdapter;
+use SovereignStack\Lms\Service\Learning\Contract\LessonProgressRecorderInterface;
 use SovereignStack\Lms\Service\Learning\Contract\RequiredModulesAdapter;
 use SovereignStack\Lms\Service\Learning\LearningProgress;
 use SovereignStack\Lms\Service\Learning\LearningService;
@@ -221,13 +217,11 @@ final class LearningServiceProgressTest extends ApplicationTestCase
 
     private function realRecorder(): LessonProgressRecorderInterface
     {
-        return new LessonProgressRecorderAdapter(
-            new LessonProgressRecorder(
-                $this->lessonProgress,
-                $this->moduleProgress,
-                $this->audit,
-                $this->uuid,
-            ),
+        return new LessonProgressRecorder(
+            $this->lessonProgress,
+            $this->moduleProgress,
+            $this->audit,
+            $this->uuid,
         );
     }
 
@@ -237,14 +231,11 @@ final class LearningServiceProgressTest extends ApplicationTestCase
             $this->policy,
             $this->content,
             $recorder,
-            new ProgressStatusAdapter(new Progress()),
-            new CompletionErrorsAdapter(),
-            new LearningProgressAdapter(
-                new LearningProgress(
-                    new RequiredModulesAdapter($this->content),
-                    $this->lessonProgress,
-                    $this->moduleProgress,
-                ),
+            new Progress(),
+            new LearningProgress(
+                new RequiredModulesAdapter($this->content),
+                $this->lessonProgress,
+                $this->moduleProgress,
             ),
             $this->enrollments,
             $this->completions,

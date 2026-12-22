@@ -13,13 +13,14 @@ use SovereignStack\Lms\Repository\Enrollment\CourseCompletionRepositoryInterface
 use SovereignStack\Lms\Repository\Enrollment\EnrollmentRepositoryInterface;
 use SovereignStack\Lms\Service\Enrollment\Command\CompleteEnrollmentCommand;
 use SovereignStack\Lms\Service\Enrollment\Command\RecordLessonProgressCommand;
-use SovereignStack\Lms\Service\Enrollment\Contract\CompletionErrorsInterface;
 use SovereignStack\Lms\Service\Enrollment\Contract\EnrollmentCourseContentInterface;
-use SovereignStack\Lms\Service\Enrollment\Contract\LearningProgressInterface;
-use SovereignStack\Lms\Service\Enrollment\Contract\LessonProgressRecorderInterface;
-use SovereignStack\Lms\Service\Enrollment\Contract\ProgressStatusInterface;
 use SovereignStack\Lms\Service\Enrollment\EnrollmentAccessPolicy;
 use SovereignStack\Lms\Service\Enrollment\Identifiers;
+use SovereignStack\Lms\Service\Learning\Contract\CannotCompleteEmptyCourseException;
+use SovereignStack\Lms\Service\Learning\Contract\IncompleteModulesException;
+use SovereignStack\Lms\Service\Learning\Contract\LearningProgressInterface;
+use SovereignStack\Lms\Service\Learning\Contract\LessonProgressRecorderInterface;
+use SovereignStack\Lms\Service\Learning\Contract\ProgressInterface;
 use SovereignStack\Lms\Support\Audit\AuditLoggerInterface;
 use SovereignStack\Lms\Support\Clock\ClockInterface;
 use SovereignStack\Lms\Support\Database\TransactionManagerInterface;
@@ -36,8 +37,7 @@ final readonly class LearningService
         private EnrollmentAccessPolicy $policy,
         private EnrollmentCourseContentInterface $content,
         private LessonProgressRecorderInterface $recorder,
-        private ProgressStatusInterface $progress,
-        private CompletionErrorsInterface $completionErrors,
+        private ProgressInterface $progress,
         private LearningProgressInterface $learningProgress,
         private EnrollmentRepositoryInterface $enrollments,
         private CourseCompletionRepositoryInterface $completions,
@@ -112,7 +112,7 @@ final readonly class LearningService
             $required = $this->content->requiredModules($enrollment->courseVersionId());
 
             if ([] === $required) {
-                throw $this->completionErrors->emptyCourse($enrollment->courseVersionId());
+                throw CannotCompleteEmptyCourseException::forCourseVersion($enrollment->courseVersionId());
             }
 
             $incomplete = $this->learningProgress->incompleteRequiredModuleIds(
@@ -121,7 +121,7 @@ final readonly class LearningService
             );
 
             if ([] !== $incomplete) {
-                throw $this->completionErrors->incompleteModules($incomplete);
+                throw IncompleteModulesException::forModules($incomplete);
             }
 
             if (null !== $existing) {
