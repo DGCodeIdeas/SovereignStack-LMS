@@ -6,8 +6,8 @@ namespace SovereignStack\Lms\Support\Http;
 
 use SovereignStack\Lms\Support\Exception\ApplicationException;
 use SovereignStack\Lms\Support\Exception\ConflictException;
-use SovereignStack\Lms\Support\Exception\DomainException;
 use SovereignStack\Lms\Support\Exception\ForbiddenException;
+use SovereignStack\Lms\Support\Exception\ModelException;
 use SovereignStack\Lms\Support\Exception\NotFoundException;
 use SovereignStack\Lms\Support\Exception\ValidationException;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -99,10 +99,10 @@ final readonly class ProblemDetailsFactory
             ];
         }
 
-        if ($exception instanceof DomainException) {
+        if ($exception instanceof ModelException) {
             return [
                 'status' => Response::HTTP_UNPROCESSABLE_ENTITY,
-                'type' => 'domain-violation',
+                'type' => 'model-violation',
                 'title' => 'Unprocessable Entity',
                 'detail' => $exception->getMessage(),
             ];

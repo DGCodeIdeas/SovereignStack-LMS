@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Controller\Enrollment;
 
-use SovereignStack\Lms\Security\DomainUserAwareInterface;
+use SovereignStack\Lms\Security\SecurityUserAwareInterface;
 use SovereignStack\Lms\Service\Enrollment\Command\CancelEnrollmentCommand;
 use SovereignStack\Lms\Service\Enrollment\Command\CompleteEnrollmentCommand;
 use SovereignStack\Lms\Service\Enrollment\Command\EnrollCommand;
@@ -16,8 +16,8 @@ use SovereignStack\Lms\Service\Enrollment\Query\GetEnrollmentQuery;
 use SovereignStack\Lms\Service\Enrollment\Query\ListEnrollmentsQuery;
 use SovereignStack\Lms\Service\Learning\LearningService;
 use SovereignStack\Lms\Support\Exception\ConflictException;
-use SovereignStack\Lms\Support\Exception\DomainException;
 use SovereignStack\Lms\Support\Exception\ForbiddenException;
+use SovereignStack\Lms\Support\Exception\ModelException;
 use SovereignStack\Lms\Support\Exception\NotFoundException;
 use SovereignStack\Lms\Support\Exception\ValidationException;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -193,11 +193,11 @@ final class EnrollmentController extends AbstractController
     {
         $user = $this->getUser();
 
-        if (!$user instanceof DomainUserAwareInterface) {
+        if (!$user instanceof SecurityUserAwareInterface) {
             throw new AccessDeniedHttpException('An authenticated user is required.');
         }
 
-        return $user->domainUserId();
+        return $user->securityUserId();
     }
 
     private function courseContent(string $courseId, string $versionId): ?EnrollmentCourseView
@@ -282,7 +282,7 @@ final class EnrollmentController extends AbstractController
             return $this->redirectToRoute($route, $params);
         }
 
-        if ($exception instanceof ConflictException || $exception instanceof DomainException) {
+        if ($exception instanceof ConflictException || $exception instanceof ModelException) {
             $this->addFlash('error', $exception->getMessage());
 
             return $this->redirectToRoute($route, $params);

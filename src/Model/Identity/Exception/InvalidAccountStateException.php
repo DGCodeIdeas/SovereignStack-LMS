@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Model\Identity\Exception;
 
-use SovereignStack\Lms\Support\Exception\DomainException;
+use SovereignStack\Lms\Support\Exception\ModelException;
 
-final class InvalidAccountStateException extends DomainException
+final class InvalidAccountStateException extends ModelException
 {
     public static function forTransition(string $from, string $to): self
     {

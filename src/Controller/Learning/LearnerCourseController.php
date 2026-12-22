@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Controller\Learning;
 
-use SovereignStack\Lms\Security\DomainUserAwareInterface;
+use SovereignStack\Lms\Security\SecurityUserAwareInterface;
 use SovereignStack\Lms\Service\Course\Contract\LearnerCourseCatalogInterface;
 use SovereignStack\Lms\Service\Course\Contract\UserOrganisationsInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -67,11 +67,11 @@ final class LearnerCourseController extends AbstractController
     {
         $user = $this->getUser();
 
-        if (!$user instanceof DomainUserAwareInterface) {
+        if (!$user instanceof SecurityUserAwareInterface) {
             throw new AccessDeniedHttpException('An authenticated user is required.');
         }
 
-        return $user->domainUserId();
+        return $user->securityUserId();
     }
 
     /**

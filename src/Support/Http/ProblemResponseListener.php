@@ -9,8 +9,8 @@ use SovereignStack\Lms\Support\Correlation\CorrelationIdHolder;
 use SovereignStack\Lms\Support\Correlation\CorrelationIdSubscriber;
 use SovereignStack\Lms\Support\Exception\ApplicationException;
 use SovereignStack\Lms\Support\Exception\ConflictException;
-use SovereignStack\Lms\Support\Exception\DomainException;
 use SovereignStack\Lms\Support\Exception\ForbiddenException;
+use SovereignStack\Lms\Support\Exception\ModelException;
 use SovereignStack\Lms\Support\Exception\NotFoundException;
 use SovereignStack\Lms\Support\Exception\ValidationException;
 use SovereignStack\Lms\Support\Identifier\UuidGeneratorInterface;
@@ -120,7 +120,7 @@ final readonly class ProblemResponseListener implements EventSubscriberInterface
             $throwable instanceof NotFoundException => 'not_found',
             $throwable instanceof ConflictException => 'conflict',
             $throwable instanceof ForbiddenException => 'forbidden',
-            $throwable instanceof DomainException => 'domain_violation',
+            $throwable instanceof ModelException => 'model_violation',
             $throwable instanceof ApplicationException => 'application_error',
             $throwable instanceof HttpExceptionInterface => 'http_error',
             default => 'unexpected',
@@ -129,7 +129,7 @@ final readonly class ProblemResponseListener implements EventSubscriberInterface
 
     private function safeErrorMessage(\Throwable $throwable, int $status): string
     {
-        if ($throwable instanceof ApplicationException || $throwable instanceof DomainException) {
+        if ($throwable instanceof ApplicationException || $throwable instanceof ModelException) {
             return $throwable->getMessage();
         }
 

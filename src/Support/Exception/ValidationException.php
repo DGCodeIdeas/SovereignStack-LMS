@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Support\Exception;
 
-use SovereignStack\Lms\Support\Result\ErrorCode;
+use SovereignStack\Lms\Support\ErrorCode;
 
 class ValidationException extends ApplicationException
 {

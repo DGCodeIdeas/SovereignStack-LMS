@@ -127,6 +127,7 @@ final class MvcDependencyRulesTest extends TestCase
 
             foreach ([
                 'use SovereignStack\SStack\\',
+                'use SovereignStack\Internal',
                 'use SovereignStack\Core\\',
                 'use SovereignStack\Hub\\',
                 'use SovereignStack\Bridge\\',

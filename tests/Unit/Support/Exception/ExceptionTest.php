@@ -5,15 +5,15 @@ declare(strict_types=1);
 namespace SovereignStack\Lms\Tests\Unit\Support\Exception;
 
 use PHPUnit\Framework\TestCase;
+use SovereignStack\Lms\Support\ErrorCode;
 use SovereignStack\Lms\Support\Exception\ApplicationException;
 use SovereignStack\Lms\Support\Exception\ConflictException;
-use SovereignStack\Lms\Support\Exception\DomainException;
 use SovereignStack\Lms\Support\Exception\FileNotFoundException;
 use SovereignStack\Lms\Support\Exception\FileValidationException;
 use SovereignStack\Lms\Support\Exception\ForbiddenException;
+use SovereignStack\Lms\Support\Exception\ModelException;
 use SovereignStack\Lms\Support\Exception\NotFoundException;
 use SovereignStack\Lms\Support\Exception\ValidationException;
-use SovereignStack\Lms\Support\Result\ErrorCode;
 
 /**
  * @internal
@@ -30,17 +30,17 @@ final class ExceptionTest extends TestCase
         self::assertSame(ErrorCode::APPLICATION_ERROR, $exception->errorCode());
     }
 
-    public function testDomainExceptionDefaultsToDomainViolation(): void
+    public function testModelExceptionDefaultsToDomainViolation(): void
     {
-        $exception = new DomainException('Invariant broken.');
+        $exception = new ModelException('Invariant broken.');
 
         self::assertSame('Invariant broken.', $exception->getMessage());
-        self::assertSame(ErrorCode::DOMAIN_VIOLATION, $exception->errorCode());
+        self::assertSame(ErrorCode::MODEL_VIOLATION, $exception->errorCode());
     }
 
-    public function testDomainExceptionAcceptsCustomErrorCode(): void
+    public function testModelExceptionAcceptsCustomErrorCode(): void
     {
-        $exception = new DomainException('Forbidden.', ErrorCode::FORBIDDEN);
+        $exception = new ModelException('Forbidden.', ErrorCode::FORBIDDEN);
 
         self::assertSame(ErrorCode::FORBIDDEN, $exception->errorCode());
     }

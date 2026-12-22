@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace SovereignStack\Lms\Tests\Functional\Fixtures;
 
 use SovereignStack\Lms\Support\Exception\ConflictException;
-use SovereignStack\Lms\Support\Exception\DomainException;
 use SovereignStack\Lms\Support\Exception\ForbiddenException;
+use SovereignStack\Lms\Support\Exception\ModelException;
 use SovereignStack\Lms\Support\Exception\NotFoundException;
 use SovereignStack\Lms\Support\Exception\ValidationException;
 use Symfony\Component\Routing\Attribute\Route;
@@ -21,7 +21,7 @@ final class ProblemProbeController
             'not_found' => new NotFoundException(),
             'conflict' => new ConflictException(),
             'forbidden' => new ForbiddenException(),
-            'domain' => new DomainException('A domain rule was violated.'),
+            'domain' => new ModelException('A domain rule was violated.'),
             'unexpected' => new \RuntimeException('SECRET_INTERNAL_DETAIL /srv/private/path.php'),
             default => new NotFoundException(),
         };

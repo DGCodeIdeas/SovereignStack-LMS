@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace SovereignStack\Lms\Model\Enrollment\Exception;
 
 use SovereignStack\Lms\Model\Enrollment\Enum\EnrollmentStatus;
-use SovereignStack\Lms\Support\Exception\DomainException;
+use SovereignStack\Lms\Support\Exception\ModelException;
 
-final class InvalidEnrollmentTransitionException extends DomainException
+final class InvalidEnrollmentTransitionException extends ModelException
 {
     /**
      * @param list<string> $allowed

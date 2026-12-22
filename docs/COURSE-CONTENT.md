@@ -127,7 +127,7 @@ happens in the application layer before `LessonContent` is persisted.
 | `/courses/{courseId}/archive` | POST | `app_course_archive` | `archive_course` |
 | `/courses/{courseId}/draft` | POST | `app_course_new_draft` | `new_draft` |
 
-All mutations derive the actor from `DomainUserAwareInterface`. Forbidden
+All mutations derive the actor from `SecurityUserAwareInterface`. Forbidden
 operations return `403`; validation, conflict and domain errors become flash
 messages followed by a redirect. Invalid CSRF tokens return `400`. Templates are
 server-rendered, use accessible labels, and contain no inline JavaScript.
