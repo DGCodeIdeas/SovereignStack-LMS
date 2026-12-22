@@ -28,6 +28,6 @@ final class RequestPasswordResetController extends AbstractController
             return $this->redirectToRoute('app_request_password_reset');
         }
 
-        return $this->render('security/request_reset.html.twig');
+        return $this->render('identity/security/request_reset.html.twig');
     }
 }

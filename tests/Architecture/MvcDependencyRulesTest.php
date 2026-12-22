@@ -71,11 +71,40 @@ final class MvcDependencyRulesTest extends TestCase
             'Organisation/Application/Contract',
             'Organisation/Infrastructure/Persistence',
             'Organisation/Presentation/Controller',
+            'Shared/Presentation/Controller',
         ] as $directory) {
             self::assertDirectoryDoesNotExist(
                 self::root().'/src/'.$directory,
                 sprintf('Legacy path "src/%s" must be removed after the model/repository extraction.', $directory),
             );
+        }
+    }
+
+    public function testLegacyTemplatePathsAreGone(): void
+    {
+        foreach (['account', 'registration', 'security', 'learn'] as $directory) {
+            self::assertDirectoryDoesNotExist(self::root().'/templates/'.$directory);
+        }
+
+        foreach (['identity/account', 'identity/registration', 'identity/security', 'learning'] as $directory) {
+            self::assertDirectoryExists(self::root().'/templates/'.$directory);
+        }
+
+        foreach (self::phpFiles(self::root().'/src/Controller') as $file) {
+            $source = self::source($file);
+
+            foreach ([
+                "render('account/",
+                "render('registration/",
+                "render('security/",
+                "render('learn/",
+            ] as $legacyRender) {
+                self::assertStringNotContainsString(
+                    $legacyRender,
+                    $source,
+                    self::path($file).' still renders a legacy template path.',
+                );
+            }
         }
     }
 

@@ -18,7 +18,7 @@ final class LoginController extends AbstractController
             return $this->redirectToRoute('app_account');
         }
 
-        return $this->render('security/login.html.twig', [
+        return $this->render('identity/security/login.html.twig', [
             'last_username' => $authenticationUtils->getLastUsername(),
             'error' => $authenticationUtils->getLastAuthenticationError(),
         ]);
