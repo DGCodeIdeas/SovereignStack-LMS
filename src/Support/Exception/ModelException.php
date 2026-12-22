@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Support\Exception;
 
-use SovereignStack\Lms\Support\Result\ErrorCode;
+use SovereignStack\Lms\Support\ErrorCode;
 
-class DomainException extends \RuntimeException
+class ModelException extends \RuntimeException
 {
     public function __construct(
         string $message = '',
-        private readonly ErrorCode $errorCode = ErrorCode::DOMAIN_VIOLATION,
+        private readonly ErrorCode $errorCode = ErrorCode::MODEL_VIOLATION,
         ?\Throwable $previous = null,
     ) {
         parent::__construct($message, 0, $previous);

@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace SovereignStack\Lms\Model\Course\Exception;
 
 use SovereignStack\Lms\Model\Course\Enum\CourseVersionStatus;
-use SovereignStack\Lms\Support\Exception\DomainException;
+use SovereignStack\Lms\Support\Exception\ModelException;
 
-final class InvalidCourseTransitionException extends DomainException
+final class InvalidCourseTransitionException extends ModelException
 {
     /**
      * @param list<string> $allowed

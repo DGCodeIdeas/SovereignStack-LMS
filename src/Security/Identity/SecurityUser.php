@@ -7,11 +7,11 @@ namespace SovereignStack\Lms\Security\Identity;
 use SovereignStack\Lms\Model\Identity\Entity\User;
 use SovereignStack\Lms\Model\Identity\ValueObject\PermissionCode;
 use SovereignStack\Lms\Model\Identity\ValueObject\RoleIdentifier;
-use SovereignStack\Lms\Security\DomainUserAwareInterface;
+use SovereignStack\Lms\Security\SecurityUserAwareInterface;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
 
-final class SecurityUser implements DomainUserAwareInterface, PasswordAuthenticatedUserInterface, UserInterface
+final class SecurityUser implements SecurityUserAwareInterface, PasswordAuthenticatedUserInterface, UserInterface
 {
     private ?string $passwordHash;
 
@@ -67,7 +67,7 @@ final class SecurityUser implements DomainUserAwareInterface, PasswordAuthentica
         return $this->user;
     }
 
-    public function domainUserId(): string
+    public function securityUserId(): string
     {
         return $this->user->id()->value();
     }

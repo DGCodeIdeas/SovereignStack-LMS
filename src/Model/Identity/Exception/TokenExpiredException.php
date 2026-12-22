@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Model\Identity\Exception;
 
-use SovereignStack\Lms\Support\Exception\DomainException;
+use SovereignStack\Lms\Support\Exception\ModelException;
 
-final class TokenExpiredException extends DomainException
+final class TokenExpiredException extends ModelException
 {
     public static function at(\DateTimeImmutable $expiresAt): self
     {

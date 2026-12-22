@@ -57,7 +57,7 @@ final class ProblemResponseTest extends DatabaseWebTestCase
 
     public function testDomainProblemResponse(): void
     {
-        $this->assertProblem(422, '/_test/problem/domain', 'https://sovereignstack.dev/problems/domain-violation', 'Unprocessable Entity');
+        $this->assertProblem(422, '/_test/problem/domain', 'https://sovereignstack.dev/problems/model-violation', 'Unprocessable Entity');
     }
 
     public function testUnexpectedProblemResponseDoesNotLeakInternals(): void

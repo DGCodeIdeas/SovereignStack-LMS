@@ -9,7 +9,7 @@ namespace SovereignStack\Lms\Security;
  * modules can read the authenticated domain user id without importing the
  * identity module directly.
  */
-interface DomainUserAwareInterface
+interface SecurityUserAwareInterface
 {
-    public function domainUserId(): string;
+    public function securityUserId(): string;
 }

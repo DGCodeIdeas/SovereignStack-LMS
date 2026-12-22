@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Controller\Organisation;
 
-use SovereignStack\Lms\Security\DomainUserAwareInterface;
+use SovereignStack\Lms\Security\SecurityUserAwareInterface;
 use SovereignStack\Lms\Service\Organisation\Command\AddMembershipCommand;
 use SovereignStack\Lms\Service\Organisation\Command\CreateOrganisationCommand;
 use SovereignStack\Lms\Service\Organisation\Command\EndMembershipCommand;
@@ -150,11 +150,11 @@ final class OrganisationController extends AbstractController
     {
         $user = $this->getUser();
 
-        if (!$user instanceof DomainUserAwareInterface) {
+        if (!$user instanceof SecurityUserAwareInterface) {
             throw new AccessDeniedHttpException('An authenticated user is required.');
         }
 
-        return $user->domainUserId();
+        return $user->securityUserId();
     }
 
     private function redirectToMembers(string $organisationId): Response

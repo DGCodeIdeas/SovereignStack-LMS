@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Controller\Course;
 
-use SovereignStack\Lms\Security\DomainUserAwareInterface;
+use SovereignStack\Lms\Security\SecurityUserAwareInterface;
 use SovereignStack\Lms\Service\Course\Command\AddLessonCommand;
 use SovereignStack\Lms\Service\Course\Command\AddModuleCommand;
 use SovereignStack\Lms\Service\Course\Command\ArchiveCourseCommand;
@@ -23,8 +23,8 @@ use SovereignStack\Lms\Service\Course\Command\UpdateCourseCommand;
 use SovereignStack\Lms\Service\Course\CourseAuthoringService;
 use SovereignStack\Lms\Service\Course\CoursePublishingService;
 use SovereignStack\Lms\Support\Exception\ConflictException;
-use SovereignStack\Lms\Support\Exception\DomainException;
 use SovereignStack\Lms\Support\Exception\ForbiddenException;
+use SovereignStack\Lms\Support\Exception\ModelException;
 use SovereignStack\Lms\Support\Exception\NotFoundException;
 use SovereignStack\Lms\Support\Exception\ValidationException;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -503,11 +503,11 @@ final class CourseController extends AbstractController
     {
         $user = $this->getUser();
 
-        if (!$user instanceof DomainUserAwareInterface) {
+        if (!$user instanceof SecurityUserAwareInterface) {
             throw new AccessDeniedHttpException('An authenticated user is required.');
         }
 
-        return $user->domainUserId();
+        return $user->securityUserId();
     }
 
     /**
@@ -649,7 +649,7 @@ final class CourseController extends AbstractController
             return $this->redirectToRoute($route, $params);
         }
 
-        if ($exception instanceof ConflictException || $exception instanceof DomainException) {
+        if ($exception instanceof ConflictException || $exception instanceof ModelException) {
             $this->addFlash('error', $exception->getMessage());
 
             return $this->redirectToRoute($route, $params);

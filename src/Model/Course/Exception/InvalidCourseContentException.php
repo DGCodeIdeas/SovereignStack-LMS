@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Model\Course\Exception;
 
-use SovereignStack\Lms\Support\Exception\DomainException;
+use SovereignStack\Lms\Support\Exception\ModelException;
 
-final class InvalidCourseContentException extends DomainException
+final class InvalidCourseContentException extends ModelException
 {
     public static function forField(string $field, string $reason): self
     {
