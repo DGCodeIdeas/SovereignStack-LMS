@@ -17,10 +17,10 @@ use SovereignStack\Lms\Repository\Enrollment\EnrollmentRepositoryInterface;
 use SovereignStack\Lms\Service\Enrollment\Command\CancelEnrollmentCommand;
 use SovereignStack\Lms\Service\Enrollment\Command\EnrollCommand;
 use SovereignStack\Lms\Service\Enrollment\Contract\EnrollmentCourseContentInterface;
-use SovereignStack\Lms\Service\Enrollment\Contract\LearningProgressInterface;
-use SovereignStack\Lms\Service\Enrollment\Contract\MembershipInterface;
 use SovereignStack\Lms\Service\Enrollment\Query\GetEnrollmentQuery;
 use SovereignStack\Lms\Service\Enrollment\Query\ListEnrollmentsQuery;
+use SovereignStack\Lms\Service\Learning\Contract\LearningProgressInterface;
+use SovereignStack\Lms\Service\Organisation\Contract\MembershipCheckerInterface;
 use SovereignStack\Lms\Support\Audit\AuditLoggerInterface;
 use SovereignStack\Lms\Support\Clock\ClockInterface;
 use SovereignStack\Lms\Support\Database\TransactionManagerInterface;
@@ -33,7 +33,7 @@ final readonly class EnrollmentService
     public function __construct(
         private EnrollmentAccessPolicy $policy,
         private EnrollmentCourseContentInterface $content,
-        private MembershipInterface $memberships,
+        private MembershipCheckerInterface $memberships,
         private EnrollmentRepositoryInterface $enrollments,
         private CourseCompletionRepositoryInterface $completions,
         private LearningProgressInterface $learningProgress,

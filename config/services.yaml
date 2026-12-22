@@ -96,21 +96,6 @@ services:
     SovereignStack\Lms\Service\Enrollment\Contract\EnrollmentCourseViewProviderInterface:
         alias: SovereignStack\Lms\Service\Enrollment\Contract\EnrollmentCourseViewProvider
 
-    SovereignStack\Lms\Service\Enrollment\Contract\MembershipInterface:
-        alias: SovereignStack\Lms\Service\Enrollment\Contract\MembershipCheckerAdapter
-
-    SovereignStack\Lms\Service\Enrollment\Contract\LearningProgressInterface:
-        alias: SovereignStack\Lms\Service\Enrollment\Contract\LearningProgressAdapter
-
-    SovereignStack\Lms\Service\Enrollment\Contract\LessonProgressRecorderInterface:
-        alias: SovereignStack\Lms\Service\Enrollment\Contract\LessonProgressRecorderAdapter
-
-    SovereignStack\Lms\Service\Enrollment\Contract\ProgressStatusInterface:
-        alias: SovereignStack\Lms\Service\Enrollment\Contract\ProgressStatusAdapter
-
-    SovereignStack\Lms\Service\Enrollment\Contract\CompletionErrorsInterface:
-        alias: SovereignStack\Lms\Service\Enrollment\Contract\CompletionErrorsAdapter
-
     SovereignStack\Lms\Repository\Learning\LessonProgressRepositoryInterface:
         alias: SovereignStack\Lms\Repository\Learning\DBALLessonProgressRepository
 
