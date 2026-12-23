@@ -16,6 +16,7 @@
         "doctrine/doctrine-bundle": "^3.4",
         "doctrine/doctrine-migrations-bundle": "^4.0",
         "doctrine/migrations": "^3.8",
+        "internal/toml": "^1.1",
         "monolog/monolog": "^3.0",
         "symfony/asset-mapper": "^7.4",
         "symfony/cache": "^7.4",

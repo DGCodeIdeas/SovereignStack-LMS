@@ -1,0 +1,11 @@
+# Application-owned settings for the LMS.
+# TOML 1.0-compatible subset; parsed by AppConfig using internal/toml.
+
+[app]
+prototype_event_table = "messenger_prototype_events"
+prototype_failure_table = "messenger_prototype_failures"
+file_storage_root = "%kernel.project_dir%/var/storage"
+file_storage_max_bytes = 10485760
+base_url = "%env(APP_BASE_URL)%"
+mail_from = "no-reply@sovereignstack.local"
+html_sanitizer_force_https = true
