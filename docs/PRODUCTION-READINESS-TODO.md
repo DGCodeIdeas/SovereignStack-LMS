@@ -1,0 +1,188 @@
+# Production Readiness — Progression Tracker
+
+**Plan source of truth:** [`PRODUCTION-READINESS-PLAN.md`](PRODUCTION-READINESS-PLAN.md) (SS-LMS-PROD-PLAN-001 v1.0)
+**Baseline:** `main` at `91408059084af842678a07475f78e736e64b792b` (merge of PR #32)
+**Tracker started:** 2026-12-23
+
+Status legend: `[ ]` not started · `[~]` in progress · `[x]` complete · `[!]` blocked
+
+---
+
+## Current focus
+
+P0-CFG configuration cutover first, then the remaining P0 foundations. The standalone build is a development/internal foundation until the P0 exit gate passes. Do not start P1–P5 implementation PRs until their entry gates are agreed.
+
+---
+
+## Recorded decisions
+
+| Decision | Value |
+|---|---|
+| Production model | SStack-hosted later; standalone remains development/reference until hosted parity passes |
+| Core scope | Interoperable enterprise LMS (teaching core + standards) |
+| Compliance bar | WCAG 2.2 AA + FERPA/GDPR education-privacy programme (counsel/DPO-owned) |
+| Enterprise must-haves | SSO/SCIM + public API/webhooks; commerce deferred to owning programme |
+| Proof rule | “Production-level” only after P0–P5 exit gates pass with evidence |
+| Configuration format | Native Symfony PHP config + `config/app.toml` via `internal/toml ^1.1`; dual-read parity in `config_php/`, then atomic cutover (see `docs/YAML-TO-TOML-CONFIG-MIGRATION-TODO.md`) |
+| PR rule | Analyse and merge previous eligible PRs before pushing the next PR |
+
+---
+
+## Phase P0 — Operability, security and quality foundations
+
+### P0-CFG — Configuration format (YAML → native PHP config + TOML app settings)
+
+- [x] C0 research/baseline in `docs/YAML-TO-TOML-CONFIG-MIGRATION-TODO.md` (inventory, Symfony loader findings, parser evaluation, plan + tracker).
+- [ ] C1: `internal/toml ^1.1`, `AppConfig` loader + `config_php/app.toml`, validation unit tests.
+- [ ] C2: PHP config equivalents under `config_php/` (8 packages, services, services_test, routes, test route) + `ConfigPhpParityTest`.
+- [ ] C3: atomic cutover — move `config_php/*` into `config/`, delete the 12 YAML files, add `ConfigFormatTest`; keep `.github/workflows/ci.yml` as the sole YAML exception.
+- [ ] C3 verification: `RouteParityTest`, container lint, PHPStan/CS, Composer audit, integration + functional on MySQL/MariaDB CI.
+- [ ] C4 (optional): `symfony/yaml` retention decision and tooling/path cleanup.
+
+- [x] Inventory current routes/controllers/services/templates/tests and deployment assets.
+- [x] Record decision basis and gap register in the production-readiness plan.
+- [ ] Assign named owners for SRE/Ops, Security, Privacy/Legal, Accessibility, Product/Instructional Design, Integrations and SStack Architecture.
+- [ ] Decide production topology for standalone staging (container/VM/systemd), environments, data residency, RPO/RTO and support model.
+- [ ] Harden deployment: secrets/KMS, TLS/HSTS/CSP/security headers, WAF/rate limits, least-privilege service accounts.
+- [ ] Data platform: DB HA/backup (PITR), restore drills, migration/rollback runbook, object storage, cache/session store and file backup.
+- [ ] Async platform: supervised Messenger consumers, mail queue/retry/dead-letter, outbox relay, scheduler/cron ownership, failed-job alerting.
+- [ ] Observability: structured logs, metrics, tracing, error tracking, dashboards, SLOs/error budgets, alert routing, status page, incident/postmortem runbooks.
+- [ ] Security programme: OWASP ASVS 5.0.0 mapping/assessment, SAST/DAST/dependency/SBOM gates, pen test, vulnerability SLAs, audit-log export/SIEM.
+- [ ] Quality gates: browser e2e tests, automated accessibility checks, visual regression for key flows, load/smoke tests, backup/restore and rollback rehearsals.
+- [ ] Root-cause intermittent combined-suite DB-lock flakiness (local MariaDB 11.8.6 vs CI engines) and add a CI guard.
+- [ ] P0 exit gate review.
+
+**Exit condition:** staging parity proven; restore + rollback rehearsed; SLO/alerts live; ASVS critical/high findings remediated or risk-accepted; e2e/a11y/load gates in CI; P0-CFG cutover (C1–C3) merged with parity/route/container gates green and no `config/**/*.yaml` remaining.
+
+---
+
+## Phase P1 — Teaching core
+
+- [ ] Curriculum model: learning paths, prerequisites, cohorts/sections, deadlines/extensions/grace periods.
+- [ ] Assessments: question banks/items, quizzes/exams, attempts, randomization pools, item-analysis hooks (QTI-ready model).
+- [ ] Assignments: instructions/materials, submission types, resubmission/late policy, originality workflow hooks.
+- [ ] Grading: rubrics, manual/automatic marking, feedback, moderation, gradebook, transcripts, appeals/regrade audit.
+- [ ] Attendance/participation and completion-evidence rules beyond current progress checks.
+- [ ] Communication: announcements, calendar/syllabus, reminders, discussions/forums, messaging, notification inbox/preferences.
+- [ ] Credentials: certificates, verifiable badges/credentials, expiry/renewal, revoke/reissue, public verification.
+- [ ] Media/authoring: managed uploads, media library, virus scanning, image optimization, captions/transcripts, accessible documents, content reuse/import.
+- [ ] Fix audit rollback failure-path test coverage for assessment/grade writes.
+- [ ] P1 exit gate review (teach → assign/submit → assess/grade → feedback → gradebook/transcript → certificate E2E).
+
+**Exit condition:** complete teaching journey passes functional, accessibility and privacy tests; no HTML-only workaround for assessed work.
+
+---
+
+## Phase P2 — Interoperability
+
+- [ ] Public API: versioned REST (or justified alternative), OAuth2/OIDC client credentials + scopes, pagination, idempotency, rate limits, OpenAPI contract tests.
+- [ ] Webhooks: signed enrolment/completion/grade/certificate/user events, retry/dead-letter/replay, event catalogue and docs.
+- [ ] LTI 1.3 / Advantage: deployments, OIDC/JWT launches, resource links, context/role claims, NRPS/AGS/Deep Linking (as scoped), conformance fixtures.
+- [ ] Learning records: xAPI/cMI5 statement production and LRS forwarding/storage, actor/privacy rules and profiles.
+- [ ] Content/assessment exchange: SCORM runtime/import, QTI import/render/score/results, H5P, Common Cartridge import/export.
+- [ ] SIS/standards data: OneRoster/SIS exchange, Caliper events, warehouse exports with schema contracts.
+- [ ] P2 exit gate review (reference-tool/LRS conformance fixtures per promised standard).
+
+**Exit condition:** promised standards pass conformance-style fixtures; unsupported standards are explicitly documented.
+
+---
+
+## Phase P3 — Identity, privacy, accessibility and localisation
+
+- [ ] Enterprise identity: SAML/OIDC SSO, SCIM provisioning/deprovisioning, MFA/WebAuthn/passkeys/TOTP, breached-password screening, forced reset/rotation.
+- [ ] Session/device management, delegated support access/impersonation audit, break-glass admin.
+- [ ] Privacy programme: records inventory, lawful-basis/consent mapping, DSAR export/erasure/anonymisation, retention/legal-hold jobs, breach process, DPA/subprocessor pack (counsel-reviewed).
+- [ ] Accessibility: WCAG 2.2 AA remediation, ACR/VPAT, ATAG authoring checks, accessible media/documents, keyboard/screen-reader evidence, accessibility statement/feedback route.
+- [ ] Localisation: translation workflow/catalogues, locale resolution, date/number/time-zone formatting, RTL layout, pseudo-localisation QA.
+- [ ] P3 exit gate review (SSO/SCIM tests, DSAR drill, independent ACR approval).
+
+**Exit condition:** enterprise identity conformance, privacy drills and accessibility evidence are approved by accountable owners.
+
+---
+
+## Phase P4 — Analytics, support and operations maturity
+
+- [ ] Analytics pipeline: event taxonomy, LRS/warehouse flow, data-quality checks, retention for analytics.
+- [ ] Dashboards/reports: learner/instructor/org/platform views, custom reports/exports, item/course analysis, at-risk alerts; reconcile to gradebook/LRS sources.
+- [ ] Help/onboarding: help centre, guided onboarding, release notes, feedback loop.
+- [ ] Support operations: ticket/SLA model, status page, incident comms, feature flags/controlled rollouts.
+- [ ] Commerce boundary: confirm entitlements/billing ownership (deferred here unless SStack assigns it); document exclusion.
+- [ ] P4 exit gate review.
+
+**Exit condition:** reports reconcile; support/incident processes rehearsed; deferred commerce boundary documented.
+
+---
+
+## Phase P5 — SStack adapter and hosted cutover
+
+- [ ] Host decision: ESPOKE/ISPOKE classification, deployment/isolation model, manifest and resource limits.
+- [ ] Adapter: context/identity mapping, routing/PSR-7 integration, database adapter, view/event/mail ownership in `src/Integration/SStack`.
+- [ ] Compatibility proof: MySQL 8.4 + MariaDB 12.3 schema/index/lock parity, migration rehearsal, backup/restore on host storage.
+- [ ] Hosted parity suite: auth, courses, assessments, grades, certificates, LTI/xAPI, reports, accessibility and security checks on the host.
+- [ ] Cutover/rollback rehearsal, DNS/traffic plan, support handover and contract freeze (versioning/deprecation policy).
+- [ ] P5 exit gate review.
+
+**Exit condition:** hosted parity and rollback rehearsals pass; SStack owners accept identity, tenancy, mail/outbox and data ownership.
+
+---
+
+## Verification checklist
+
+- [ ] Functional role journeys pass (learner, instructor, org admin, platform admin; foreign-tenant denial).
+- [ ] Browser e2e, accessibility (automated + manual), visual-regression, load/smoke and restore/rollback tests are in CI.
+- [ ] Standards fixtures pass for every promised standard (LTI/xAPI/SCORM/QTI/H5P/CC/SIS as scoped).
+- [ ] OWASP ASVS assessment has no unaccepted critical/high findings.
+- [ ] WCAG 2.2 AA ACR/VPAT approved; DSAR/erasure and breach tabletops executed.
+- [ ] Route parity remains green; no schema/behaviour regression outside approved phase scope.
+- [ ] Config format: C2 parity + C3 `ConfigFormatTest`/`RouteParityTest` + container lint green; no `config/**/*.yaml` remains (CI workflow exception only).
+- [ ] PHPStan max, CS Fixer, container/YAML/TOML lint, Composer audit and full CI (MySQL 8.4 + MariaDB 12.3) pass.
+
+---
+
+## PR sequence
+
+- [ ] CFG-C1 — `feat: add TOML application config loader` (`internal/toml`, `AppConfig`, `config_php/app.toml`)
+- [ ] CFG-C2 — `refactor: add PHP config equivalents and parity tests` (`config_php/*`, `ConfigPhpParityTest`)
+- [ ] CFG-C3 — `refactor: cut over config to native PHP and TOML` (move files, delete YAML, `ConfigFormatTest`)
+- [ ] CFG-C4 — `docs: finalize YAML-to-TOML config migration` (optional cleanup)
+- [ ] P0-a — deployment/secrets/backup foundation
+- [ ] P0-b — async mail/outbox + observability
+- [ ] P0-c — security/quality gates (e2e, a11y, load, restore)
+- [ ] P1-a — curriculum + media/authoring foundations
+- [ ] P1-b — assessments/assignments/grading
+- [ ] P1-c — communication + credentials
+- [ ] P2-a — public API + webhooks
+- [ ] P2-b — LTI 1.3/Advantage
+- [ ] P2-c — xAPI/LRS + SCORM/QTI/H5P/CC
+- [ ] P3-a — SSO/SCIM/MFA
+- [ ] P3-b — privacy/DSAR/retention
+- [ ] P3-c — accessibility ACR + i18n/RTL
+- [ ] P4 — analytics/support/operations maturity
+- [ ] P5 — SStack adapter + hosted cutover
+
+Rule: analyse and merge each previous eligible PR before pushing the next PR.
+
+---
+
+## Open decisions and blockers
+
+| Item | Owner | Status |
+|---|---|---|
+| Named phase owners and launch window/budget | Repository owner | Pending at programme kickoff |
+| Production topology, data residency, RPO/RTO and support model | SRE + Legal/DPO | Pending P0 |
+| Identity provider choice (SAML/OIDC/SCIM) and MFA policy | Security + SStack Authority | Pending P3 |
+| Standards certification scope (which LTI/SCORM/xAPI/QTI profiles are promised) | Product + Integrations | Pending P2 entry |
+| Retention periods, legal holds and DSAR SLAs | Privacy counsel/DPO | Pending P3 |
+| Accessibility target evidence (ACR author/reviewer) | Accessibility Lead | Pending P3 |
+| Commerce/entitlement ownership | Product + SStack Authority | Deferred from LMS plan |
+| ESPOKE/ISPOKE and host deployment model | SStack Architecture Authority | Pending P5 |
+| Config staging/`AppConfig` details and `symfony/yaml` retention | Engineering | Proposed in YAML plan; confirm `config_php/` layout, `src/Support/Config/AppConfig.php` schema and post-cutover `symfony/yaml` decision |
+
+---
+
+## Progress log
+
+| Date | Update |
+|---|---|
+| 2026-12-23 | Plan and tracker created from the production-gap research; P0 is the next focus; no production-readiness code implemented yet. |
+| 2026-12-23 | YAML-to-TOML config migration fused into P0 as P0-CFG (C1–C4); detailed config checklist remains in `docs/YAML-TO-TOML-CONFIG-MIGRATION-TODO.md`. |
