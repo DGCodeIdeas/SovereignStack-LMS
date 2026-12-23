@@ -141,7 +141,7 @@ P0-CFG configuration cutover first, then the remaining P0 foundations. The stand
 
 ## PR sequence
 
-- [ ] CFG-C1 — `feat: add TOML application config loader` (`internal/toml`, `AppConfig`, `config_php/app.toml`)
+- [x] CFG-C1 — `feat: add TOML application config loader` (`internal/toml`, `AppConfig`, `config_php/app.toml`) — PR #33
 - [ ] CFG-C2 — `refactor: add PHP config equivalents and parity tests` (`config_php/*`, `ConfigPhpParityTest`)
 - [ ] CFG-C3 — `refactor: cut over config to native PHP and TOML` (move files, delete YAML, `ConfigFormatTest`)
 - [ ] CFG-C4 — `docs: finalize YAML-to-TOML config migration` (optional cleanup)

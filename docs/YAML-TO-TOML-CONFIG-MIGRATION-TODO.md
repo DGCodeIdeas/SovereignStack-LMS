@@ -56,7 +56,7 @@ PR C1 implemented on `feat/toml-config-loader` — `internal/toml ^1.1` added, `
 - [x] Ensure `AppConfig` is not registered as a service (`config/services.yaml` excludes `../src/Support/Config/`).
 - [x] Unit tests: valid TOML, malformed TOML, missing table/key, wrong type, unknown key, unreadable path, placeholder preservation (11 tests / 32 assertions).
 - [x] Run unit/architecture (401 tests / 4,359 assertions), PHPStan max, CS Fixer, container lint, composer validate/audit.
-- [ ] Open PR C1.
+- [x] Open PR C1: https://github.com/DGCodeIdeas/SovereignStack-LMS/pull/33 (head `5d0c6d4`).
 
 **Exit condition:** dependency and `AppConfig` fully tested; production still loads YAML; training/parity staging exists.
 
@@ -152,7 +152,7 @@ PR C1 implemented on `feat/toml-config-loader` — `internal/toml ^1.1` added, `
 
 ## PR sequence
 
-- [ ] C1 — `feat: add TOML application config loader` (`internal/toml`, `AppConfig`, `config_php/app.toml`, tests)
+- [x] C1 — `feat: add TOML application config loader` (`internal/toml`, `AppConfig`, `config_php/app.toml`, tests) — PR #33
 - [ ] C2 — `refactor: add PHP config equivalents and parity tests` (`config_php/*`, `ConfigPhpParityTest`)
 - [ ] C3 — `refactor: cut over config to native PHP and TOML` (move files, delete YAML, `ConfigFormatTest`)
 - [ ] C4 — `docs: finalize YAML-to-TOML config migration` (optional cleanup/docs)
