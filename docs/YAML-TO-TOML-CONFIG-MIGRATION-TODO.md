@@ -10,7 +10,7 @@ Status legend: `[ ]` not started · `[~]` in progress · `[x]` complete · `[!]`
 
 ## Current focus
 
-PR C1 — introduce `internal/toml` and the `AppConfig` loader with `config_php/app.toml` and unit coverage. YAML remains the active runtime configuration until PR C3. Programme tracking: `docs/PRODUCTION-READINESS-PLAN.md` §6 (P0-CFG) and `docs/PRODUCTION-READINESS-TODO.md`; this file remains the detailed config checklist.
+PR C1 implemented on `feat/toml-config-loader` — `internal/toml ^1.1` added, `AppConfig` loader + `config_php/app.toml` + unit coverage added. YAML remains the active runtime configuration until PR C3. Next: finish PR C1 review/merge, then C2. Programme tracking: `docs/PRODUCTION-READINESS-PLAN.md` §6 (P0-CFG) and `docs/PRODUCTION-READINESS-TODO.md`; this file remains the detailed config checklist.
 
 ---
 
@@ -38,7 +38,7 @@ PR C1 — introduce `internal/toml` and the `AppConfig` loader with `config_php/
 - [x] Evaluate parser candidates (`internal/toml`, `php-collective/toml`, `devium/toml`, `yosymfony/toml`, SStack native).
 - [x] Write architecture/plan document: `docs/YAML-TO-TOML-CONFIG-MIGRATION.md`.
 - [x] Create this progression tracker.
-- [ ] Confirm clean `main` at start of C1 and create branch.
+- [x] Confirm clean `main` at start of C1 and create branch `feat/toml-config-loader`.
 
 **Exit condition:** decisions recorded; no runtime/config changes made.
 
@@ -46,16 +46,16 @@ PR C1 — introduce `internal/toml` and the `AppConfig` loader with `config_php/
 
 ## PR C1 — Adopt `internal/toml` and `AppConfig`
 
-- [ ] `composer require internal/toml:^1.1`; update `composer.lock`; `composer audit` clean.
-- [ ] Add `config_php/app.toml` with the seven `[app]` keys from `config/services.yaml` (TOML 1.0-compatible subset).
-- [ ] Add `src/Support/Config/AppConfig.php`:
-  - [ ] parse TOML with `Internal\Toml\Toml::parseToArray()`;
-  - [ ] validate `[app]` table and all seven keys/types (`string`/`int`/`bool`);
-  - [ ] map to `app.*` parameter names and preserve `%kernel...%`/`%env(...)%` strings;
-  - [ ] clear exception on unreadable/malformed/missing/wrong-type config.
-- [ ] Ensure `AppConfig` is not registered as a service (exclude or static-only helper).
-- [ ] Unit tests: valid TOML, malformed TOML, missing table/key, wrong type, unreadable path, placeholder preservation.
-- [ ] Run unit/architecture, PHPStan max, CS Fixer, container lint.
+- [x] `composer require internal/toml:^1.1`; update `composer.lock`; `composer audit` clean (1.1.3).
+- [x] Add `config_php/app.toml` with the seven `[app]` keys from `config/services.yaml` (TOML 1.0-compatible subset).
+- [x] Add `src/Support/Config/AppConfig.php`:
+  - [x] parse TOML with `Internal\Toml\Toml::parseToArray()`;
+  - [x] validate `[app]` table and all seven keys/types (`string`/`int`/`bool`);
+  - [x] map to `app.*` parameter names and preserve `%kernel...%`/`%env(...)%` strings;
+  - [x] clear exception on unreadable/malformed/missing/wrong-type/unknown config.
+- [x] Ensure `AppConfig` is not registered as a service (`config/services.yaml` excludes `../src/Support/Config/`).
+- [x] Unit tests: valid TOML, malformed TOML, missing table/key, wrong type, unknown key, unreadable path, placeholder preservation (11 tests / 32 assertions).
+- [x] Run unit/architecture (401 tests / 4,359 assertions), PHPStan max, CS Fixer, container lint, composer validate/audit.
 - [ ] Open PR C1.
 
 **Exit condition:** dependency and `AppConfig` fully tested; production still loads YAML; training/parity staging exists.
@@ -180,3 +180,4 @@ Rule: analyse and merge each prior eligible PR before pushing the next PR.
 | Date | Update |
 |---|---|
 | 2026-12-22 | Config migration plan (SS-LMS-ARCH-CONFIG-001) and progression tracker created; decisions recorded; no config files changed; next: PR C1. |
+| 2026-12-23 | PR C1 implemented: `internal/toml` 1.1.3, `AppConfig` + `config_php/app.toml`, 11 unit tests; YAML remains active; next: open PR C1 then C2. |

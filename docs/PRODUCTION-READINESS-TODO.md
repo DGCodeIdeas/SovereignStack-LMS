@@ -33,7 +33,7 @@ P0-CFG configuration cutover first, then the remaining P0 foundations. The stand
 ### P0-CFG — Configuration format (YAML → native PHP config + TOML app settings)
 
 - [x] C0 research/baseline in `docs/YAML-TO-TOML-CONFIG-MIGRATION-TODO.md` (inventory, Symfony loader findings, parser evaluation, plan + tracker).
-- [ ] C1: `internal/toml ^1.1`, `AppConfig` loader + `config_php/app.toml`, validation unit tests.
+- [x] C1: `internal/toml ^1.1` (1.1.3), `AppConfig` loader + `config_php/app.toml`, validation unit tests (11 tests), service exclusion and static/container/audit checks.
 - [ ] C2: PHP config equivalents under `config_php/` (8 packages, services, services_test, routes, test route) + `ConfigPhpParityTest`.
 - [ ] C3: atomic cutover — move `config_php/*` into `config/`, delete the 12 YAML files, add `ConfigFormatTest`; keep `.github/workflows/ci.yml` as the sole YAML exception.
 - [ ] C3 verification: `RouteParityTest`, container lint, PHPStan/CS, Composer audit, integration + functional on MySQL/MariaDB CI.
@@ -186,3 +186,4 @@ Rule: analyse and merge each previous eligible PR before pushing the next PR.
 |---|---|
 | 2026-12-23 | Plan and tracker created from the production-gap research; P0 is the next focus; no production-readiness code implemented yet. |
 | 2026-12-23 | YAML-to-TOML config migration fused into P0 as P0-CFG (C1–C4); detailed config checklist remains in `docs/YAML-TO-TOML-CONFIG-MIGRATION-TODO.md`. |
+| 2026-12-23 | P0-CFG C1 implemented: `internal/toml`, `AppConfig`, `config_php/app.toml`, tests; YAML remains active; next C2 after C1 merge. |

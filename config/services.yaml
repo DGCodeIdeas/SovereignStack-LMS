@@ -16,6 +16,7 @@ services:
         resource: '../src/'
         exclude:
             - '../src/Model/'
+            - '../src/Support/Config/'
             - '../src/Support/Exception/'
             - '../src/Support/Result/'
             - '../src/Support/Messenger/Message/'
