@@ -36,7 +36,7 @@ P0-CFG configuration cutover first, then the remaining P0 foundations. The stand
 - [x] C1: `internal/toml ^1.1` (1.1.3), `AppConfig` loader + `config_php/app.toml`, validation unit tests (11 tests), service exclusion and static/container/audit checks.
 - [x] C2: PHP config equivalents under `config_php/` (8 packages, services, services_test, routes, test route) + `ConfigPhpParityTest` (13 tests / 64 assertions green; YAML still active).
 - [x] C3: atomic cutover — moved configs into `config/`, deleted the 12 YAML files and `config_php/`, added `ConfigFormatTest`; `.github/workflows/ci.yml` remains the sole YAML exception.
-- [~] C3 verification: `RouteParityTest`, container lint, PHPStan/CS, Composer audit, integration + functional passed locally; CI pending PR C3.
+- [x] C3 verification: `RouteParityTest`, container lint, PHPStan/CS, Composer audit, integration + functional passed locally; CI green on MySQL 8.4/MariaDB 12.3 (PR #35).
 - [ ] C4 (optional): `symfony/yaml` retention decision and tooling/path cleanup.
 
 - [x] Inventory current routes/controllers/services/templates/tests and deployment assets.
@@ -134,7 +134,7 @@ P0-CFG configuration cutover first, then the remaining P0 foundations. The stand
 - [ ] OWASP ASVS assessment has no unaccepted critical/high findings.
 - [ ] WCAG 2.2 AA ACR/VPAT approved; DSAR/erasure and breach tabletops executed.
 - [ ] Route parity remains green; no schema/behaviour regression outside approved phase scope.
-- [ ] Config format: C2 parity + C3 `ConfigFormatTest`/`RouteParityTest` + container lint green; no `config/**/*.yaml` remains (CI workflow exception only).
+- [x] Config format: C2 parity passed before cutover; C3 `ConfigFormatTest`/`RouteParityTest` + container lint green; no `config/**/*.yaml` remains (CI workflow exception only).
 - [ ] PHPStan max, CS Fixer, container/YAML/TOML lint, Composer audit and full CI (MySQL 8.4 + MariaDB 12.3) pass.
 
 ---

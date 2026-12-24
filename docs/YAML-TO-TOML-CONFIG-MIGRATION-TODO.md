@@ -119,7 +119,7 @@ PR C3 implemented on `refactor/config-cutover` — PHP/TOML configs are active i
   - [x] container lint (dev/test) + test container services exposed (`EnrollmentService`, `LearningService` via integration wiring);
   - [x] PHPStan max, CS Fixer, composer validate/audit;
   - [x] unit/architecture (404 tests / 4,377 assertions), integration (149/908), functional (68/2,588) suites locally;
-  - [ ] CI green on MySQL 8.4 + MariaDB 12.3.
+  - [x] CI green on MySQL 8.4 + MariaDB 12.3 (PR #35).
 - [x] Update config/migration docs and this tracker (README requires no config-format change); mark PR C3 complete after merge.
 - [x] Open PR C3: https://github.com/DGCodeIdeas/SovereignStack-LMS/pull/35 (head `3f09d70`).
 
@@ -145,7 +145,7 @@ PR C3 implemented on `refactor/config-cutover` — PHP/TOML configs are active i
 - [x] `php bin/console lint:container --env=test` and `--env=dev` pass.
 - [x] `composer validate --strict` and `composer audit` pass.
 - [x] PHPStan level max and PHP-CS-Fixer pass.
-- [x] Unit + architecture, integration and functional suites pass locally (CI pending PR C3).
+- [x] Unit + architecture, integration and functional suites pass locally and in CI on MySQL 8.4 + MariaDB 12.3 (PR #35).
 - [x] No schema, migration, route, HTTP or product behaviour change.
 
 ---
