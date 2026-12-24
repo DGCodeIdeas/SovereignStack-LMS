@@ -108,6 +108,7 @@ The complete architecture specification and supporting deliverables are in [`doc
 - [`docs/MATERIAL-DESIGN-UI-UX-MIGRATION.md`](docs/MATERIAL-DESIGN-UI-UX-MIGRATION.md) — Material Design 3 UI/UX migration plan (UI0 + UI1 implemented; UI2–UI4 pending)
 - [`docs/MATERIAL-DESIGN-TOKENS.md`](docs/MATERIAL-DESIGN-TOKENS.md) — M3 token generation, contrast checks, self-hosted fonts/icons, licenses and PUA map
 - [`docs/MATERIAL-DESIGN-TEMPLATE-RESEARCH.md`](docs/MATERIAL-DESIGN-TEMPLATE-RESEARCH.md) — Multi-engine Material Design UI/UX template research and design synthesis
+- [`docs/HYBRID-SPA-ARCHITECTURE-PLAN.md`](docs/HYBRID-SPA-ARCHITECTURE-PLAN.md) — Hybrid MPA + SPA islands architecture and security edge-case plan (proposed)
 - [`docs/PRODUCTION-READINESS-PLAN.md`](docs/PRODUCTION-READINESS-PLAN.md) — Production readiness gap analysis and P0–P5 roadmap
 - [`docs/PRODUCTION-READINESS-TODO.md`](docs/PRODUCTION-READINESS-TODO.md) — Production readiness progression tracker (P0-CFG complete; P0 foundations next)
 - [`docs/SPEC-001-v2.1.md`](docs/SPEC-001-v2.1.md) — Complete architecture specification (160 + 3 decisions)
