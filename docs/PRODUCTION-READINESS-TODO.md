@@ -10,7 +10,7 @@ Status legend: `[ ]` not started · `[~]` in progress · `[x]` complete · `[!]`
 
 ## Current focus
 
-Remaining P0 foundations (config cutover C0–C3 is complete; C4 optional). The Material Design 3 UI migration is approved as a parallel programme (UI0–UI4) and is not yet implemented. The standalone build is a development/internal foundation until the P0 exit gate passes. Do not start P1–P5 implementation PRs until their entry gates are agreed.
+Remaining P0 foundations next (config cutover C0–C3 complete, C4 optional). The Material Design 3 UI **UI0 foundation is implemented** (PR #39); UI1 shell/identity is the next UI slice and can proceed in parallel. The standalone build is a development/internal foundation until the P0 exit gate passes. Do not start P1–P5 implementation PRs until their entry gates are agreed.
 
 ---
 
@@ -24,7 +24,7 @@ Remaining P0 foundations (config cutover C0–C3 is complete; C4 optional). The 
 | Enterprise must-haves | SSO/SCIM + public API/webhooks; commerce deferred to owning programme |
 | Proof rule | “Production-level” only after P0–P5 exit gates pass with evidence |
 | Configuration format | Native Symfony PHP config + `config/app.toml` via `internal/toml ^1.1`; C1–C3 cutover complete, C4 optional (see `docs/YAML-TO-TOML-CONFIG-MIGRATION-TODO.md`) |
-| UI programme | **Approved Material Design 3 migration**: owned M3 token CSS + Twig refresh, selective Expressive, light+dark via `prefers-color-scheme` from `#2457c5`, self-hosted Roboto/Material Symbols; UI0–UI4 pending (see `docs/MATERIAL-DESIGN-UI-UX-MIGRATION.md`) |
+| UI programme | **Approved Material Design 3 migration**: owned M3 token CSS + Twig refresh, selective Expressive, light+dark via `prefers-color-scheme` from `#2457c5`, self-hosted Roboto/Material Symbols; **UI0 foundation implemented**, UI1–UI4 pending (see `docs/MATERIAL-DESIGN-UI-UX-MIGRATION.md` / `docs/MATERIAL-DESIGN-TOKENS.md`) |
 | PR rule | Analyse and merge previous eligible PRs before pushing the next PR |
 
 ---
@@ -129,7 +129,7 @@ Remaining P0 foundations (config cutover C0–C3 is complete; C4 optional). The 
 
 ## Parallel programme — Material Design 3 UI migration (approved)
 
-- [ ] UI0 Foundation: M3 light/dark tokens from `#2457c5`, CSS layers, self-hosted Roboto + Material Symbols with licenses, base shell/focus/skip link; contrast checks.
+- [x] UI0 Foundation: M3 light/dark tokens from `#2457c5` (`SchemeContent`), CSS layers, self-hosted Roboto (43 KB OFL) + Material Symbols (40 KB PUA subset, Apache-2.0) with licenses, base shell/focus/skip link, base template asset/meta links; contrast/asset checks in `DesignTokensTest` (PR #39).
 - [ ] UI1 Shell + identity/account: top app bar/navigation, flash banners, forms/buttons, auth/account templates.
 - [ ] UI2 Organisation/admin: cards, filter forms, responsive data tables, chips, danger actions.
 - [ ] UI3 Course/learning/enrollment: course hierarchy/forms, catalogue, lesson prose, progress tables/forms, error state.
@@ -147,7 +147,8 @@ Remaining P0 foundations (config cutover C0–C3 is complete; C4 optional). The 
 - [ ] OWASP ASVS assessment has no unaccepted critical/high findings.
 - [ ] WCAG 2.2 AA ACR/VPAT approved; DSAR/erasure and breach tabletops executed.
 - [ ] Route parity remains green; no schema/behaviour regression outside approved phase scope.
-- [ ] Material UI (when implemented): WCAG contrast, keyboard/screen-reader, dark mode, reduced motion, 200% zoom and compact/medium/expanded visual checks pass.
+- [x] UI0 tokens/assets: `DesignTokensTest` passes (required light/dark tokens, WCAG AA contrast pairs, local subset fonts, no CDN, base template links/skip link).
+- [ ] Material UI (UI1–UI4): WCAG contrast, keyboard/screen-reader, dark mode, reduced motion, 200% zoom and compact/medium/expanded visual checks pass.
 - [x] Config format: C2 parity passed before cutover; C3 `ConfigFormatTest`/`RouteParityTest` + container lint green; no `config/**/*.yaml` remains (CI workflow exception only).
 - [ ] PHPStan max, CS Fixer, container lint, `ConfigFormatTest`/`RouteParityTest`, Composer audit and full CI (MySQL 8.4 + MariaDB 12.3) pass.
 
@@ -173,7 +174,7 @@ Remaining P0 foundations (config cutover C0–C3 is complete; C4 optional). The 
 - [ ] P3-c — accessibility ACR + i18n/RTL
 - [ ] P4 — analytics/support/operations maturity
 - [ ] P5 — SStack adapter + hosted cutover
-- [ ] UI0 — `feat: add Material 3 token foundation` (tokens, base CSS, self-hosted fonts/icons)
+- [x] UI0 — `feat: add Material 3 token foundation` (tokens, base CSS, self-hosted fonts/icons) — PR #39
 - [ ] UI1 — `feat: migrate shell and identity/account UI to Material 3`
 - [ ] UI2 — `feat: migrate organisation and admin UI to Material 3`
 - [ ] UI3 — `feat: migrate course, learning and enrollment UI to Material 3`
@@ -196,7 +197,7 @@ Rule: analyse and merge each previous eligible PR before pushing the next PR.
 | Commerce/entitlement ownership | Product + SStack Authority | Deferred from LMS plan |
 | ESPOKE/ISPOKE and host deployment model | SStack Architecture Authority | Pending P5 |
 | Config staging/`AppConfig` details and `symfony/yaml` retention | Engineering | Resolved for C1–C3 (`config_php/` staging removed; `src/Support/Config/AppConfig.php` schema implemented); `symfony/yaml` retention decision pending C4 |
-| Material UI owners/assets (Designer/Accessibility reviewer, font/icon source and licenses) | Design/UX + Accessibility | Pending UI0 |
+| Material UI owners/assets (Designer/Accessibility reviewer, font/icon source and licenses) | Design/UX + Accessibility | UI0 assets resolved (self-hosted Roboto OFL + Material Symbols Apache-2.0 subset); design/accessibility review pending UI1 |
 
 ---
 
@@ -210,4 +211,5 @@ Rule: analyse and merge each previous eligible PR before pushing the next PR.
 | 2026-12-24 | P0-CFG C2 implemented: PHP config mirrors + `ConfigPhpParityTest`; YAML remains active; next C3 cutover. |
 | 2026-12-24 | P0-CFG C3 implemented: PHP/TOML configs active, 12 YAML configs deleted, `ConfigFormatTest` guard added; local checks green; CI pending PR C3. |
 | 2026-12-24 | Material Design UI programme fused into production readiness (PR #37); UI implementation pending. |
+| 2026-12-24 | Material UI0 foundation implemented (PR #39): M3 light/dark tokens, base CSS/layers/skip link, self-hosted Roboto 43 KB + Material Symbols 40 KB subset, `DesignTokensTest`; UI1–UI4 pending. |
 | 2026-12-24 | Material Design 3 UI migration approved and fused into the production programme as parallel UI0–UI4; implementation not started. |

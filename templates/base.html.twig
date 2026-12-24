@@ -3,10 +3,18 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="color-scheme" content="light dark">
+        <meta name="theme-color" content="#faf8ff" media="(prefers-color-scheme: light)">
+        <meta name="theme-color" content="#11131a" media="(prefers-color-scheme: dark)">
         <title>{% block title %}SovereignStack LMS{% endblock %}</title>
+        <link rel="stylesheet" href="/assets/css/tokens.css">
+        <link rel="stylesheet" href="/assets/css/material-symbols.css">
+        <link rel="stylesheet" href="/assets/css/base.css">
+        <link rel="stylesheet" href="/assets/css/components.css">
         <link rel="stylesheet" href="/assets/app.css">
     </head>
     <body>
+        <a class="m3-skip-link" href="#main-content">Skip to main content</a>
         <header class="site-header">
             <nav class="site-nav" aria-label="Main navigation">
                 <a class="brand" href="{{ path('app_dashboard') }}">SovereignStack LMS</a>
@@ -29,7 +37,7 @@
             </nav>
         </header>
 
-        <main class="container">
+        <main id="main-content" class="container">
             {% for label, messages in app.flashes %}
                 {% for message in messages %}
                     <div class="alert alert-{{ label }}" role="status">{{ message }}</div>

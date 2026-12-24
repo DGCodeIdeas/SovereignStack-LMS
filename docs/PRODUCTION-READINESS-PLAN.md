@@ -5,7 +5,7 @@
 | Document ID | SS-LMS-PROD-PLAN-001 |
 | Version | 1.0 — implementation-ready proposal |
 | Date | 2026-12-23 |
-| Baseline | `main` at `41e1b1b` (merge of PR #37); MVC, domain cleanup and P0-CFG config cutover (C0–C3) are merged; remaining P0 foundations and approved UI implementation are pending |
+| Baseline | `main` at `0b0c6d8` (merge of PR #38); MVC, domain cleanup, P0-CFG config cutover (C0–C3) and M3 UI0 foundation are merged; remaining P0 foundations and UI1–UI4 are pending |
 | Related documents | `docs/TEMPORARY-MVC-MIGRATION-ARCHITECTURE.md`, `docs/SSTACK-MVC-SERVICE-MANIFEST.md`, `docs/MVC-MIGRATION-TODO.md`, `docs/YAML-TO-TOML-CONFIG-MIGRATION.md`, `docs/MATERIAL-DESIGN-UI-UX-MIGRATION.md` |
 | Tracker | `docs/PRODUCTION-READINESS-TODO.md` |
 | Status | Proposed; no production-readiness code implemented yet |
@@ -23,7 +23,7 @@ The target is **not** the current standalone LMS alone. The owner decisions for 
 | Compliance/accessibility bar | **WCAG 2.2 AA + FERPA/GDPR education-privacy programme** |
 | Enterprise must-haves | **SSO/SCIM + public API/webhooks**; commerce is deferred (entitlements/billing owned outside this plan unless SStack assigns them) |
 | Configuration format | **Native Symfony PHP config + `config/app.toml` via `internal/toml ^1.1`**; C1–C3 cutover complete (dual-read parity in `config_php/`, then atomic cutover). `.github/workflows/ci.yml` remains YAML (platform exception). Tracked as **P0-CFG** (§6) and detailed in `docs/YAML-TO-TOML-CONFIG-MIGRATION.md` / `docs/YAML-TO-TOML-CONFIG-MIGRATION-TODO.md` |
-| UI programme | **Approved Material Design 3 migration**: owned M3 token CSS + Twig refresh, selective Expressive, light+dark via `prefers-color-scheme` from seed `#2457c5`, self-hosted Roboto/Material Symbols; UI0–UI4 (§6 UI), not yet implemented. Detailed in `docs/MATERIAL-DESIGN-UI-UX-MIGRATION.md` |
+| UI programme | **Approved Material Design 3 migration**: owned M3 token CSS + Twig refresh, selective Expressive, light+dark via `prefers-color-scheme` from seed `#2457c5`, self-hosted Roboto/Material Symbols; **UI0 foundation implemented**, UI1–UI4 pending (§6 UI). Detailed in `docs/MATERIAL-DESIGN-UI-UX-MIGRATION.md` and `docs/MATERIAL-DESIGN-TOKENS.md` |
 | Proof standard | “Production-level” may be claimed only after the Definition of Done in §10 passes with evidence |
 
 This plan does **not** provide legal advice. FERPA/GDPR/operator obligations require privacy counsel/DPO review, data-controller/processor mapping and jurisdiction-specific decisions before any public or institutional production launch.
@@ -220,6 +220,8 @@ Owners are role placeholders. Replace with named people at programme kickoff; do
 | UI3 Course/learning/enrollment | Course hierarchy/forms, catalogue, lesson prose, progress tables/forms, error state |
 | UI4 Cleanup/QA | Remove legacy `app.css` selectors, accessibility/dark/reduced-motion/zoom/responsive checks, docs and visual review |
 
+**Status:** UI0 foundation implemented (tokens/base CSS/self-hosted Roboto + Material Symbols; `DesignTokensTest` contrast/asset guards; PR #39). UI1–UI4 pending.
+
 **Exit gate:** all 19 templates use the owned M3 token CSS system; light/dark, keyboard/screen-reader, 200% zoom, reduced-motion and compact/medium/expanded checks pass; functional/route parity remains green. UI completion does not close any P0–P5 functional gap.
 
 ---
@@ -256,6 +258,7 @@ Suggested PR discipline: one workstream slice per PR; analyse/merge previous eli
 | Performance/SRE | Load/smoke baseline, SLO dashboards/alerts, backup/restore drill, rollback rehearsal, incident postmortem template |
 | Data quality | Report/LRS reconciliation against gradebook/enrolment sources; schema-contract tests |
 | Config format | C2 parity (YAML vs PHP/TOML), C3 `ConfigFormatTest` + `RouteParityTest` + container lint; Composer audit for `internal/toml`; no-config-YAML guard (CI workflow exception only) |
+| UI foundation (UI0) | `DesignTokensTest` (required light/dark tokens, no duplicates, WCAG AA contrast pairs, local/subset font assets, no CDN, base template links/skip link), `lint:twig`, functional suite |
 | Hosted parity | SStack adapter suite on MySQL 8.4 and MariaDB 12.3; cutover/rollback rehearsal |
 
 ---
@@ -300,7 +303,7 @@ Suggested PR discipline: one workstream slice per PR; analyse/merge previous eli
 | Services | `AuthService`, `AccountService`, `AdminService`, `OrganisationService`, `CourseAuthoringService`, `CoursePublishingService`, `EnrollmentService`, `LearningService` (+ token/audit/outbox/storage support). |
 | Models/repositories | `Model/{Identity,Organisation,Course,Enrollment,Learning,Shared}`; `Repository/{Identity,Organisation,Course,Enrollment,Learning}` (14 DBAL repositories). |
 | Templates | 19 Twig templates; custom CSS, no JS, no i18n catalogue use found. |
-| Tests | PHPUnit unit/architecture/integration/functional (404/149/68 at last full local run; counts vary by suite selection). No browser/a11y/load tooling found. |
+| Tests | PHPUnit unit/architecture/integration/functional (410/149/68 at last full local run; counts vary by suite selection) plus `DesignTokensTest`, `ConfigFormatTest` and `RouteParityTest`. No browser/a11y/load tooling found. |
 | Deployment | `scripts/lms-server`, Apache template, systemd user-unit template for local `127.0.0.1:8082`; no Dockerfile/compose/IaC/backup assets found. |
 | Async/mail | Messenger transports configured for prototype messages; auth mail is synchronous with transport-failure logging; outbox rows are written but no relay was found. |
 | Security | Login throttling, CSRF, HttpOnly/SameSite/secure-auto cookies, session revocation, permission checks, audit. No MFA/SSO/SCIM/passkeys grep hits in production code. |
