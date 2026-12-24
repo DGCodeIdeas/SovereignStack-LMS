@@ -5,8 +5,8 @@
 | Document ID | SS-LMS-PROD-PLAN-001 |
 | Version | 1.0 — implementation-ready proposal |
 | Date | 2026-12-23 |
-| Baseline | `main` at `c2a0a8a` (merge of PR #40); MVC, domain cleanup, P0-CFG config cutover (C0–C3) and M3 UI0+UI1 are implemented; remaining P0 foundations and UI2–UI4 are pending |
-| Related documents | `docs/TEMPORARY-MVC-MIGRATION-ARCHITECTURE.md`, `docs/SSTACK-MVC-SERVICE-MANIFEST.md`, `docs/MVC-MIGRATION-TODO.md`, `docs/YAML-TO-TOML-CONFIG-MIGRATION.md`, `docs/MATERIAL-DESIGN-UI-UX-MIGRATION.md`, `docs/MATERIAL-DESIGN-TEMPLATE-RESEARCH.md` |
+| Baseline | `main` at `9f0175b` (merge of PR #41); MVC, domain cleanup, P0-CFG config cutover (C0–C3) and M3 UI0+UI1 are implemented; remaining P0 foundations and UI2–UI4 are pending |
+| Related documents | `docs/TEMPORARY-MVC-MIGRATION-ARCHITECTURE.md`, `docs/SSTACK-MVC-SERVICE-MANIFEST.md`, `docs/MVC-MIGRATION-TODO.md`, `docs/YAML-TO-TOML-CONFIG-MIGRATION.md`, `docs/MATERIAL-DESIGN-UI-UX-MIGRATION.md`, `docs/MATERIAL-DESIGN-TEMPLATE-RESEARCH.md`, `docs/HYBRID-SPA-ARCHITECTURE-PLAN.md` |
 | Tracker | `docs/PRODUCTION-READINESS-TODO.md` |
 | Status | Proposed; no production-readiness code implemented yet |
 
