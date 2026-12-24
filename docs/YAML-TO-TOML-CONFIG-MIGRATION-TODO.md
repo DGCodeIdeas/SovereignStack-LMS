@@ -86,7 +86,7 @@ PR C2 implemented on `refactor/php-config-parity` — all 12 active YAML configs
   - [x] `routes.yaml`/test route arrays to PHP route arrays.
 - [x] Confirm relative resource paths in `config_php/` match `config/` depth.
 - [x] Run parity test (13 tests / 64 assertions), full unit/architecture (414 tests / 4,423 assertions), container lint, PHPStan max, CS Fixer (406 files clean), composer validate/audit; YAML remains authoritative.
-- [ ] Open PR C2.
+- [x] Open PR C2: https://github.com/DGCodeIdeas/SovereignStack-LMS/pull/34 (head `9f7d1c7`).
 
 **Exit condition:** all 12 YAML configs have verified PHP/TOML equivalents; parity tests green; production unchanged.
 
@@ -153,7 +153,7 @@ PR C2 implemented on `refactor/php-config-parity` — all 12 active YAML configs
 ## PR sequence
 
 - [x] C1 — `feat: add TOML application config loader` (`internal/toml`, `AppConfig`, `config_php/app.toml`, tests) — PR #33
-- [ ] C2 — `refactor: add PHP config equivalents and parity tests` (`config_php/*`, `ConfigPhpParityTest`)
+- [x] C2 — `refactor: add PHP config equivalents and parity tests` (`config_php/*`, `ConfigPhpParityTest`) — PR #34
 - [ ] C3 — `refactor: cut over config to native PHP and TOML` (move files, delete YAML, `ConfigFormatTest`)
 - [ ] C4 — `docs: finalize YAML-to-TOML config migration` (optional cleanup/docs)
 
