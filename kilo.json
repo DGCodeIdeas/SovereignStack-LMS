@@ -1,0 +1,27 @@
+{
+  "$schema": "https://app.kilo.ai/config.json",
+  "plugin": [
+    "./.kilo/plugin/ui-craft-guard.js"
+  ],
+  "skills": {
+    "paths": [
+      "./.kilo/skills"
+    ]
+  },
+  "mcp": {
+    "ui-craft": {
+      "type": "local",
+      "command": [
+        "node",
+        ".kilo/mcp/ui-craft-mcp.mjs"
+      ],
+      "enabled": true,
+      "timeout": 10000
+    },
+    "skillmd": {
+      "type": "remote",
+      "url": "https://api.skillmd.com/mcp",
+      "enabled": true
+    }
+  }
+}

@@ -3,40 +3,54 @@
 {% block title %}Your account - SovereignStack LMS{% endblock %}
 
 {% block body %}
-    <h1>Your account</h1>
-
-    <dl class="m3-key-value-list m3-card">
-        <div >
-            <dt>Email</dt>
-            <dd>{{ email }}</dd>
+    <div class="m3-page-header">
+        <div>
+            <h1>Your account</h1>
+            <p class="m3-supporting-text">Account status, roles, and active permissions.</p>
         </div>
-        <div >
-            <dt>Status</dt>
-            <dd>{{ status }}</dd>
+        <div class="m3-page-actions">
+            <a class="m3-button m3-button--tonal" href="{{ path('app_change_password') }}">
+                <span class="material-symbols-rounded" aria-hidden="true">&#xE899;</span>
+                <span>Change password</span>
+            </a>
         </div>
-    </dl>
+    </div>
 
-    <section class="m3-card">
-        <h2>Roles</h2>
-        <ul class="m3-chip-list">
-            {% for role in roles %}
-                <li class="m3-chip">{{ role }}</li>
-            {% else %}
-                <li>No roles assigned.</li>
-            {% endfor %}
-        </ul>
-    </section>
+    <div class="m3-stack">
+        <section class="m3-card">
+            <h2 class="m3-card__title">Account details</h2>
+            <dl class="m3-details">
+                <div class="m3-details__row">
+                    <dt>Email</dt>
+                    <dd>{{ email }}</dd>
+                </div>
+                <div class="m3-details__row">
+                    <dt>Status</dt>
+                    <dd><span class="m3-chip m3-chip--active">{{ status }}</span></dd>
+                </div>
+            </dl>
+        </section>
 
-    <section class="m3-card">
-        <h2>Permissions</h2>
-        <ul class="m3-chip-list">
-            {% for permission in permissions %}
-                <li class="m3-chip">{{ permission }}</li>
-            {% else %}
-                <li>No permissions granted.</li>
-            {% endfor %}
-        </ul>
-    </section>
+        <section class="m3-card">
+            <h2 class="m3-card__title">Roles</h2>
+            <ul class="m3-chip-list">
+                {% for role in roles %}
+                    <li class="m3-chip">{{ role }}</li>
+                {% else %}
+                    <li class="m3-supporting-text">No roles assigned.</li>
+                {% endfor %}
+            </ul>
+        </section>
 
-    <p><a class="m3-button" href="{{ path('app_change_password') }}">Change password</a></p>
+        <section class="m3-card">
+            <h2 class="m3-card__title">Permissions</h2>
+            <ul class="m3-chip-list">
+                {% for permission in permissions %}
+                    <li class="m3-chip">{{ permission }}</li>
+                {% else %}
+                    <li class="m3-supporting-text">No permissions granted.</li>
+                {% endfor %}
+            </ul>
+        </section>
+    </div>
 {% endblock %}

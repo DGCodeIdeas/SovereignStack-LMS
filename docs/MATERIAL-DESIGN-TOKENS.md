@@ -5,8 +5,8 @@
 | Document ID | SS-LMS-UI-TOKENS-001 |
 | Version | 1.0 |
 | Date | 2026-12-24 |
-| Related plan | [`MATERIAL-DESIGN-UI-UX-MIGRATION.md`](MATERIAL-DESIGN-UI-UX-MIGRATION.md) (UI0 foundation) |
-| Status | UI0 implemented: tokens, base CSS, self-hosted Roboto/Material Symbols; UI1–UI4 pending |
+| Related plan | [`MATERIAL-DESIGN-UI-UX-MIGRATION.md`](MATERIAL-DESIGN-UI-UX-MIGRATION.md) (UI0 + UI1) |
+| Status | UI0 + UI1 implemented: tokens, base/component M3 CSS, self-hosted Roboto/Material Symbols, shell + auth/account + error templates live; UI2–UI4 pending |
 
 ## 1. Files
 
@@ -14,17 +14,19 @@
 |---|---|
 | `public/assets/css/tokens.css` | M3 light/dark color roles, extended success/warning/info roles, typography, shape, elevation, motion, state and spacing tokens |
 | `public/assets/css/base.css` | Roboto `@font-face`, reset, base typography/focus/reduced-motion, layout classes, skip link |
-| `public/assets/css/components.css` | Component layer skeleton (implementations land in UI1–UI3) |
+| `public/assets/css/components.css` | M3 top app bar/nav, banners, auth/content cards, outlined fields, pill buttons, details, chips, responsive data tables, plus temporary legacy-class mappings until UI2–UI4 |
 | `public/assets/css/material-symbols.css` | Self-hosted Material Symbols Rounded subset `@font-face` / `.material-symbols-rounded` / `.m3-icon` |
 | `public/assets/fonts/roboto/roboto-latin-variable.woff2` | Roboto variable Latin subset (43 KB) |
 | `public/assets/fonts/roboto/OFL.txt` | Roboto license (SIL Open Font License 1.1) |
 | `public/assets/fonts/material-symbols/material-symbols-rounded.woff2` | Material Symbols Rounded subset (40 KB, 39 PUA glyphs) |
 | `public/assets/fonts/material-symbols/LICENSE.txt` | Material Symbols license (Apache-2.0) |
 
-`templates/base.html.twig` links these stylesheets before the legacy `app.css` during UI0 and adds:
+`templates/base.html.twig` loads only these four M3 stylesheets (legacy `app.css` is no longer linked) and provides:
 - `color-scheme: light dark` and light/dark `theme-color` meta tags;
 - a `.m3-skip-link` to `#main-content`;
-- `id="main-content"` on the main container.
+- `.m3-top-app-bar` with active route indicator (`aria-current="page"`);
+- severity-aware `.m3-banner` flash roles (`alert` for error/danger/warning, `status` for success/info);
+- `id="main-content"` on the main region.
 
 ## 2. Color generation
 

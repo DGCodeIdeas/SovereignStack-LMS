@@ -3,28 +3,48 @@
 {% block title %}Choose a new password - SovereignStack LMS{% endblock %}
 
 {% block body %}
-    <h1>Choose a new password</h1>
-
-    <form method="post" action="{{ path('app_reset_password', {token: token}) }}" class="m3-auth-card m3-form" novalidate>
-        <input type="hidden" name="_csrf_token" value="{{ csrf_token('reset_password') }}">
-
-        <div class="m3-field">
-            <label for="password">New password</label>
-            <input id="password" name="password" type="password" autocomplete="new-password" required autofocus>
-            <p class="m3-field__hint">Use at least 12 characters.</p>
-            {% for message in errors.password|default([]) %}
-                <p class="m3-field__error" role="alert">{{ message }}</p>
-            {% endfor %}
+    <section class="m3-auth-shell">
+        <div class="m3-page-header m3-page-header--stacked">
+            <h1>Choose a new password</h1>
+            <p class="m3-supporting-text">Pick a new password to recover access to your account.</p>
         </div>
 
-        <div class="m3-field">
-            <label for="password_confirmation">Confirm new password</label>
-            <input id="password_confirmation" name="password_confirmation" type="password" autocomplete="new-password" required>
-            {% for message in errors.password_confirmation|default([]) %}
-                <p class="m3-field__error" role="alert">{{ message }}</p>
-            {% endfor %}
-        </div>
+        <form method="post" action="{{ path('app_reset_password', {token: token}) }}" class="m3-card m3-card--auth" novalidate>
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token('reset_password') }}">
 
-        <button type="submit" class="m3-button">Reset password</button>
-    </form>
+            {% set password_errors = errors.password|default([]) %}
+            <div class="m3-field">
+                <label class="m3-field__label" for="password">New password</label>
+                <input class="m3-field__control" id="password" name="password" type="password" autocomplete="new-password" required autofocus aria-describedby="reset-password-hint{% if password_errors %} reset-password-error{% endif %}"{% if password_errors %} aria-invalid="true"{% endif %}>
+                <p id="reset-password-hint" class="m3-field__hint">Use at least 12 characters.</p>
+                {% if password_errors %}
+                    <div id="reset-password-error">
+                        {% for message in password_errors %}
+                            <p class="m3-field__error" role="alert">{{ message }}</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+
+            {% set confirm_errors = errors.password_confirmation|default([]) %}
+            <div class="m3-field">
+                <label class="m3-field__label" for="password_confirmation">Confirm new password</label>
+                <input class="m3-field__control" id="password_confirmation" name="password_confirmation" type="password" autocomplete="new-password" required{% if confirm_errors %} aria-invalid="true" aria-describedby="reset-confirm-error"{% endif %}>
+                {% if confirm_errors %}
+                    <div id="reset-confirm-error">
+                        {% for message in confirm_errors %}
+                            <p class="m3-field__error" role="alert">{{ message }}</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="m3-form-actions">
+                <button type="submit" class="m3-button m3-button--lg m3-button--block">
+                    <span class="material-symbols-rounded" aria-hidden="true">&#xE899;</span>
+                    <span>Reset password</span>
+                </button>
+            </div>
+        </form>
+    </section>
 {% endblock %}

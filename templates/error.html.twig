@@ -3,6 +3,19 @@
 {% block title %}Something went wrong - SovereignStack LMS{% endblock %}
 
 {% block body %}
-    <h1>Something went wrong</h1>
-    <p>The request could not be completed. Please try again or return to the <a href="{{ path('app_dashboard') }}">home page</a>.</p>
+    <section class="m3-auth-shell">
+        <div class="m3-card m3-card--auth m3-error-card">
+            <div class="m3-error-card__icon">
+                <span class="material-symbols-rounded" aria-hidden="true">&#xF8B6;</span>
+            </div>
+            <h1>Something went wrong</h1>
+            <p class="m3-supporting-text">The request could not be completed. Try again or go back to the home page.</p>
+            <div class="m3-form-actions">
+                <a class="m3-button m3-button--lg" href="{{ path('app_dashboard') }}">
+                    <span class="material-symbols-rounded" aria-hidden="true">&#xE9B2;</span>
+                    <span>Back to home</span>
+                </a>
+            </div>
+        </div>
+    </section>
 {% endblock %}

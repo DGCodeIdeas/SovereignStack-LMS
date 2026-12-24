@@ -3,30 +3,43 @@
 {% block title %}Sign in - SovereignStack LMS{% endblock %}
 
 {% block body %}
-    <h1>Sign in</h1>
-
-    {% if error %}
-        <div class="m3-banner m3-banner--error" role="alert">{{ error.message }}</div>
-    {% endif %}
-
-    <form method="post" action="{{ path('app_login') }}" class="m3-auth-card m3-form">
-        <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
-
-        <div class="m3-field">
-            <label for="email">Email address</label>
-            <input id="email" name="email" type="email" value="{{ last_username }}" autocomplete="email" required autofocus>
+    <section class="m3-auth-shell">
+        <div class="m3-page-header m3-page-header--stacked">
+            <h1>Sign in</h1>
+            <p class="m3-supporting-text">Use your SovereignStack LMS email and password.</p>
         </div>
 
-        <div class="m3-field">
-            <label for="password">Password</label>
-            <input id="password" name="password" type="password" autocomplete="current-password" required>
-        </div>
+        {% if error %}
+            <div class="m3-banner m3-banner--error" role="alert">
+                <span class="material-symbols-rounded m3-banner__icon" aria-hidden="true">&#xF8B6;</span>
+                <div class="m3-banner__body">{{ error.message }}</div>
+            </div>
+        {% endif %}
 
-        <button type="submit" class="m3-button">Sign in</button>
-    </form>
+        <form method="post" action="{{ path('app_login') }}" class="m3-card m3-card--auth">
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
 
-    <p class="m3-form-links">
-        <a href="{{ path('app_register') }}">Create an account</a>
-        <a href="{{ path('app_request_password_reset') }}">Forgot your password?</a>
-    </p>
+            <div class="m3-field">
+                <label class="m3-field__label" for="email">Email address</label>
+                <input class="m3-field__control" id="email" name="email" type="email" value="{{ last_username }}" autocomplete="email" required autofocus>
+            </div>
+
+            <div class="m3-field">
+                <label class="m3-field__label" for="password">Password</label>
+                <input class="m3-field__control" id="password" name="password" type="password" autocomplete="current-password" required>
+            </div>
+
+            <div class="m3-form-actions">
+                <button type="submit" class="m3-button m3-button--lg m3-button--block">
+                    <span class="material-symbols-rounded" aria-hidden="true">&#xEA77;</span>
+                    <span>Sign in</span>
+                </button>
+            </div>
+        </form>
+
+        <p class="m3-form-links">
+            <a href="{{ path('app_register') }}">Create an account</a>
+            <a href="{{ path('app_request_password_reset') }}">Forgot your password?</a>
+        </p>
+    </section>
 {% endblock %}

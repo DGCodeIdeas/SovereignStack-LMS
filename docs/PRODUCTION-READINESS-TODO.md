@@ -1,7 +1,7 @@
 # Production Readiness — Progression Tracker
 
 **Plan source of truth:** [`PRODUCTION-READINESS-PLAN.md`](PRODUCTION-READINESS-PLAN.md) (SS-LMS-PROD-PLAN-001 v1.0)
-**Baseline:** `main` at `41e1b1b` (merge of PR #37)
+**Baseline:** `main` at `c2a0a8a` (merge of PR #40)
 **Tracker started:** 2026-12-23
 
 Status legend: `[ ]` not started · `[~]` in progress · `[x]` complete · `[!]` blocked
@@ -10,7 +10,7 @@ Status legend: `[ ]` not started · `[~]` in progress · `[x]` complete · `[!]`
 
 ## Current focus
 
-Remaining P0 foundations next (config cutover C0–C3 complete, C4 optional). The Material Design 3 UI **UI0 foundation is implemented** (PR #39); UI1 shell/identity is the next UI slice and can proceed in parallel. The standalone build is a development/internal foundation until the P0 exit gate passes. Do not start P1–P5 implementation PRs until their entry gates are agreed.
+Remaining P0 foundations next (config cutover C0–C3 complete, C4 optional). Material Design 3 **UI0 + UI1 are implemented** (shell, auth/account & error templates live; reusable `.kilo/` UI skills/agents/commands/MCP/plugin active); UI2 (organisation/admin templates) is the next UI slice. The standalone build is a development/internal foundation until the P0 exit gate passes. Do not start P1–P5 implementation PRs until their entry gates are agreed.
 
 ---
 
@@ -24,7 +24,7 @@ Remaining P0 foundations next (config cutover C0–C3 complete, C4 optional). Th
 | Enterprise must-haves | SSO/SCIM + public API/webhooks; commerce deferred to owning programme |
 | Proof rule | “Production-level” only after P0–P5 exit gates pass with evidence |
 | Configuration format | Native Symfony PHP config + `config/app.toml` via `internal/toml ^1.1`; C1–C3 cutover complete, C4 optional (see `docs/YAML-TO-TOML-CONFIG-MIGRATION-TODO.md`) |
-| UI programme | **Approved Material Design 3 migration**: owned M3 token CSS + Twig refresh, selective Expressive, light+dark via `prefers-color-scheme` from `#2457c5`, self-hosted Roboto/Material Symbols; **UI0 foundation implemented**, UI1–UI4 pending (see `docs/MATERIAL-DESIGN-UI-UX-MIGRATION.md` / `docs/MATERIAL-DESIGN-TOKENS.md`) |
+| UI programme | **Approved Material Design 3 migration**: owned M3 token CSS + Twig refresh, selective Expressive, light+dark via `prefers-color-scheme` from `#2457c5`, self-hosted Roboto/Material Symbols; **UI0 + UI1 implemented**, UI2–UI4 pending (see `docs/MATERIAL-DESIGN-UI-UX-MIGRATION.md`, `docs/MATERIAL-DESIGN-TOKENS.md`, `docs/MATERIAL-DESIGN-TEMPLATE-RESEARCH.md`) |
 | PR rule | Analyse and merge previous eligible PRs before pushing the next PR |
 
 ---
@@ -130,7 +130,7 @@ Remaining P0 foundations next (config cutover C0–C3 complete, C4 optional). Th
 ## Parallel programme — Material Design 3 UI migration (approved)
 
 - [x] UI0 Foundation: M3 light/dark tokens from `#2457c5` (`SchemeContent`), CSS layers, self-hosted Roboto (43 KB OFL) + Material Symbols (40 KB PUA subset, Apache-2.0) with licenses, base shell/focus/skip link, base template asset/meta links; contrast/asset checks in `DesignTokensTest` (PR #39).
-- [~] UI1 Shell + identity/account: M3 top app bar with brand icon and nav pills, flash banners/snackbars, auth cards, M3 buttons/fields/cards/chips/data tables, all 19 templates updated (PR #40).
+- [x] UI1 Shell + identity/account: M3 top app bar with `aria-current="page"` and icons, severity-aware flash banners, shared M3 component CSS (`components.css` unlinking `app.css`), centered auth/error cards, `aria-invalid`/`aria-describedby` field error wiring on register/reset/change-password, account details/chips, plus multi-engine template research and reusable `.kilo/` skills/agents/commands/MCP/plugin (PR #40 + PR #41).
 - [ ] UI2 Organisation/admin: cards, filter forms, responsive data tables, chips, danger actions.
 - [ ] UI3 Course/learning/enrollment: course hierarchy/forms, catalogue, lesson prose, progress tables/forms, error state.
 - [ ] UI4 Cleanup/QA: remove legacy CSS selectors/classes, accessibility/dark/reduced-motion/zoom/responsive/visual checks, docs.
@@ -175,7 +175,7 @@ Remaining P0 foundations next (config cutover C0–C3 complete, C4 optional). Th
 - [ ] P4 — analytics/support/operations maturity
 - [ ] P5 — SStack adapter + hosted cutover
 - [x] UI0 — `feat: add Material 3 token foundation` (tokens, base CSS, self-hosted fonts/icons) — PR #39
-- [ ] UI1 — `feat: migrate shell and identity/account UI to Material 3`
+- [x] UI1 — `feat: migrate shell and identity/account UI to Material 3` — PR #40 + PR #41 (research, `.kilo/` ecosystem & full visible M3 cutover)
 - [ ] UI2 — `feat: migrate organisation and admin UI to Material 3`
 - [ ] UI3 — `feat: migrate course, learning and enrollment UI to Material 3`
 - [ ] UI4 — `docs: complete Material Design 3 UI migration` (cleanup, accessibility/visual QA)
@@ -212,4 +212,4 @@ Rule: analyse and merge each previous eligible PR before pushing the next PR.
 | 2026-12-24 | P0-CFG C3 implemented: PHP/TOML configs active, 12 YAML configs deleted, `ConfigFormatTest` guard added; local checks green; CI pending PR C3. |
 | 2026-12-24 | Material Design UI programme fused into production readiness (PR #37); UI implementation pending. |
 | 2026-12-24 | Material UI0 foundation implemented (PR #39): M3 light/dark tokens, base CSS/layers/skip link, self-hosted Roboto 43 KB + Material Symbols 40 KB subset, `DesignTokensTest`; UI1–UI4 pending. |
-| 2026-12-24 | Material Design 3 UI migration approved and fused into the production programme as parallel UI0–UI4; implementation not started. |
+| 2026-12-24 | Multi-engine Material Design template research documented, reusable `.kilo/` skills/agents/commands/MCP/plugin created, and full visible Material UI1 cutover (`app.css` unlinked, `aria-current`/`aria-invalid`/`aria-describedby`, severity-aware banners) implemented (PR #40 + PR #41). |

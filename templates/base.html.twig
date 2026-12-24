@@ -7,63 +7,100 @@
         <meta name="theme-color" content="#faf8ff" media="(prefers-color-scheme: light)">
         <meta name="theme-color" content="#11131a" media="(prefers-color-scheme: dark)">
         <title>{% block title %}SovereignStack LMS{% endblock %}</title>
-        <link rel="stylesheet" href="/assets/css/tokens.css">
-        <link rel="stylesheet" href="/assets/css/material-symbols.css">
-        <link rel="stylesheet" href="/assets/css/base.css">
-        <link rel="stylesheet" href="/assets/css/components.css">
-        <link rel="stylesheet" href="/assets/app.css">
+        <link rel="stylesheet" href="/assets/css/tokens.css?v=20261224-ui1">
+        <link rel="stylesheet" href="/assets/css/material-symbols.css?v=20261224-ui1">
+        <link rel="stylesheet" href="/assets/css/base.css?v=20261224-ui1">
+        <link rel="stylesheet" href="/assets/css/components.css?v=20261224-ui1">
     </head>
     <body>
         <a class="m3-skip-link" href="#main-content">Skip to main content</a>
+        {% set current_route = app.request ? app.request.attributes.get('_route') : '' %}
         <header class="m3-top-app-bar">
-            <a class="m3-brand" href="{{ path('app_dashboard') }}">
-                <span class="material-symbols-rounded" aria-hidden="true">&#xE80C;</span>
-                SovereignStack LMS
-            </a>
-            <nav aria-label="Main navigation">
+            <nav class="m3-top-app-bar__inner" aria-label="Main navigation">
+                <a class="m3-brand" href="{{ path('app_dashboard') }}">
+                    <span class="m3-brand__badge">
+                        <span class="material-symbols-rounded" aria-hidden="true">&#xE80C;</span>
+                    </span>
+                    <span>SovereignStack LMS</span>
+                </a>
                 <ul class="m3-nav-list">
                     {% if app.user %}
-                        <li><a class="m3-nav-link" href="{{ path('app_learn_courses') }}">Courses</a></li>
-                        <li><a class="m3-nav-link" href="{{ path('app_enrollments') }}">My enrollments</a></li>
-                        <li><a class="m3-nav-link" href="{{ path('app_organisations') }}">Organisations</a></li>
+                        <li>
+                            <a class="m3-nav-link" href="{{ path('app_learn_courses') }}"{% if current_route in ['app_learn_courses', 'app_learn_course'] %} aria-current="page"{% endif %}>
+                                <span class="material-symbols-rounded" aria-hidden="true">&#xE86E;</span>
+                                <span>Courses</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="m3-nav-link" href="{{ path('app_enrollments') }}"{% if current_route in ['app_enrollments', 'app_enrollment_show'] %} aria-current="page"{% endif %}>
+                                <span class="material-symbols-rounded" aria-hidden="true">&#xF047;</span>
+                                <span>My enrollments</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="m3-nav-link" href="{{ path('app_organisations') }}"{% if current_route in ['app_organisations', 'app_organisation_members'] %} aria-current="page"{% endif %}>
+                                <span class="material-symbols-rounded" aria-hidden="true">&#xF233;</span>
+                                <span>Organisations</span>
+                            </a>
+                        </li>
                         {% if is_granted('ROLE_PLATFORM_ADMIN') %}
-                            <li><a class="m3-nav-link" href="{{ path('app_admin_users') }}">Admin</a></li>
+                            <li>
+                                <a class="m3-nav-link" href="{{ path('app_admin_users') }}"{% if current_route in ['app_admin_users', 'app_admin_user_show'] %} aria-current="page"{% endif %}>
+                                    <span class="material-symbols-rounded" aria-hidden="true">&#xEF3D;</span>
+                                    <span>Admin</span>
+                                </a>
+                            </li>
                         {% endif %}
-                        <li><a class="m3-nav-link" href="{{ path('app_account') }}">Account</a></li>
-                        <li><a class="m3-nav-link" href="{{ path('app_logout') }}">Log out</a></li>
+                        <li>
+                            <a class="m3-nav-link" href="{{ path('app_account') }}"{% if current_route == 'app_account' %} aria-current="page"{% endif %}>
+                                <span class="material-symbols-rounded" aria-hidden="true">&#xF20B;</span>
+                                <span>Account</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="m3-nav-link" href="{{ path('app_change_password') }}"{% if current_route == 'app_change_password' %} aria-current="page"{% endif %}>
+                                <span class="material-symbols-rounded" aria-hidden="true">&#xE899;</span>
+                                <span>Change password</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="m3-nav-link" href="{{ path('app_logout') }}">
+                                <span class="material-symbols-rounded" aria-hidden="true">&#xE9BA;</span>
+                                <span>Log out</span>
+                            </a>
+                        </li>
                     {% else %}
-                        <li><a class="m3-nav-link" href="{{ path('app_login') }}">Sign in</a></li>
-                        <li><a class="m3-nav-link" href="{{ path('app_register') }}">Register</a></li>
+                        <li>
+                            <a class="m3-nav-link" href="{{ path('app_login') }}"{% if current_route == 'app_login' %} aria-current="page"{% endif %}>
+                                <span class="material-symbols-rounded" aria-hidden="true">&#xEA77;</span>
+                                <span>Sign in</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="m3-nav-link m3-nav-link--accent" href="{{ path('app_register') }}"{% if current_route == 'app_register' %} aria-current="page"{% endif %}>
+                                <span class="material-symbols-rounded" aria-hidden="true">&#xF0D3;</span>
+                                <span>Create account</span>
+                            </a>
+                        </li>
                     {% endif %}
                 </ul>
             </nav>
         </header>
 
-        <main id="main-content" class="m3-container">
-            {% for label, messages in app.flashes %}
-                {% for message in messages %}
-                    {% if label in ['error', 'danger'] %}
-                        <div class="m3-banner m3-banner--{{ label }}" role="alert">
-                            <span class="material-symbols-rounded" aria-hidden="true">&#xF8B6;</span>
-                            <span>{{ message }}</span>
+        <main id="main-content" class="m3-main">
+            <div class="m3-container">
+                {% for label, messages in app.flashes %}
+                    {% set is_alert = label in ['error', 'danger', 'warning'] %}
+                    {% for message in messages %}
+                        <div class="m3-banner m3-banner--{{ label }}" role="{{ is_alert ? 'alert' : 'status' }}">
+                            <span class="material-symbols-rounded m3-banner__icon" aria-hidden="true">{% if label in ['error', 'danger'] %}&#xF8B6;{% elseif label == 'warning' %}&#xF083;{% elseif label == 'success' %}&#xF0BE;{% else %}&#xE88E;{% endif %}</span>
+                            <div class="m3-banner__body">{{ message }}</div>
                         </div>
-                    {% elseif label == 'warning' %}
-                        <div class="m3-banner m3-banner--warning" role="alert">
-                            <span class="material-symbols-rounded" aria-hidden="true">&#xF083;</span>
-                            <span>{{ message }}</span>
-                        </div>
-                    {% else %}
-                        <div class="m3-snackbar" role="status" aria-live="polite">
-                            <div class="m3-snackbar__content">
-                                <span class="material-symbols-rounded" aria-hidden="true">&#xE88E;</span>
-                                <span>{{ message }}</span>
-                            </div>
-                        </div>
-                    {% endif %}
+                    {% endfor %}
                 {% endfor %}
-            {% endfor %}
 
-            {% block body %}{% endblock %}
+                {% block body %}{% endblock %}
+            </div>
         </main>
     </body>
 </html>
