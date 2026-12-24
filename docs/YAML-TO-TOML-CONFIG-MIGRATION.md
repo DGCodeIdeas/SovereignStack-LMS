@@ -5,7 +5,7 @@
 | Document ID | SS-LMS-ARCH-CONFIG-001 |
 | Version | 1.0 — implementation-ready proposal |
 | Date | 2026-12-22 |
-| Baseline | `main` at `91408059084af842678a07475f78e736e64b792b` (merge of PR #32, post-MVC/domain cleanup) |
+| Baseline | `main` at `41e1b1b` (merge of PR #37, post-MVC/domain/config cleanups) |
 | Status | C3 cutover implemented: PHP/TOML configs active in `config/`, YAML config files deleted; C4 optional cleanup pending |
 | Programme tracking | Fused into `docs/PRODUCTION-READINESS-PLAN.md` §6 (P0-CFG) and `docs/PRODUCTION-READINESS-TODO.md`; this file remains the detailed config design |
 | Related documents | `docs/TEMPORARY-MVC-MIGRATION-ARCHITECTURE.md`, `docs/MVC-MIGRATION-TODO.md`, `docs/SSTACK-MVC-SERVICE-MANIFEST.md`, `docs/PRODUCTION-READINESS-PLAN.md` |

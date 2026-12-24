@@ -1,7 +1,7 @@
 # YAML-to-TOML Config Migration — Progression Tracker
 
 **Architecture source of truth:** [`YAML-TO-TOML-CONFIG-MIGRATION.md`](YAML-TO-TOML-CONFIG-MIGRATION.md) (SS-LMS-ARCH-CONFIG-001 v1.0)
-**Baseline:** `main` at `91408059084af842678a07475f78e736e64b792b` (merge of PR #32, post-MVC clean tree)
+**Baseline:** `main` at `41e1b1b` (merge of PR #37)
 **Tracker started:** 2026-12-22
 
 Status legend: `[ ]` not started · `[~]` in progress · `[x]` complete · `[!]` blocked
@@ -10,7 +10,7 @@ Status legend: `[ ]` not started · `[~]` in progress · `[x]` complete · `[!]`
 
 ## Current focus
 
-PR C3 implemented on `refactor/config-cutover` — PHP/TOML configs are active in `config/`, all 12 YAML config files and `config_php/` are removed, and `ConfigFormatTest` guards the new format. Next: PR C3 review/merge, then optional C4 cleanup. Programme tracking: `docs/PRODUCTION-READINESS-PLAN.md` §6 (P0-CFG) and `docs/PRODUCTION-READINESS-TODO.md`; this file remains the detailed config checklist.
+C3 merged (PR #35) — PHP/TOML configs are active in `config/`, all 12 YAML config files and `config_php/` are removed, and `ConfigFormatTest` guards the new format. Next: optional C4 cleanup. Programme tracking: `docs/PRODUCTION-READINESS-PLAN.md` §6 (P0-CFG) and `docs/PRODUCTION-READINESS-TODO.md`; this file remains the detailed config checklist.
 
 ---
 
@@ -183,3 +183,4 @@ Rule: analyse and merge each prior eligible PR before pushing the next PR.
 | 2026-12-23 | PR C1 implemented: `internal/toml` 1.1.3, `AppConfig` + `config_php/app.toml`, 11 unit tests; YAML remains active; next: open PR C1 then C2. |
 | 2026-12-24 | PR C2 implemented: all 12 YAML configs mirrored under `config_php/`; `ConfigPhpParityTest` 13 tests green; YAML remains active; next: PR C2 review/merge then C3 cutover. |
 | 2026-12-24 | PR C3 implemented: config cut over to PHP/TOML, 12 YAML configs deleted, `config_php/` removed, `ConfigFormatTest` + route parity/container/static/suites green locally; next: open PR C3. |
+| 2026-12-24 | PR C3 merged (#35): PHP/TOML configs active; C4 optional cleanup pending. |

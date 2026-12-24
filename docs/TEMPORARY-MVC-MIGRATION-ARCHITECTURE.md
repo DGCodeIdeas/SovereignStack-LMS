@@ -173,7 +173,7 @@ The DGLab LMS spoke contains 44 PHP files and 7 test files at baseline. It is a 
 
 ## 3.3 SovereignStack-LMS: verified baseline
 
-The LMS is a standalone Symfony 7.4 application (7.4.23 at the committed baseline; 7.4.27 after the security patches in PRs #11 and #15) on PHP 8.4 with Doctrine DBAL 4.5.1, no ORM, Doctrine Migrations, Twig 3.32.1 and Bootstrap. The committed baseline is `148d3e4` (merge of PR #10, 21 November 2026). PRs #2–#10 are merged; PR #1 remains open but is superseded by the merged foundation work.
+The LMS is a standalone Symfony 7.4 application (7.4.23 at the committed baseline; 7.4.27 after the security patches in PRs #11 and #15) on PHP 8.4 with Doctrine DBAL 4.5.1, no ORM, Doctrine Migrations and Twig 3.32.1 (custom CSS; no Bootstrap dependency). The committed baseline is `148d3e4` (merge of PR #10, 21 November 2026). PRs #2–#10 are merged; PR #1 remains open but is superseded by the merged foundation work.
 
 The README is stale: it still says Gate 2C is "pending review in PR #5" while PRs #5–#10 are merged. The implementation-state evidence is the PR history and `main`, not the README status paragraph.
 
@@ -473,6 +473,7 @@ tests/
 - **Phase 7:** Templates are grouped by journey (`identity/account`, `identity/registration`, `identity/security`, `learning`); `HealthController` lives in `src/Controller/Shared`; `RouteParityTest` executes the 49-route baseline; the old Shared presentation controller path is removed.
 - **Phase 8:** The remaining module `Application`/`Infrastructure`/`Presentation` and `Shared` trees are removed.
 - **Complete domain-derived cleanup:** `DomainException`/`DomainUserAwareInterface` are renamed to `ModelException`/`SecurityUserAwareInterface`, unused `Result`/`Error` wrappers are deleted, stale DDD guards are removed, and duplicate contracts are canonicalised to one definition per capability. Rich models, typed commands/queries and retained contracts remain the temporary MVC/SStack seam by design. Service inputs/contracts/policies/adapters live under `src/Service/<Feature>`, technical support (including exceptions, results, HTTP problems and messenger prototypes) lives under `src/Support`, authentication infrastructure lives under `src/Security/Identity`, and the bootstrap console command lives under `src/Command/Identity`. See `docs/SSTACK-MVC-SERVICE-MANIFEST.md` for the service inventory, ownership and SStack boundary.
+- **Post-Phase-8 updates:** config cutover merged (PR #35; native PHP config + `config/app.toml`, no config YAML) and the approved Material Design UI programme fused into production readiness (PR #37; implementation pending as UI0–UI4).
 
 **Naming decision:** keep `Identity` as the feature name for models, services and repositories (matching the existing entity vocabulary and tests). Use `Controller/Identity` for auth and account screens and `Controller/Admin` only for platform-admin screens. This avoids the v1.0 inconsistency of `Controller/Auth` vs `Model/Identity` while still separating the admin journey. If a later team prefers `Auth`, it is a folder rename, not an architecture change.
 

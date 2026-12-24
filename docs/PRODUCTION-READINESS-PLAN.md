@@ -5,7 +5,7 @@
 | Document ID | SS-LMS-PROD-PLAN-001 |
 | Version | 1.0 — implementation-ready proposal |
 | Date | 2026-12-23 |
-| Baseline | `main` at `5b14c67` (merge of PR #36); config cutover (P0-CFG C0–C3) and planning docs are merged, subsequent production/UI implementation is pending |
+| Baseline | `main` at `41e1b1b` (merge of PR #37); MVC, domain cleanup and P0-CFG config cutover (C0–C3) are merged; remaining P0 foundations and approved UI implementation are pending |
 | Related documents | `docs/TEMPORARY-MVC-MIGRATION-ARCHITECTURE.md`, `docs/SSTACK-MVC-SERVICE-MANIFEST.md`, `docs/MVC-MIGRATION-TODO.md`, `docs/YAML-TO-TOML-CONFIG-MIGRATION.md`, `docs/MATERIAL-DESIGN-UI-UX-MIGRATION.md` |
 | Tracker | `docs/PRODUCTION-READINESS-TODO.md` |
 | Status | Proposed; no production-readiness code implemented yet |
@@ -22,7 +22,7 @@ The target is **not** the current standalone LMS alone. The owner decisions for 
 | Core learning scope | **Interoperable enterprise LMS**: full teaching core plus standards-based interoperability |
 | Compliance/accessibility bar | **WCAG 2.2 AA + FERPA/GDPR education-privacy programme** |
 | Enterprise must-haves | **SSO/SCIM + public API/webhooks**; commerce is deferred (entitlements/billing owned outside this plan unless SStack assigns them) |
-| Configuration format | **Native Symfony PHP config + `config/app.toml` via `internal/toml ^1.1`**; dual-read parity in `config_php/`, then atomic cutover. `.github/workflows/ci.yml` remains YAML (platform exception). Tracked as **P0-CFG** (§6) and detailed in `docs/YAML-TO-TOML-CONFIG-MIGRATION.md` / `docs/YAML-TO-TOML-CONFIG-MIGRATION-TODO.md` |
+| Configuration format | **Native Symfony PHP config + `config/app.toml` via `internal/toml ^1.1`**; C1–C3 cutover complete (dual-read parity in `config_php/`, then atomic cutover). `.github/workflows/ci.yml` remains YAML (platform exception). Tracked as **P0-CFG** (§6) and detailed in `docs/YAML-TO-TOML-CONFIG-MIGRATION.md` / `docs/YAML-TO-TOML-CONFIG-MIGRATION-TODO.md` |
 | UI programme | **Approved Material Design 3 migration**: owned M3 token CSS + Twig refresh, selective Expressive, light+dark via `prefers-color-scheme` from seed `#2457c5`, self-hosted Roboto/Material Symbols; UI0–UI4 (§6 UI), not yet implemented. Detailed in `docs/MATERIAL-DESIGN-UI-UX-MIGRATION.md` |
 | Proof standard | “Production-level” may be claimed only after the Definition of Done in §10 passes with evidence |
 
@@ -39,7 +39,7 @@ Evidence was inspected in the repository (not accepted from titles or prior summ
 - Routes/controllers/services/templates: auth/account, dashboard, organisations/memberships, course authoring/learning, enrolment/progress/completion, platform admin, health/readiness.
 - Security basics: Symfony form login with CSRF (hidden `_csrf_token` on mutating forms), login throttling (5 attempts / 15 minutes), `failed_login_count`/`locked_until` fields, session revocation subscriber, password policy helpers, permission checks in services, organisation-scoped queries, audit + outbox writes in the same transaction.
 - Course lifecycle: draft → review → publish (immutable versions, row-locked publish), archive/new draft, instructors, rich lesson HTML sanitization.
-- Tests/tooling: PHPUnit unit/architecture/integration/functional, PHPStan level max, PHP-CS-Fixer, Composer audit/validate, container/YAML lint in CI, MySQL 8.4 + MariaDB 12.3 integration matrix.
+- Tests/tooling: PHPUnit unit/architecture/integration/functional plus `ConfigFormatTest`/`RouteParityTest` guards, PHPStan level max, PHP-CS-Fixer, Composer audit/validate, container lint in CI, MySQL 8.4 + MariaDB 12.3 integration matrix.
 - Docs: architecture, tracer, migration baselines, identity/organisation, course content, enrollment/learning and shared-infrastructure notes.
 
 ### 2.2 Verified absences (search + route/service/template inventory)
@@ -125,7 +125,7 @@ Owners are role placeholders. Replace with named people at programme kickoff; do
 | Workstream | Deliverables |
 |---|---|
 | Hosting topology | Production target definition (SStack host seam retained); container or VM/systemd equivalent for standalone staging; environment parity (dev/test/staging/prod); secrets management/KMS; TLS/HSTS/CSP/security headers; WAF/rate-limit edge controls |
-| Configuration management (P0-CFG) | Execute `docs/YAML-TO-TOML-CONFIG-MIGRATION-TODO.md` C1–C3 before deployment sign-off: `internal/toml` + `AppConfig` + `config_php/app.toml` (C1), PHP translations + `ConfigPhpParityTest` (C2), atomic cutover/delete YAML + `ConfigFormatTest` (C3). Secrets/topology work targets the final PHP+TOML layout; `.github/workflows/ci.yml` is the sole YAML exception. |
+| Configuration management (P0-CFG) | Completed C1–C3 per `docs/YAML-TO-TOML-CONFIG-MIGRATION-TODO.md`: `internal/toml` + `AppConfig` + `app.toml` (C1), PHP translations + `ConfigPhpParityTest` (C2), atomic cutover/delete YAML + `ConfigFormatTest` (C3). Secrets/topology work targets the final PHP+TOML layout; `.github/workflows/ci.yml` is the sole YAML exception. C4 (`symfony/yaml` retention) remains optional. |
 | Data platform | DB HA/backup policy, PITR, restore drills, object-storage for files, Redis/cache strategy, shared sessions, DB migration/rollback runbook, read/backpressure plan |
 | Async platform | Supervised Messenger consumers, mail queue/retry/dead-letter, outbox relay with idempotent delivery, scheduler/cron ownership, failed-job alerting |
 | Observability | Structured logs with correlation IDs, metrics/traces/error tracking, dashboards, SLOs/error budgets, alert routing/on-call, status page, incident/postmortem runbooks |
@@ -300,7 +300,7 @@ Suggested PR discipline: one workstream slice per PR; analyse/merge previous eli
 | Services | `AuthService`, `AccountService`, `AdminService`, `OrganisationService`, `CourseAuthoringService`, `CoursePublishingService`, `EnrollmentService`, `LearningService` (+ token/audit/outbox/storage support). |
 | Models/repositories | `Model/{Identity,Organisation,Course,Enrollment,Learning,Shared}`; `Repository/{Identity,Organisation,Course,Enrollment,Learning}` (14 DBAL repositories). |
 | Templates | 19 Twig templates; custom CSS, no JS, no i18n catalogue use found. |
-| Tests | PHPUnit unit/architecture/integration/functional (400/149/68 at last full local run; counts vary by suite selection). No browser/a11y/load tooling found. |
+| Tests | PHPUnit unit/architecture/integration/functional (404/149/68 at last full local run; counts vary by suite selection). No browser/a11y/load tooling found. |
 | Deployment | `scripts/lms-server`, Apache template, systemd user-unit template for local `127.0.0.1:8082`; no Dockerfile/compose/IaC/backup assets found. |
 | Async/mail | Messenger transports configured for prototype messages; auth mail is synchronous with transport-failure logging; outbox rows are written but no relay was found. |
 | Security | Login throttling, CSRF, HttpOnly/SameSite/secure-auto cookies, session revocation, permission checks, audit. No MFA/SSO/SCIM/passkeys grep hits in production code. |

@@ -155,7 +155,7 @@ No placeholder interfaces or SStack-specific code are added now.
 | Route parity | `RouteParityTest` against `docs/migration-baseline/routes.csv` (49 routes) |
 | Static analysis | `composer static-analysis` (PHPStan max) |
 | Style | `composer cs-check` |
-| Container/YAML | `php bin/console lint:container`, `php bin/console lint:yaml config --parse-tags` |
+| Container/config format | `php bin/console lint:container`, `ConfigFormatTest` (no config YAML), `RouteParityTest` |
 | Dependency audit | `composer audit` clean |
 | No legacy trees | `MvcDependencyRulesTest::testLegacyLayerTreesAreGone` |
 | No contracts/bus/ORM | `ModuleBoundariesTest` + `MvcDependencyRulesTest` |
