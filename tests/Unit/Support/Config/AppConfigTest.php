@@ -29,7 +29,7 @@ final class AppConfigTest extends TestCase
 
     public function testLoadsRepositoryAppConfigAndPreservesPlaceholders(): void
     {
-        $parameters = AppConfig::load(\dirname(__DIR__, 4).'/config_php/app.toml');
+        $parameters = AppConfig::load(\dirname(__DIR__, 4).'/config/app.toml');
 
         self::assertSame([
             'app.prototype_event_table' => 'messenger_prototype_events',

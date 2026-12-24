@@ -8,7 +8,6 @@ use Doctrine\Bundle\DoctrineBundle\DoctrineBundle;
 use Doctrine\Bundle\MigrationsBundle\DoctrineMigrationsBundle;
 use PHPUnit\Framework\TestCase;
 use Symfony\Bundle\FrameworkBundle\FrameworkBundle;
-use Symfony\Component\Yaml\Yaml;
 
 /**
  * @internal
@@ -45,12 +44,16 @@ final class DependencyRulesTest extends TestCase
 
     public function testDoctrineConfigExistsWithoutOrmSection(): void
     {
-        $path = self::root().'/config/packages/doctrine.yaml';
+        $path = self::root().'/config/packages/doctrine.php';
         self::assertFileExists($path);
 
-        $config = Yaml::parseFile($path);
+        $config = require $path;
         self::assertIsArray($config);
         self::assertArrayNotHasKey('orm', $config);
+
+        $doctrine = $config['doctrine'] ?? null;
+        self::assertIsArray($doctrine);
+        self::assertArrayNotHasKey('orm', $doctrine);
     }
 
     public function testRequiredBundlesAreEnabled(): void

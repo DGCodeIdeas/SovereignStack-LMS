@@ -10,7 +10,7 @@ Status legend: `[ ]` not started · `[~]` in progress · `[x]` complete · `[!]`
 
 ## Current focus
 
-PR C2 implemented on `refactor/php-config-parity` — all 12 active YAML configs have PHP/TOML equivalents under `config_php/`, with `ConfigPhpParityTest` green. YAML remains the active runtime configuration until PR C3. Next: finish PR C2 review/merge, then C3 cutover. Programme tracking: `docs/PRODUCTION-READINESS-PLAN.md` §6 (P0-CFG) and `docs/PRODUCTION-READINESS-TODO.md`; this file remains the detailed config checklist.
+PR C3 implemented on `refactor/config-cutover` — PHP/TOML configs are active in `config/`, all 12 YAML config files and `config_php/` are removed, and `ConfigFormatTest` guards the new format. Next: PR C3 review/merge, then optional C4 cleanup. Programme tracking: `docs/PRODUCTION-READINESS-PLAN.md` §6 (P0-CFG) and `docs/PRODUCTION-READINESS-TODO.md`; this file remains the detailed config checklist.
 
 ---
 
@@ -94,33 +94,33 @@ PR C2 implemented on `refactor/php-config-parity` — all 12 active YAML configs
 
 ## PR C3 — Atomic cutover and YAML deletion
 
-- [ ] Move `config_php/*` into `config/` preserving `packages/` and `routes/` subdirectories; delete `config_php/`.
-- [ ] Delete the 12 YAML files:
-  - [ ] `config/packages/doctrine.yaml`
-  - [ ] `config/packages/doctrine_migrations.yaml`
-  - [ ] `config/packages/framework.yaml`
-  - [ ] `config/packages/mailer.yaml`
-  - [ ] `config/packages/messenger.yaml`
-  - [ ] `config/packages/monolog.yaml`
-  - [ ] `config/packages/security.yaml`
-  - [ ] `config/packages/twig.yaml`
-  - [ ] `config/routes.yaml`
-  - [ ] `config/routes/test/problem_probe.yaml`
-  - [ ] `config/services.yaml`
-  - [ ] `config/services_test.yaml`
-- [ ] Keep `.github/workflows/ci.yml` unchanged as the single YAML platform exception.
-- [ ] Confirm no `src/Kernel.php` change is needed; `MicroKernelTrait` selects `services.php`/`services_test.php`, `routes.php`/`routes/test/*.php`, and `packages/*.php`.
-- [ ] Add `ConfigFormatTest`:
-  - [ ] zero `config/**/*.yaml|yml` files;
-  - [ ] required PHP/TOML files exist;
-  - [ ] `.github/workflows/ci.yml` remains the only project YAML.
-- [ ] Verify:
-  - [ ] `RouteParityTest` (49 routes unchanged);
-  - [ ] container lint + test container services exposed (`EnrollmentService`, `LearningService`);
-  - [ ] PHPStan max, CS Fixer, composer validate/audit;
-  - [ ] unit/architecture, integration, functional suites locally;
+- [x] Move `config_php/*` into `config/` preserving `packages/` and `routes/` subdirectories; delete `config_php/`.
+- [x] Delete the 12 YAML files:
+  - [x] `config/packages/doctrine.yaml`
+  - [x] `config/packages/doctrine_migrations.yaml`
+  - [x] `config/packages/framework.yaml`
+  - [x] `config/packages/mailer.yaml`
+  - [x] `config/packages/messenger.yaml`
+  - [x] `config/packages/monolog.yaml`
+  - [x] `config/packages/security.yaml`
+  - [x] `config/packages/twig.yaml`
+  - [x] `config/routes.yaml`
+  - [x] `config/routes/test/problem_probe.yaml`
+  - [x] `config/services.yaml`
+  - [x] `config/services_test.yaml`
+- [x] Keep `.github/workflows/ci.yml` unchanged as the single YAML platform exception.
+- [x] Confirm no `src/Kernel.php` change is needed; `MicroKernelTrait` selects `services.php`/`services_test.php`, `routes.php`/`routes/test/*.php`, and `packages/*.php`.
+- [x] Add `tests/Architecture/ConfigFormatTest.php`:
+  - [x] zero `config/**/*.yaml|yml` files;
+  - [x] required PHP/TOML files exist and `config_php/` is removed;
+  - [x] `.github/workflows/ci.yml` remains the only project YAML.
+- [~] Verify:
+  - [x] `RouteParityTest` (49 routes unchanged);
+  - [x] container lint (dev/test) + test container services exposed (`EnrollmentService`, `LearningService` via integration wiring);
+  - [x] PHPStan max, CS Fixer, composer validate/audit;
+  - [x] unit/architecture (404 tests / 4,377 assertions), integration (149/908), functional (68/2,588) suites locally;
   - [ ] CI green on MySQL 8.4 + MariaDB 12.3.
-- [ ] Update README, config/migration docs and this tracker; mark PR C3 complete after merge.
+- [x] Update config/migration docs and this tracker (README requires no config-format change); mark PR C3 complete after merge.
 - [ ] Open PR C3.
 
 **Exit condition:** PHP + TOML configs active; no config YAML remains; all behavior/parity/CI gates green; rollback verified by revert plan.
@@ -138,15 +138,15 @@ PR C2 implemented on `refactor/php-config-parity` — all 12 active YAML configs
 
 ## Verification checklist
 
-- [ ] AppConfig valid/malformed/missing/type unit tests pass.
-- [ ] C2 parity tests pass for all package/service/route/parameter files.
-- [ ] C3 `ConfigFormatTest` passes: no config YAML; required PHP/TOML present; CI YAML sole exception.
-- [ ] `RouteParityTest` passes (49 routes unchanged).
-- [ ] `php bin/console lint:container --env=test` passes.
-- [ ] `composer validate --strict` and `composer audit` pass.
-- [ ] PHPStan level max and PHP-CS-Fixer pass.
-- [ ] Unit + architecture, integration and functional suites pass; CI MySQL 8.4/MariaDB 12.3 green.
-- [ ] No schema, migration, route, HTTP or product behaviour change.
+- [x] AppConfig valid/malformed/missing/type/unknown/unreadable unit tests pass (11 tests).
+- [x] C2 parity tests passed before cutover (13 tests / 64 assertions; parity test removed after cutover).
+- [x] C3 `ConfigFormatTest` passes: no config YAML; required PHP/TOML present and staging removed; CI YAML sole exception.
+- [x] `RouteParityTest` passes (49 routes unchanged).
+- [x] `php bin/console lint:container --env=test` and `--env=dev` pass.
+- [x] `composer validate --strict` and `composer audit` pass.
+- [x] PHPStan level max and PHP-CS-Fixer pass.
+- [x] Unit + architecture, integration and functional suites pass locally (CI pending PR C3).
+- [x] No schema, migration, route, HTTP or product behaviour change.
 
 ---
 
@@ -154,7 +154,7 @@ PR C2 implemented on `refactor/php-config-parity` — all 12 active YAML configs
 
 - [x] C1 — `feat: add TOML application config loader` (`internal/toml`, `AppConfig`, `config_php/app.toml`, tests) — PR #33
 - [x] C2 — `refactor: add PHP config equivalents and parity tests` (`config_php/*`, `ConfigPhpParityTest`) — PR #34
-- [ ] C3 — `refactor: cut over config to native PHP and TOML` (move files, delete YAML, `ConfigFormatTest`)
+- [~] C3 — `refactor: cut over config to native PHP and TOML` (move files, delete YAML, `ConfigFormatTest`) — PR pending
 - [ ] C4 — `docs: finalize YAML-to-TOML config migration` (optional cleanup/docs)
 
 Rule: analyse and merge each prior eligible PR before pushing the next PR.
@@ -182,3 +182,4 @@ Rule: analyse and merge each prior eligible PR before pushing the next PR.
 | 2026-12-22 | Config migration plan (SS-LMS-ARCH-CONFIG-001) and progression tracker created; decisions recorded; no config files changed; next: PR C1. |
 | 2026-12-23 | PR C1 implemented: `internal/toml` 1.1.3, `AppConfig` + `config_php/app.toml`, 11 unit tests; YAML remains active; next: open PR C1 then C2. |
 | 2026-12-24 | PR C2 implemented: all 12 YAML configs mirrored under `config_php/`; `ConfigPhpParityTest` 13 tests green; YAML remains active; next: PR C2 review/merge then C3 cutover. |
+| 2026-12-24 | PR C3 implemented: config cut over to PHP/TOML, 12 YAML configs deleted, `config_php/` removed, `ConfigFormatTest` + route parity/container/static/suites green locally; next: open PR C3. |
