@@ -130,7 +130,7 @@ Remaining P0 foundations next (config cutover C0–C3 complete, C4 optional). Th
 ## Parallel programme — Material Design 3 UI migration (approved)
 
 - [x] UI0 Foundation: M3 light/dark tokens from `#2457c5` (`SchemeContent`), CSS layers, self-hosted Roboto (43 KB OFL) + Material Symbols (40 KB PUA subset, Apache-2.0) with licenses, base shell/focus/skip link, base template asset/meta links; contrast/asset checks in `DesignTokensTest` (PR #39).
-- [ ] UI1 Shell + identity/account: top app bar/navigation, flash banners, forms/buttons, auth/account templates.
+- [~] UI1 Shell + identity/account: M3 top app bar with brand icon and nav pills, flash banners/snackbars, auth cards, M3 buttons/fields/cards/chips/data tables, all 19 templates updated (PR #40).
 - [ ] UI2 Organisation/admin: cards, filter forms, responsive data tables, chips, danger actions.
 - [ ] UI3 Course/learning/enrollment: course hierarchy/forms, catalogue, lesson prose, progress tables/forms, error state.
 - [ ] UI4 Cleanup/QA: remove legacy CSS selectors/classes, accessibility/dark/reduced-motion/zoom/responsive/visual checks, docs.

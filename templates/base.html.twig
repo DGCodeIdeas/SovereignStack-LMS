@@ -15,32 +15,51 @@
     </head>
     <body>
         <a class="m3-skip-link" href="#main-content">Skip to main content</a>
-        <header class="site-header">
-            <nav class="site-nav" aria-label="Main navigation">
-                <a class="brand" href="{{ path('app_dashboard') }}">SovereignStack LMS</a>
-                <div class="nav-links">
+        <header class="m3-top-app-bar">
+            <a class="m3-brand" href="{{ path('app_dashboard') }}">
+                <span class="material-symbols-rounded" aria-hidden="true">&#xE80C;</span>
+                SovereignStack LMS
+            </a>
+            <nav aria-label="Main navigation">
+                <ul class="m3-nav-list">
                     {% if app.user %}
-                        <a href="{{ path('app_learn_courses') }}">Courses</a>
-                        <a href="{{ path('app_enrollments') }}">My enrollments</a>
-                        <a href="{{ path('app_organisations') }}">Organisations</a>
+                        <li><a class="m3-nav-link" href="{{ path('app_learn_courses') }}">Courses</a></li>
+                        <li><a class="m3-nav-link" href="{{ path('app_enrollments') }}">My enrollments</a></li>
+                        <li><a class="m3-nav-link" href="{{ path('app_organisations') }}">Organisations</a></li>
                         {% if is_granted('ROLE_PLATFORM_ADMIN') %}
-                            <a href="{{ path('app_admin_users') }}">Admin</a>
+                            <li><a class="m3-nav-link" href="{{ path('app_admin_users') }}">Admin</a></li>
                         {% endif %}
-                        <a href="{{ path('app_account') }}">Account</a>
-                        <a href="{{ path('app_change_password') }}">Change password</a>
-                        <a href="{{ path('app_logout') }}">Log out</a>
+                        <li><a class="m3-nav-link" href="{{ path('app_account') }}">Account</a></li>
+                        <li><a class="m3-nav-link" href="{{ path('app_logout') }}">Log out</a></li>
                     {% else %}
-                        <a href="{{ path('app_login') }}">Sign in</a>
-                        <a href="{{ path('app_register') }}">Register</a>
+                        <li><a class="m3-nav-link" href="{{ path('app_login') }}">Sign in</a></li>
+                        <li><a class="m3-nav-link" href="{{ path('app_register') }}">Register</a></li>
                     {% endif %}
-                </div>
+                </ul>
             </nav>
         </header>
 
-        <main id="main-content" class="container">
+        <main id="main-content" class="m3-container">
             {% for label, messages in app.flashes %}
                 {% for message in messages %}
-                    <div class="alert alert-{{ label }}" role="status">{{ message }}</div>
+                    {% if label in ['error', 'danger'] %}
+                        <div class="m3-banner m3-banner--{{ label }}" role="alert">
+                            <span class="material-symbols-rounded" aria-hidden="true">&#xF8B6;</span>
+                            <span>{{ message }}</span>
+                        </div>
+                    {% elseif label == 'warning' %}
+                        <div class="m3-banner m3-banner--warning" role="alert">
+                            <span class="material-symbols-rounded" aria-hidden="true">&#xF083;</span>
+                            <span>{{ message }}</span>
+                        </div>
+                    {% else %}
+                        <div class="m3-snackbar" role="status" aria-live="polite">
+                            <div class="m3-snackbar__content">
+                                <span class="material-symbols-rounded" aria-hidden="true">&#xE88E;</span>
+                                <span>{{ message }}</span>
+                            </div>
+                        </div>
+                    {% endif %}
                 {% endfor %}
             {% endfor %}
 

@@ -7,7 +7,7 @@
 | Date | 2026-12-22 |
 | Baseline | `main` at `0b0c6d8` (merge of PR #38, post-MVC/domain/config cleanups) |
 | Scope | Replace the current custom/Bootstrap-assumed UI with Material Design 3 (M3) using an owned token CSS system and a full Twig refresh |
-| Status | UI0 implemented (tokens/base CSS/self-hosted assets, PR #39); UI1–UI4 pending |
+| Status | UI0 (tokens/base CSS/assets) and UI1 (visible M3 shell + all templates) implemented (PRs #39–#40); UI2–UI4 QA/cleanup pending |
 | Design tokens | `docs/MATERIAL-DESIGN-TOKENS.md` (token source, contrast results, font/icon licenses and PUA map) |
 | Programme tracking | Fused into `docs/PRODUCTION-READINESS-PLAN.md` §6 (UI programme) and `docs/PRODUCTION-READINESS-TODO.md`; this file remains the detailed UI design |
 

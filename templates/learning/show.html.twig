@@ -7,7 +7,7 @@
 
     <h1>{{ course.title }}</h1>
 
-    <section class="panel">
+    <section class="m3-card">
         <h2>Course description</h2>
 
         {% if course.description is not empty %}
@@ -17,7 +17,7 @@
         {% endif %}
     </section>
 
-    <section class="panel">
+    <section class="m3-card">
         <h2>Course content</h2>
 
         {% if course.modules is empty %}
@@ -26,7 +26,7 @@
             {% for module in course.modules %}
                 <h3>
                     {{ module.title }}
-                    <span class="tag">{{ module.isRequired ? 'Required' : 'Optional' }}</span>
+                    <span class="m3-chip">{{ module.isRequired ? 'Required' : 'Optional' }}</span>
                 </h3>
 
                 {% if module.lessons is empty %}
@@ -42,12 +42,12 @@
         {% endif %}
     </section>
 
-    <section class="panel">
+    <section class="m3-card">
         <h2>Enroll</h2>
 
         <form method="post" action="{{ path('app_enroll_course', {courseId: course.courseId}) }}">
             <input type="hidden" name="_csrf_token" value="{{ csrf_token('enroll_course') }}">
-            <button type="submit" class="button">Enroll in this course</button>
+            <button type="submit" class="m3-button">Enroll in this course</button>
         </form>
     </section>
 {% endblock %}
