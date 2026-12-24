@@ -1,6 +1,6 @@
 /*
- * SovereignStack LMS — Material Design 3 base layer (UI0)
- * Loaded before legacy app.css during UI0; UI1 removes legacy component styles.
+ * SovereignStack LMS — Material Design 3 base layer (UI0/UI1)
+ * Tonal surface hierarchy: surface-container-low page ground, surface-container-lowest cards.
  */
 
 @font-face {
@@ -78,14 +78,14 @@
 @layer base {
     :root {
         font-family: var(--md-sys-typescale-font-family);
-        background-color: var(--md-sys-color-background);
-        color: var(--md-sys-color-on-background);
+        background-color: var(--md-sys-color-surface-container-low);
+        color: var(--md-sys-color-on-surface);
     }
 
     body {
         min-height: 100vh;
-        background-color: var(--md-sys-color-background);
-        color: var(--md-sys-color-on-background);
+        background-color: var(--md-sys-color-surface-container-low);
+        color: var(--md-sys-color-on-surface);
         font-family: var(--md-sys-typescale-font-family);
         font-size: var(--md-sys-typescale-body-large-size);
         line-height: var(--md-sys-typescale-body-large-line-height);
@@ -96,30 +96,41 @@
     :where(h1) {
         font-size: var(--md-sys-typescale-headline-medium-size);
         line-height: var(--md-sys-typescale-headline-medium-line-height);
-        font-weight: var(--md-sys-typescale-headline-medium-weight);
+        font-weight: 500;
+        letter-spacing: -0.015em;
+        color: var(--md-sys-color-on-surface);
+        text-wrap: balance;
     }
 
     :where(h2) {
         font-size: var(--md-sys-typescale-title-large-size);
         line-height: var(--md-sys-typescale-title-large-line-height);
-        font-weight: var(--md-sys-typescale-title-large-weight);
+        font-weight: 500;
+        color: var(--md-sys-color-on-surface);
+        text-wrap: balance;
     }
 
     :where(h3) {
         font-size: var(--md-sys-typescale-title-medium-size);
         line-height: var(--md-sys-typescale-title-medium-line-height);
         font-weight: var(--md-sys-typescale-title-medium-weight);
+        color: var(--md-sys-color-on-surface);
     }
 
     :where(h4) {
         font-size: var(--md-sys-typescale-title-small-size);
         line-height: var(--md-sys-typescale-title-small-line-height);
         font-weight: var(--md-sys-typescale-title-small-weight);
+        color: var(--md-sys-color-on-surface);
+    }
+
+    :where(p) {
+        text-wrap: pretty;
     }
 
     :where(a) {
         color: var(--md-sys-color-primary);
-        text-underline-offset: 0.15em;
+        text-underline-offset: 0.18em;
     }
 
     :where(a:hover) {
@@ -156,14 +167,19 @@
 }
 
 @layer layout {
+    .m3-main {
+        padding-block: var(--m3-space-8) var(--m3-space-16);
+    }
+
     .m3-container {
-        width: min(100% - 2 * var(--m3-space-6), 80rem);
+        width: min(100% - 2 * var(--m3-space-6), 76rem);
         margin-inline: auto;
     }
 
-    .m3-auth-container {
-        width: min(100% - 2 * var(--m3-space-4), 28rem);
+    .m3-auth-shell {
+        width: min(100%, 28rem);
         margin-inline: auto;
+        margin-block-start: var(--m3-space-4);
     }
 
     .m3-page-header {
@@ -175,11 +191,24 @@
         margin-block-end: var(--m3-space-6);
     }
 
+    .m3-page-header--stacked {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--m3-space-2);
+        margin-block-end: var(--m3-space-5);
+    }
+
     .m3-page-actions {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
         gap: var(--m3-space-2);
+    }
+
+    .m3-stack {
+        display: flex;
+        flex-direction: column;
+        gap: var(--m3-space-5);
     }
 
     .m3-prose {
@@ -189,20 +218,24 @@
     }
 
     @media (max-width: 599px) {
+        .m3-main {
+            padding-block: var(--m3-space-5) var(--m3-space-12);
+        }
+
         .m3-container {
             width: calc(100% - 2 * var(--m3-space-4));
+        }
+
+        .m3-auth-shell {
+            margin-block-start: 0;
         }
     }
 
     @media (min-width: 840px) {
         .m3-container {
-            width: min(100% - 2 * var(--m3-space-8), 80rem);
+            width: min(100% - 2 * var(--m3-space-8), 76rem);
         }
     }
-}
-
-@layer components {
-    /* Component implementations are added in UI1–UI3. */
 }
 
 @layer utilities {
@@ -225,7 +258,7 @@
         z-index: 1000;
         display: inline-flex;
         align-items: center;
-        min-height: 40px;
+        min-height: 44px;
         padding: var(--m3-space-2) var(--m3-space-4);
         border-radius: var(--md-sys-shape-corner-full);
         background-color: var(--md-sys-color-primary);

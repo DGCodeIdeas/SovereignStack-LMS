@@ -5,8 +5,8 @@
 | Document ID | SS-LMS-PROD-PLAN-001 |
 | Version | 1.0 — implementation-ready proposal |
 | Date | 2026-12-23 |
-| Baseline | `main` at `0b0c6d8` (merge of PR #38); MVC, domain cleanup, P0-CFG config cutover (C0–C3) and M3 UI0 foundation are merged; remaining P0 foundations and UI1–UI4 are pending |
-| Related documents | `docs/TEMPORARY-MVC-MIGRATION-ARCHITECTURE.md`, `docs/SSTACK-MVC-SERVICE-MANIFEST.md`, `docs/MVC-MIGRATION-TODO.md`, `docs/YAML-TO-TOML-CONFIG-MIGRATION.md`, `docs/MATERIAL-DESIGN-UI-UX-MIGRATION.md` |
+| Baseline | `main` at `c2a0a8a` (merge of PR #40); MVC, domain cleanup, P0-CFG config cutover (C0–C3) and M3 UI0+UI1 are implemented; remaining P0 foundations and UI2–UI4 are pending |
+| Related documents | `docs/TEMPORARY-MVC-MIGRATION-ARCHITECTURE.md`, `docs/SSTACK-MVC-SERVICE-MANIFEST.md`, `docs/MVC-MIGRATION-TODO.md`, `docs/YAML-TO-TOML-CONFIG-MIGRATION.md`, `docs/MATERIAL-DESIGN-UI-UX-MIGRATION.md`, `docs/MATERIAL-DESIGN-TEMPLATE-RESEARCH.md` |
 | Tracker | `docs/PRODUCTION-READINESS-TODO.md` |
 | Status | Proposed; no production-readiness code implemented yet |
 
@@ -23,7 +23,7 @@ The target is **not** the current standalone LMS alone. The owner decisions for 
 | Compliance/accessibility bar | **WCAG 2.2 AA + FERPA/GDPR education-privacy programme** |
 | Enterprise must-haves | **SSO/SCIM + public API/webhooks**; commerce is deferred (entitlements/billing owned outside this plan unless SStack assigns them) |
 | Configuration format | **Native Symfony PHP config + `config/app.toml` via `internal/toml ^1.1`**; C1–C3 cutover complete (dual-read parity in `config_php/`, then atomic cutover). `.github/workflows/ci.yml` remains YAML (platform exception). Tracked as **P0-CFG** (§6) and detailed in `docs/YAML-TO-TOML-CONFIG-MIGRATION.md` / `docs/YAML-TO-TOML-CONFIG-MIGRATION-TODO.md` |
-| UI programme | **Approved Material Design 3 migration**: owned M3 token CSS + Twig refresh, selective Expressive, light+dark via `prefers-color-scheme` from seed `#2457c5`, self-hosted Roboto/Material Symbols; **UI0 foundation implemented**, UI1–UI4 pending (§6 UI). Detailed in `docs/MATERIAL-DESIGN-UI-UX-MIGRATION.md` and `docs/MATERIAL-DESIGN-TOKENS.md` |
+| UI programme | **Approved Material Design 3 migration**: owned M3 token CSS + Twig refresh, selective Expressive, light+dark via `prefers-color-scheme` from seed `#2457c5`, self-hosted Roboto/Material Symbols; **UI0 + UI1 implemented**, UI2–UI4 pending (§6 UI). Detailed in `docs/MATERIAL-DESIGN-UI-UX-MIGRATION.md`, `docs/MATERIAL-DESIGN-TOKENS.md` and `docs/MATERIAL-DESIGN-TEMPLATE-RESEARCH.md` |
 | Proof standard | “Production-level” may be claimed only after the Definition of Done in §10 passes with evidence |
 
 This plan does **not** provide legal advice. FERPA/GDPR/operator obligations require privacy counsel/DPO review, data-controller/processor mapping and jurisdiction-specific decisions before any public or institutional production launch.
@@ -220,7 +220,7 @@ Owners are role placeholders. Replace with named people at programme kickoff; do
 | UI3 Course/learning/enrollment | Course hierarchy/forms, catalogue, lesson prose, progress tables/forms, error state |
 | UI4 Cleanup/QA | Remove legacy `app.css` selectors, accessibility/dark/reduced-motion/zoom/responsive checks, docs and visual review |
 
-**Status:** UI0 foundation implemented (tokens/base CSS/self-hosted Roboto + Material Symbols; `DesignTokensTest` contrast/asset guards; PR #39). UI1–UI4 pending.
+**Status:** UI0 (PR #39) and UI1 (PR #40 + PR #41: shell, top app bar with active state, severity-aware banners, auth/account & error templates, shared M3 component CSS with `app.css` unlinked, template research, and reusable `.kilo/` UI tooling) are implemented. UI2–UI4 template refactoring/QA remains pending.
 
 **Exit gate:** all 19 templates use the owned M3 token CSS system; light/dark, keyboard/screen-reader, 200% zoom, reduced-motion and compact/medium/expanded checks pass; functional/route parity remains green. UI completion does not close any P0–P5 functional gap.
 

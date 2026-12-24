@@ -3,46 +3,76 @@
 {% block title %}Register - SovereignStack LMS{% endblock %}
 
 {% block body %}
-    <h1>Create an account</h1>
-
-    <form method="post" action="{{ path('app_register') }}" class="m3-auth-card m3-form" novalidate>
-        <input type="hidden" name="_csrf_token" value="{{ csrf_token('register') }}">
-
-        <div class="m3-field">
-            <label for="email">Email address</label>
-            <input id="email" name="email" type="email" value="{{ email }}" autocomplete="email" required>
-            {% for message in errors.email|default([]) %}
-                <p class="m3-field__error" role="alert">{{ message }}</p>
-            {% endfor %}
+    <section class="m3-auth-shell">
+        <div class="m3-page-header m3-page-header--stacked">
+            <h1>Create an account</h1>
+            <p class="m3-supporting-text">Set up your learner profile and verify your email.</p>
         </div>
 
-        <div class="m3-field">
-            <label for="display_name">Display name</label>
-            <input id="display_name" name="display_name" type="text" value="{{ display_name }}" autocomplete="name">
-            {% for message in errors.display_name|default([]) %}
-                <p class="m3-field__error" role="alert">{{ message }}</p>
-            {% endfor %}
-        </div>
+        <form method="post" action="{{ path('app_register') }}" class="m3-card m3-card--auth" novalidate>
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token('register') }}">
 
-        <div class="m3-field">
-            <label for="password">Password</label>
-            <input id="password" name="password" type="password" autocomplete="new-password" required>
-            <p class="m3-field__hint">Use at least 12 characters.</p>
-            {% for message in errors.password|default([]) %}
-                <p class="m3-field__error" role="alert">{{ message }}</p>
-            {% endfor %}
-        </div>
+            {% set email_errors = errors.email|default([]) %}
+            <div class="m3-field">
+                <label class="m3-field__label" for="email">Email address</label>
+                <input class="m3-field__control" id="email" name="email" type="email" value="{{ email }}" autocomplete="email" required{% if email_errors %} aria-invalid="true" aria-describedby="email-error"{% endif %}>
+                {% if email_errors %}
+                    <div id="email-error">
+                        {% for message in email_errors %}
+                            <p class="m3-field__error" role="alert">{{ message }}</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
 
-        <div class="m3-field">
-            <label for="password_confirmation">Confirm password</label>
-            <input id="password_confirmation" name="password_confirmation" type="password" autocomplete="new-password" required>
-            {% for message in errors.password_confirmation|default([]) %}
-                <p class="m3-field__error" role="alert">{{ message }}</p>
-            {% endfor %}
-        </div>
+            {% set name_errors = errors.display_name|default([]) %}
+            <div class="m3-field">
+                <label class="m3-field__label" for="display_name">Display name</label>
+                <input class="m3-field__control" id="display_name" name="display_name" type="text" value="{{ display_name }}" autocomplete="name"{% if name_errors %} aria-invalid="true" aria-describedby="display-name-error"{% endif %}>
+                {% if name_errors %}
+                    <div id="display-name-error">
+                        {% for message in name_errors %}
+                            <p class="m3-field__error" role="alert">{{ message }}</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
 
-        <button type="submit" class="m3-button">Create account</button>
-    </form>
+            {% set password_errors = errors.password|default([]) %}
+            <div class="m3-field">
+                <label class="m3-field__label" for="password">Password</label>
+                <input class="m3-field__control" id="password" name="password" type="password" autocomplete="new-password" required aria-describedby="password-hint{% if password_errors %} password-error{% endif %}"{% if password_errors %} aria-invalid="true"{% endif %}>
+                <p id="password-hint" class="m3-field__hint">Use at least 12 characters.</p>
+                {% if password_errors %}
+                    <div id="password-error">
+                        {% for message in password_errors %}
+                            <p class="m3-field__error" role="alert">{{ message }}</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
 
-    <p class="m3-form-links"><a href="{{ path('app_login') }}">Already have an account? Sign in</a></p>
+            {% set confirm_errors = errors.password_confirmation|default([]) %}
+            <div class="m3-field">
+                <label class="m3-field__label" for="password_confirmation">Confirm password</label>
+                <input class="m3-field__control" id="password_confirmation" name="password_confirmation" type="password" autocomplete="new-password" required{% if confirm_errors %} aria-invalid="true" aria-describedby="password-confirmation-error"{% endif %}>
+                {% if confirm_errors %}
+                    <div id="password-confirmation-error">
+                        {% for message in confirm_errors %}
+                            <p class="m3-field__error" role="alert">{{ message }}</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="m3-form-actions">
+                <button type="submit" class="m3-button m3-button--lg m3-button--block">
+                    <span class="material-symbols-rounded" aria-hidden="true">&#xF0D3;</span>
+                    <span>Create account</span>
+                </button>
+            </div>
+        </form>
+
+        <p class="m3-form-links"><a href="{{ path('app_login') }}">Already have an account? Sign in</a></p>
+    </section>
 {% endblock %}

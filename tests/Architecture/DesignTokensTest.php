@@ -168,9 +168,18 @@ final class DesignTokensTest extends TestCase
             'class="m3-skip-link"',
             'href="#main-content"',
             'id="main-content"',
+            "role=\"{{ is_alert ? 'alert' : 'status' }}\"",
         ] as $needle) {
             self::assertStringContainsString($needle, $template, sprintf('base.html.twig must contain "%s".', $needle));
         }
+
+        self::assertStringNotContainsString('/assets/app.css', $template, 'base.html.twig must no longer load legacy app.css.');
+    }
+
+    public function testComponentCssUsesTokensOnly(): void
+    {
+        $css = self::asset('css/components.css');
+        self::assertDoesNotMatchRegularExpression('/#[0-9a-f]{3,8}\b/i', $css, 'components.css must reference M3 tokens, not raw hex colors.');
     }
 
     public function testNoExternalFontOrCdnReferences(): void
