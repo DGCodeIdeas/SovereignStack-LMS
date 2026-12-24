@@ -5,9 +5,10 @@
 | Document ID | SS-LMS-UI-ARCH-001 |
 | Version | 1.0 — implementation-ready proposal |
 | Date | 2026-12-22 |
-| Baseline | `main` at `91408059084af842678a07475f78e736e64b792b` (merge of PR #32, post-MVC/domain cleanup) |
+| Baseline | `main` at `5b14c67` (merge of PR #36, post-MVC/domain/config cleanups) |
 | Scope | Replace the current custom/Bootstrap-assumed UI with Material Design 3 (M3) using an owned token CSS system and a full Twig refresh |
-| Status | Proposed; no UI code changed yet |
+| Status | Approved (2026-12-24) — implementation pending; tracked in the production-readiness programme as parallel UI0–UI4 |
+| Programme tracking | Fused into `docs/PRODUCTION-READINESS-PLAN.md` §6 (UI programme) and `docs/PRODUCTION-READINESS-TODO.md`; this file remains the detailed UI design |
 
 ---
 
