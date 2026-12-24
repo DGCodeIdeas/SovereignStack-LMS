@@ -121,7 +121,7 @@ PR C3 implemented on `refactor/config-cutover` — PHP/TOML configs are active i
   - [x] unit/architecture (404 tests / 4,377 assertions), integration (149/908), functional (68/2,588) suites locally;
   - [ ] CI green on MySQL 8.4 + MariaDB 12.3.
 - [x] Update config/migration docs and this tracker (README requires no config-format change); mark PR C3 complete after merge.
-- [ ] Open PR C3.
+- [x] Open PR C3: https://github.com/DGCodeIdeas/SovereignStack-LMS/pull/35 (head `3f09d70`).
 
 **Exit condition:** PHP + TOML configs active; no config YAML remains; all behavior/parity/CI gates green; rollback verified by revert plan.
 
@@ -154,7 +154,7 @@ PR C3 implemented on `refactor/config-cutover` — PHP/TOML configs are active i
 
 - [x] C1 — `feat: add TOML application config loader` (`internal/toml`, `AppConfig`, `config_php/app.toml`, tests) — PR #33
 - [x] C2 — `refactor: add PHP config equivalents and parity tests` (`config_php/*`, `ConfigPhpParityTest`) — PR #34
-- [~] C3 — `refactor: cut over config to native PHP and TOML` (move files, delete YAML, `ConfigFormatTest`) — PR pending
+- [x] C3 — `refactor: cut over config to native PHP and TOML` (move files, delete YAML, `ConfigFormatTest`) — PR #35
 - [ ] C4 — `docs: finalize YAML-to-TOML config migration` (optional cleanup/docs)
 
 Rule: analyse and merge each prior eligible PR before pushing the next PR.
