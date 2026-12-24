@@ -1,0 +1,9 @@
+/*
+ * SovereignStack LMS — Material Design 3 component layer (UI0 skeleton)
+ * Component implementations land in UI1 (shell/identity), UI2 (organisation/admin)
+ * and UI3 (course/learning/enrollment), using the tokens in tokens.css.
+ */
+
+@layer components {
+    /* Intentionally empty in UI0. */
+}

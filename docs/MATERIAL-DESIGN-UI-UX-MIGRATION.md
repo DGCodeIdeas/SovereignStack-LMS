@@ -5,9 +5,10 @@
 | Document ID | SS-LMS-UI-ARCH-001 |
 | Version | 1.0 — implementation-ready proposal |
 | Date | 2026-12-22 |
-| Baseline | `main` at `5b14c67` (merge of PR #36, post-MVC/domain/config cleanups) |
+| Baseline | `main` at `0b0c6d8` (merge of PR #38, post-MVC/domain/config cleanups) |
 | Scope | Replace the current custom/Bootstrap-assumed UI with Material Design 3 (M3) using an owned token CSS system and a full Twig refresh |
-| Status | Approved (2026-12-24) — implementation pending; tracked in the production-readiness programme as parallel UI0–UI4 |
+| Status | UI0 implemented (tokens/base CSS/self-hosted assets, PR #39); UI1–UI4 pending |
+| Design tokens | `docs/MATERIAL-DESIGN-TOKENS.md` (token source, contrast results, font/icon licenses and PUA map) |
 | Programme tracking | Fused into `docs/PRODUCTION-READINESS-PLAN.md` §6 (UI programme) and `docs/PRODUCTION-READINESS-TODO.md`; this file remains the detailed UI design |
 
 ---
@@ -80,9 +81,9 @@ Verified online on 2026-12-22.
 | **`@material/web` 2.5.0** (`material-components/material-web`, Apache-2.0, Lit-based) | Latest 2.5.0 (npm 2026-07-15). **Maintenance mode** announced 2024-06-10 (discussion #5642); no planned new features/components. Has button/checkbox/chip/dialog/divider/fab/focus ring/icon/icon-button/list/menu/progress/radio/ripple/select/slider/switch/tabs/text-field. Roadmap lists missing components: card, data table, top app bar, navigation bar/drawer/rail, snackbar, banner, badge, autocomplete, segmented button, tooltip, etc. | Not selected as the primary system: missing cards/nav/table/snackbar and maintenance risk; adopting it would still require custom CSS and JS/Lit/shadow DOM/form integration |
 | **Material Components for Web (`material-components-web` 14.0.0)** | GitHub repository **archived** (last push 2025-01-13) | Not selected; legacy Material 2 implementation, not latest Material 3 |
 | **BeerCSS 5.0.3** (MIT, active 2026-12-03, ~14.5 kB, `material-dynamic-colors` dependency) | Third-party CSS framework claiming M3 Expressive; components include card, table, snackbar, navigation, input, select, typography, etc. | Valid accelerated alternative, but third-party/design-control trade-off; owned CSS selected for complete control and no extra runtime dependency |
-| **Material Color Utilities 0.4.0** (`@material/material-color-utilities`, Apache-2.0) | Official M3 color algorithms | Use at design/build generation time to derive the `#2457c5` light/dark tonal palettes; commit static tokens; no runtime JS dependency |
-| **Material Symbols 0.51.0** (`material-symbols`, Apache-2.0) | Latest variable icon font/CSS | Self-host a selected variant/subset (Rounded preferred for selective Expressive); include license |
-| **Roboto** (Google Fonts, Apache-2.0) | M3 default typeface | Self-host variable WOFF2 with system-font fallback; include license |
+| **Material Color Utilities** (`@material/material-color-utilities`, Apache-2.0) | Latest 0.4.0 had broken Node ESM imports at research time; **0.3.0 used locally** to generate tokens | Use at design/build generation time to derive the `#2457c5` light/dark tonal palettes (`SchemeContent` for brand fidelity); commit static tokens; no runtime JS dependency |
+| **Material Symbols** (`material-symbols`, Apache-2.0) | Latest variable icon font/CSS | Self-host a subset (Rounded selected; UI0 ships 39 PUA glyphs, 40 KB); include license |
+| **Roboto** (Google Fonts, **SIL OFL 1.1**) | M3 default typeface | Self-host Latin variable WOFF2 (43 KB) with system-font fallback; include OFL license |
 | **Symfony 7.4 PHP/Twig frontend** | No `package.json`/importmap consumption today; direct static asset path | Keep zero-build static CSS/font assets; no Node toolchain required |
 
 ### Why not `@material/web` or BeerCSS
@@ -265,7 +266,7 @@ All templates must preserve existing Twig variables, routes, form `method`/`acti
 
 ## 7. Self-hosted typography and icons
 
-- Download Roboto variable WOFF2 (Apache-2.0) and Material Symbols Rounded variable WOFF2/CSS (Apache-2.0) from official Google Fonts/Material Symbols sources; store license/attribution files next to the assets.
+- Download Roboto variable WOFF2 (SIL OFL 1.1) and Material Symbols Rounded variable WOFF2/CSS (Apache-2.0) from official Google Fonts/Material Symbols sources; store license/attribution files next to the assets (implemented in UI0).
 - Prefer Latin subset WOFF2; use `font-display: swap`; preload only the primary Roboto file if there is a measured need; avoid loading all weights/axes unnecessarily.
 - `material-symbols.css` maps the icon font with a `.material-symbols-rounded` class; use `font-variation-settings` only for required axes. Icons are decorative (`aria-hidden="true"`) unless the control is icon-only, in which case provide an accessible name via `aria-label` or visually hidden text.
 - Icon usage is selective: navigation/admin actions, alert severity, empty states and status chips; do not replace clear text labels with ambiguous icons.
@@ -318,7 +319,7 @@ Each PR is reviewable and keeps all application behavior unchanged. Before pushi
 | Current UI is custom, not Bootstrap; assumptions about Bootstrap classes are wrong | Treat `app.css` and templates as baseline; no Bootstrap removal; audit classes via this document before/after each PR |
 | Owned CSS becomes an unmaintained mini-framework | Keep token/component layers small and documented; one component spec (§5), no one-off selectors; extend only with reuse; use the token table as contract |
 | `@material/web` maintenance mode / incomplete components avoided | No Material Web dependency; native HTML + CSS avoids shadow DOM/JS maintenance; revisit only if official web component set becomes complete and maintained |
-| Font/icon payload and licensing | Subset WOFF2, preload selectively, `font-display: swap`, fallback stack; include Apache-2.0 license files; measure payload |
+| Font/icon payload and licensing | Subset WOFF2, preload selectively, `font-display: swap`, fallback stack; include license files (Roboto SIL OFL 1.1; Material Symbols Apache-2.0); UI0 fonts are 43 KB + 40 KB |
 | Dark-mode/contrast failures | Generate palettes via M3 color utilities; check theme roles and semantic custom roles in both schemes; automated/manual contrast audit |
 | Form/action regressions during markup rewrite | Preserve every `method`/`action`/hidden CSRF/name/value/type/autocomplete/required; run functional tests after each template group; never alter form flow in a UI PR |
 | Expressive motion or large shapes reduce admin density/accessibility | Selective Expressive: restrained admin density, subtle motion only, `prefers-reduced-motion`, 48px targets |

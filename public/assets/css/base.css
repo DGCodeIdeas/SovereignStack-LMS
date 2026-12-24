@@ -1,0 +1,243 @@
+/*
+ * SovereignStack LMS — Material Design 3 base layer (UI0)
+ * Loaded before legacy app.css during UI0; UI1 removes legacy component styles.
+ */
+
+@font-face {
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 100 900;
+    font-stretch: 100%;
+    font-display: swap;
+    src: url('/assets/fonts/roboto/roboto-latin-variable.woff2') format('woff2');
+}
+
+@layer reset, base, layout, components, utilities;
+
+@layer reset {
+    *,
+    *::before,
+    *::after {
+        box-sizing: border-box;
+    }
+
+    html {
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+    }
+
+    body,
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    p,
+    figure,
+    blockquote,
+    dl,
+    dd {
+        margin: 0;
+    }
+
+    ul[role='list'],
+    ol[role='list'] {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    img,
+    picture,
+    svg,
+    video,
+    canvas {
+        display: block;
+        max-width: 100%;
+        height: auto;
+    }
+
+    input,
+    button,
+    textarea,
+    select {
+        font: inherit;
+        color: inherit;
+    }
+
+    button {
+        cursor: pointer;
+    }
+
+    :where(button, input, select, textarea):disabled {
+        cursor: not-allowed;
+    }
+}
+
+@layer base {
+    :root {
+        font-family: var(--md-sys-typescale-font-family);
+        background-color: var(--md-sys-color-background);
+        color: var(--md-sys-color-on-background);
+    }
+
+    body {
+        min-height: 100vh;
+        background-color: var(--md-sys-color-background);
+        color: var(--md-sys-color-on-background);
+        font-family: var(--md-sys-typescale-font-family);
+        font-size: var(--md-sys-typescale-body-large-size);
+        line-height: var(--md-sys-typescale-body-large-line-height);
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+    }
+
+    :where(h1) {
+        font-size: var(--md-sys-typescale-headline-medium-size);
+        line-height: var(--md-sys-typescale-headline-medium-line-height);
+        font-weight: var(--md-sys-typescale-headline-medium-weight);
+    }
+
+    :where(h2) {
+        font-size: var(--md-sys-typescale-title-large-size);
+        line-height: var(--md-sys-typescale-title-large-line-height);
+        font-weight: var(--md-sys-typescale-title-large-weight);
+    }
+
+    :where(h3) {
+        font-size: var(--md-sys-typescale-title-medium-size);
+        line-height: var(--md-sys-typescale-title-medium-line-height);
+        font-weight: var(--md-sys-typescale-title-medium-weight);
+    }
+
+    :where(h4) {
+        font-size: var(--md-sys-typescale-title-small-size);
+        line-height: var(--md-sys-typescale-title-small-line-height);
+        font-weight: var(--md-sys-typescale-title-small-weight);
+    }
+
+    :where(a) {
+        color: var(--md-sys-color-primary);
+        text-underline-offset: 0.15em;
+    }
+
+    :where(a:hover) {
+        text-decoration-thickness: 2px;
+    }
+
+    :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+        outline: 2px solid var(--md-sys-color-primary);
+        outline-offset: 2px;
+    }
+
+    ::selection {
+        background-color: var(--md-sys-color-primary-container);
+        color: var(--md-sys-color-on-primary-container);
+    }
+
+    @media (max-width: 599px) {
+        :where(h1) {
+            font-size: var(--md-sys-typescale-headline-small-size);
+            line-height: var(--md-sys-typescale-headline-small-line-height);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+        }
+    }
+}
+
+@layer layout {
+    .m3-container {
+        width: min(100% - 2 * var(--m3-space-6), 80rem);
+        margin-inline: auto;
+    }
+
+    .m3-auth-container {
+        width: min(100% - 2 * var(--m3-space-4), 28rem);
+        margin-inline: auto;
+    }
+
+    .m3-page-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--m3-space-4);
+        margin-block-end: var(--m3-space-6);
+    }
+
+    .m3-page-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--m3-space-2);
+    }
+
+    .m3-prose {
+        max-width: 70ch;
+        font-size: var(--md-sys-typescale-body-large-size);
+        line-height: 1.65;
+    }
+
+    @media (max-width: 599px) {
+        .m3-container {
+            width: calc(100% - 2 * var(--m3-space-4));
+        }
+    }
+
+    @media (min-width: 840px) {
+        .m3-container {
+            width: min(100% - 2 * var(--m3-space-8), 80rem);
+        }
+    }
+}
+
+@layer components {
+    /* Component implementations are added in UI1–UI3. */
+}
+
+@layer utilities {
+    .m3-visually-hidden {
+        position: absolute !important;
+        width: 1px !important;
+        height: 1px !important;
+        padding: 0 !important;
+        margin: -1px !important;
+        overflow: hidden !important;
+        clip: rect(0, 0, 0, 0) !important;
+        white-space: nowrap !important;
+        border: 0 !important;
+    }
+
+    .m3-skip-link {
+        position: absolute;
+        inset-inline-start: var(--m3-space-4);
+        inset-block-start: -5rem;
+        z-index: 1000;
+        display: inline-flex;
+        align-items: center;
+        min-height: 40px;
+        padding: var(--m3-space-2) var(--m3-space-4);
+        border-radius: var(--md-sys-shape-corner-full);
+        background-color: var(--md-sys-color-primary);
+        color: var(--md-sys-color-on-primary);
+        font-size: var(--md-sys-typescale-label-large-size);
+        font-weight: var(--md-sys-typescale-label-large-weight);
+        text-decoration: none;
+        box-shadow: var(--md-sys-elevation-level2);
+        transition: inset-block-start var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard);
+    }
+
+    .m3-skip-link:focus {
+        inset-block-start: var(--m3-space-4);
+    }
+}
