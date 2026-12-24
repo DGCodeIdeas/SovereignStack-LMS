@@ -5,7 +5,7 @@
 {% block body %}
     <h1>{{ course ? course.title : enrollment.courseId }}</h1>
 
-    <section class="panel">
+    <section class="m3-card">
         <h2>Enrollment details</h2>
 
         <dl>
@@ -24,13 +24,13 @@
         </dl>
 
         {% if enrollment.completion is not null %}
-            <p class="tag">
+            <p class="m3-chip">
                 Course completion recorded at {{ enrollment.completion.completedAt }}
             </p>
         {% endif %}
     </section>
 
-    <section class="panel">
+    <section class="m3-card">
         <h2>Lesson progress</h2>
 
         {% if modules is not empty %}
@@ -59,7 +59,7 @@
                                         {# contentHtml is sanitised in the course read model before it reaches this view. #}
                                         <div class="lesson-content">{{ lesson.contentHtml|raw }}</div>
                                     {% else %}
-                                        <p class="muted">No content has been published for this lesson yet.</p>
+                                        <p class="m3-supporting-text">No content has been published for this lesson yet.</p>
                                     {% endif %}
                                 </td>
                                 <td>{{ lesson.status }}</td>
@@ -120,7 +120,7 @@
     </section>
 
     {% if enrollment.status == 'active' %}
-        <section class="panel">
+        <section class="m3-card">
             <h2>Course actions</h2>
 
             <form method="post" action="{{ path('app_complete_enrollment', {enrollmentId: enrollment.id}) }}">

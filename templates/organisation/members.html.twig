@@ -8,13 +8,13 @@
     <h1>{{ organisation.name }}</h1>
     <p class="slug">Slug: {{ organisation.slug }}</p>
 
-    <section class="panel">
+    <section class="m3-card">
         <h2>Members</h2>
 
         {% if members is empty %}
             <p>This organisation has no members yet.</p>
         {% else %}
-            <table class="data-table">
+            <table class="m3-data-table">
                 <caption>Organisation members</caption>
                 <thead>
                     <tr>
@@ -52,21 +52,21 @@
         {% endif %}
     </section>
 
-    <section class="panel">
+    <section class="m3-card">
         <h2>Add a member</h2>
 
         <form method="post"
               action="{{ path('app_organisation_member_add', {organisationId: organisation.id.value}) }}"
-              class="form">
+              class="m3-form">
             <input type="hidden" name="_csrf_token" value="{{ csrf_token('add_membership') }}">
 
-            <div class="form-field">
+            <div class="m3-field">
                 <label for="user_id">User ID</label>
                 <input id="user_id" name="user_id" type="text" required>
-                <p class="field-hint">Enter the UUID of an existing user.</p>
+                <p class="m3-field__hint">Enter the UUID of an existing user.</p>
             </div>
 
-            <button type="submit" class="button">Add member</button>
+            <button type="submit" class="m3-button">Add member</button>
         </form>
     </section>
 {% endblock %}

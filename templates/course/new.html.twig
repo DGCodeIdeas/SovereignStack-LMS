@@ -7,10 +7,10 @@
 
     <p>A course is created with an empty draft version that you can then build out.</p>
 
-    <form method="post" action="{{ path('app_course_create') }}" class="form">
+    <form method="post" action="{{ path('app_course_create') }}" class="m3-form">
         <input type="hidden" name="_csrf_token" value="{{ csrf_token('create_course') }}">
 
-        <div class="form-field">
+        <div class="m3-field">
             <label for="organisation_id">Organisation</label>
             <select id="organisation_id" name="organisation_id" required>
                 {% if organisations is empty %}
@@ -22,24 +22,24 @@
             </select>
         </div>
 
-        <div class="form-field">
+        <div class="m3-field">
             <label for="title">Title</label>
             <input id="title" name="title" type="text" maxlength="255" required>
         </div>
 
-        <div class="form-field">
+        <div class="m3-field">
             <label for="description">Description</label>
             <textarea id="description" name="description" rows="4"></textarea>
         </div>
 
-        <div class="form-field">
+        <div class="m3-field">
             <label for="slug">Slug</label>
             <input id="slug" name="slug" type="text" required pattern="[a-z0-9-]+">
-            <p class="field-hint">Lowercase letters, numbers and hyphens only.</p>
+            <p class="m3-field__hint">Lowercase letters, numbers and hyphens only.</p>
         </div>
 
-        <button type="submit" class="button">Create draft course</button>
+        <button type="submit" class="m3-button">Create draft course</button>
     </form>
 
-    <p class="form-links"><a href="{{ path('app_courses') }}">Back to courses</a></p>
+    <p class="m3-form-links"><a href="{{ path('app_courses') }}">Back to courses</a></p>
 {% endblock %}

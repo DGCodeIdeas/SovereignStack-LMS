@@ -3,15 +3,15 @@
 {% block title %}Users — SovereignStack LMS{% endblock %}
 
 {% block body %}
-    <section class="panel">
+    <section class="m3-card">
         <h1>User administration</h1>
 
-        <form method="get" action="{{ path('app_admin_users') }}" class="form">
-            <div class="form-field">
+        <form method="get" action="{{ path('app_admin_users') }}" class="m3-form">
+            <div class="m3-field">
                 <label for="q">Search by email or display name</label>
                 <input id="q" name="q" type="search" value="{{ query }}" maxlength="255">
             </div>
-            <div class="form-field">
+            <div class="m3-field">
                 <label for="status">Status</label>
                 <select id="status" name="status">
                     <option value="">Any status</option>
@@ -20,7 +20,7 @@
                     {% endfor %}
                 </select>
             </div>
-            <div class="form-field">
+            <div class="m3-field">
                 <label for="role">Role</label>
                 <select id="role" name="role">
                     <option value="">Any role</option>
@@ -29,7 +29,7 @@
                     {% endfor %}
                 </select>
             </div>
-            <button type="submit" class="button">Search</button>
+            <button type="submit" class="m3-button">Search</button>
         </form>
 
         <p>{{ total }} user{{ total == 1 ? '' : 's' }} found.</p>
@@ -64,7 +64,7 @@
             </tbody>
         </table>
 
-        <nav aria-label="User list pages" class="form-links">
+        <nav aria-label="User list pages" class="m3-form-links">
             {% if page > 1 %}
                 <a href="{{ path('app_admin_users', {q: query, status: status, role: role, page: page - 1}) }}">Previous</a>
             {% endif %}
