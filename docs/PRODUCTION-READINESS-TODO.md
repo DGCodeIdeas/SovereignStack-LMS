@@ -1,7 +1,7 @@
 # Production Readiness — Progression Tracker
 
 **Plan source of truth:** [`PRODUCTION-READINESS-PLAN.md`](PRODUCTION-READINESS-PLAN.md) (SS-LMS-PROD-PLAN-001 v1.0)
-**Baseline:** `main` at `91408059084af842678a07475f78e736e64b792b` (merge of PR #32)
+**Baseline:** `main` at `41e1b1b` (merge of PR #37)
 **Tracker started:** 2026-12-23
 
 Status legend: `[ ]` not started · `[~]` in progress · `[x]` complete · `[!]` blocked
@@ -23,7 +23,7 @@ Remaining P0 foundations (config cutover C0–C3 is complete; C4 optional). The 
 | Compliance bar | WCAG 2.2 AA + FERPA/GDPR education-privacy programme (counsel/DPO-owned) |
 | Enterprise must-haves | SSO/SCIM + public API/webhooks; commerce deferred to owning programme |
 | Proof rule | “Production-level” only after P0–P5 exit gates pass with evidence |
-| Configuration format | Native Symfony PHP config + `config/app.toml` via `internal/toml ^1.1`; dual-read parity in `config_php/`, then atomic cutover (see `docs/YAML-TO-TOML-CONFIG-MIGRATION-TODO.md`) |
+| Configuration format | Native Symfony PHP config + `config/app.toml` via `internal/toml ^1.1`; C1–C3 cutover complete, C4 optional (see `docs/YAML-TO-TOML-CONFIG-MIGRATION-TODO.md`) |
 | UI programme | **Approved Material Design 3 migration**: owned M3 token CSS + Twig refresh, selective Expressive, light+dark via `prefers-color-scheme` from `#2457c5`, self-hosted Roboto/Material Symbols; UI0–UI4 pending (see `docs/MATERIAL-DESIGN-UI-UX-MIGRATION.md`) |
 | PR rule | Analyse and merge previous eligible PRs before pushing the next PR |
 
@@ -149,7 +149,7 @@ Remaining P0 foundations (config cutover C0–C3 is complete; C4 optional). The 
 - [ ] Route parity remains green; no schema/behaviour regression outside approved phase scope.
 - [ ] Material UI (when implemented): WCAG contrast, keyboard/screen-reader, dark mode, reduced motion, 200% zoom and compact/medium/expanded visual checks pass.
 - [x] Config format: C2 parity passed before cutover; C3 `ConfigFormatTest`/`RouteParityTest` + container lint green; no `config/**/*.yaml` remains (CI workflow exception only).
-- [ ] PHPStan max, CS Fixer, container/YAML/TOML lint, Composer audit and full CI (MySQL 8.4 + MariaDB 12.3) pass.
+- [ ] PHPStan max, CS Fixer, container lint, `ConfigFormatTest`/`RouteParityTest`, Composer audit and full CI (MySQL 8.4 + MariaDB 12.3) pass.
 
 ---
 
@@ -195,7 +195,7 @@ Rule: analyse and merge each previous eligible PR before pushing the next PR.
 | Accessibility target evidence (ACR author/reviewer) | Accessibility Lead | Pending P3 |
 | Commerce/entitlement ownership | Product + SStack Authority | Deferred from LMS plan |
 | ESPOKE/ISPOKE and host deployment model | SStack Architecture Authority | Pending P5 |
-| Config staging/`AppConfig` details and `symfony/yaml` retention | Engineering | Proposed in YAML plan; confirm `config_php/` layout, `src/Support/Config/AppConfig.php` schema and post-cutover `symfony/yaml` decision |
+| Config staging/`AppConfig` details and `symfony/yaml` retention | Engineering | Resolved for C1–C3 (`config_php/` staging removed; `src/Support/Config/AppConfig.php` schema implemented); `symfony/yaml` retention decision pending C4 |
 | Material UI owners/assets (Designer/Accessibility reviewer, font/icon source and licenses) | Design/UX + Accessibility | Pending UI0 |
 
 ---
@@ -209,4 +209,5 @@ Rule: analyse and merge each previous eligible PR before pushing the next PR.
 | 2026-12-23 | P0-CFG C1 implemented: `internal/toml`, `AppConfig`, `config_php/app.toml`, tests; YAML remains active; next C2 after C1 merge. |
 | 2026-12-24 | P0-CFG C2 implemented: PHP config mirrors + `ConfigPhpParityTest`; YAML remains active; next C3 cutover. |
 | 2026-12-24 | P0-CFG C3 implemented: PHP/TOML configs active, 12 YAML configs deleted, `ConfigFormatTest` guard added; local checks green; CI pending PR C3. |
+| 2026-12-24 | Material Design UI programme fused into production readiness (PR #37); UI implementation pending. |
 | 2026-12-24 | Material Design 3 UI migration approved and fused into the production programme as parallel UI0–UI4; implementation not started. |

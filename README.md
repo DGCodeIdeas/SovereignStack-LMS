@@ -6,7 +6,7 @@
 
 ## Status
 
-**Gates 2A–2F, the temporary MVC + domain-derived cleanup migrations, and the YAML-to-TOML configuration cutover are complete.** PRs #2–#35 are merged; PR #1 remains open but is superseded by the merged foundation work.
+**Gates 2A–2F, the temporary MVC + domain-derived cleanup migrations, and the YAML-to-TOML configuration cutover are complete.** PRs #2–#37 are merged; PR #1 remains open but is superseded by the merged foundation work.
 
 - **Architecture:** feature-grouped MVC (`Controller`, `Service`, `Model`, `Repository`, `Security`, `Support`, `Command`, `Integration/SStack`); legacy domain/application/infrastructure/presentation and root `Shared` trees are removed.
 - **Configuration:** native Symfony PHP array configs plus `config/app.toml` (parsed with `internal/toml` 1.1.3); no config YAML remains. `.github/workflows/ci.yml` is the sole YAML platform exception.
