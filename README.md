@@ -11,7 +11,7 @@
 - **Architecture:** feature-grouped MVC (`Controller`, `Service`, `Model`, `Repository`, `Security`, `Support`, `Command`, `Integration/SStack`); legacy domain/application/infrastructure/presentation and root `Shared` trees are removed.
 - **Configuration:** native Symfony PHP array configs plus `config/app.toml` (parsed with `internal/toml` 1.1.3); no config YAML remains. `.github/workflows/ci.yml` is the sole YAML platform exception.
 - **Production readiness:** P0–P5 programme tracked in [`docs/PRODUCTION-READINESS-PLAN.md`](docs/PRODUCTION-READINESS-PLAN.md) and [`docs/PRODUCTION-READINESS-TODO.md`](docs/PRODUCTION-READINESS-TODO.md); **P0-CFG is complete**, while the remaining P0 operability/security/quality foundations are next. Target scope is an SStack-hosted interoperable enterprise LMS with WCAG 2.2 AA + FERPA/GDPR, SSO/SCIM and API/webhooks; commerce is deferred.
-- **UI:** current UI is custom Twig/CSS (`public/assets/app.css`, no Bootstrap/JS dependency); the Material Design 3 migration is proposed, not implemented (`docs/MATERIAL-DESIGN-UI-UX-MIGRATION.md`).
+- **UI:** current UI is custom Twig/CSS (`public/assets/app.css`, no Bootstrap/JS dependency); the Material Design 3 migration is **approved and tracked as a parallel UI programme**, not yet implemented (`docs/MATERIAL-DESIGN-UI-UX-MIGRATION.md`, fused into the production-readiness programme as UI0–UI4).
 - **Baseline:** tagged `mvc-baseline-2026-12-13`; migration history is in [`docs/MVC-MIGRATION-TODO.md`](docs/MVC-MIGRATION-TODO.md), [`docs/TEMPORARY-MVC-MIGRATION-ARCHITECTURE.md`](docs/TEMPORARY-MVC-MIGRATION-ARCHITECTURE.md), and [`docs/SSTACK-MVC-SERVICE-MANIFEST.md`](docs/SSTACK-MVC-SERVICE-MANIFEST.md).
 
 - **Specification version:** 2.1 (revised)
@@ -34,7 +34,7 @@
 | UUID generation | Symfony UID (`symfony/uid`), UUIDv7 |
 | Configuration | Native Symfony PHP array config + `config/app.toml` via `internal/toml` 1.1.3 (no config YAML) |
 | Rich-text editor | Sanitised HTML textarea; HugeRTE integration is a planned follow-up (not yet implemented) |
-| Frontend | Twig + custom CSS (`public/assets/app.css`); no Bootstrap/JS dependency; Material Design 3 migration planned, not implemented |
+| Frontend | Twig + custom CSS (`public/assets/app.css`); no Bootstrap/JS dependency; Material Design 3 migration approved, implementation pending (owned M3 token CSS, light+dark, self-hosted Roboto/Material Symbols) |
 | CI/CD | GitHub Actions (`.github/workflows/ci.yml`, sole remaining YAML) |
 
 ## Quick start
@@ -105,7 +105,7 @@ The complete architecture specification and supporting deliverables are in [`doc
 - [`docs/SSTACK-MVC-SERVICE-MANIFEST.md`](docs/SSTACK-MVC-SERVICE-MANIFEST.md) — MVC service/API manifest, data ownership and SStack integration seam
 - [`docs/YAML-TO-TOML-CONFIG-MIGRATION.md`](docs/YAML-TO-TOML-CONFIG-MIGRATION.md) — Config migration plan (C3 cutover complete: native PHP config + TOML app settings)
 - [`docs/YAML-TO-TOML-CONFIG-MIGRATION-TODO.md`](docs/YAML-TO-TOML-CONFIG-MIGRATION-TODO.md) — Config migration tracker (C0–C3 complete; C4 optional)
-- [`docs/MATERIAL-DESIGN-UI-UX-MIGRATION.md`](docs/MATERIAL-DESIGN-UI-UX-MIGRATION.md) — Material Design 3 UI/UX migration plan (proposed, not implemented)
+- [`docs/MATERIAL-DESIGN-UI-UX-MIGRATION.md`](docs/MATERIAL-DESIGN-UI-UX-MIGRATION.md) — Material Design 3 UI/UX migration plan (approved; UI0–UI4 pending)
 - [`docs/PRODUCTION-READINESS-PLAN.md`](docs/PRODUCTION-READINESS-PLAN.md) — Production readiness gap analysis and P0–P5 roadmap
 - [`docs/PRODUCTION-READINESS-TODO.md`](docs/PRODUCTION-READINESS-TODO.md) — Production readiness progression tracker (P0-CFG complete; P0 foundations next)
 - [`docs/SPEC-001-v2.1.md`](docs/SPEC-001-v2.1.md) — Complete architecture specification (160 + 3 decisions)

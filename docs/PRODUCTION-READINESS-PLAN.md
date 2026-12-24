@@ -5,7 +5,7 @@
 | Document ID | SS-LMS-PROD-PLAN-001 |
 | Version | 1.0 — implementation-ready proposal |
 | Date | 2026-12-23 |
-| Baseline | `main` at `91408059084af842678a07475f78e736e64b792b` (merge of PR #32); untracked planning docs for YAML/TOML and Material UI are not implemented code |
+| Baseline | `main` at `5b14c67` (merge of PR #36); config cutover (P0-CFG C0–C3) and planning docs are merged, subsequent production/UI implementation is pending |
 | Related documents | `docs/TEMPORARY-MVC-MIGRATION-ARCHITECTURE.md`, `docs/SSTACK-MVC-SERVICE-MANIFEST.md`, `docs/MVC-MIGRATION-TODO.md`, `docs/YAML-TO-TOML-CONFIG-MIGRATION.md`, `docs/MATERIAL-DESIGN-UI-UX-MIGRATION.md` |
 | Tracker | `docs/PRODUCTION-READINESS-TODO.md` |
 | Status | Proposed; no production-readiness code implemented yet |
@@ -23,6 +23,7 @@ The target is **not** the current standalone LMS alone. The owner decisions for 
 | Compliance/accessibility bar | **WCAG 2.2 AA + FERPA/GDPR education-privacy programme** |
 | Enterprise must-haves | **SSO/SCIM + public API/webhooks**; commerce is deferred (entitlements/billing owned outside this plan unless SStack assigns them) |
 | Configuration format | **Native Symfony PHP config + `config/app.toml` via `internal/toml ^1.1`**; dual-read parity in `config_php/`, then atomic cutover. `.github/workflows/ci.yml` remains YAML (platform exception). Tracked as **P0-CFG** (§6) and detailed in `docs/YAML-TO-TOML-CONFIG-MIGRATION.md` / `docs/YAML-TO-TOML-CONFIG-MIGRATION-TODO.md` |
+| UI programme | **Approved Material Design 3 migration**: owned M3 token CSS + Twig refresh, selective Expressive, light+dark via `prefers-color-scheme` from seed `#2457c5`, self-hosted Roboto/Material Symbols; UI0–UI4 (§6 UI), not yet implemented. Detailed in `docs/MATERIAL-DESIGN-UI-UX-MIGRATION.md` |
 | Proof standard | “Production-level” may be claimed only after the Definition of Done in §10 passes with evidence |
 
 This plan does **not** provide legal advice. FERPA/GDPR/operator obligations require privacy counsel/DPO review, data-controller/processor mapping and jurisdiction-specific decisions before any public or institutional production launch.
@@ -207,6 +208,20 @@ Owners are role placeholders. Replace with named people at programme kickoff; do
 
 **Exit gate:** hosted parity and rollback rehearsals pass; SStack owners accept identity, tenancy, mail/outbox and data ownership; standalone fallback retirement (if any) is an explicit later decision.
 
+### UI — Material Design 3 (approved parallel programme)
+
+**Owner:** Design/UX Lead (with Engineering + Accessibility)
+
+| Workstream | Deliverables |
+|---|---|
+| UI0 Foundation | M3 light/dark tokens from `#2457c5`, CSS layers, self-hosted Roboto + Material Symbols with licenses, base layout/focus/skip-link skeleton; no template rewrite yet |
+| UI1 Shell + identity/account | Top app bar/navigation, flash banners, forms/buttons, auth/account templates |
+| UI2 Organisation/admin | Cards, filter forms, responsive data tables, chips, danger actions |
+| UI3 Course/learning/enrollment | Course hierarchy/forms, catalogue, lesson prose, progress tables/forms, error state |
+| UI4 Cleanup/QA | Remove legacy `app.css` selectors, accessibility/dark/reduced-motion/zoom/responsive checks, docs and visual review |
+
+**Exit gate:** all 19 templates use the owned M3 token CSS system; light/dark, keyboard/screen-reader, 200% zoom, reduced-motion and compact/medium/expanded checks pass; functional/route parity remains green. UI completion does not close any P0–P5 functional gap.
+
 ---
 
 ## 7. Sequencing and dependencies
@@ -222,7 +237,7 @@ P0 Operability/Security/Quality
 - P2 depends on stable P1 data models (assessments/grades/certificates) and P0 API/security foundations.
 - P4 depends on P1/P2 data events; do not build dashboards on ad-hoc queries before the event/LRS taxonomy exists.
 - P5 depends on P0–P3 contracts; do not implement SStack-specific code before host contracts are accepted.
-- Material Design UI migration is a presentation programme that can proceed in parallel, but it does not close any P0–P5 functional gaps.
+- Material Design UI migration is **approved** (owned M3 token CSS + Twig refresh, selective Expressive, light+dark, self-hosted Roboto/Material Symbols) as parallel programme **UI0–UI4** (§6); it can proceed in parallel with P0 foundations, but it does not close any P0–P5 functional gaps.
 - Config track **P0-CFG (C1–C3)** precedes final P0 deployment/secrets sign-off; P5 reuses the `AppConfig`/TOML seam rather than importing SStack config code.
 
 Suggested PR discipline: one workstream slice per PR; analyse/merge previous eligible PRs first; include tests and docs in the same slice; no schema/route/behaviour change without its gate evidence.
