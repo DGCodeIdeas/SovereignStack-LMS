@@ -10,7 +10,7 @@ Status legend: `[ ]` not started · `[~]` in progress · `[x]` complete · `[!]`
 
 ## Current focus
 
-PR C1 implemented on `feat/toml-config-loader` — `internal/toml ^1.1` added, `AppConfig` loader + `config_php/app.toml` + unit coverage added. YAML remains the active runtime configuration until PR C3. Next: finish PR C1 review/merge, then C2. Programme tracking: `docs/PRODUCTION-READINESS-PLAN.md` §6 (P0-CFG) and `docs/PRODUCTION-READINESS-TODO.md`; this file remains the detailed config checklist.
+PR C2 implemented on `refactor/php-config-parity` — all 12 active YAML configs have PHP/TOML equivalents under `config_php/`, with `ConfigPhpParityTest` green. YAML remains the active runtime configuration until PR C3. Next: finish PR C2 review/merge, then C3 cutover. Programme tracking: `docs/PRODUCTION-READINESS-PLAN.md` §6 (P0-CFG) and `docs/PRODUCTION-READINESS-TODO.md`; this file remains the detailed config checklist.
 
 ---
 
@@ -64,29 +64,29 @@ PR C1 implemented on `feat/toml-config-loader` — `internal/toml ^1.1` added, `
 
 ## PR C2 — Native Symfony PHP config translation + dual-read parity
 
-- [ ] Add PHP config equivalents under `config_php/` (no active runtime switch yet):
-  - [ ] `config_php/packages/doctrine.php`
-  - [ ] `config_php/packages/doctrine_migrations.php`
-  - [ ] `config_php/packages/framework.php` (including `when@test`, `csrf_protection => null`)
-  - [ ] `config_php/packages/mailer.php`
-  - [ ] `config_php/packages/messenger.php`
-  - [ ] `config_php/packages/monolog.php` (including `when@test`)
-  - [ ] `config_php/packages/security.php`
-  - [ ] `config_php/packages/twig.php`
-  - [ ] `config_php/services.php` (parameters from `AppConfig::load(config_php/app.toml)`; services 1:1)
-  - [ ] `config_php/services_test.php` (public test services, fixture tag, token alias)
-  - [ ] `config_php/routes.php` (7 controller directory imports with path/namespace/type)
-  - [ ] `config_php/routes/test/problem_probe.php`
-- [ ] Verify no PHP config is added inside active `config/` while YAML exists (avoids `packages/*.{php,yaml}` double-load).
-- [ ] Add `ConfigPhpParityTest` comparing:
-  - [ ] each package YAML array to its PHP array (including `when@test`);
-  - [ ] `services.yaml` services tree to `services.php` services tree;
-  - [ ] `services_test.yaml` to `services_test.php`;
-  - [ ] `app.toml`/`AppConfig` parameters to `services.yaml` `parameters`;
-  - [ ] `routes.yaml`/test route arrays to PHP route arrays.
-- [ ] Confirm relative resource paths in `config_php/` resolve identically to `config/`.
-- [ ] Run parity test, full unit/architecture, container lint, PHPStan max, CS Fixer, composer validate/audit; YAML remains authoritative.
-- [ ] Open PR C2.
+- [x] Add PHP config equivalents under `config_php/` (no active runtime switch yet):
+  - [x] `config_php/packages/doctrine.php`
+  - [x] `config_php/packages/doctrine_migrations.php`
+  - [x] `config_php/packages/framework.php` (including `when@test`, `csrf_protection => null`)
+  - [x] `config_php/packages/mailer.php`
+  - [x] `config_php/packages/messenger.php`
+  - [x] `config_php/packages/monolog.php` (including `when@test`)
+  - [x] `config_php/packages/security.php`
+  - [x] `config_php/packages/twig.php`
+  - [x] `config_php/services.php` (parameters from `AppConfig::load(config_php/app.toml)`; services 1:1)
+  - [x] `config_php/services_test.php` (public test services, fixture tag, token alias)
+  - [x] `config_php/routes.php` (7 controller directory imports with path/namespace/type)
+  - [x] `config_php/routes/test/problem_probe.php`
+- [x] Verify no PHP config is added inside active `config/` while YAML exists (avoids `packages/*.{php,yaml}` double-load).
+- [x] Add `tests/Unit/Support/Config/ConfigPhpParityTest.php` comparing:
+  - [x] each package YAML array to its PHP array (including `when@test`);
+  - [x] `services.yaml` services tree to `services.php` services tree (full array including TOML parameters);
+  - [x] `services_test.yaml` to `services_test.php`;
+  - [x] `app.toml`/`AppConfig` parameters to `services.yaml` `parameters`;
+  - [x] `routes.yaml`/test route arrays to PHP route arrays.
+- [x] Confirm relative resource paths in `config_php/` match `config/` depth.
+- [x] Run parity test (13 tests / 64 assertions), full unit/architecture (414 tests / 4,423 assertions), container lint, PHPStan max, CS Fixer (406 files clean), composer validate/audit; YAML remains authoritative.
+- [x] Open PR C2: https://github.com/DGCodeIdeas/SovereignStack-LMS/pull/34 (head `9f7d1c7`).
 
 **Exit condition:** all 12 YAML configs have verified PHP/TOML equivalents; parity tests green; production unchanged.
 
@@ -153,7 +153,7 @@ PR C1 implemented on `feat/toml-config-loader` — `internal/toml ^1.1` added, `
 ## PR sequence
 
 - [x] C1 — `feat: add TOML application config loader` (`internal/toml`, `AppConfig`, `config_php/app.toml`, tests) — PR #33
-- [ ] C2 — `refactor: add PHP config equivalents and parity tests` (`config_php/*`, `ConfigPhpParityTest`)
+- [x] C2 — `refactor: add PHP config equivalents and parity tests` (`config_php/*`, `ConfigPhpParityTest`) — PR #34
 - [ ] C3 — `refactor: cut over config to native PHP and TOML` (move files, delete YAML, `ConfigFormatTest`)
 - [ ] C4 — `docs: finalize YAML-to-TOML config migration` (optional cleanup/docs)
 
@@ -181,3 +181,4 @@ Rule: analyse and merge each prior eligible PR before pushing the next PR.
 |---|---|
 | 2026-12-22 | Config migration plan (SS-LMS-ARCH-CONFIG-001) and progression tracker created; decisions recorded; no config files changed; next: PR C1. |
 | 2026-12-23 | PR C1 implemented: `internal/toml` 1.1.3, `AppConfig` + `config_php/app.toml`, 11 unit tests; YAML remains active; next: open PR C1 then C2. |
+| 2026-12-24 | PR C2 implemented: all 12 YAML configs mirrored under `config_php/`; `ConfigPhpParityTest` 13 tests green; YAML remains active; next: PR C2 review/merge then C3 cutover. |
