@@ -6,8 +6,8 @@
 | Version | 1.0 — implementation-ready plan |
 | Date | 2026-12-24 |
 | Baseline | `main` at `201dbd3986b53eeb9acaaec0968e0993c9206a74` (merge of PR #42) |
-| Status | Proposed; no filesystem move performed yet |
-| Related docs | `README.md`, `docs/PRODUCTION-READINESS-PLAN.md`, `docs/MATERIAL-DESIGN-UI-UX-MIGRATION.md`, `docs/SSTACK-MVC-SERVICE-MANIFEST.md`, `docs/HYBRID-SPA-ARCHITECTURE-PLAN.md` |
+| Status | Implemented — R1 merged in PR #43; R2 (`docs/` + `scripts/` → `meta/`) verified for PR #44 |
+| Related docs | `README.md`, `meta/docs/PRODUCTION-READINESS-PLAN.md`, `meta/docs/MATERIAL-DESIGN-UI-UX-MIGRATION.md`, `meta/docs/SSTACK-MVC-SERVICE-MANIFEST.md`, `meta/docs/HYBRID-SPA-ARCHITECTURE-PLAN.md` |
 
 ## 1. Decisions and scope
 
@@ -287,16 +287,16 @@ Depends on R1 merged (analyse/merge before pushing).
 
 ## 6. Verification checklist
 
-- [ ] R0 baseline captured; clean branch.
-- [ ] R1: all app dirs + `Kernel.php` at root; `src/` removed; `src/Tests` gone.
-- [ ] R1: composer autoload per-dir + Kernel classmap; `composer dump-autoload --optimize`; no `src/` in autoload maps.
-- [ ] R1: `config/services.php`, `config/routes.php`, `phpunit.xml.dist`, `phpstan.neon`, `.php-cs-fixer.php` updated and verified.
-- [ ] R1: architecture tests updated + `ProjectLayoutTest` added; unit/architecture/integration/functional pass; route parity 49; container lint dev/test; PHPStan max; CS Fixer; composer validate/audit; CI green.
-- [ ] R2: `docs/` → `meta/docs/`; `scripts/` → `meta/scripts/`; root docs/scripts absent; `meta/README.md` added.
-- [ ] R2: `meta/scripts/lms-server` root detection/templates, apache comment, systemd Documentation path updated; `bash -n` + doctor verified.
-- [ ] R2: `RouteParityTest`, README links, current docs `src/`/`scripts/`/`docs/` references updated; historical docs noted, not rewritten.
-- [ ] R2: full test suites, `ConfigFormatTest` (only `.github/workflows/ci.yml` YAML), `ProjectLayoutTest`, container lint, PHPStan, CS Fixer, composer audit, CI green.
-- [ ] All maintained docs updated with final layout/current state.
+- [x] R0 baseline captured; clean branch.
+- [x] R1: all app dirs + `Kernel.php` at root; `src/` removed; `src/Tests` gone.
+- [x] R1: composer autoload per-dir + Kernel classmap; `composer dump-autoload --optimize`; no `src/` in autoload maps.
+- [x] R1: `config/services.php`, `config/routes.php`, `phpunit.xml.dist`, `phpstan.neon`, `.php-cs-fixer.php` updated and verified.
+- [x] R1: architecture tests updated + `ProjectLayoutTest` added; unit/architecture/integration/functional pass; route parity 49; container lint dev/test; PHPStan max; CS Fixer; composer validate/audit; CI green.
+- [x] R2: `docs/` → `meta/docs/`; `scripts/` → `meta/scripts/`; root docs/scripts absent; `meta/README.md` added.
+- [x] R2: `meta/scripts/lms-server` root detection/templates, apache comment, systemd Documentation path updated; `bash -n` + doctor verified.
+- [x] R2: `RouteParityTest`, README links, current docs `src/`/`scripts/`/`docs/` references updated; historical docs noted, not rewritten.
+- [x] R2: full test suites, `ConfigFormatTest` (only `.github/workflows/ci.yml` YAML), `ProjectLayoutTest`, container lint, PHPStan, CS Fixer, composer audit, CI green.
+- [x] All maintained docs updated with final layout/current state.
 
 ## 7. Definition of done
 

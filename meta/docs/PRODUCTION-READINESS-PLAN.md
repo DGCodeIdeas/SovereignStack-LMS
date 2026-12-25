@@ -6,8 +6,8 @@
 | Version | 1.0 — implementation-ready proposal |
 | Date | 2026-12-23 |
 | Baseline | `main` at `9f0175b` (merge of PR #41); MVC, domain cleanup, P0-CFG config cutover (C0–C3) and M3 UI0+UI1 are implemented; remaining P0 foundations and UI2–UI4 are pending |
-| Related documents | `docs/TEMPORARY-MVC-MIGRATION-ARCHITECTURE.md`, `docs/SSTACK-MVC-SERVICE-MANIFEST.md`, `docs/MVC-MIGRATION-TODO.md`, `docs/YAML-TO-TOML-CONFIG-MIGRATION.md`, `docs/MATERIAL-DESIGN-UI-UX-MIGRATION.md`, `docs/MATERIAL-DESIGN-TEMPLATE-RESEARCH.md`, `docs/HYBRID-SPA-ARCHITECTURE-PLAN.md` |
-| Tracker | `docs/PRODUCTION-READINESS-TODO.md` |
+| Related documents | `meta/docs/TEMPORARY-MVC-MIGRATION-ARCHITECTURE.md`, `meta/docs/SSTACK-MVC-SERVICE-MANIFEST.md`, `meta/docs/MVC-MIGRATION-TODO.md`, `meta/docs/YAML-TO-TOML-CONFIG-MIGRATION.md`, `meta/docs/MATERIAL-DESIGN-UI-UX-MIGRATION.md`, `meta/docs/MATERIAL-DESIGN-TEMPLATE-RESEARCH.md`, `meta/docs/HYBRID-SPA-ARCHITECTURE-PLAN.md` |
+| Tracker | `meta/docs/PRODUCTION-READINESS-TODO.md` |
 | Status | Proposed; no production-readiness code implemented yet |
 
 ---
@@ -22,8 +22,8 @@ The target is **not** the current standalone LMS alone. The owner decisions for 
 | Core learning scope | **Interoperable enterprise LMS**: full teaching core plus standards-based interoperability |
 | Compliance/accessibility bar | **WCAG 2.2 AA + FERPA/GDPR education-privacy programme** |
 | Enterprise must-haves | **SSO/SCIM + public API/webhooks**; commerce is deferred (entitlements/billing owned outside this plan unless SStack assigns them) |
-| Configuration format | **Native Symfony PHP config + `config/app.toml` via `internal/toml ^1.1`**; C1–C3 cutover complete (dual-read parity in `config_php/`, then atomic cutover). `.github/workflows/ci.yml` remains YAML (platform exception). Tracked as **P0-CFG** (§6) and detailed in `docs/YAML-TO-TOML-CONFIG-MIGRATION.md` / `docs/YAML-TO-TOML-CONFIG-MIGRATION-TODO.md` |
-| UI programme | **Approved Material Design 3 migration**: owned M3 token CSS + Twig refresh, selective Expressive, light+dark via `prefers-color-scheme` from seed `#2457c5`, self-hosted Roboto/Material Symbols; **UI0 + UI1 implemented**, UI2–UI4 pending (§6 UI). Detailed in `docs/MATERIAL-DESIGN-UI-UX-MIGRATION.md`, `docs/MATERIAL-DESIGN-TOKENS.md` and `docs/MATERIAL-DESIGN-TEMPLATE-RESEARCH.md` |
+| Configuration format | **Native Symfony PHP config + `config/app.toml` via `internal/toml ^1.1`**; C1–C3 cutover complete (dual-read parity in `config_php/`, then atomic cutover). `.github/workflows/ci.yml` remains YAML (platform exception). Tracked as **P0-CFG** (§6) and detailed in `meta/docs/YAML-TO-TOML-CONFIG-MIGRATION.md` / `meta/docs/YAML-TO-TOML-CONFIG-MIGRATION-TODO.md` |
+| UI programme | **Approved Material Design 3 migration**: owned M3 token CSS + Twig refresh, selective Expressive, light+dark via `prefers-color-scheme` from seed `#2457c5`, self-hosted Roboto/Material Symbols; **UI0 + UI1 implemented**, UI2–UI4 pending (§6 UI). Detailed in `meta/docs/MATERIAL-DESIGN-UI-UX-MIGRATION.md`, `meta/docs/MATERIAL-DESIGN-TOKENS.md` and `meta/docs/MATERIAL-DESIGN-TEMPLATE-RESEARCH.md` |
 | Proof standard | “Production-level” may be claimed only after the Definition of Done in §10 passes with evidence |
 
 This plan does **not** provide legal advice. FERPA/GDPR/operator obligations require privacy counsel/DPO review, data-controller/processor mapping and jurisdiction-specific decisions before any public or institutional production launch.
@@ -125,7 +125,7 @@ Owners are role placeholders. Replace with named people at programme kickoff; do
 | Workstream | Deliverables |
 |---|---|
 | Hosting topology | Production target definition (SStack host seam retained); container or VM/systemd equivalent for standalone staging; environment parity (dev/test/staging/prod); secrets management/KMS; TLS/HSTS/CSP/security headers; WAF/rate-limit edge controls |
-| Configuration management (P0-CFG) | Completed C1–C3 per `docs/YAML-TO-TOML-CONFIG-MIGRATION-TODO.md`: `internal/toml` + `AppConfig` + `app.toml` (C1), PHP translations + `ConfigPhpParityTest` (C2), atomic cutover/delete YAML + `ConfigFormatTest` (C3). Secrets/topology work targets the final PHP+TOML layout; `.github/workflows/ci.yml` is the sole YAML exception. C4 (`symfony/yaml` retention) remains optional. |
+| Configuration management (P0-CFG) | Completed C1–C3 per `meta/docs/YAML-TO-TOML-CONFIG-MIGRATION-TODO.md`: `internal/toml` + `AppConfig` + `app.toml` (C1), PHP translations + `ConfigPhpParityTest` (C2), atomic cutover/delete YAML + `ConfigFormatTest` (C3). Secrets/topology work targets the final PHP+TOML layout; `.github/workflows/ci.yml` is the sole YAML exception. C4 (`symfony/yaml` retention) remains optional. |
 | Data platform | DB HA/backup policy, PITR, restore drills, object-storage for files, Redis/cache strategy, shared sessions, DB migration/rollback runbook, read/backpressure plan |
 | Async platform | Supervised Messenger consumers, mail queue/retry/dead-letter, outbox relay with idempotent delivery, scheduler/cron ownership, failed-job alerting |
 | Observability | Structured logs with correlation IDs, metrics/traces/error tracking, dashboards, SLOs/error budgets, alert routing/on-call, status page, incident/postmortem runbooks |
@@ -201,7 +201,7 @@ Owners are role placeholders. Replace with named people at programme kickoff; do
 | Workstream | Deliverables |
 |---|---|
 | Host decision | ESPOKE/ISPOKE classification, deployment model (shared/separate pools/deployments), manifest and resource limits |
-| Adapter | `src/Integration/SStack` adapter only after accepted host contracts: context/identity mapping, PSR-7 or host routing, database adapter, view/event/mail ownership |
+| Adapter | `Integration/SStack` adapter only after accepted host contracts: context/identity mapping, PSR-7 or host routing, database adapter, view/event/mail ownership |
 | Compatibility proof | MySQL 8.4 + MariaDB 12.3 schema/index/lock parity, migration rehearsal, data ownership and backup/restore on host storage |
 | Cutover | Hosted parity suite (auth, courses, assessments, grades, certificates, LTI/xAPI, reports), observability parity, rollback rehearsal, DNS/traffic and support handover |
 | Contract freeze | Versioned service/API/event contracts; breaking-change policy and deprecation window |
@@ -279,7 +279,7 @@ Suggested PR discipline: one workstream slice per PR; analyse/merge previous eli
 | OQ2 | Data residency, retention periods and backup RPO/RTO targets | Decide in P0 with operators/legal; record values here before P0 exit |
 | OQ3 | Supported browsers/devices and offline/PWA expectations | Decide in P3/P4; default to latest two major browsers per Material Web/Symfony support norms unless stricter institutional policy applies |
 | OQ4 | Live-session/proctoring/plagiarism requirements | Decide only if assessed programmes require them; otherwise keep out of P1 scope and document exclusions |
-| OQ5 | Config staging/`AppConfig` details and `symfony/yaml` retention | Engineering confirms `config_php/` layout, `src/Support/Config/AppConfig.php` schema and whether `symfony/yaml` can be removed after cutover (keep through C3; evaluate separately) |
+| OQ5 | Config staging/`AppConfig` details and `symfony/yaml` retention | Engineering confirms `config_php/` layout, `Support/Config/AppConfig.php` schema and whether `symfony/yaml` can be removed after cutover (keep through C3; evaluate separately) |
 
 ---
 
@@ -304,7 +304,7 @@ Suggested PR discipline: one workstream slice per PR; analyse/merge previous eli
 | Models/repositories | `Model/{Identity,Organisation,Course,Enrollment,Learning,Shared}`; `Repository/{Identity,Organisation,Course,Enrollment,Learning}` (14 DBAL repositories). |
 | Templates | 19 Twig templates; custom CSS, no JS, no i18n catalogue use found. |
 | Tests | PHPUnit unit/architecture/integration/functional (410/149/68 at last full local run; counts vary by suite selection) plus `DesignTokensTest`, `ConfigFormatTest` and `RouteParityTest`. No browser/a11y/load tooling found. |
-| Deployment | `scripts/lms-server`, Apache template, systemd user-unit template for local `127.0.0.1:8082`; no Dockerfile/compose/IaC/backup assets found. |
+| Deployment | `meta/scripts/lms-server`, Apache template, systemd user-unit template for local `127.0.0.1:8082`; no Dockerfile/compose/IaC/backup assets found. |
 | Async/mail | Messenger transports configured for prototype messages; auth mail is synchronous with transport-failure logging; outbox rows are written but no relay was found. |
 | Security | Login throttling, CSRF, HttpOnly/SameSite/secure-auto cookies, session revocation, permission checks, audit. No MFA/SSO/SCIM/passkeys grep hits in production code. |
 
@@ -314,5 +314,5 @@ Suggested PR discipline: one workstream slice per PR; analyse/merge previous eli
 - OWASP Application Security Verification Standard (ASVS 5.0.0): <https://owasp.org/www-project-application-security-verification-standard/>
 - IMS LTI Core Specification 1.3: <https://www.imsglobal.org/spec/lti/v1p3/>
 - ADL xAPI Specification: <https://github.com/adlnet/xAPI-Spec/blob/master/xAPI.md> (About/Data/Communication parts)
-- Repository evidence: routes/controllers/services/templates/config/scripts/tests inventoried locally on 2026-12-22/23; grep absence results are scoped to `src/`, `config/`, `templates/`, `tests/` and docs noted in §2.
-- Configuration migration detail: `docs/YAML-TO-TOML-CONFIG-MIGRATION.md` and `docs/YAML-TO-TOML-CONFIG-MIGRATION-TODO.md` (Symfony 7.4 loader research, `internal/toml` evaluation, dual-read parity design).
+- Repository evidence: routes/controllers/services/templates/config/scripts/tests inventoried locally on 2026-12-22/23; grep absence results are scoped to the application code root, `config/`, `templates/`, `tests/` and docs noted in §2.
+- Configuration migration detail: `meta/docs/YAML-TO-TOML-CONFIG-MIGRATION.md` and `meta/docs/YAML-TO-TOML-CONFIG-MIGRATION-TODO.md` (Symfony 7.4 loader research, `internal/toml` evaluation, dual-read parity design).

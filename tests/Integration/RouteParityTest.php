@@ -20,7 +20,7 @@ final class RouteParityTest extends KernelTestCase
         $router = self::getContainer()->get('router');
         self::assertInstanceOf(RouterInterface::class, $router);
 
-        $path = \dirname(__DIR__, 2).'/docs/migration-baseline/routes.csv';
+        $path = \dirname(__DIR__, 2).'/meta/docs/migration-baseline/routes.csv';
         $contents = file_get_contents($path);
         self::assertIsString($contents);
 

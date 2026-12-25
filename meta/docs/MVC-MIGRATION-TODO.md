@@ -6,11 +6,14 @@
 
 Status legend: `[ ]` not started · `[~]` in progress · `[x]` complete · `[!]` blocked
 
+
+> **Relocation note (2026-12-25):** Earlier phase checklists below retain `src/...` paths captured at the time of each migration. Application code now lives at the project root (`Controller/`, `Model/`, `Repository/`, `Security/`, `Service/`, `Support/`, `Command/`, `Form/`, `Integration/` and `Kernel.php`); `src/` is removed, and documentation/scripts live under `meta/`.
+
 ---
 
 ## Current focus
 
-Complete — standalone MVC application with SStack seam. All migration phases and the domain-derived cleanup (PRs #29–#32) are merged; remaining work is tracked as follow-ups in `docs/SSTACK-MVC-SERVICE-MANIFEST.md`.
+Complete — standalone MVC application with SStack seam. All migration phases, the domain-derived cleanup (PRs #29–#32), and the root-layout/`meta/` relocation are complete; remaining work is tracked as follow-ups in `meta/docs/SSTACK-MVC-SERVICE-MANIFEST.md`.
 
 ---
 
@@ -29,7 +32,7 @@ Complete — standalone MVC application with SStack seam. All migration phases a
 - [x] Record SStack baseline: main `bce2f43`, one commit, no merged framework code; CORE-10 only in open PR #3.
 - [x] Record DGLab baseline: `543329e` extraction baseline; main `ec8d065` README-only update; 9 workflows; 3,509 runs.
 - [x] Commit the dirty admin-closure tree and push it to a PR: https://github.com/DGCodeIdeas/SovereignStack-LMS/pull/11 (head `6429f26`).
-- [x] Create the baseline evidence bundle: `docs/migration-baseline/BASELINE.md` and `docs/migration-baseline/routes.csv`.
+- [x] Create the baseline evidence bundle: `meta/docs/migration-baseline/BASELINE.md` and `meta/docs/migration-baseline/routes.csv`.
 - [x] Open the migration docs PR: https://github.com/DGCodeIdeas/SovereignStack-LMS/pull/12 (head `4d3d1f6`).
 - [x] Patch the 2026 Twig/Symfony security advisories in PR #11 (`69f2d20`); `composer audit` is clean and CI is green.
 - [x] Confirm PR #11 is merged (`c8cd087`) and `main` is clean; PR #12 is retargeted to `main`.
@@ -219,7 +222,7 @@ Complete — standalone MVC application with SStack seam. All migration phases a
 - [x] Remove the remaining module `Application`/`Infrastructure`/`Presentation` and `Shared` trees; move commands, contracts, policies, adapters, security infrastructure and console commands to the MVC roots.
 - [x] Delete dead code (`GetUserHandler`/`GetUserQuery` removed earlier; unused category code retained by documented decision).
 - [x] Update README, architecture status, shared-infrastructure docs and the migration tracker.
-- [x] Produce `docs/SSTACK-MVC-SERVICE-MANIFEST.md` with the service/API inventory.
+- [x] Produce `meta/docs/SSTACK-MVC-SERVICE-MANIFEST.md` with the service/API inventory.
 - [x] Document data ownership, identity/tenancy mapping and MySQL/MariaDB compatibility gates.
 - [x] Confirm no SStack imports or SStack-specific code (`MvcDependencyRulesTest`).
 - [x] Final architecture tests, static analysis and separate integration/functional suites pass.
@@ -242,6 +245,14 @@ Complete — standalone MVC application with SStack seam. All migration phases a
 - [x] Open the domain-cleanup docs PR: https://github.com/DGCodeIdeas/SovereignStack-LMS/pull/32 (head `2da15dc`).
 
 Plan: `.kilo/plans/1797082059365-complete-domain-migration-cleanup.md`.
+
+## Root layout relocation (2026-12-25)
+
+- [x] Move application directories (`Controller`, `Model`, `Repository`, `Security`, `Service`, `Support`, `Command`, `Form`, `Integration`) and `Kernel.php` from `src/` to the project root; remove `src/` (PR #43).
+- [x] Move `docs/` to `meta/docs/` and `scripts/` to `meta/scripts/`; update local-server script paths/templates, route parity CSV path, README and current docs.
+- [x] Add `ProjectLayoutTest` and update architecture/tooling paths for root layout and `meta/`.
+
+---
 
 ## PR sequence
 
@@ -280,3 +291,4 @@ All sequence outcomes were delivered through PRs #11–#28; labels are retained 
 | 2026-12-13 | Tracker created; architecture v2.0 written; baseline metrics/tests/CI captured; admin-closure tree committed as `6429f26` and opened as PR #11; baseline evidence bundle added and opened as PR #12; Twig/Symfony security patch added to PR #11 and all CI checks pass. |
 | 2026-12-14 | PR #11 merged as `c8cd087`; PR #12 merged as `5b7748c`; baseline tag `mvc-baseline-2026-12-13` created; PR #13 merged as `f64ff65`; PR #14 merged as `f42fcfa` (Phase 2A audit/mail correctness). |
 | 2026-12-18 | Phase 2B merged as `e803903`; Phase 3A merged as `b0bf668`; Phase 3B1 merged as `b3f07a9`; Phase 3B2 merged as `ee83824`; Phase 4A merged as `147e58c`; Phase 4B1 merged as `4fe52ac`; Phase 4B2 merged as `13fa2df`; Phase 5A merged as `7df816f`; Phase 5B merged as `09e051e`; Phase 5C merged as `839df29`; Phase 6 merged as `6aa2372`; Phase 7 merged as `d6993a4`; Phase 8 cleanup and SStack seam implemented. |
+| 2026-12-25 | Root layout relocation merged (PR #43): application code moved from `src/` to the project root and `src/` removed. `docs/` and `scripts/` moved under `meta/`, with local-server, route-parity, README and current documentation paths updated. |

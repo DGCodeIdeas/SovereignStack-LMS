@@ -1,5 +1,5 @@
 # Persistent local Apache for SovereignStack-LMS.
-# Rendered by scripts/lms-server; do not edit the installed copy directly.
+# Rendered by meta/scripts/lms-server; do not edit the installed copy directly.
 
 ServerRoot "__STATE_DIR__/apache"
 Listen __HOST__:__PORT__

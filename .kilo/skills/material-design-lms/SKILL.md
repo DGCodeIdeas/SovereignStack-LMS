@@ -11,7 +11,7 @@ Apply this skill whenever building or updating Twig templates, CSS layers, or UI
 
 ## Authoritative Project Grounding
 
-- **Design Plan & Tokens:** Follow `docs/MATERIAL-DESIGN-UI-UX-MIGRATION.md`, `docs/MATERIAL-DESIGN-TOKENS.md`, and `docs/MATERIAL-DESIGN-TEMPLATE-RESEARCH.md`.
+- **Design Plan & Tokens:** Follow `meta/docs/MATERIAL-DESIGN-UI-UX-MIGRATION.md`, `meta/docs/MATERIAL-DESIGN-TOKENS.md`, and `meta/docs/MATERIAL-DESIGN-TEMPLATE-RESEARCH.md`.
 - **Zero-Build CSS Layers:** `@layer reset, base, layout, components, utilities;` inside `public/assets/css/`. Color/type/shape/elevation/motion tokens live in `public/assets/css/tokens.css` (`--md-sys-*` and `--m3-*`). Never hardcode raw hex values in `components.css` or inline `<style>` tags in Twig.
 - **Server-Rendered Symfony/Twig:** Keep native HTML forms, `method`/`action`, `_csrf_token`, `novalidate`, field `name`/`id`, `autocomplete`, and submit button `name`/`value` contracts untouched. No JS framework, no `@material/web`, no Bootstrap, and no external CDNs.
 
@@ -22,7 +22,7 @@ Apply this skill whenever building or updating Twig templates, CSS layers, or UI
 3. **Severity-Accurate Flash Banners:** Use `.m3-banner` with semantic container tokens, leading Material Symbols PUA icon (`aria-hidden="true"`), `role="alert"` for `error`/`danger`/`warning`, and `role="status"` for `success`/`info`. Never use `side-tab` left accent bars on rounded containers.
 4. **Auth & Utility Forms:** Center auth screens in `.m3-auth-shell` (`max-width: 28rem`), use `48px` minimum height outlined inputs (`.m3-field__control`), link helper hints and field errors via `aria-describedby` and `aria-invalid="true"`, and use plain-English copy.
 5. **Buttons & Touch Targets:** Standardize every button on `.m3-button` variants (`--filled` default, `--tonal`, `--outlined`, `--text`, `--danger`), minimum `44px` height (`48px` in forms/auth), pill radius (`--md-sys-shape-corner-full`), visible `:focus-visible` ring, and no layout-shifting hover rules.
-6. **Self-Hosted PUA Material Symbols:** Render icons with `<span class="material-symbols-rounded" aria-hidden="true">&#xE...;</span>` using the 39-glyph subset documented in `docs/MATERIAL-DESIGN-TOKENS.md` (do not use ligature words).
+6. **Self-Hosted PUA Material Symbols:** Render icons with `<span class="material-symbols-rounded" aria-hidden="true">&#xE...;</span>` using the 39-glyph subset documented in `meta/docs/MATERIAL-DESIGN-TOKENS.md` (do not use ligature words).
 
 ## Mandatory Verification Before Completion
 

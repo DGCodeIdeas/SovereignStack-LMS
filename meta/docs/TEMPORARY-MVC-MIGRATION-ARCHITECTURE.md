@@ -4,7 +4,7 @@
 |---|---|
 | Document ID | SS-LMS-ARCH-MVC-002 |
 | Version | 2.0 — implementation-ready proposal |
-| Status | Proposed for engineering approval; no migration code implemented |
+| Status | Historical implementation record — migration complete; see relocation note |
 | Review date | 13 December 2026 |
 | Supersedes | [`migration-archive/SS-LMS-ARCH-MVC-001-v1.0.docx`](migration-archive/SS-LMS-ARCH-MVC-001-v1.0.docx) (SS-LMS-ARCH-MVC-001 v1.0) |
 | Primary repository | `DGCodeIdeas/SovereignStack-LMS` |
@@ -14,6 +14,9 @@
 | Review method | Full local clone of all three repositories plus GitHub API, PR, workflow and Actions evidence |
 
 **Status qualification.** SStack is the intended production host, not a runtime that exists yet. Its `main` branch contains one commit (`README-init.md`), no framework code is merged, and its only implementation candidate is CORE-10 in open PR #3. This document therefore treats SStack as a *future contract*, not as a current dependency. The migration must leave a standalone Symfony application that works indefinitely on its own.
+
+
+> **Relocation note (2026-12-25):** This document records the MVC migration phases and keeps the `src/` paths captured at the time. Application code now lives at the project root (`Controller/`, `Model/`, `Repository/`, `Security/`, `Service/`, `Support/`, `Command/`, `Form/`, `Integration/` and `Kernel.php`), `src/` is removed, and documentation/scripts live under `meta/`. Live documentation references point to `meta/docs/`.
 
 ---
 
@@ -105,7 +108,7 @@ This document is based on:
 3. A full local clone of `DGCodeIdeas/SStack`, main at `bce2f4364a31074f19357745d8e695be5e2fec0a` (initial commit), plus all seven PR heads.
 4. GitHub REST API snapshots of repository, pull-request and Actions state on 13 December 2026.
 5. The CI workflows in `.github/workflows/` of all three repositories and the recent Actions run history.
-6. The existing LMS architecture specification and gates in `docs/`.
+6. The existing LMS architecture specification and gates in `meta/docs/`.
 
 ## 2.2 Verified pinned SHAs
 
@@ -472,8 +475,10 @@ tests/
 - **Phase 6:** `AdminService` lives in `src/Service/Admin`; `StatusChangeResult` in `src/Model/Identity/Enum`; `PermissionChecker` in `src/Security`; `PasswordPolicy` in `src/Service/Identity`. Admin tests use service terminology, with functional session revocation, no-op audit and last-administrator concurrency coverage.
 - **Phase 7:** Templates are grouped by journey (`identity/account`, `identity/registration`, `identity/security`, `learning`); `HealthController` lives in `src/Controller/Shared`; `RouteParityTest` executes the 49-route baseline; the old Shared presentation controller path is removed.
 - **Phase 8:** The remaining module `Application`/`Infrastructure`/`Presentation` and `Shared` trees are removed.
-- **Complete domain-derived cleanup:** `DomainException`/`DomainUserAwareInterface` are renamed to `ModelException`/`SecurityUserAwareInterface`, unused `Result`/`Error` wrappers are deleted, stale DDD guards are removed, and duplicate contracts are canonicalised to one definition per capability. Rich models, typed commands/queries and retained contracts remain the temporary MVC/SStack seam by design. Service inputs/contracts/policies/adapters live under `src/Service/<Feature>`, technical support (including exceptions, results, HTTP problems and messenger prototypes) lives under `src/Support`, authentication infrastructure lives under `src/Security/Identity`, and the bootstrap console command lives under `src/Command/Identity`. See `docs/SSTACK-MVC-SERVICE-MANIFEST.md` for the service inventory, ownership and SStack boundary.
+- **Complete domain-derived cleanup:** `DomainException`/`DomainUserAwareInterface` are renamed to `ModelException`/`SecurityUserAwareInterface`, unused `Result`/`Error` wrappers are deleted, stale DDD guards are removed, and duplicate contracts are canonicalised to one definition per capability. Rich models, typed commands/queries and retained contracts remain the temporary MVC/SStack seam by design. Service inputs/contracts/policies/adapters live under `src/Service/<Feature>`, technical support (including exceptions, results, HTTP problems and messenger prototypes) lives under `src/Support`, authentication infrastructure lives under `src/Security/Identity`, and the bootstrap console command lives under `src/Command/Identity`. See `meta/docs/SSTACK-MVC-SERVICE-MANIFEST.md` for the service inventory, ownership and SStack boundary.
 - **Post-Phase-8 updates:** config cutover merged (PR #35; native PHP config + `config/app.toml`, no config YAML) and the approved Material Design UI programme fused into production readiness (PR #37; implementation pending as UI0–UI4).
+
+- **Root layout (2026-12-25):** application code moved from `src/` to the project root and `src/` removed (PR #43); documentation and scripts moved to `meta/`.
 
 **Naming decision:** keep `Identity` as the feature name for models, services and repositories (matching the existing entity vocabulary and tests). Use `Controller/Identity` for auth and account screens and `Controller/Admin` only for platform-admin screens. This avoids the v1.0 inconsistency of `Controller/Auth` vs `Model/Identity` while still separating the admin journey. If a later team prefers `Auth`, it is a folder rename, not an architecture change.
 
@@ -682,7 +687,7 @@ A local audit of the 30 state-changing handlers that record audit shows three in
 
 The full inventory is in Appendix E.
 
-**Implementation status (2026-12-14):** Phase 2A moved all 30 handler audit writes inside a service transaction. `tests/Architecture/AuditTransactionRulesTest.php` now enforces the pattern, and the full unit/integration/functional suites pass. See `docs/MVC-MIGRATION-TODO.md` for current status.
+**Implementation status (2026-12-14):** Phase 2A moved all 30 handler audit writes inside a service transaction. `tests/Architecture/AuditTransactionRulesTest.php` now enforces the pattern, and the full unit/integration/functional suites pass. See `meta/docs/MVC-MIGRATION-TODO.md` for current status.
 
 
 

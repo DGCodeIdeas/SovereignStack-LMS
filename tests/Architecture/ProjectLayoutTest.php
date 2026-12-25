@@ -81,6 +81,20 @@ final class ProjectLayoutTest extends TestCase
         self::assertContains('Kernel.php', $classmap);
     }
 
+    public function testMetaDocumentationAndScriptsLiveUnderMeta(): void
+    {
+        self::assertDirectoryExists(self::root().'/meta/docs');
+        self::assertDirectoryExists(self::root().'/meta/scripts');
+        self::assertFileExists(self::root().'/meta/README.md');
+        self::assertFileExists(self::root().'/meta/docs/README.md');
+        self::assertFileExists(self::root().'/meta/docs/LOCAL-SERVER.md');
+        self::assertFileExists(self::root().'/meta/docs/migration-baseline/routes.csv');
+        self::assertFileExists(self::root().'/meta/scripts/lms-server');
+        self::assertTrue(is_executable(self::root().'/meta/scripts/lms-server'));
+        self::assertDirectoryDoesNotExist(self::root().'/docs');
+        self::assertDirectoryDoesNotExist(self::root().'/scripts');
+    }
+
     public function testConfigAndToolingDoNotReferenceSrcDirectory(): void
     {
         foreach ([

@@ -8,7 +8,7 @@
 | Architecture | [`TEMPORARY-MVC-MIGRATION-ARCHITECTURE.md`](TEMPORARY-MVC-MIGRATION-ARCHITECTURE.md) |
 | Tracker | [`MVC-MIGRATION-TODO.md`](MVC-MIGRATION-TODO.md) |
 
-This document is the boundary between the standalone SovereignStack-LMS and the future SStack host. It is a manifest and constraint set, not an adapter. **No SStack code is imported and `src/Integration/SStack/` remains empty** until SStack host contracts are accepted and versioned.
+This document is the boundary between the standalone SovereignStack-LMS and the future SStack host. It is a manifest and constraint set, not an adapter. **No SStack code is imported and `Integration/SStack/` remains empty** until SStack host contracts are accepted and versioned.
 
 ---
 
@@ -16,16 +16,16 @@ This document is the boundary between the standalone SovereignStack-LMS and the 
 
 The LMS is now a feature-grouped MVC modular monolith:
 
-- `src/Controller/*` — HTTP adapters.
-- `src/Service/*` — framework-neutral use-case boundary, including commands, queries, contracts and policies.
-- `src/Model/*` — typed records, enums and value objects; excluded from service registration.
-- `src/Repository/*` — DBAL persistence interfaces and implementations.
-- `src/Security/*` — authentication/authorisation infrastructure and permission checker.
-- `src/Support/*` — transactions, database codecs, clock, identifiers, audit, outbox, mail, storage, correlation, exceptions, results, HTTP problem responses and messenger prototypes.
-- `src/Command/*` — Symfony console adapter (bootstrap command).
+- `Controller/*` — HTTP adapters.
+- `Service/*` — framework-neutral use-case boundary, including commands, queries, contracts and policies.
+- `Model/*` — typed records, enums and value objects; excluded from service registration.
+- `Repository/*` — DBAL persistence interfaces and implementations.
+- `Security/*` — authentication/authorisation infrastructure and permission checker.
+- `Support/*` — transactions, database codecs, clock, identifiers, audit, outbox, mail, storage, correlation, exceptions, results, HTTP problem responses and messenger prototypes.
+- `Command/*` — Symfony console adapter (bootstrap command).
 - `templates/*` — journeys (`identity`, `course`, `learning`, `enrollment`, `organisation`, `admin`).
 
-`src/Shared`, module-level `Domain`/`Application`/`Infrastructure`/`Presentation` trees and legacy handler/controller paths are removed.
+`Shared`, module-level `Domain`/`Application`/`Infrastructure`/`Presentation` trees and legacy handler/controller paths are removed.
 
 SStack is the intended production host, not a current dependency. The standalone Symfony application must remain deployable and tested indefinitely.
 
@@ -132,7 +132,7 @@ The LMS owns its 26 tables and its migration history (see [`migration-baseline/B
 
 ### Future adapter shape (not implemented)
 
-When SStack host contracts are accepted, `src/Integration/SStack/` may contain:
+When SStack host contracts are accepted, `Integration/SStack/` may contain:
 
 - a manifest/application provider for the SStack host;
 - PSR-7 request/context → typed service input mapping;
@@ -152,7 +152,7 @@ No placeholder interfaces or SStack-specific code are added now.
 | Unit + architecture | `vendor/bin/phpunit --testsuite unit,architecture` |
 | Integration | `vendor/bin/phpunit --testsuite integration` (MySQL 8.4 and MariaDB 12.3) |
 | Functional | `vendor/bin/phpunit --testsuite functional` (both engines) |
-| Route parity | `RouteParityTest` against `docs/migration-baseline/routes.csv` (49 routes) |
+| Route parity | `RouteParityTest` against `meta/docs/migration-baseline/routes.csv` (49 routes) |
 | Static analysis | `composer static-analysis` (PHPStan max) |
 | Style | `composer cs-check` |
 | Container/config format | `php bin/console lint:container`, `ConfigFormatTest` (no config YAML), `RouteParityTest` |

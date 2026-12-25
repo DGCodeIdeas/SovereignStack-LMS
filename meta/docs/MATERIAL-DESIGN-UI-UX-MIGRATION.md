@@ -8,10 +8,10 @@
 | Baseline | `main` at `c2a0a8a` (merge of PR #40) |
 | Scope | Replace the current custom/Bootstrap-assumed UI with Material Design 3 (M3) using an owned token CSS system and a full Twig refresh |
 | Status | UI0 (PR #39) + UI1 (PR #40 + PR #41 visible M3 cutover, research & `.kilo/` tooling) implemented: M3 tokens, base/components CSS, shell, auth/account & error templates active (`app.css` unlinked); UI2–UI4 cleanup/QA pending |
-| Design tokens | `docs/MATERIAL-DESIGN-TOKENS.md` (token source, contrast results, font/icon licenses and PUA map) |
-| Template research | `docs/MATERIAL-DESIGN-TEMPLATE-RESEARCH.md` (multi-engine template comparison & synthesis) |
-| Hybrid SPA plan | `docs/HYBRID-SPA-ARCHITECTURE-PLAN.md` (proposed selective SPA islands + security edge cases) |
-| Programme tracking | Fused into `docs/PRODUCTION-READINESS-PLAN.md` §6 (UI programme) and `docs/PRODUCTION-READINESS-TODO.md`; this file remains the detailed UI design |
+| Design tokens | `meta/docs/MATERIAL-DESIGN-TOKENS.md` (token source, contrast results, font/icon licenses and PUA map) |
+| Template research | `meta/docs/MATERIAL-DESIGN-TEMPLATE-RESEARCH.md` (multi-engine template comparison & synthesis) |
+| Hybrid SPA plan | `meta/docs/HYBRID-SPA-ARCHITECTURE-PLAN.md` (proposed selective SPA islands + security edge cases) |
+| Programme tracking | Fused into `meta/docs/PRODUCTION-READINESS-PLAN.md` §6 (UI programme) and `meta/docs/PRODUCTION-READINESS-TODO.md`; this file remains the detailed UI design |
 
 ---
 

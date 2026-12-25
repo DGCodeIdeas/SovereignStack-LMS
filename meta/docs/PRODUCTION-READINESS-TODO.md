@@ -23,8 +23,8 @@ Remaining P0 foundations next (config cutover C0–C3 complete, C4 optional). Ma
 | Compliance bar | WCAG 2.2 AA + FERPA/GDPR education-privacy programme (counsel/DPO-owned) |
 | Enterprise must-haves | SSO/SCIM + public API/webhooks; commerce deferred to owning programme |
 | Proof rule | “Production-level” only after P0–P5 exit gates pass with evidence |
-| Configuration format | Native Symfony PHP config + `config/app.toml` via `internal/toml ^1.1`; C1–C3 cutover complete, C4 optional (see `docs/YAML-TO-TOML-CONFIG-MIGRATION-TODO.md`) |
-| UI programme | **Approved Material Design 3 migration**: owned M3 token CSS + Twig refresh, selective Expressive, light+dark via `prefers-color-scheme` from `#2457c5`, self-hosted Roboto/Material Symbols; **UI0 + UI1 implemented**, UI2–UI4 pending (see `docs/MATERIAL-DESIGN-UI-UX-MIGRATION.md`, `docs/MATERIAL-DESIGN-TOKENS.md`, `docs/MATERIAL-DESIGN-TEMPLATE-RESEARCH.md`) |
+| Configuration format | Native Symfony PHP config + `config/app.toml` via `internal/toml ^1.1`; C1–C3 cutover complete, C4 optional (see `meta/docs/YAML-TO-TOML-CONFIG-MIGRATION-TODO.md`) |
+| UI programme | **Approved Material Design 3 migration**: owned M3 token CSS + Twig refresh, selective Expressive, light+dark via `prefers-color-scheme` from `#2457c5`, self-hosted Roboto/Material Symbols; **UI0 + UI1 implemented**, UI2–UI4 pending (see `meta/docs/MATERIAL-DESIGN-UI-UX-MIGRATION.md`, `meta/docs/MATERIAL-DESIGN-TOKENS.md`, `meta/docs/MATERIAL-DESIGN-TEMPLATE-RESEARCH.md`) |
 | PR rule | Analyse and merge previous eligible PRs before pushing the next PR |
 
 ---
@@ -33,7 +33,7 @@ Remaining P0 foundations next (config cutover C0–C3 complete, C4 optional). Ma
 
 ### P0-CFG — Configuration format (YAML → native PHP config + TOML app settings)
 
-- [x] C0 research/baseline in `docs/YAML-TO-TOML-CONFIG-MIGRATION-TODO.md` (inventory, Symfony loader findings, parser evaluation, plan + tracker).
+- [x] C0 research/baseline in `meta/docs/YAML-TO-TOML-CONFIG-MIGRATION-TODO.md` (inventory, Symfony loader findings, parser evaluation, plan + tracker).
 - [x] C1: `internal/toml ^1.1` (1.1.3), `AppConfig` loader + `config_php/app.toml`, validation unit tests (11 tests), service exclusion and static/container/audit checks.
 - [x] C2: PHP config equivalents under `config_php/` (8 packages, services, services_test, routes, test route) + `ConfigPhpParityTest` (13 tests / 64 assertions green; YAML still active).
 - [x] C3: atomic cutover — moved configs into `config/`, deleted the 12 YAML files and `config_php/`, added `ConfigFormatTest`; `.github/workflows/ci.yml` remains the sole YAML exception.
@@ -117,7 +117,7 @@ Remaining P0 foundations next (config cutover C0–C3 complete, C4 optional). Ma
 ## Phase P5 — SStack adapter and hosted cutover
 
 - [ ] Host decision: ESPOKE/ISPOKE classification, deployment/isolation model, manifest and resource limits.
-- [ ] Adapter: context/identity mapping, routing/PSR-7 integration, database adapter, view/event/mail ownership in `src/Integration/SStack`.
+- [ ] Adapter: context/identity mapping, routing/PSR-7 integration, database adapter, view/event/mail ownership in `Integration/SStack`.
 - [ ] Compatibility proof: MySQL 8.4 + MariaDB 12.3 schema/index/lock parity, migration rehearsal, backup/restore on host storage.
 - [ ] Hosted parity suite: auth, courses, assessments, grades, certificates, LTI/xAPI, reports, accessibility and security checks on the host.
 - [ ] Cutover/rollback rehearsal, DNS/traffic plan, support handover and contract freeze (versioning/deprecation policy).
@@ -196,7 +196,7 @@ Rule: analyse and merge each previous eligible PR before pushing the next PR.
 | Accessibility target evidence (ACR author/reviewer) | Accessibility Lead | Pending P3 |
 | Commerce/entitlement ownership | Product + SStack Authority | Deferred from LMS plan |
 | ESPOKE/ISPOKE and host deployment model | SStack Architecture Authority | Pending P5 |
-| Config staging/`AppConfig` details and `symfony/yaml` retention | Engineering | Resolved for C1–C3 (`config_php/` staging removed; `src/Support/Config/AppConfig.php` schema implemented); `symfony/yaml` retention decision pending C4 |
+| Config staging/`AppConfig` details and `symfony/yaml` retention | Engineering | Resolved for C1–C3 (`config_php/` staging removed; `Support/Config/AppConfig.php` schema implemented); `symfony/yaml` retention decision pending C4 |
 | Material UI owners/assets (Designer/Accessibility reviewer, font/icon source and licenses) | Design/UX + Accessibility | UI0 assets resolved (self-hosted Roboto OFL + Material Symbols Apache-2.0 subset); design/accessibility review pending UI1 |
 
 ---
@@ -206,10 +206,11 @@ Rule: analyse and merge each previous eligible PR before pushing the next PR.
 | Date | Update |
 |---|---|
 | 2026-12-23 | Plan and tracker created from the production-gap research; P0 is the next focus; no production-readiness code implemented yet. |
-| 2026-12-23 | YAML-to-TOML config migration fused into P0 as P0-CFG (C1–C4); detailed config checklist remains in `docs/YAML-TO-TOML-CONFIG-MIGRATION-TODO.md`. |
+| 2026-12-23 | YAML-to-TOML config migration fused into P0 as P0-CFG (C1–C4); detailed config checklist remains in `meta/docs/YAML-TO-TOML-CONFIG-MIGRATION-TODO.md`. |
 | 2026-12-23 | P0-CFG C1 implemented: `internal/toml`, `AppConfig`, `config_php/app.toml`, tests; YAML remains active; next C2 after C1 merge. |
 | 2026-12-24 | P0-CFG C2 implemented: PHP config mirrors + `ConfigPhpParityTest`; YAML remains active; next C3 cutover. |
 | 2026-12-24 | P0-CFG C3 implemented: PHP/TOML configs active, 12 YAML configs deleted, `ConfigFormatTest` guard added; local checks green; CI pending PR C3. |
 | 2026-12-24 | Material Design UI programme fused into production readiness (PR #37); UI implementation pending. |
 | 2026-12-24 | Material UI0 foundation implemented (PR #39): M3 light/dark tokens, base CSS/layers/skip link, self-hosted Roboto 43 KB + Material Symbols 40 KB subset, `DesignTokensTest`; UI1–UI4 pending. |
 | 2026-12-24 | Multi-engine Material Design template research documented, reusable `.kilo/` skills/agents/commands/MCP/plugin created, and full visible Material UI1 cutover (`app.css` unlinked, `aria-current`/`aria-invalid`/`aria-describedby`, severity-aware banners) implemented (PR #40 + PR #41). |
+| 2026-12-25 | Root layout relocation merged (PR #43): application code moved from `src/` to the project root; `docs/` and `scripts/` moved under `meta/` with current paths/links updated. |

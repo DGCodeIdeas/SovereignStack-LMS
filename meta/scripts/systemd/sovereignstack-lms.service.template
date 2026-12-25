@@ -1,6 +1,6 @@
 [Unit]
 Description=SovereignStack LMS local Apache (127.0.0.1:8082)
-Documentation=file://__APP_ROOT__/docs/LOCAL-SERVER.md
+Documentation=file://__APP_ROOT__/meta/docs/LOCAL-SERVER.md
 After=network-online.target mariadb.service
 Wants=network-online.target
 ConditionPathExists=__APP_ROOT__/.env.local
