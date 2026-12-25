@@ -58,6 +58,7 @@ final class OrganisationAccessTest extends DatabaseWebTestCase
 
         $client->request('GET', '/organisations');
         self::assertSame(200, $client->getResponse()->getStatusCode());
+        self::assertStringNotContainsString('Create an organisation', $this->content($client));
 
         $client->request('GET', '/account');
         self::assertSame(200, $client->getResponse()->getStatusCode());
@@ -75,13 +76,14 @@ final class OrganisationAccessTest extends DatabaseWebTestCase
         $client = $this->client();
         $this->login($client, 'learner@example.com', self::PASSWORD);
 
-        $crawler = $client->request('GET', '/organisations');
+        $client->request('GET', '/organisations');
         self::assertSame(200, $client->getResponse()->getStatusCode());
+        self::assertStringNotContainsString('Create an organisation', $this->content($client));
 
         $client->request('POST', '/organisations', [
             'name' => 'Forbidden Org',
             'slug' => 'forbidden-org',
-            '_csrf_token' => $this->csrfFromForm($crawler, '/organisations'),
+            '_csrf_token' => $this->csrfSessionToken($client, 'create_organisation'),
         ]);
 
         self::assertSame(403, $client->getResponse()->getStatusCode());
@@ -101,6 +103,7 @@ final class OrganisationAccessTest extends DatabaseWebTestCase
 
         $crawler = $client->request('GET', '/organisations');
         self::assertSame(200, $client->getResponse()->getStatusCode());
+        self::assertStringContainsString('Create an organisation', $this->content($client));
 
         $client->request('POST', '/organisations', [
             'name' => 'Contoso',
@@ -127,6 +130,7 @@ final class OrganisationAccessTest extends DatabaseWebTestCase
         $crawler = $client->request('GET', '/organisations/'.$organisationId.'/members');
         self::assertSame(200, $client->getResponse()->getStatusCode());
         self::assertStringContainsString($adminId, $this->content($client));
+        self::assertStringContainsString('Add a member', $this->content($client));
 
         $client->request('POST', '/organisations/'.$organisationId.'/members', [
             'user_id' => $learnerId,
@@ -136,11 +140,43 @@ final class OrganisationAccessTest extends DatabaseWebTestCase
         self::assertTrue($client->getResponse()->isRedirect());
         self::assertTrue($this->hasMembership($organisationId, $learnerId));
 
-        $client->request('GET', '/organisations/'.$organisationId.'/members');
+        $crawler = $client->request('GET', '/organisations/'.$organisationId.'/members');
         self::assertSame(200, $client->getResponse()->getStatusCode());
         $content = $this->content($client);
         self::assertStringContainsString($adminId, $content);
         self::assertStringContainsString($learnerId, $content);
+        self::assertStringContainsString('End membership for '.$learnerId, $content);
+
+        $client->request('POST', '/organisations/'.$organisationId.'/members/'.$learnerId.'/end', [
+            '_csrf_token' => $this->csrfFromForm($crawler, '/organisations/'.$organisationId.'/members/'.$learnerId.'/end'),
+        ]);
+
+        self::assertTrue($client->getResponse()->isRedirect());
+
+        $client->request('GET', '/organisations/'.$organisationId.'/members');
+        self::assertSame(200, $client->getResponse()->getStatusCode());
+        self::assertStringNotContainsString('End membership for '.$learnerId, $this->content($client));
+    }
+
+    public function testViewerSeesMembersWithoutManagementControls(): void
+    {
+        $viewerId = $this->createVerifiedUser('instructor@example.com', 'lms:instructor');
+        $organisationId = $this->createOrganisationDirect('Acme', 'acme');
+        $this->addMembershipDirect($organisationId, $viewerId);
+
+        $client = $this->client();
+        $this->login($client, 'instructor@example.com', self::PASSWORD);
+
+        $client->request('GET', '/organisations');
+        self::assertSame(200, $client->getResponse()->getStatusCode());
+        self::assertStringNotContainsString('Create an organisation', $this->content($client));
+
+        $client->request('GET', '/organisations/'.$organisationId.'/members');
+        self::assertSame(200, $client->getResponse()->getStatusCode());
+        $content = $this->content($client);
+        self::assertStringContainsString($viewerId, $content);
+        self::assertStringNotContainsString('Add a member', $content);
+        self::assertStringNotContainsString('End membership for '.$viewerId, $content);
     }
 
     public function testCrossOrganisationIsolation(): void
@@ -367,6 +403,16 @@ final class OrganisationAccessTest extends DatabaseWebTestCase
         if (null !== $client->getResponse()->headers->get('Location')) {
             $client->followRedirect();
         }
+    }
+
+    private function csrfSessionToken(KernelBrowser $client, string $tokenId): string
+    {
+        $session = $client->getRequest()->getSession();
+        $token = bin2hex(random_bytes(16));
+        $session->set('_csrf/'.$tokenId, $token);
+        $session->save();
+
+        return $token;
     }
 
     private function csrfFromForm(Crawler $crawler, string $action): string
