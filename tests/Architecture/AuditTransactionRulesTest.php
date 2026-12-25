@@ -137,7 +137,7 @@ final class AuditTransactionRulesTest extends TestCase
     {
         $files = [];
 
-        foreach (Finder::create()->in(self::root().'/src/Service')->files()->name('*.php')->sortByName() as $file) {
+        foreach (Finder::create()->in(self::root().'/Service')->files()->name('*.php')->sortByName() as $file) {
             self::assertInstanceOf(\SplFileInfo::class, $file);
             $files[] = $file;
         }

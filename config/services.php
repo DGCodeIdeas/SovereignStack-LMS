@@ -13,23 +13,35 @@ return [
             'autowire' => true,
             'autoconfigure' => true,
         ],
-        'SovereignStack\Lms\\' => [
-            'resource' => '../src/',
+        'SovereignStack\Lms\Controller\\' => [
+            'resource' => '../Controller/',
+        ],
+        'SovereignStack\Lms\Command\\' => [
+            'resource' => '../Command/',
+        ],
+        'SovereignStack\Lms\Repository\\' => [
+            'resource' => '../Repository/',
+        ],
+        'SovereignStack\Lms\Security\\' => [
+            'resource' => '../Security/',
+        ],
+        'SovereignStack\Lms\Service\\' => [
+            'resource' => '../Service/',
+        ],
+        'SovereignStack\Lms\Support\\' => [
+            'resource' => '../Support/',
             'exclude' => [
-                '../src/Model/',
-                '../src/Support/Config/',
-                '../src/Support/Exception/',
-                '../src/Support/Result/',
-                '../src/Support/Messenger/Message/',
-                '../src/Support/Audit/AuditLoggerInterface.php',
-                '../src/Support/Clock/ClockInterface.php',
-                '../src/Support/Database/TransactionManagerInterface.php',
-                '../src/Support/Identifier/TokenGeneratorInterface.php',
-                '../src/Support/Identifier/UuidGeneratorInterface.php',
-                '../src/Support/Mail/AccountMailerInterface.php',
-                '../src/Support/Outbox/OutboxWriterInterface.php',
-                '../src/Support/Storage/FileStorageInterface.php',
-                '../src/Kernel.php',
+                '../Support/Config/',
+                '../Support/Exception/',
+                '../Support/Messenger/Message/',
+                '../Support/Audit/AuditLoggerInterface.php',
+                '../Support/Clock/ClockInterface.php',
+                '../Support/Database/TransactionManagerInterface.php',
+                '../Support/Identifier/TokenGeneratorInterface.php',
+                '../Support/Identifier/UuidGeneratorInterface.php',
+                '../Support/Mail/AccountMailerInterface.php',
+                '../Support/Outbox/OutboxWriterInterface.php',
+                '../Support/Storage/FileStorageInterface.php',
             ],
         ],
         'SovereignStack\Lms\Support\Identifier\UuidGeneratorInterface' => [

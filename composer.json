@@ -88,9 +88,20 @@
     },
     "autoload": {
         "psr-4": {
-            "SovereignStack\\Lms\\": "src/",
-            "SovereignStack\\Lms\\Migrations\\": "migrations/"
-        }
+            "SovereignStack\\Lms\\Command\\": "Command/",
+            "SovereignStack\\Lms\\Controller\\": "Controller/",
+            "SovereignStack\\Lms\\Form\\": "Form/",
+            "SovereignStack\\Lms\\Integration\\": "Integration/",
+            "SovereignStack\\Lms\\Migrations\\": "migrations/",
+            "SovereignStack\\Lms\\Model\\": "Model/",
+            "SovereignStack\\Lms\\Repository\\": "Repository/",
+            "SovereignStack\\Lms\\Security\\": "Security/",
+            "SovereignStack\\Lms\\Service\\": "Service/",
+            "SovereignStack\\Lms\\Support\\": "Support/"
+        },
+        "classmap": [
+            "Kernel.php"
+        ]
     },
     "autoload-dev": {
         "psr-4": {

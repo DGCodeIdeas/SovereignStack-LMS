@@ -25,22 +25,43 @@ final class MvcDependencyRulesTest extends TestCase
         'Integration/SStack',
     ];
 
+    /** @var list<string> */
+    private const PRODUCTION_DIRECTORIES = [
+        'Command',
+        'Controller',
+        'Form',
+        'Integration',
+        'Model',
+        'Repository',
+        'Security',
+        'Service',
+        'Support',
+    ];
+
     public function testTargetMvcDirectoriesExist(): void
     {
         foreach (self::TARGET_DIRECTORIES as $directory) {
             self::assertDirectoryExists(
-                self::root().'/src/'.$directory,
-                sprintf('The MVC target directory "src/%s" must exist.', $directory),
+                self::root().'/'.$directory,
+                sprintf('The MVC target directory "%s" must exist at the project root.', $directory),
             );
         }
+    }
+
+    public function testSrcDirectoryIsGone(): void
+    {
+        self::assertDirectoryDoesNotExist(
+            self::root().'/src',
+            'Application code must live at the project root; src/ must be removed.',
+        );
     }
 
     public function testNoGlobalLegacyLayerDirectoriesAreIntroduced(): void
     {
         foreach (['Domain', 'Application', 'Infrastructure', 'Presentation'] as $layer) {
             self::assertDirectoryDoesNotExist(
-                self::root().'/src/'.$layer,
-                sprintf('Legacy layer "src/%s" must not be added at the source root.', $layer),
+                self::root().'/'.$layer,
+                sprintf('Legacy layer "%s" must not be added at the project root.', $layer),
             );
         }
     }
@@ -84,8 +105,8 @@ final class MvcDependencyRulesTest extends TestCase
             'Shared/Presentation/Controller',
         ] as $directory) {
             self::assertDirectoryDoesNotExist(
-                self::root().'/src/'.$directory,
-                sprintf('Legacy path "src/%s" must be removed after the model/repository extraction.', $directory),
+                self::root().'/'.$directory,
+                sprintf('Legacy path "%s" must be removed after the model/repository extraction.', $directory),
             );
         }
     }
@@ -100,7 +121,7 @@ final class MvcDependencyRulesTest extends TestCase
             self::assertDirectoryExists(self::root().'/templates/'.$directory);
         }
 
-        foreach (self::phpFiles(self::root().'/src/Controller') as $file) {
+        foreach (self::phpFiles(self::root().'/Controller') as $file) {
             $source = self::source($file);
 
             foreach ([
@@ -120,7 +141,7 @@ final class MvcDependencyRulesTest extends TestCase
 
     public function testNoDomainArtefactsRemainInProductionCode(): void
     {
-        foreach (self::phpFiles(self::root().'/src') as $file) {
+        foreach (self::productionFiles() as $file) {
             self::assertStringNotContainsString('Domain', $file->getBasename(), self::path($file).' must not retain Domain naming.');
             self::assertStringNotContainsString('Domain', self::source($file), self::path($file).' must not reference Domain artefacts.');
         }
@@ -138,7 +159,7 @@ final class MvcDependencyRulesTest extends TestCase
         ] as $interface) {
             $definitions = 0;
 
-            foreach (self::phpFiles(self::root().'/src') as $file) {
+            foreach (self::productionFiles() as $file) {
                 if (str_contains(self::source($file), 'interface '.$interface)) {
                     ++$definitions;
                 }
@@ -152,7 +173,7 @@ final class MvcDependencyRulesTest extends TestCase
     {
         $violations = [];
 
-        foreach (self::phpFiles(self::root().'/src') as $file) {
+        foreach (self::productionFiles() as $file) {
             $source = self::source($file);
 
             foreach ([
@@ -179,7 +200,7 @@ final class MvcDependencyRulesTest extends TestCase
 
         $violations = [];
 
-        foreach (self::phpFiles(self::root().'/src') as $file) {
+        foreach (self::productionFiles() as $file) {
             if (str_contains(self::source($file), 'use Doctrine\ORM')) {
                 $violations[] = self::path($file);
             }
@@ -251,7 +272,7 @@ final class MvcDependencyRulesTest extends TestCase
     {
         $violations = [];
 
-        foreach (self::phpFiles(self::root().'/src/'.$directory) as $file) {
+        foreach (self::phpFiles(self::root().'/'.$directory) as $file) {
             $source = self::source($file);
 
             foreach ($patterns as $pattern) {
@@ -262,6 +283,26 @@ final class MvcDependencyRulesTest extends TestCase
         }
 
         self::assertSame([], $violations, implode("\n", $violations));
+    }
+
+    /** @return list<\SplFileInfo> */
+    private static function productionFiles(): array
+    {
+        $files = [];
+
+        foreach (self::PRODUCTION_DIRECTORIES as $directory) {
+            foreach (self::phpFiles(self::root().'/'.$directory) as $file) {
+                $files[] = $file;
+            }
+        }
+
+        $kernel = new \SplFileInfo(self::root().'/Kernel.php');
+        self::assertFileExists($kernel->getPathname());
+        $files[] = $kernel;
+
+        usort($files, static fn (\SplFileInfo $a, \SplFileInfo $b): int => strcmp($a->getPathname(), $b->getPathname()));
+
+        return $files;
     }
 
     private static function root(): string
