@@ -34,7 +34,16 @@
 
     <source>
         <include>
-            <directory>src</directory>
+            <directory>Controller</directory>
+            <directory>Model</directory>
+            <directory>Repository</directory>
+            <directory>Security</directory>
+            <directory>Service</directory>
+            <directory>Support</directory>
+            <directory>Command</directory>
+            <directory>Form</directory>
+            <directory>Integration</directory>
+            <file>Kernel.php</file>
         </include>
     </source>
 </phpunit>

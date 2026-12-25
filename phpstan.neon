@@ -5,7 +5,16 @@ includes:
 parameters:
     level: max
     paths:
-        - src
+        - Controller
+        - Model
+        - Repository
+        - Security
+        - Service
+        - Support
+        - Command
+        - Form
+        - Integration
+        - Kernel.php
         - tests
         - migrations
     excludePaths:
