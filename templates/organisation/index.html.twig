@@ -25,24 +25,26 @@
         {% endif %}
     </section>
 
-    <section class="m3-card">
-        <h2>Create an organisation</h2>
+    {% if canCreate %}
+        <section class="m3-card">
+            <h2>Create an organisation</h2>
 
-        <form method="post" action="{{ path('app_organisation_create') }}" class="m3-form">
-            <input type="hidden" name="_csrf_token" value="{{ csrf_token('create_organisation') }}">
+            <form method="post" action="{{ path('app_organisation_create') }}" class="m3-form">
+                <input type="hidden" name="_csrf_token" value="{{ csrf_token('create_organisation') }}">
 
-            <div class="m3-field">
-                <label for="name">Name</label>
-                <input id="name" name="name" type="text" required>
-            </div>
+                <div class="m3-field">
+                    <label for="name">Name</label>
+                    <input id="name" name="name" type="text" required>
+                </div>
 
-            <div class="m3-field">
-                <label for="slug">Slug</label>
-                <input id="slug" name="slug" type="text" required pattern="[a-z0-9-]+">
-                <p class="m3-field__hint">Lowercase letters, numbers and hyphens only.</p>
-            </div>
+                <div class="m3-field">
+                    <label for="slug">Slug</label>
+                    <input id="slug" name="slug" type="text" required pattern="[a-z0-9\-]+">
+                    <p class="m3-field__hint">Lowercase letters, numbers and hyphens only.</p>
+                </div>
 
-            <button type="submit" class="m3-button">Create organisation</button>
-        </form>
-    </section>
+                <button type="submit" class="m3-button">Create organisation</button>
+            </form>
+        </section>
+    {% endif %}
 {% endblock %}

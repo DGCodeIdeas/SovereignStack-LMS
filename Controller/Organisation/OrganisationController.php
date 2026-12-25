@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace SovereignStack\Lms\Controller\Organisation;
 
 use SovereignStack\Lms\Security\SecurityUserAwareInterface;
+use SovereignStack\Lms\Service\Identity\Contract\PermissionCheckerInterface;
 use SovereignStack\Lms\Service\Organisation\Command\AddMembershipCommand;
 use SovereignStack\Lms\Service\Organisation\Command\CreateOrganisationCommand;
 use SovereignStack\Lms\Service\Organisation\Command\EndMembershipCommand;
@@ -24,16 +25,19 @@ final class OrganisationController extends AbstractController
 {
     public function __construct(
         private readonly OrganisationService $organisations,
+        private readonly PermissionCheckerInterface $permissions,
     ) {}
 
     #[Route('/organisations', name: 'app_organisations', methods: ['GET'])]
     public function index(): Response
     {
-        $data = $this->organisations->listForActor($this->actorId());
+        $actorId = $this->actorId();
+        $data = $this->organisations->listForActor($actorId);
 
         return $this->render('organisation/index.html.twig', [
             'organisations' => $data['organisations'],
             'memberCounts' => $data['memberCounts'],
+            'canCreate' => $this->permissions->can($actorId, 'user.manage'),
         ]);
     }
 
@@ -87,6 +91,7 @@ final class OrganisationController extends AbstractController
         return $this->render('organisation/members.html.twig', [
             'organisation' => $data['organisation'],
             'members' => $data['members'],
+            'canManage' => $this->permissions->can($actorId, 'organisation.members.manage', $organisationId),
         ]);
     }
 
