@@ -6,7 +6,7 @@
 | Version | 1.0 — implementation-ready plan |
 | Date | 2026-12-24 |
 | Baseline | `main` at `201dbd3986b53eeb9acaaec0968e0993c9206a74` (merge of PR #42) |
-| Status | Implemented — R1 merged in PR #43; R2 (`docs/` + `scripts/` → `meta/`) verified for PR #44 |
+| Status | Implemented — R1 merged in PR #43; R2 (`docs/` + `scripts/` → `meta/`) merged in PR #44 |
 | Related docs | `README.md`, `meta/docs/PRODUCTION-READINESS-PLAN.md`, `meta/docs/MATERIAL-DESIGN-UI-UX-MIGRATION.md`, `meta/docs/SSTACK-MVC-SERVICE-MANIFEST.md`, `meta/docs/HYBRID-SPA-ARCHITECTURE-PLAN.md` |
 
 ## 1. Decisions and scope
