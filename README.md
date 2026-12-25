@@ -1,18 +1,18 @@
 # SovereignStack LMS
 
-**Standalone Learning Management System** — an independent LMS foundation extracted from [DGLab](https://github.com/DGCodeIdeas/DGLab). Production-readiness work is tracked in [`docs/PRODUCTION-READINESS-PLAN.md`](docs/PRODUCTION-READINESS-PLAN.md); the app is not yet certified for production for the interoperable enterprise LMS scope.
+**Standalone Learning Management System** — an independent LMS foundation extracted from [DGLab](https://github.com/DGCodeIdeas/DGLab). Production-readiness work is tracked in [`meta/docs/PRODUCTION-READINESS-PLAN.md`](meta/docs/PRODUCTION-READINESS-PLAN.md); the app is not yet certified for production for the interoperable enterprise LMS scope.
 
 [![CI](https://github.com/DGCodeIdeas/SovereignStack-LMS/actions/workflows/ci.yml/badge.svg)](https://github.com/DGCodeIdeas/SovereignStack-LMS/actions/workflows/ci.yml)
 
 ## Status
 
-**Gates 2A–2F, the temporary MVC + domain-derived cleanup migrations, and the YAML-to-TOML configuration cutover are complete.** PRs #2–#41 are merged; PR #1 remains open but is superseded by the merged foundation work.
+**Gates 2A–2F, the temporary MVC + domain-derived cleanup migrations, the YAML-to-TOML configuration cutover, and the root-layout relocation are complete.** PRs #2–#43 are merged; the `meta/` docs/scripts relocation lands in PR #44, and PR #1 is closed as superseded by the merged foundation work.
 
-- **Architecture:** feature-grouped MVC (`Controller`, `Service`, `Model`, `Repository`, `Security`, `Support`, `Command`, `Integration/SStack`); legacy domain/application/infrastructure/presentation and root `Shared` trees are removed.
+- **Architecture:** feature-grouped MVC at the project root (`Controller`, `Service`, `Model`, `Repository`, `Security`, `Support`, `Command`, `Form`, `Integration/SStack`, `Kernel.php`); `src/` is removed, and documentation and local-server scripts live under `meta/`. Legacy domain/application/infrastructure/presentation and root `Shared` trees are removed.
 - **Configuration:** native Symfony PHP array configs plus `config/app.toml` (parsed with `internal/toml` 1.1.3); no config YAML remains. `.github/workflows/ci.yml` is the sole YAML platform exception.
-- **Production readiness:** P0–P5 programme tracked in [`docs/PRODUCTION-READINESS-PLAN.md`](docs/PRODUCTION-READINESS-PLAN.md) and [`docs/PRODUCTION-READINESS-TODO.md`](docs/PRODUCTION-READINESS-TODO.md); **P0-CFG is complete**, while the remaining P0 operability/security/quality foundations are next. Target scope is an SStack-hosted interoperable enterprise LMS with WCAG 2.2 AA + FERPA/GDPR, SSO/SCIM and API/webhooks; commerce is deferred.
-- **UI:** Material Design 3 **UI0 + UI1 are implemented** (`public/assets/css/{tokens,material-symbols,base,components}.css` in light/dark mode, M3 top app bar with active state and skip link, severity-aware flash banners, centered auth/error cards, M3 fields/buttons/chips, and M3 token styling for shared tables/cards; `base.html.twig` no longer loads `app.css`), backed by multi-engine template research (`docs/MATERIAL-DESIGN-TEMPLATE-RESEARCH.md`), reusable `.kilo/` skills/agents/commands/MCP/plugin, and UI2–UI4 template cleanups pending (`docs/MATERIAL-DESIGN-UI-UX-MIGRATION.md`, `docs/MATERIAL-DESIGN-TOKENS.md`).
-- **Baseline:** tagged `mvc-baseline-2026-12-13`; migration history is in [`docs/MVC-MIGRATION-TODO.md`](docs/MVC-MIGRATION-TODO.md), [`docs/TEMPORARY-MVC-MIGRATION-ARCHITECTURE.md`](docs/TEMPORARY-MVC-MIGRATION-ARCHITECTURE.md), and [`docs/SSTACK-MVC-SERVICE-MANIFEST.md`](docs/SSTACK-MVC-SERVICE-MANIFEST.md).
+- **Production readiness:** P0–P5 programme tracked in [`meta/docs/PRODUCTION-READINESS-PLAN.md`](meta/docs/PRODUCTION-READINESS-PLAN.md) and [`meta/docs/PRODUCTION-READINESS-TODO.md`](meta/docs/PRODUCTION-READINESS-TODO.md); **P0-CFG is complete**, while the remaining P0 operability/security/quality foundations are next. Target scope is an SStack-hosted interoperable enterprise LMS with WCAG 2.2 AA + FERPA/GDPR, SSO/SCIM and API/webhooks; commerce is deferred.
+- **UI:** Material Design 3 **UI0 + UI1 are implemented** (`public/assets/css/{tokens,material-symbols,base,components}.css` in light/dark mode, M3 top app bar with active state and skip link, severity-aware flash banners, centered auth/error cards, M3 fields/buttons/chips, and M3 token styling for shared tables/cards; `base.html.twig` no longer loads `app.css`), backed by multi-engine template research (`meta/docs/MATERIAL-DESIGN-TEMPLATE-RESEARCH.md`), reusable `.kilo/` skills/agents/commands/MCP/plugin, and UI2–UI4 template cleanups pending (`meta/docs/MATERIAL-DESIGN-UI-UX-MIGRATION.md`, `meta/docs/MATERIAL-DESIGN-TOKENS.md`).
+- **Baseline:** tagged `mvc-baseline-2026-12-13`; migration history is in [`meta/docs/MVC-MIGRATION-TODO.md`](meta/docs/MVC-MIGRATION-TODO.md), [`meta/docs/TEMPORARY-MVC-MIGRATION-ARCHITECTURE.md`](meta/docs/TEMPORARY-MVC-MIGRATION-ARCHITECTURE.md), and [`meta/docs/SSTACK-MVC-SERVICE-MANIFEST.md`](meta/docs/SSTACK-MVC-SERVICE-MANIFEST.md).
 
 - **Specification version:** 2.1 (revised)
 - **Architecture decisions:** 163 approved (A-001–A-040, D-001–D-040, E-001–E-040, ADR-001–ADR-040, DB-041–DB-043)
@@ -53,15 +53,15 @@ symfony server:start
 A persistent local Apache instance is available on **http://127.0.0.1:8082**:
 
 ```bash
-./scripts/lms-server enable      # install + enable at boot + start (pkexec)
-./scripts/lms-server toggle      # start/stop
-./scripts/lms-server status      # service + /health + /ready
-./scripts/lms-server logs
-./scripts/lms-server disable     # stop + remove boot autostart
+./meta/scripts/lms-server enable      # install + enable at boot + start (pkexec)
+./meta/scripts/lms-server toggle      # start/stop
+./meta/scripts/lms-server status      # service + /health + /ready
+./meta/scripts/lms-server logs
+./meta/scripts/lms-server disable     # stop + remove boot autostart
 ```
 
 Privileged actions use `pkexec`, never `sudo`. See
-[`docs/LOCAL-SERVER.md`](docs/LOCAL-SERVER.md) for paths, persistence,
+[`meta/docs/LOCAL-SERVER.md`](meta/docs/LOCAL-SERVER.md) for paths, persistence,
 troubleshooting and port changes.
 
 ## Test commands
@@ -91,34 +91,34 @@ Both **MySQL 8.4** and **MariaDB 12.3** are mandatory targets. Integration tests
 
 ## Documentation
 
-The complete architecture specification and supporting deliverables are in [`docs/`](docs/):
+The complete architecture specification and supporting deliverables are in [`meta/docs/`](meta/docs/) (see also [`meta/README.md`](meta/README.md) and [`meta/docs/README.md`](meta/docs/README.md)):
 
-- [`docs/SHARED-INFRASTRUCTURE.md`](docs/SHARED-INFRASTRUCTURE.md) — Support infrastructure: transactions, error codes, problem responses, correlation IDs, file storage
-- [`docs/IDENTITY-ORGANISATION.md`](docs/IDENTITY-ORGANISATION.md) — Identity and organisation: schema, RBAC seed catalogue, authentication, tokens, security, and organisation isolation
-- [`docs/COURSE-CONTENT.md`](docs/COURSE-CONTENT.md) — Course content: schema, lifecycle, version immutability, ordering, authorisation, sanitisation and presentation routes
-- [`docs/ENROLLMENT-LEARNING.md`](docs/ENROLLMENT-LEARNING.md) — Enrollment and learning: schema, version binding, progress rules, completion, outbox writer, isolation and routes
-- [`docs/LOCAL-SERVER.md`](docs/LOCAL-SERVER.md) — Persistent local Apache/systemd toggle, pkexec usage and troubleshooting
-- [`docs/LOCAL-DATABASE-TUNING.md`](docs/LOCAL-DATABASE-TUNING.md) — Local MariaDB baseline, measurements and production-only recommendations
-- [`docs/TEMPORARY-MVC-MIGRATION-ARCHITECTURE.md`](docs/TEMPORARY-MVC-MIGRATION-ARCHITECTURE.md) — Temporary MVC migration and SStack reintegration plan (SS-LMS-ARCH-MVC-002 v2.0)
-- [`docs/MVC-MIGRATION-TODO.md`](docs/MVC-MIGRATION-TODO.md) — MVC migration progression tracker
-- [`docs/migration-baseline/BASELINE.md`](docs/migration-baseline/BASELINE.md) — Phase 0 baseline evidence and route parity checklist
-- [`docs/SSTACK-MVC-SERVICE-MANIFEST.md`](docs/SSTACK-MVC-SERVICE-MANIFEST.md) — MVC service/API manifest, data ownership and SStack integration seam
-- [`docs/YAML-TO-TOML-CONFIG-MIGRATION.md`](docs/YAML-TO-TOML-CONFIG-MIGRATION.md) — Config migration plan (C3 cutover complete: native PHP config + TOML app settings)
-- [`docs/YAML-TO-TOML-CONFIG-MIGRATION-TODO.md`](docs/YAML-TO-TOML-CONFIG-MIGRATION-TODO.md) — Config migration tracker (C0–C3 complete; C4 optional)
-- [`docs/MATERIAL-DESIGN-UI-UX-MIGRATION.md`](docs/MATERIAL-DESIGN-UI-UX-MIGRATION.md) — Material Design 3 UI/UX migration plan (UI0 + UI1 implemented; UI2–UI4 pending)
-- [`docs/MATERIAL-DESIGN-TOKENS.md`](docs/MATERIAL-DESIGN-TOKENS.md) — M3 token generation, contrast checks, self-hosted fonts/icons, licenses and PUA map
-- [`docs/MATERIAL-DESIGN-TEMPLATE-RESEARCH.md`](docs/MATERIAL-DESIGN-TEMPLATE-RESEARCH.md) — Multi-engine Material Design UI/UX template research and design synthesis
-- [`docs/HYBRID-SPA-ARCHITECTURE-PLAN.md`](docs/HYBRID-SPA-ARCHITECTURE-PLAN.md) — Hybrid MPA + SPA islands architecture and security edge-case plan (proposed)
-- [`docs/PRODUCTION-READINESS-PLAN.md`](docs/PRODUCTION-READINESS-PLAN.md) — Production readiness gap analysis and P0–P5 roadmap
-- [`docs/PRODUCTION-READINESS-TODO.md`](docs/PRODUCTION-READINESS-TODO.md) — Production readiness progression tracker (P0-CFG complete; P0 foundations next)
-- [`docs/SPEC-001-v2.1.md`](docs/SPEC-001-v2.1.md) — Complete architecture specification (160 + 3 decisions)
-- [`docs/DELIVERABLE-B-CHANGE-SUMMARY.md`](docs/DELIVERABLE-B-CHANGE-SUMMARY.md) — Change summary
-- [`docs/DELIVERABLE-C-TRACEABILITY-MATRIX.md`](docs/DELIVERABLE-C-TRACEABILITY-MATRIX.md) — Decision traceability matrix
-- [`docs/DELIVERABLE-D-PHASE1-READINESS.md`](docs/DELIVERABLE-D-PHASE1-READINESS.md) — Phase 1 readiness report
-- [`docs/DELIVERABLE-E-OUTSTANDING-QUESTIONS.md`](docs/DELIVERABLE-E-OUTSTANDING-QUESTIONS.md) — Outstanding questions
-- [`docs/PHASE-1-IMPLEMENTATION-REPORT.md`](docs/PHASE-1-IMPLEMENTATION-REPORT.md) — Phase 1 implementation report
-- [`docs/extraction/EXTRACTION-MANIFEST.md`](docs/extraction/EXTRACTION-MANIFEST.md) — Extraction manifest
-- [`docs/extraction/migration-history.md`](docs/extraction/migration-history.md) — Migration history
+- [`meta/docs/SHARED-INFRASTRUCTURE.md`](meta/docs/SHARED-INFRASTRUCTURE.md) — Support infrastructure: transactions, error codes, problem responses, correlation IDs, file storage
+- [`meta/docs/IDENTITY-ORGANISATION.md`](meta/docs/IDENTITY-ORGANISATION.md) — Identity and organisation: schema, RBAC seed catalogue, authentication, tokens, security, and organisation isolation
+- [`meta/docs/COURSE-CONTENT.md`](meta/docs/COURSE-CONTENT.md) — Course content: schema, lifecycle, version immutability, ordering, authorisation, sanitisation and presentation routes
+- [`meta/docs/ENROLLMENT-LEARNING.md`](meta/docs/ENROLLMENT-LEARNING.md) — Enrollment and learning: schema, version binding, progress rules, completion, outbox writer, isolation and routes
+- [`meta/docs/LOCAL-SERVER.md`](meta/docs/LOCAL-SERVER.md) — Persistent local Apache/systemd toggle, pkexec usage and troubleshooting
+- [`meta/docs/LOCAL-DATABASE-TUNING.md`](meta/docs/LOCAL-DATABASE-TUNING.md) — Local MariaDB baseline, measurements and production-only recommendations
+- [`meta/docs/TEMPORARY-MVC-MIGRATION-ARCHITECTURE.md`](meta/docs/TEMPORARY-MVC-MIGRATION-ARCHITECTURE.md) — Temporary MVC migration and SStack reintegration plan (SS-LMS-ARCH-MVC-002 v2.0)
+- [`meta/docs/MVC-MIGRATION-TODO.md`](meta/docs/MVC-MIGRATION-TODO.md) — MVC migration progression tracker
+- [`meta/docs/migration-baseline/BASELINE.md`](meta/docs/migration-baseline/BASELINE.md) — Phase 0 baseline evidence and route parity checklist
+- [`meta/docs/SSTACK-MVC-SERVICE-MANIFEST.md`](meta/docs/SSTACK-MVC-SERVICE-MANIFEST.md) — MVC service/API manifest, data ownership and SStack integration seam
+- [`meta/docs/YAML-TO-TOML-CONFIG-MIGRATION.md`](meta/docs/YAML-TO-TOML-CONFIG-MIGRATION.md) — Config migration plan (C3 cutover complete: native PHP config + TOML app settings)
+- [`meta/docs/YAML-TO-TOML-CONFIG-MIGRATION-TODO.md`](meta/docs/YAML-TO-TOML-CONFIG-MIGRATION-TODO.md) — Config migration tracker (C0–C3 complete; C4 optional)
+- [`meta/docs/MATERIAL-DESIGN-UI-UX-MIGRATION.md`](meta/docs/MATERIAL-DESIGN-UI-UX-MIGRATION.md) — Material Design 3 UI/UX migration plan (UI0 + UI1 implemented; UI2–UI4 pending)
+- [`meta/docs/MATERIAL-DESIGN-TOKENS.md`](meta/docs/MATERIAL-DESIGN-TOKENS.md) — M3 token generation, contrast checks, self-hosted fonts/icons, licenses and PUA map
+- [`meta/docs/MATERIAL-DESIGN-TEMPLATE-RESEARCH.md`](meta/docs/MATERIAL-DESIGN-TEMPLATE-RESEARCH.md) — Multi-engine Material Design UI/UX template research and design synthesis
+- [`meta/docs/HYBRID-SPA-ARCHITECTURE-PLAN.md`](meta/docs/HYBRID-SPA-ARCHITECTURE-PLAN.md) — Hybrid MPA + SPA islands architecture and security edge-case plan (proposed)
+- [`meta/docs/PRODUCTION-READINESS-PLAN.md`](meta/docs/PRODUCTION-READINESS-PLAN.md) — Production readiness gap analysis and P0–P5 roadmap
+- [`meta/docs/PRODUCTION-READINESS-TODO.md`](meta/docs/PRODUCTION-READINESS-TODO.md) — Production readiness progression tracker (P0-CFG complete; P0 foundations next)
+- [`meta/docs/SPEC-001-v2.1.md`](meta/docs/SPEC-001-v2.1.md) — Complete architecture specification (160 + 3 decisions)
+- [`meta/docs/DELIVERABLE-B-CHANGE-SUMMARY.md`](meta/docs/DELIVERABLE-B-CHANGE-SUMMARY.md) — Change summary
+- [`meta/docs/DELIVERABLE-C-TRACEABILITY-MATRIX.md`](meta/docs/DELIVERABLE-C-TRACEABILITY-MATRIX.md) — Decision traceability matrix
+- [`meta/docs/DELIVERABLE-D-PHASE1-READINESS.md`](meta/docs/DELIVERABLE-D-PHASE1-READINESS.md) — Phase 1 readiness report
+- [`meta/docs/DELIVERABLE-E-OUTSTANDING-QUESTIONS.md`](meta/docs/DELIVERABLE-E-OUTSTANDING-QUESTIONS.md) — Outstanding questions
+- [`meta/docs/PHASE-1-IMPLEMENTATION-REPORT.md`](meta/docs/PHASE-1-IMPLEMENTATION-REPORT.md) — Phase 1 implementation report
+- [`meta/docs/extraction/EXTRACTION-MANIFEST.md`](meta/docs/extraction/EXTRACTION-MANIFEST.md) — Extraction manifest
+- [`meta/docs/extraction/migration-history.md`](meta/docs/extraction/migration-history.md) — Migration history
 
 ## Extraction strategy
 

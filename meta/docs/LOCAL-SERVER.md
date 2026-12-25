@@ -1,9 +1,14 @@
 # Local Server — Persistent Toggle
 
-`scripts/lms-server` manages a dedicated Apache instance for the local LMS on
+`meta/scripts/lms-server` manages a dedicated Apache instance for the local LMS on
 `http://127.0.0.1:8082`. It is a systemd system service, enabled at boot, and
 runs as the current user (`dgci`). It does not touch the system Apache, Caddy,
 Tengine or the system MariaDB configuration.
+
+> **Relocation note (2026-12-25):** the script and templates moved from `scripts/`
+> to `meta/scripts/`, and documentation moved from `docs/` to `meta/docs/`.
+> Re-run `./meta/scripts/lms-server enable` once to refresh the installed systemd
+> unit's documentation path; the Apache `DocumentRoot` is unchanged.
 
 Privileged operations use **`pkexec`**, never `sudo`.
 
@@ -20,17 +25,17 @@ Privileged operations use **`pkexec`**, never `sudo`.
 ```bash
 cd ~/www/SovereignStack-LMS
 
-./scripts/lms-server enable      # install + enable at boot + start (pkexec)
-./scripts/lms-server toggle      # start if stopped, stop if running (pkexec)
-./scripts/lms-server status      # service state + /health + /ready
-./scripts/lms-server start       # start now (pkexec)
-./scripts/lms-server stop        # stop now (pkexec)
-./scripts/lms-server restart     # restart now (pkexec)
-./scripts/lms-server disable     # stop + disable at boot (pkexec)
-./scripts/lms-server logs        # last 100 journal lines
-./scripts/lms-server config      # render + Apache syntax check
-./scripts/lms-server doctor      # dependency/env/port/readiness checks
-./scripts/lms-server uninstall   # remove unit (keeps config/data)
+./meta/scripts/lms-server enable      # install + enable at boot + start (pkexec)
+./meta/scripts/lms-server toggle      # start if stopped, stop if running (pkexec)
+./meta/scripts/lms-server status      # service state + /health + /ready
+./meta/scripts/lms-server start       # start now (pkexec)
+./meta/scripts/lms-server stop        # stop now (pkexec)
+./meta/scripts/lms-server restart     # restart now (pkexec)
+./meta/scripts/lms-server disable     # stop + disable at boot (pkexec)
+./meta/scripts/lms-server logs        # last 100 journal lines
+./meta/scripts/lms-server config      # render + Apache syntax check
+./meta/scripts/lms-server doctor      # dependency/env/port/readiness checks
+./meta/scripts/lms-server uninstall   # remove unit (keeps config/data)
 ```
 
 `enable` prompts through the desktop polkit agent. The first run creates and
@@ -56,11 +61,11 @@ used.
 Defaults: `LMS_HOST=127.0.0.1`, `LMS_PORT=8082`. Override before `enable`:
 
 ```bash
-LMS_PORT=8083 ./scripts/lms-server enable
+LMS_PORT=8083 ./meta/scripts/lms-server enable
 ```
 
 If the port changes, update `APP_BASE_URL` in `.env.local` to match, then run
-`./scripts/lms-server enable` again.
+`./meta/scripts/lms-server enable` again.
 
 The listener is deliberately bound to loopback only. Do not expose this
 development instance publicly.
@@ -76,8 +81,8 @@ exits unexpectedly.
 ## Troubleshooting
 
 ```bash
-./scripts/lms-server doctor
-./scripts/lms-server logs
+./meta/scripts/lms-server doctor
+./meta/scripts/lms-server logs
 tail -n 100 ~/.local/share/sovereignstack-lms/apache/logs/error.log
 tail -n 100 ~/.local/share/sovereignstack-lms/apache/logs/vhost-error.log
 tail -n 100 ~/www/SovereignStack-LMS/var/log/dev.log

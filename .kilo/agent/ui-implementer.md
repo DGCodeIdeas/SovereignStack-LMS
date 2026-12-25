@@ -9,7 +9,7 @@ permission:
     "public/assets/**": allow
     "templates/**": allow
     "tests/**": allow
-    "docs/**": allow
+    "meta/docs/**": allow
     "*": ask
 ---
 # UI Implementer

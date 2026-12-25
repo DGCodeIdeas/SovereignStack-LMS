@@ -7,7 +7,7 @@ set -euo pipefail
 
 readonly SERVICE_NAME="sovereignstack-lms.service"
 readonly UNIT_PATH="/etc/systemd/system/${SERVICE_NAME}"
-readonly APP_ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+readonly APP_ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)"
 readonly USER_NAME="$(id -un)"
 readonly GROUP_NAME="$(id -gn)"
 readonly STATE_DIR="${LMS_STATE_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/sovereignstack-lms}"
@@ -58,7 +58,7 @@ render_config() {
         -e "s|__GROUP__|${GROUP_NAME}|g" \
         -e "s|__HOST__|${HOST}|g" \
         -e "s|__PORT__|${PORT}|g" \
-        "${APP_ROOT}/scripts/apache/httpd.conf.template" \
+        "${APP_ROOT}/meta/scripts/apache/httpd.conf.template" \
         > "${APACHE_DIR}/httpd.conf"
 
     chmod 0640 "${APACHE_DIR}/httpd.conf"
@@ -81,7 +81,7 @@ install_unit() {
         -e "s|__STATE_DIR__|${STATE_DIR}|g" \
         -e "s|__USER__|${USER_NAME}|g" \
         -e "s|__GROUP__|${GROUP_NAME}|g" \
-        "${APP_ROOT}/scripts/systemd/sovereignstack-lms.service.template" \
+        "${APP_ROOT}/meta/scripts/systemd/sovereignstack-lms.service.template" \
         > "${tmp}"
 
     chmod 0644 "${tmp}"

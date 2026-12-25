@@ -8,7 +8,7 @@
 | Baseline | `main` at `9f0175b` (merge of PR #41, post-MVC/config/UI1 cleanups) |
 | Scope | Selective transformation of SovereignStack-LMS into a hybrid MPA + SPA islands architecture where UX improves without weakening security, accessibility, or SStack portability |
 | Status | Proposed; no SPA endpoints or client-side router implemented yet |
-| Related documents | `docs/SSTACK-MVC-SERVICE-MANIFEST.md`, `docs/PRODUCTION-READINESS-PLAN.md`, `docs/MATERIAL-DESIGN-UI-UX-MIGRATION.md`, `docs/IDENTITY-ORGANISATION.md` |
+| Related documents | `meta/docs/SSTACK-MVC-SERVICE-MANIFEST.md`, `meta/docs/PRODUCTION-READINESS-PLAN.md`, `meta/docs/MATERIAL-DESIGN-UI-UX-MIGRATION.md`, `meta/docs/IDENTITY-ORGANISATION.md` |
 
 ---
 
@@ -36,7 +36,7 @@ Converting all 49 routes into a monolithic client-side SPA (e.g., React/Vue Rout
 
 - **Token theft & auth complexity:** Moving away from Symfony's `HttpOnly` session cookie to browser-stored JWTs exposes credentials to any XSS gadget and forces refresh-token rotation, revocation lists, and custom password-manager workarounds.
 - **URL token leakage:** `/verify/email/{token}` and `/reset-password/{token}` carry secret single-use tokens in the URL path. Rendering them inside a client-side SPA router risks leaking tokens into client error trackers, browser history state, or third-party `Referer` headers.
-- **SStack reintegration (P5):** `docs/SSTACK-MVC-SERVICE-MANIFEST.md` establishes `Service/*` as the portable seam for the future SStack Application Host, with HTTP/controllers as thin replaceable adapters. Rewriting the whole frontend into a separate decoupled SPA client adds a second routing/validation/state framework that has to be re-hosted later; keeping MPA shell + lightweight M3 islands directly exercises `Service/*` without coupling to an SPA monolith.
+- **SStack reintegration (P5):** `meta/docs/SSTACK-MVC-SERVICE-MANIFEST.md` establishes `Service/*` as the portable seam for the future SStack Application Host, with HTTP/controllers as thin replaceable adapters. Rewriting the whole frontend into a separate decoupled SPA client adds a second routing/validation/state framework that has to be re-hosted later; keeping MPA shell + lightweight M3 islands directly exercises `Service/*` without coupling to an SPA monolith.
 - **SSO / LTI 1.3 compatibility (P2/P3):** Planned SAML/OIDC SSO redirects and LTI 1.3 OIDC third-party launches inherently depend on full-document HTTP POST/Redirect flows.
 
 Conversely, **two LMS surfaces suffer real UX friction as pure MPAs** and justify SPA islands:
@@ -48,7 +48,7 @@ Conversely, **two LMS surfaces suffer real UX friction as pure MPAs** and justif
 
 ## 3. Route-by-route boundary matrix (all 49 routes)
 
-Every route from `docs/migration-baseline/routes.csv` is assigned to one of three execution tiers:
+Every route from `meta/docs/migration-baseline/routes.csv` is assigned to one of three execution tiers:
 
 | Tier | Routes | Rationale |
 |---|---|---|
@@ -90,16 +90,16 @@ Browser (M3 CSS: tokens.css + base.css + components.css)
 
 ## 5. Exhaustive security edge cases & mandatory mitigations
 
-Every edge case below was verified against the actual current code in `src/Security/`, `src/Support/Http/`, `config/packages/security.php`, `config/packages/framework.php`, and `src/Service/`.
+Every edge case below was verified against the actual current code in `Security/`, `Support/Http/`, `config/packages/security.php`, `config/packages/framework.php`, and `Service/`.
 
 ### SEC-01 — `SessionSecuritySubscriber` 302-redirect trap in `fetch()` calls
-- **Current code hazard:** `src/Security/Identity/SessionSecuritySubscriber.php:86` terminates revoked sessions (`status_inactive`, `user_changed` on password change, `session_expired` after 8h) with `new RedirectResponse('/login')`. In a `fetch()` call with default `redirect: 'follow'`, the browser silently follows the `302`, receives `200 OK` HTML of the login page, fails JSON parsing (or injects login HTML into a DOM container), and leaves stale learner/course data visible in memory.
+- **Current code hazard:** `Security/Identity/SessionSecuritySubscriber.php:86` terminates revoked sessions (`status_inactive`, `user_changed` on password change, `session_expired` after 8h) with `new RedirectResponse('/login')`. In a `fetch()` call with default `redirect: 'follow'`, the browser silently follows the `302`, receives `200 OK` HTML of the login page, fails JSON parsing (or injects login HTML into a DOM container), and leaves stale learner/course data visible in memory.
 - **Mandatory mitigation:**
   1. Update `SessionSecuritySubscriber` (and register a JSON `AuthenticationEntryPoint` for `/spa-api/`): when the request path starts with `/spa-api/` or `Accept` prefers `application/json`, invalidate the session/token as today and return **`401 Unauthorized`** with `Content-Type: application/problem+json`, `type: https://sovereignstack.dev/problems/session-revoked`, `reason`, and header `X-Auth-Redirect: /login`.
   2. All client `fetch()` helpers **must** pass `redirect: 'manual'` and treat `status === 401` or `response.type === 'opaqueredirect'` as immediate session loss: clear in-memory island state and execute `window.location.replace('/login')`.
 
 ### SEC-02 — `ProblemResponseListener` vs Security entry point leaks
-- **Current code:** `src/Support/Http/ProblemResponseListener.php` converts uncaught exceptions into RFC 7807 `application/problem+json`. For MPA routes, this returns JSON on unexpected errors when `error.html.twig` is not triggered by Symfony; for `/spa-api/`, ensure `401` / `403` / `404` / `409` / `422` are returned cleanly without leaking internal SQL, paths, or stack traces, always preserving `X-Correlation-ID`.
+- **Current code:** `Support/Http/ProblemResponseListener.php` converts uncaught exceptions into RFC 7807 `application/problem+json`. For MPA routes, this returns JSON on unexpected errors when `error.html.twig` is not triggered by Symfony; for `/spa-api/`, ensure `401` / `403` / `404` / `409` / `422` are returned cleanly without leaking internal SQL, paths, or stack traces, always preserving `X-Correlation-ID`.
 - **Mandatory mitigation:** Distinguish MPA HTML error rendering vs `/spa-api/` JSON problem responses explicitly via request matcher/path prefix, never exposing raw `\Throwable` messages for non-`ApplicationException`/`ModelException` errors.
 
 ### SEC-03 — One-time tokens in URLs (`/verify/email/{token}`, `/reset-password/{token}`)
@@ -126,7 +126,7 @@ Every edge case below was verified against the actual current code in `src/Secur
 - **Mandatory mitigation:** Every `/spa-api/` endpoint passes the authenticated `$actorUserId` (from `SecurityUser::securityUserId()`) and resource ID into `Service/*` (`CourseAuthoringService`, `EnrollmentService`, `LearningService`, `OrganisationService`), where tenant membership and permissions are re-verified inside the service/repository on every call. Never accept an untrusted `organisationId` override without `PermissionChecker` validation.
 
 ### SEC-08 — Stored & DOM XSS via sanitized lesson HTML (`SymfonyHtmlSanitizer`)
-- **Current code:** `src/Service/Course/SymfonyHtmlSanitizer.php` sanitizes lesson HTML on write (`ALLOW_ELEMENTS` allowlist, dropping `script`, `style`, `iframe`, `object`, `embed`, forcing HTTPS).
+- **Current code:** `Service/Course/SymfonyHtmlSanitizer.php` sanitizes lesson HTML on write (`ALLOW_ELEMENTS` allowlist, dropping `script`, `style`, `iframe`, `object`, `embed`, forcing HTTPS).
 - **Hazard:** If a Course Studio or Learner Player SPA renders untrusted draft/published text via `innerHTML` or template concatenation, or trusts client-side sanitization alone, stored or reflected XSS becomes possible.
 - **Mandatory mitigation:**
   1. Keep `SymfonyHtmlSanitizer` mandatory server-side on every `saveLessonContent` call; never trust pre-sanitized HTML from the browser.

@@ -6,11 +6,14 @@
 
 Status legend: `[ ]` not started · `[~]` in progress · `[x]` complete · `[!]` blocked
 
+
+> **Relocation note (2026-12-25):** Application code now lives at the project root and documentation under `meta/docs/`. Completed C1 entries below may retain paths captured at the time; current paths are `Support/Config/AppConfig.php` and `Kernel.php`.
+
 ---
 
 ## Current focus
 
-C3 merged (PR #35) — PHP/TOML configs are active in `config/`, all 12 YAML config files and `config_php/` are removed, and `ConfigFormatTest` guards the new format. Next: optional C4 cleanup. Programme tracking: `docs/PRODUCTION-READINESS-PLAN.md` §6 (P0-CFG) and `docs/PRODUCTION-READINESS-TODO.md`; this file remains the detailed config checklist.
+C3 merged (PR #35) — PHP/TOML configs are active in `config/`, all 12 YAML config files and `config_php/` are removed, and `ConfigFormatTest` guards the new format. Next: optional C4 cleanup. Programme tracking: `meta/docs/PRODUCTION-READINESS-PLAN.md` §6 (P0-CFG) and `meta/docs/PRODUCTION-READINESS-TODO.md`; this file remains the detailed config checklist.
 
 ---
 
@@ -36,7 +39,7 @@ C3 merged (PR #35) — PHP/TOML configs are active in `config/`, all 12 YAML con
 - [x] Confirm GitHub Actions requires YAML; record CI exception.
 - [x] Review SStack CORE-10 TOML PRs (#3 unmerged defects; #5 native 1.1 research).
 - [x] Evaluate parser candidates (`internal/toml`, `php-collective/toml`, `devium/toml`, `yosymfony/toml`, SStack native).
-- [x] Write architecture/plan document: `docs/YAML-TO-TOML-CONFIG-MIGRATION.md`.
+- [x] Write architecture/plan document: `meta/docs/YAML-TO-TOML-CONFIG-MIGRATION.md`.
 - [x] Create this progression tracker.
 - [x] Confirm clean `main` at start of C1 and create branch `feat/toml-config-loader`.
 
@@ -48,12 +51,12 @@ C3 merged (PR #35) — PHP/TOML configs are active in `config/`, all 12 YAML con
 
 - [x] `composer require internal/toml:^1.1`; update `composer.lock`; `composer audit` clean (1.1.3).
 - [x] Add `config_php/app.toml` with the seven `[app]` keys from `config/services.yaml` (TOML 1.0-compatible subset).
-- [x] Add `src/Support/Config/AppConfig.php`:
+- [x] Add `Support/Config/AppConfig.php`:
   - [x] parse TOML with `Internal\Toml\Toml::parseToArray()`;
   - [x] validate `[app]` table and all seven keys/types (`string`/`int`/`bool`);
   - [x] map to `app.*` parameter names and preserve `%kernel...%`/`%env(...)%` strings;
   - [x] clear exception on unreadable/malformed/missing/wrong-type/unknown config.
-- [x] Ensure `AppConfig` is not registered as a service (`config/services.yaml` excludes `../src/Support/Config/`).
+- [x] Ensure `AppConfig` is not registered as a service (`config/services.yaml` excludes `../Support/Config/`).
 - [x] Unit tests: valid TOML, malformed TOML, missing table/key, wrong type, unknown key, unreadable path, placeholder preservation (11 tests / 32 assertions).
 - [x] Run unit/architecture (401 tests / 4,359 assertions), PHPStan max, CS Fixer, container lint, composer validate/audit.
 - [x] Open PR C1: https://github.com/DGCodeIdeas/SovereignStack-LMS/pull/33 (head `5d0c6d4`).
@@ -109,7 +112,7 @@ C3 merged (PR #35) — PHP/TOML configs are active in `config/`, all 12 YAML con
   - [x] `config/services.yaml`
   - [x] `config/services_test.yaml`
 - [x] Keep `.github/workflows/ci.yml` unchanged as the single YAML platform exception.
-- [x] Confirm no `src/Kernel.php` change is needed; `MicroKernelTrait` selects `services.php`/`services_test.php`, `routes.php`/`routes/test/*.php`, and `packages/*.php`.
+- [x] Confirm no `Kernel.php` change is needed; `MicroKernelTrait` selects `services.php`/`services_test.php`, `routes.php`/`routes/test/*.php`, and `packages/*.php`.
 - [x] Add `tests/Architecture/ConfigFormatTest.php`:
   - [x] zero `config/**/*.yaml|yml` files;
   - [x] required PHP/TOML files exist and `config_php/` is removed;
@@ -167,7 +170,7 @@ Rule: analyse and merge each prior eligible PR before pushing the next PR.
 |---|---|---|
 | CI workflow exception (YAML required by GitHub Actions) | Accepted | Recorded in plan; keep `.github/workflows/ci.yml` YAML |
 | `config_php/` staging directory name/layout | Engineering | Proposed; can be renamed during C1/C2 as long as paths match `config/` depth |
-| `AppConfig` location (`src/Support/Config/AppConfig.php`) | Engineering | Proposed; exclude from service autowiring or static-only |
+| `AppConfig` location (`Support/Config/AppConfig.php`) | Engineering | Proposed; exclude from service autowiring or static-only |
 | `internal/toml` version constraint | Engineering | `^1.1` (1.1.3 verified metadata) |
 | `symfony/yaml` removal | Engineering | Defer until after C3 clean-install/full-suite verification |
 | Literal Symfony-config TOML | Owner/architecture | Out of scope per selected native PHP config option; Appendix C of plan covers rejected custom-loader path |

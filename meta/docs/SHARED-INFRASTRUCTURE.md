@@ -11,19 +11,19 @@ DBAL only**.
 
 | Component | Location | Purpose |
 |---|---|---|
-| Transaction manager | `src/Support/Database/TransactionManagerInterface.php`, `DbalTransactionManager.php` | Runs a unit of work atomically and propagates rollbacks. |
-| DB value codecs | `src/Support/Database/DatabaseValue.php`, `DateTimeCodec.php` | Normalises database scalars, booleans and timestamps. |
-| Audit | `src/Support/Audit/AuditLoggerInterface.php`, `DbalAuditLogger.php` | Writes immutable audit events inside the service transaction. |
-| Outbox | `src/Support/Outbox/OutboxWriterInterface.php`, `DbalOutboxWriter.php` | Writes transactional event rows for later delivery. |
-| Error codes | `src/Support/ErrorCode.php` | Stable machine-readable codes for typed failures. |
-| Exception hierarchy | `src/Support/Exception/ModelException.php`, `src/Support/Exception/*` | Typed failures mapped to stable HTTP problem responses. |
-| Problem responses | `src/Support/Http/ProblemDetailsFactory.php`, `ProblemResponseListener.php` | RFC 7807 responses with no internal detail leakage. |
-| Correlation IDs | `src/Support/Correlation/CorrelationIdHolder.php`, `CorrelationIdSubscriber.php` | Per-request request ID accepted, generated, propagated, and logged. |
-| Log processor | `src/Support/Correlation/CorrelationIdProcessor.php` | Adds `correlation_id` to every Monolog record while a request is active. |
-| File storage | `src/Support/Storage/FileStorageInterface.php`, `LocalFileStorage.php` | Private local storage with opaque keys and content validation. |
-| Clock | `src/Support/Clock/ClockInterface.php`, `SystemClock.php` | Injectable time source for deterministic tests. |
-| UUID and tokens | `src/Support/Identifier/UuidGeneratorInterface.php`, `SymfonyUidUuidGenerator.php`, `TokenGeneratorInterface.php`, `RandomTokenGenerator.php` | UUIDv7 generation and opaque token generation. |
-| Mail | `src/Support/Mail/AccountMailerInterface.php`, `SymfonyAccountMailer.php` | Verification and password-reset mail after commit. |
+| Transaction manager | `Support/Database/TransactionManagerInterface.php`, `DbalTransactionManager.php` | Runs a unit of work atomically and propagates rollbacks. |
+| DB value codecs | `Support/Database/DatabaseValue.php`, `DateTimeCodec.php` | Normalises database scalars, booleans and timestamps. |
+| Audit | `Support/Audit/AuditLoggerInterface.php`, `DbalAuditLogger.php` | Writes immutable audit events inside the service transaction. |
+| Outbox | `Support/Outbox/OutboxWriterInterface.php`, `DbalOutboxWriter.php` | Writes transactional event rows for later delivery. |
+| Error codes | `Support/ErrorCode.php` | Stable machine-readable codes for typed failures. |
+| Exception hierarchy | `Support/Exception/ModelException.php`, `Support/Exception/*` | Typed failures mapped to stable HTTP problem responses. |
+| Problem responses | `Support/Http/ProblemDetailsFactory.php`, `ProblemResponseListener.php` | RFC 7807 responses with no internal detail leakage. |
+| Correlation IDs | `Support/Correlation/CorrelationIdHolder.php`, `CorrelationIdSubscriber.php` | Per-request request ID accepted, generated, propagated, and logged. |
+| Log processor | `Support/Correlation/CorrelationIdProcessor.php` | Adds `correlation_id` to every Monolog record while a request is active. |
+| File storage | `Support/Storage/FileStorageInterface.php`, `LocalFileStorage.php` | Private local storage with opaque keys and content validation. |
+| Clock | `Support/Clock/ClockInterface.php`, `SystemClock.php` | Injectable time source for deterministic tests. |
+| UUID and tokens | `Support/Identifier/UuidGeneratorInterface.php`, `SymfonyUidUuidGenerator.php`, `TokenGeneratorInterface.php`, `RandomTokenGenerator.php` | UUIDv7 generation and opaque token generation. |
+| Mail | `Support/Mail/AccountMailerInterface.php`, `SymfonyAccountMailer.php` | Verification and password-reset mail after commit. |
 | DB-aware functional base | `tests/Functional/DatabaseWebTestCase.php` | Boots the kernel, migrates once per process, and exposes a DBAL connection. |
 
 ## Transaction semantics

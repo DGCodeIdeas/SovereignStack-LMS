@@ -7,8 +7,11 @@
 | Date | 2026-12-22 |
 | Baseline | `main` at `41e1b1b` (merge of PR #37, post-MVC/domain/config cleanups) |
 | Status | C3 cutover implemented: PHP/TOML configs active in `config/`, YAML config files deleted; C4 optional cleanup pending |
-| Programme tracking | Fused into `docs/PRODUCTION-READINESS-PLAN.md` §6 (P0-CFG) and `docs/PRODUCTION-READINESS-TODO.md`; this file remains the detailed config design |
-| Related documents | `docs/TEMPORARY-MVC-MIGRATION-ARCHITECTURE.md`, `docs/MVC-MIGRATION-TODO.md`, `docs/SSTACK-MVC-SERVICE-MANIFEST.md`, `docs/PRODUCTION-READINESS-PLAN.md` |
+| Programme tracking | Fused into `meta/docs/PRODUCTION-READINESS-PLAN.md` §6 (P0-CFG) and `meta/docs/PRODUCTION-READINESS-TODO.md`; this file remains the detailed config design |
+| Related documents | `meta/docs/TEMPORARY-MVC-MIGRATION-ARCHITECTURE.md`, `meta/docs/MVC-MIGRATION-TODO.md`, `meta/docs/SSTACK-MVC-SERVICE-MANIFEST.md`, `meta/docs/PRODUCTION-READINESS-PLAN.md` |
+
+
+> **Relocation note (2026-12-25):** Application code now lives at the project root and documentation under `meta/docs/`. Historical code/config examples below retain pre-relocation `src/` paths as part of the migration record.
 
 ---
 
@@ -55,7 +58,7 @@ There are exactly **13 project YAML files** outside `vendor/`:
 | 12 | `config/services_test.yaml` | test service overrides | `config/services_test.php` |
 | 13 | `.github/workflows/ci.yml` | GitHub Actions | **stays YAML** (platform requirement) |
 
-`config/reference.php` is PHP (not YAML) and stays. `phpunit.xml.dist` is XML and is out of scope. No application YAML files exist under `src/`, `templates/`, `tests/`, `docs/` or `bin/`.
+`config/reference.php` is PHP (not YAML) and stays. `phpunit.xml.dist` is XML and is out of scope. No application YAML files exist under the root application code directories, `templates/`, `tests/`, `meta/docs/` or `bin/`.
 
 ### 2.2 Symfony 7.4.27 capabilities
 
@@ -354,7 +357,7 @@ Add a test (e.g. `tests/Integration/ConfigPhpParityTest.php`) that does not boot
 1. **Package parity:** for each `config/packages/*.yaml`, require the matching `config_php/packages/*.php` (returns array) and compare it to `Symfony\Component\Yaml\Yaml::parseFile(...)` with exact array equality. This includes nested `framework`, `doctrine`, `messenger`, `security`, `monolog`, `twig`, `mailer`, `doctrine_migrations` trees, including `when@test`.
 2. **Services parity:** compare the `services` subtree of `config_php/services.php` with `Yaml::parseFile('config/services.yaml')['services']` (normalizing only the TOML-sourced parameter values if compared separately). Compare `services_test.php` with `services_test.yaml`.
 3. **Parameter parity:** parse `config_php/app.toml` through `AppConfig::load()` and compare the resulting parameter map with the `parameters` map from `config/services.yaml`; verify the exact seven `app.*` keys and values, including placeholders.
-4. **Route parity:** compare `config_php/routes.php` with `config/routes.yaml` arrays and `config_php/routes/test/problem_probe.php` with the test route array. Also verify the loaded route collection matches `docs/migration-baseline/routes.csv` (this is later enforced by `RouteParityTest` after cutover).
+4. **Route parity:** compare `config_php/routes.php` with `config/routes.yaml` arrays and `config_php/routes/test/problem_probe.php` with the test route array. Also verify the loaded route collection matches `meta/docs/migration-baseline/routes.csv` (this is later enforced by `RouteParityTest` after cutover).
 5. **Behavioral parity gates:** existing unit/architecture, integration, functional and route tests remain the authoritative behavior checks; they run against YAML until cutover and against PHP/TOML after cutover.
 
 If array equality is too strict for TOML-derived values (for example `%kernel.project_dir%` resolution), compare the raw configured values before container compilation, not resolved values; the parity check is about source config equivalence, not runtime resolution.
