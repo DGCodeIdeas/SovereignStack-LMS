@@ -12,8 +12,10 @@
 
 **Current-state note (2026-12-26):** The baseline and verified-current-state
 sections below record the plan's original PR #41 snapshot. Since that snapshot,
-P0-CFG, UI0/UI1, SPA-0 and SPA-1 have been implemented. Current code makes
-organisation-scoped role permissions depend on active membership and adds Twig
+P0-CFG C0–C4, UI0/UI1, SPA-0 and SPA-1 have been implemented. P0-CFG C4 removed
+the unused direct `symfony/yaml` dependency after clean-install/full-suite
+verification; `ConfigFormatTest` guards the project YAML rule. Current code
+makes organisation-scoped role permissions depend on active membership and adds Twig
 plus dev/test container linting to CI. The P0 operational, security and
 quality exit gate remains open; see the current [README](../../README.md) and
 [progress tracker](PRODUCTION-READINESS-TODO.md) for live status.
@@ -133,7 +135,7 @@ Owners are role placeholders. Replace with named people at programme kickoff; do
 | Workstream | Deliverables |
 |---|---|
 | Hosting topology | Production target definition (SStack host seam retained); container or VM/systemd equivalent for standalone staging; environment parity (dev/test/staging/prod); secrets management/KMS; TLS/HSTS/CSP/security headers; WAF/rate-limit edge controls |
-| Configuration management (P0-CFG) | Completed C1–C3 per `meta/docs/YAML-TO-TOML-CONFIG-MIGRATION-TODO.md`: `internal/toml` + `AppConfig` + `app.toml` (C1), PHP translations + `ConfigPhpParityTest` (C2), atomic cutover/delete YAML + `ConfigFormatTest` (C3). Secrets/topology work targets the final PHP+TOML layout; `.github/workflows/ci.yml` is the sole YAML exception. C4 (`symfony/yaml` retention) remains optional. |
+| Configuration management (P0-CFG) | Completed C1–C4 per `meta/docs/YAML-TO-TOML-CONFIG-MIGRATION-TODO.md`: `internal/toml` + `AppConfig` + `app.toml` (C1), PHP translations + `ConfigPhpParityTest` (C2), atomic cutover/delete YAML + `ConfigFormatTest` (C3), and removal of the unused direct `symfony/yaml` dependency plus redundant YAML lint command after clean-install/full-suite verification (C4). `.github/workflows/ci.yml` is the sole YAML exception. |
 | Data platform | DB HA/backup policy, PITR, restore drills, object-storage for files, Redis/cache strategy, shared sessions, DB migration/rollback runbook, read/backpressure plan |
 | Async platform | Supervised Messenger consumers, mail queue/retry/dead-letter, outbox relay with idempotent delivery, scheduler/cron ownership, failed-job alerting |
 | Observability | Structured logs with correlation IDs, metrics/traces/error tracking, dashboards, SLOs/error budgets, alert routing/on-call, status page, incident/postmortem runbooks |
@@ -287,7 +289,7 @@ Suggested PR discipline: one workstream slice per PR; analyse/merge previous eli
 | OQ2 | Data residency, retention periods and backup RPO/RTO targets | Decide in P0 with operators/legal; record values here before P0 exit |
 | OQ3 | Supported browsers/devices and offline/PWA expectations | Decide in P3/P4; default to latest two major browsers per Material Web/Symfony support norms unless stricter institutional policy applies |
 | OQ4 | Live-session/proctoring/plagiarism requirements | Decide only if assessed programmes require them; otherwise keep out of P1 scope and document exclusions |
-| OQ5 | Config staging/`AppConfig` details and `symfony/yaml` retention | Engineering confirms `config_php/` layout, `Support/Config/AppConfig.php` schema and whether `symfony/yaml` can be removed after cutover (keep through C3; evaluate separately) |
+| OQ5 | Config staging/`AppConfig` details and `symfony/yaml` retention | Resolved: `config_php/` removed, `Support/Config/AppConfig.php` schema implemented, and unused direct `symfony/yaml` dependency removed after clean-install/full-suite verification |
 
 ---
 

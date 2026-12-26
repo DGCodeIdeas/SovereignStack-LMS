@@ -71,9 +71,6 @@ jobs:
       - name: Architecture tests
         run: vendor/bin/phpunit --testsuite architecture
 
-      - name: Lint YAML
-        run: php bin/console lint:yaml config --parse-tags
-
       - name: Lint container
         run: php bin/console lint:container --env=test
 

@@ -6,12 +6,14 @@
 | Version | 1.0 — implementation-ready proposal |
 | Date | 2026-12-22 |
 | Baseline | `main` at `41e1b1b` (merge of PR #37, post-MVC/domain/config cleanups) |
-| Status | C3 cutover implemented: PHP/TOML configs active in `config/`, YAML config files deleted; C4 optional cleanup pending |
+| Status at drafting | C3 cutover implemented: PHP/TOML configs active in `config/`, YAML config files deleted; C4 optional cleanup pending |
 | Programme tracking | Fused into `meta/docs/PRODUCTION-READINESS-PLAN.md` §6 (P0-CFG) and `meta/docs/PRODUCTION-READINESS-TODO.md`; this file remains the detailed config design |
 | Related documents | `meta/docs/TEMPORARY-MVC-MIGRATION-ARCHITECTURE.md`, `meta/docs/MVC-MIGRATION-TODO.md`, `meta/docs/SSTACK-MVC-SERVICE-MANIFEST.md`, `meta/docs/PRODUCTION-READINESS-PLAN.md` |
 
 
 > **Relocation note (2026-12-25):** Application code now lives at the project root and documentation under `meta/docs/`. Historical code/config examples below retain pre-relocation `src/` paths as part of the migration record.
+
+> **Current-state note (2026-12-26):** C4 is complete. After a clean Composer install and full-suite verification, the unused direct `symfony/yaml` dependency and redundant `lint:yaml config` CI step were removed. `ConfigFormatTest` remains the active project YAML guard; the C3/C4 instructions below record the original migration plan.
 
 ---
 
