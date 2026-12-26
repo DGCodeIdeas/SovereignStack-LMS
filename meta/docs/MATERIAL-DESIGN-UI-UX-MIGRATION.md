@@ -11,9 +11,14 @@
 | Design tokens | `meta/docs/MATERIAL-DESIGN-TOKENS.md` (token source, contrast results, font/icon licenses and PUA map) |
 | Template research | `meta/docs/MATERIAL-DESIGN-TEMPLATE-RESEARCH.md` (multi-engine template comparison & synthesis) |
 | Hybrid SPA plan | `meta/docs/HYBRID-SPA-ARCHITECTURE-PLAN.md` (SPA-0 guardrails and SPA-1 learner workspace island implemented; selective SPA islands SPA-2–SPA-3 pending) |
+| Mobile product proposal | `meta/docs/MOBILE-FIRST-PWA-TRANSFORMATION-PLAN.md` (small-phone flows, accessibility, low-data behavior, and optional PWA; implementation approval pending) |
 | Programme tracking | Fused into `meta/docs/PRODUCTION-READINESS-PLAN.md` §6 (UI programme) and `meta/docs/PRODUCTION-READINESS-TODO.md`; this file remains the detailed UI design |
 
 ---
+
+## Current mobile/PWA note
+
+A separate [mobile-first LMS and installable PWA proposal](MOBILE-FIRST-PWA-TRANSFORMATION-PLAN.md) sets small phones as a primary design target. The existing UI0–UI4 migration has not yet completed the responsive and accessibility verification described there; PWA and offline implementation remain unapproved.
 
 ## 1. Decision summary
 

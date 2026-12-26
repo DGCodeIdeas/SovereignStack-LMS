@@ -8,9 +8,13 @@
 | Baseline | `main` at `9f0175b` (merge of PR #41, post-MVC/config/UI1 cleanups) |
 | Scope | Selective transformation of SovereignStack-LMS into a hybrid MPA + SPA islands architecture where UX improves without weakening security, accessibility, or SStack portability |
 | Status | SPA-0 security/HTTP guardrails and SPA-1 learner workspace island implemented; SPA-2–SPA-3 pending; no Course Studio island or client-side router implemented yet |
-| Related documents | `meta/docs/SSTACK-MVC-SERVICE-MANIFEST.md`, `meta/docs/PRODUCTION-READINESS-PLAN.md`, `meta/docs/MATERIAL-DESIGN-UI-UX-MIGRATION.md`, `meta/docs/IDENTITY-ORGANISATION.md` |
+| Related documents | `meta/docs/SSTACK-MVC-SERVICE-MANIFEST.md`, `meta/docs/PRODUCTION-READINESS-PLAN.md`, `meta/docs/MATERIAL-DESIGN-UI-UX-MIGRATION.md`, `meta/docs/IDENTITY-ORGANISATION.md`, `meta/docs/MOBILE-FIRST-PWA-TRANSFORMATION-PLAN.md` |
 
 ---
+
+## Current mobile/PWA proposal
+
+A separate [mobile-first LMS and installable PWA transformation plan](MOBILE-FIRST-PWA-TRANSFORMATION-PLAN.md) now documents small-phone requirements and a possible installable, shell-only offline layer. It does not replace this approved hybrid MPA + SPA islands architecture or authorize a PWA implementation.
 
 ## 1. Executive decision
 

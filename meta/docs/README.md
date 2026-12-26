@@ -6,7 +6,7 @@ This directory contains the project documentation, moved from the former root `d
 
 Application PHP code lives at the project root (`Controller/`, `Model/`, `Repository/`, `Security/`, `Service/`, `Support/`, `Command/`, `Form/`, `Integration/` and `Kernel.php`); `src/` no longer exists. Local server scripts and templates live in `meta/scripts/` (relative: [`../scripts/`](../scripts/)).
 
-See the root [README](../../README.md) for the documentation index and current project status.
+See the root [README](../../README.md) for the documentation index and current project status. The [mobile-first LMS and installable PWA transformation plan](MOBILE-FIRST-PWA-TRANSFORMATION-PLAN.md) is a product and architecture proposal for small-phone access; it does not approve implementation.
 
 ## Historical documents
 

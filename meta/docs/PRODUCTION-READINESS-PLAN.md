@@ -6,7 +6,7 @@
 | Version | 1.0 — implementation-ready proposal |
 | Date | 2026-12-23 |
 | Baseline | `main` at `9f0175b` (merge of PR #41); MVC, domain cleanup, P0-CFG config cutover (C0–C3) and M3 UI0+UI1 are implemented; remaining P0 foundations and UI2–UI4 are pending |
-| Related documents | `meta/docs/TEMPORARY-MVC-MIGRATION-ARCHITECTURE.md`, `meta/docs/SSTACK-MVC-SERVICE-MANIFEST.md`, `meta/docs/MVC-MIGRATION-TODO.md`, `meta/docs/YAML-TO-TOML-CONFIG-MIGRATION.md`, `meta/docs/MATERIAL-DESIGN-UI-UX-MIGRATION.md`, `meta/docs/MATERIAL-DESIGN-TEMPLATE-RESEARCH.md`, `meta/docs/HYBRID-SPA-ARCHITECTURE-PLAN.md` |
+| Related documents | `meta/docs/TEMPORARY-MVC-MIGRATION-ARCHITECTURE.md`, `meta/docs/SSTACK-MVC-SERVICE-MANIFEST.md`, `meta/docs/MVC-MIGRATION-TODO.md`, `meta/docs/YAML-TO-TOML-CONFIG-MIGRATION.md`, `meta/docs/MATERIAL-DESIGN-UI-UX-MIGRATION.md`, `meta/docs/MATERIAL-DESIGN-TEMPLATE-RESEARCH.md`, `meta/docs/HYBRID-SPA-ARCHITECTURE-PLAN.md`, `meta/docs/MOBILE-FIRST-PWA-TRANSFORMATION-PLAN.md` |
 | Tracker | `meta/docs/PRODUCTION-READINESS-TODO.md` |
 | Status | Proposed; no production-readiness code implemented yet |
 
@@ -21,7 +21,7 @@ token; authenticated requests to the baseline GET route return 405 without
 changing session state. The P0 operational, security and quality exit gate
 remains open; see the current
 [README](../../README.md) and [progress tracker](PRODUCTION-READINESS-TODO.md)
-for live status.
+for live status. A [mobile-first LMS and installable PWA transformation proposal](MOBILE-FIRST-PWA-TRANSFORMATION-PLAN.md) now defines small-phone and low-connectivity requirements; implementation approval remains pending.
 
 ---
 
@@ -290,7 +290,7 @@ Suggested PR discipline: one workstream slice per PR; analyse/merge previous eli
 | R8 | Dual PHP/YAML loading (`packages/*.{php,yaml}` glob) or staging-path drift during config cutover | Stage in sibling `config_php/`; never duplicate the same config in `config/` in both formats; parity tests + atomic cutover; rollback by restoring YAML |
 | OQ1 | Named owners, target launch window and budget | Assign at programme kickoff; update this plan before implementation PRs |
 | OQ2 | Data residency, retention periods and backup RPO/RTO targets | Decide in P0 with operators/legal; record values here before P0 exit |
-| OQ3 | Supported browsers/devices and offline/PWA expectations | Decide in P3/P4; default to latest two major browsers per Material Web/Symfony support norms unless stricter institutional policy applies |
+| OQ3 | Supported browsers/devices and offline/PWA expectations | Decide in P3/P4 using the [mobile-first PWA proposal](MOBILE-FIRST-PWA-TRANSFORMATION-PLAN.md); verify actual learner devices and decide whether shell-only offline behavior is approved |
 | OQ4 | Live-session/proctoring/plagiarism requirements | Decide only if assessed programmes require them; otherwise keep out of P1 scope and document exclusions |
 | OQ5 | Config staging/`AppConfig` details and `symfony/yaml` retention | Resolved: `config_php/` removed, `Support/Config/AppConfig.php` schema implemented, and unused direct `symfony/yaml` dependency removed after clean-install/full-suite verification |
 
