@@ -13,6 +13,11 @@ return [
                 'controller.service_arguments',
             ],
         ],
+        'SovereignStack\Lms\Tests\Functional\Fixtures\SpaProbeController' => [
+            'tags' => [
+                'controller.service_arguments',
+            ],
+        ],
         'SovereignStack\Lms\Tests\Functional\Fixtures\DeterministicTokenGenerator' => [
             'public' => true,
         ],

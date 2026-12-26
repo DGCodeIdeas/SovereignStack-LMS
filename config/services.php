@@ -25,6 +25,11 @@ return [
         'SovereignStack\Lms\Security\\' => [
             'resource' => '../Security/',
         ],
+        'SovereignStack\Lms\Security\SpaMutationGuardSubscriber' => [
+            'arguments' => [
+                '$appBaseUrl' => '%app.base_url%',
+            ],
+        ],
         'SovereignStack\Lms\Service\\' => [
             'resource' => '../Service/',
         ],
