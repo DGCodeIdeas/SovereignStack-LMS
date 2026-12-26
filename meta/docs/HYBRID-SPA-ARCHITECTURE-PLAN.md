@@ -123,7 +123,7 @@ Every edge case below was verified against the actual current code in `Security/
 
 ### SEC-07 — Multi-tenant IDOR & `organisation_id` tampering
 - **Hazard:** In a stateful SPA store, holding `currentOrganisationId` in JS memory tempts developers to trust client-sent `organisationId` or skip reloading permissions when switching organisations/courses.
-- **Mandatory mitigation:** Every `/spa-api/` endpoint passes the authenticated `$actorUserId` (from `SecurityUser::securityUserId()`) and resource ID into `Service/*` (`CourseAuthoringService`, `EnrollmentService`, `LearningService`, `OrganisationService`), where tenant membership and permissions are re-verified inside the service/repository on every call. Never accept an untrusted `organisationId` override without `PermissionChecker` validation.
+- **Mandatory mitigation:** Every `/spa-api/` endpoint passes the authenticated `$actorUserId` (from `SecurityUser::securityUserId()`) and resource ID into `Service/*` (`CourseAuthoringService`, `EnrollmentService`, `LearningService`, `OrganisationService`), where tenant membership and permissions are re-verified inside the service/repository on every call. Organisation-scoped role permissions are effective only for active members. Never accept an untrusted `organisationId` override without `PermissionChecker` validation.
 
 ### SEC-08 — Stored & DOM XSS via sanitized lesson HTML (`SymfonyHtmlSanitizer`)
 - **Current code:** `Service/Course/SymfonyHtmlSanitizer.php` sanitizes lesson HTML on write (`ALLOW_ELEMENTS` allowlist, dropping `script`, `style`, `iframe`, `object`, `embed`, forcing HTTPS).

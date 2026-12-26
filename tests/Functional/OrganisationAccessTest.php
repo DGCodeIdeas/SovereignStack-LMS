@@ -212,6 +212,38 @@ final class OrganisationAccessTest extends DatabaseWebTestCase
         self::assertStringNotContainsString($otherMemberId, $content);
     }
 
+    public function testEndingMembershipRemovesScopedPermissionsFromAnExistingSession(): void
+    {
+        $this->createVerifiedUser('platform-admin@example.com', 'platform:admin');
+        $organisationAdminId = $this->createVerifiedUser('organisation-admin@example.com', 'lms:learner');
+        $memberId = $this->createVerifiedUser('member@example.com', 'lms:learner');
+        $organisationId = $this->createOrganisationDirect('Acme', 'acme');
+
+        $this->addMembershipDirect($organisationId, $organisationAdminId);
+        $this->addMembershipDirect($organisationId, $memberId);
+        $this->assignOrganisationRole($organisationAdminId, 'lms:admin', $organisationId);
+
+        $organisationAdminClient = $this->client();
+        $this->login($organisationAdminClient, 'organisation-admin@example.com', self::PASSWORD);
+        $membersPath = '/organisations/'.$organisationId.'/members';
+        $organisationAdminClient->request('GET', $membersPath);
+        self::assertSame(200, $organisationAdminClient->getResponse()->getStatusCode());
+
+        $platformAdminClient = $this->client();
+        $this->login($platformAdminClient, 'platform-admin@example.com', self::PASSWORD);
+        $crawler = $platformAdminClient->request('GET', $membersPath);
+        self::assertSame(200, $platformAdminClient->getResponse()->getStatusCode());
+
+        $endMembershipPath = $membersPath.'/'.$organisationAdminId.'/end';
+        $platformAdminClient->request('POST', $endMembershipPath, [
+            '_csrf_token' => $this->csrfFromForm($crawler, $endMembershipPath),
+        ]);
+        self::assertTrue($platformAdminClient->getResponse()->isRedirect());
+
+        $organisationAdminClient->request('GET', $membersPath);
+        self::assertSame(403, $organisationAdminClient->getResponse()->getStatusCode());
+    }
+
     public function testCsrfIsRequiredForMutations(): void
     {
         $this->createVerifiedUser('admin@example.com', 'platform:admin');

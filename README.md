@@ -10,6 +10,7 @@
 
 - **Architecture:** feature-grouped MVC at the project root (`Controller`, `Service`, `Model`, `Repository`, `Security`, `Support`, `Command`, `Form`, `Integration/SStack`, `Kernel.php`); `src/` is removed, and documentation and local-server scripts live under `meta/`. Legacy domain/application/infrastructure/presentation and root `Shared` trees are removed.
 - **Configuration:** native Symfony PHP array configs plus `config/app.toml` (parsed with `internal/toml` 1.1.3); no config YAML remains. `.github/workflows/ci.yml` is the sole YAML platform exception.
+- **Organisation access:** organisation-scoped roles grant permissions only while the user has an active membership; global role assignments remain effective. Existing course-instructor assignments are separate course-level grants.
 - **Production readiness:** P0–P5 programme tracked in [`meta/docs/PRODUCTION-READINESS-PLAN.md`](meta/docs/PRODUCTION-READINESS-PLAN.md) and [`meta/docs/PRODUCTION-READINESS-TODO.md`](meta/docs/PRODUCTION-READINESS-TODO.md); **P0-CFG is complete**, while the remaining P0 operability/security/quality foundations are next. Target scope is an SStack-hosted interoperable enterprise LMS with WCAG 2.2 AA + FERPA/GDPR, SSO/SCIM and API/webhooks; commerce is deferred.
 - **UI:** Material Design 3 **UI0 + UI1 are implemented** (`public/assets/css/{tokens,material-symbols,base,components}.css` in light/dark mode, M3 top app bar with active state and skip link, severity-aware flash banners, centered auth/error cards, M3 fields/buttons/chips, and M3 token styling for shared tables/cards; `base.html.twig` no longer loads `app.css`), backed by multi-engine template research (`meta/docs/MATERIAL-DESIGN-TEMPLATE-RESEARCH.md`), reusable `.kilo/` skills/agents/commands/MCP/plugin, and UI2–UI4 template cleanups pending (`meta/docs/MATERIAL-DESIGN-UI-UX-MIGRATION.md`, `meta/docs/MATERIAL-DESIGN-TOKENS.md`).
 - **Baseline:** tagged `mvc-baseline-2026-12-13`; migration history is in [`meta/docs/MVC-MIGRATION-TODO.md`](meta/docs/MVC-MIGRATION-TODO.md), [`meta/docs/TEMPORARY-MVC-MIGRATION-ARCHITECTURE.md`](meta/docs/TEMPORARY-MVC-MIGRATION-ARCHITECTURE.md), and [`meta/docs/SSTACK-MVC-SERVICE-MANIFEST.md`](meta/docs/SSTACK-MVC-SERVICE-MANIFEST.md).
@@ -77,6 +78,7 @@ The service-level admin concurrency integration test requires the `pcntl` extens
 It is available in the CI PHP runtime and in the local PHP 8.4 installation; on
 platforms without `pcntl`, that test is skipped rather than treated as a
 failure. Run the functional suite with `vendor/bin/phpunit --testsuite functional`.
+CI also lints Twig templates and the service container in both `test` and `dev` environments.
 
 ## Database support
 

@@ -49,8 +49,13 @@ final readonly class DBALRoleRepository implements RoleRepositoryInterface
         if (null === $organisationId) {
             $sql .= ' AND ur.organisation_id IS NULL';
         } else {
-            $sql .= ' AND (ur.organisation_id IS NULL OR ur.organisation_id = :organisation_id)';
+            $sql .= ' AND (ur.organisation_id IS NULL OR (ur.organisation_id = :organisation_id AND EXISTS ('
+                .'SELECT 1 FROM organisation_memberships m'
+                .' WHERE m.organisation_id = ur.organisation_id'
+                .' AND m.user_id = ur.user_id'
+                .' AND m.status = :active_membership_status)))';
             $params['organisation_id'] = $organisationId->value();
+            $params['active_membership_status'] = 'active';
         }
 
         $sql .= ' ORDER BY r.code';
@@ -72,8 +77,13 @@ final readonly class DBALRoleRepository implements RoleRepositoryInterface
         if (null === $organisationId) {
             $sql .= ' AND ur.organisation_id IS NULL';
         } else {
-            $sql .= ' AND (ur.organisation_id IS NULL OR ur.organisation_id = :organisation_id)';
+            $sql .= ' AND (ur.organisation_id IS NULL OR (ur.organisation_id = :organisation_id AND EXISTS ('
+                .'SELECT 1 FROM organisation_memberships m'
+                .' WHERE m.organisation_id = ur.organisation_id'
+                .' AND m.user_id = ur.user_id'
+                .' AND m.status = :active_membership_status)))';
             $params['organisation_id'] = $organisationId->value();
+            $params['active_membership_status'] = 'active';
         }
 
         $sql .= ' ORDER BY p.code';

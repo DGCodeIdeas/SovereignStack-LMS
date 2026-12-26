@@ -77,6 +77,12 @@ jobs:
       - name: Lint container
         run: php bin/console lint:container --env=test
 
+      - name: Lint dev container
+        run: php bin/console lint:container --env=dev
+
+      - name: Lint Twig templates
+        run: php bin/console lint:twig templates --env=test
+
   integration:
     name: Integration Tests (${{ matrix.name }})
     runs-on: ubuntu-latest

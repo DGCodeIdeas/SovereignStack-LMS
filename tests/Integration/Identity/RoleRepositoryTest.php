@@ -8,8 +8,11 @@ use SovereignStack\Lms\Model\Identity\Exception\RoleNotFoundException;
 use SovereignStack\Lms\Model\Identity\ValueObject\PermissionCode;
 use SovereignStack\Lms\Model\Identity\ValueObject\RoleIdentifier;
 use SovereignStack\Lms\Model\Identity\ValueObject\UserId;
+use SovereignStack\Lms\Model\Organisation\Entity\Membership;
 use SovereignStack\Lms\Model\Organisation\ValueObject\OrganisationId;
+use SovereignStack\Lms\Model\Shared\ValueObject\UserIdReference;
 use SovereignStack\Lms\Repository\Identity\DBALRoleRepository;
+use SovereignStack\Lms\Repository\Organisation\DBALMembershipRepository;
 use SovereignStack\Lms\Support\Identifier\SymfonyUidUuidGenerator;
 use SovereignStack\Lms\Tests\Integration\DatabaseIntegrationTestCase;
 use SovereignStack\Lms\Tests\Integration\IdentityOrganisationFixtures;
@@ -67,6 +70,7 @@ final class RoleRepositoryTest extends DatabaseIntegrationTestCase
         $organisationId = OrganisationId::fromString($this->insertOrganisation('role-org-'.bin2hex(random_bytes(4))));
         $organisation = $organisationId;
 
+        $this->membershipRepository()->save($this->activeMembership($userId, $organisation));
         $repository->assign($userId, RoleIdentifier::fromString(RoleIdentifier::LMS_LEARNER), null, null, $this->now);
         $repository->assign($userId, RoleIdentifier::fromString(RoleIdentifier::LMS_INSTRUCTOR), $organisation, null, $this->now);
 
@@ -81,6 +85,70 @@ final class RoleRepositoryTest extends DatabaseIntegrationTestCase
         self::assertContains(PermissionCode::ENROLLMENT_CREATE, $permissions);
         self::assertContains(PermissionCode::FILE_DOWNLOAD, $permissions);
         self::assertNotContains(PermissionCode::USER_MANAGE, $permissions);
+    }
+
+    public function testOrganisationScopedPermissionsRequireAnActiveMembership(): void
+    {
+        $repository = $this->repository();
+        $userId = $this->userId();
+        $organisation = OrganisationId::fromString($this->insertOrganisation('offboard-org-'.bin2hex(random_bytes(4))));
+        $role = RoleIdentifier::fromString(RoleIdentifier::LMS_ADMIN);
+
+        $repository->assign($userId, RoleIdentifier::fromString(RoleIdentifier::LMS_LEARNER), null, null, $this->now);
+        $repository->assign($userId, $role, $organisation, null, $this->now);
+        self::assertSame(['lms:learner'], array_map(
+            static fn (RoleIdentifier $assigned): string => $assigned->value(),
+            $repository->rolesForUser($userId, $organisation),
+        ));
+
+        $permissionsWithoutMembership = array_map(
+            static fn (PermissionCode $code): string => $code->value(),
+            $repository->permissionsForUser($userId, $organisation),
+        );
+        self::assertContains(PermissionCode::ENROLLMENT_CREATE, $permissionsWithoutMembership);
+        self::assertNotContains(PermissionCode::USER_MANAGE, $permissionsWithoutMembership);
+
+        $membership = $this->activeMembership($userId, $organisation);
+        $memberships = $this->membershipRepository();
+        $memberships->save($membership);
+        self::assertSame(
+            ['lms:admin', 'lms:learner'],
+            array_map(static fn (RoleIdentifier $assigned): string => $assigned->value(), $repository->rolesForUser($userId, $organisation)),
+        );
+
+        $activePermissions = array_map(
+            static fn (PermissionCode $code): string => $code->value(),
+            $repository->permissionsForUser($userId, $organisation),
+        );
+        self::assertContains(PermissionCode::USER_MANAGE, $activePermissions);
+        self::assertContains(PermissionCode::ORGANISATION_MEMBERS_VIEW, $activePermissions);
+
+        $membership->end($this->now->modify('+1 minute'));
+        $memberships->save($membership);
+        self::assertSame(['lms:learner'], array_map(
+            static fn (RoleIdentifier $assigned): string => $assigned->value(),
+            $repository->rolesForUser($userId, $organisation),
+        ));
+
+        $endedPermissions = array_map(
+            static fn (PermissionCode $code): string => $code->value(),
+            $repository->permissionsForUser($userId, $organisation),
+        );
+        self::assertContains(PermissionCode::ENROLLMENT_CREATE, $endedPermissions);
+        self::assertNotContains(PermissionCode::USER_MANAGE, $endedPermissions);
+        self::assertNotContains(PermissionCode::ORGANISATION_MEMBERS_VIEW, $endedPermissions);
+
+        $memberships->save(Membership::join(
+            $membership->id(),
+            $organisation,
+            UserIdReference::fromString($userId->value()),
+            $this->now->modify('+2 minutes'),
+        ));
+        $reactivatedPermissions = array_map(
+            static fn (PermissionCode $code): string => $code->value(),
+            $repository->permissionsForUser($userId, $organisation),
+        );
+        self::assertContains(PermissionCode::USER_MANAGE, $reactivatedPermissions);
     }
 
     public function testAssignIsIdempotent(): void
@@ -212,6 +280,21 @@ final class RoleRepositoryTest extends DatabaseIntegrationTestCase
     private function repository(): DBALRoleRepository
     {
         return new DBALRoleRepository($this->connection(), new SymfonyUidUuidGenerator());
+    }
+
+    private function membershipRepository(): DBALMembershipRepository
+    {
+        return new DBALMembershipRepository($this->connection());
+    }
+
+    private function activeMembership(UserId $userId, OrganisationId $organisation): Membership
+    {
+        return Membership::join(
+            (new SymfonyUidUuidGenerator())->generate(),
+            $organisation,
+            UserIdReference::fromString($userId->value()),
+            $this->now,
+        );
     }
 
     private function userId(): UserId

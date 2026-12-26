@@ -10,6 +10,14 @@
 | Tracker | `meta/docs/PRODUCTION-READINESS-TODO.md` |
 | Status | Proposed; no production-readiness code implemented yet |
 
+**Current-state note (2026-12-26):** The baseline and verified-current-state
+sections below record the plan's original PR #41 snapshot. Since that snapshot,
+P0-CFG, UI0/UI1, SPA-0 and SPA-1 have been implemented. Current code makes
+organisation-scoped role permissions depend on active membership and adds Twig
+plus dev/test container linting to CI. The P0 operational, security and
+quality exit gate remains open; see the current [README](../../README.md) and
+[progress tracker](PRODUCTION-READINESS-TODO.md) for live status.
+
 ---
 
 ## 1. Decision basis
