@@ -539,6 +539,227 @@ final class EnrollmentLearningFlowTest extends DatabaseWebTestCase
         );
     }
 
+    public function testSpaWorkspaceEndpointReturnsPinnedWorkspaceAndPageMountsIsland(): void
+    {
+        $context = $this->seedPublishedCourse('spa-workspace', true, 2, true);
+        $client = $this->client();
+        $this->login($client, 'spa-workspace-learner@example.com');
+        $enrollmentId = $this->enroll($client, $context['courseId']);
+
+        $client->request('GET', '/spa-api/v1/enrollments/'.$enrollmentId);
+        self::assertSame(200, $client->getResponse()->getStatusCode());
+        self::assertStringStartsWith('application/json', (string) $client->getResponse()->headers->get('Content-Type'));
+        self::assertStringContainsString('no-store, private', (string) $client->getResponse()->headers->get('Cache-Control'));
+
+        $workspace = $this->decodedSpaResponse($client);
+        $enrollment = $workspace['enrollment'] ?? null;
+        self::assertIsArray($enrollment);
+        self::assertSame($enrollmentId, $enrollment['id'] ?? null);
+        self::assertSame('active', $enrollment['status'] ?? null);
+
+        $course = $workspace['course'] ?? null;
+        self::assertIsArray($course);
+        self::assertSame('Version 1', $course['title'] ?? null);
+        self::assertSame($context['versionId'], $course['versionId'] ?? null);
+
+        $modules = $workspace['modules'] ?? null;
+        self::assertIsArray($modules);
+        self::assertCount(2, $modules);
+        $firstModule = $modules[0] ?? null;
+        self::assertIsArray($firstModule);
+        $lessons = $firstModule['lessons'] ?? null;
+        self::assertIsArray($lessons);
+        self::assertCount(2, $lessons);
+        $firstLesson = $lessons[0] ?? null;
+        self::assertIsArray($firstLesson);
+        $lessonHtml = $firstLesson['contentHtml'] ?? null;
+        self::assertIsString($lessonHtml);
+        self::assertStringContainsString('Sanitised fixture content.', $lessonHtml);
+
+        $summary = $workspace['summary'] ?? null;
+        self::assertIsArray($summary);
+        self::assertSame(3, $summary['totalLessons'] ?? null);
+        self::assertSame(0, $summary['completedLessons'] ?? null);
+
+        $secondLessonId = $context['requiredLessonIds'][1];
+        $crawler = $client->request('GET', '/enrollments/'.$enrollmentId.'?lesson='.$secondLessonId);
+        self::assertSame(200, $client->getResponse()->getStatusCode());
+        $content = $this->content($client);
+        self::assertStringContainsString('Lesson progress', $content);
+        self::assertStringContainsString('Enrollment details', $content);
+
+        $root = $crawler->filter('[data-learner-workspace]');
+        self::assertSame(1, $root->count());
+        self::assertSame('/spa-api/v1/enrollments/'.$enrollmentId, $root->attr('data-api-base'));
+        self::assertSame($secondLessonId, $root->attr('data-selected-lesson'));
+        self::assertSame(1, $crawler->filter('script[type="module"][src*="/assets/js/islands/learner-workspace.js"]')->count());
+        self::assertNull($crawler->filter('[data-lesson-panel="'.$secondLessonId.'"]')->attr('hidden'));
+        self::assertNotNull($crawler->filter('[data-lesson-panel="'.$context['requiredLessonIds'][0].'"]')->attr('hidden'));
+    }
+
+    public function testSpaProgressEndpointUpdatesWorkspaceAndRejectsMalformedInput(): void
+    {
+        $context = $this->seedPublishedCourse('spa-progress', true, 1);
+        $client = $this->client();
+        $this->login($client, 'spa-progress-learner@example.com');
+        $enrollmentId = $this->enroll($client, $context['courseId']);
+        $lessonId = $context['requiredLessonIds'][0];
+
+        $client->request(
+            'POST',
+            '/spa-api/v1/enrollments/'.$enrollmentId.'/lessons/'.$lessonId.'/progress',
+            [],
+            [],
+            $this->spaHeaders($client),
+            json_encode(['status' => 'completed'], \JSON_THROW_ON_ERROR),
+        );
+
+        self::assertSame(200, $client->getResponse()->getStatusCode());
+        $workspace = $this->decodedSpaResponse($client);
+        self::assertSame('Lesson progress saved.', $workspace['message'] ?? null);
+
+        $modules = $workspace['modules'] ?? null;
+        self::assertIsArray($modules);
+        $module = $modules[0] ?? null;
+        self::assertIsArray($module);
+        self::assertSame('completed', $module['status'] ?? null);
+        $lessons = $module['lessons'] ?? null;
+        self::assertIsArray($lessons);
+        $lesson = $lessons[0] ?? null;
+        self::assertIsArray($lesson);
+        self::assertSame('completed', $lesson['status'] ?? null);
+
+        $summary = $workspace['summary'] ?? null;
+        self::assertIsArray($summary);
+        self::assertSame(1, $summary['completedLessons'] ?? null);
+        self::assertSame('completed', $this->lessonProgressRow($enrollmentId, $lessonId)['status'] ?? null);
+
+        $client->request('GET', '/spa-api/v1/enrollments/'.$enrollmentId);
+        self::assertSame(200, $client->getResponse()->getStatusCode());
+        $readBack = $this->decodedSpaResponse($client);
+        $readModules = $readBack['modules'] ?? null;
+        self::assertIsArray($readModules);
+        $readModule = $readModules[0] ?? null;
+        self::assertIsArray($readModule);
+        $readLessons = $readModule['lessons'] ?? null;
+        self::assertIsArray($readLessons);
+        $readLesson = $readLessons[0] ?? null;
+        self::assertIsArray($readLesson);
+        self::assertSame('completed', $readLesson['status'] ?? null);
+
+        $client->request(
+            'POST',
+            '/spa-api/v1/enrollments/'.$enrollmentId.'/lessons/'.$lessonId.'/progress',
+            [],
+            [],
+            $this->spaHeaders($client),
+            '{"status":"bogus"}',
+        );
+        self::assertSame(400, $client->getResponse()->getStatusCode());
+        self::assertSame(1, $this->countRows('lesson_progress'));
+
+        $client->request(
+            'POST',
+            '/spa-api/v1/enrollments/'.$enrollmentId.'/lessons/'.$lessonId.'/progress',
+            [],
+            [],
+            $this->spaHeaders($client),
+            '{invalid',
+        );
+        self::assertSame(400, $client->getResponse()->getStatusCode());
+        self::assertSame(1, $this->countRows('lesson_progress'));
+    }
+
+    public function testSpaCompleteEndpointCompletesCourseIdempotently(): void
+    {
+        $context = $this->seedPublishedCourse('spa-complete', true, 1);
+        $client = $this->client();
+        $this->login($client, 'spa-complete-learner@example.com');
+        $enrollmentId = $this->enroll($client, $context['courseId']);
+        $this->recordProgress($client, $enrollmentId, $context['requiredLessonIds'][0], 'completed');
+
+        $client->request('POST', '/spa-api/v1/enrollments/'.$enrollmentId.'/complete', [], [], $this->spaHeaders($client), '{}');
+        self::assertSame(200, $client->getResponse()->getStatusCode());
+        $workspace = $this->decodedSpaResponse($client);
+        self::assertSame('Course completed.', $workspace['message'] ?? null);
+
+        $enrollment = $workspace['enrollment'] ?? null;
+        self::assertIsArray($enrollment);
+        self::assertSame('completed', $enrollment['status'] ?? null);
+        $completion = $enrollment['completion'] ?? null;
+        self::assertIsArray($completion);
+        $completionId = $completion['id'] ?? null;
+        self::assertIsString($completionId);
+        self::assertSame('completed', $this->enrollmentRow($enrollmentId)['status'] ?? null);
+        self::assertSame(1, $this->countRows('course_completions'));
+
+        $client->request('POST', '/spa-api/v1/enrollments/'.$enrollmentId.'/complete', [], [], $this->spaHeaders($client), '{}');
+        self::assertSame(200, $client->getResponse()->getStatusCode());
+        $second = $this->decodedSpaResponse($client);
+        $secondEnrollment = $second['enrollment'] ?? null;
+        self::assertIsArray($secondEnrollment);
+        $secondCompletion = $secondEnrollment['completion'] ?? null;
+        self::assertIsArray($secondCompletion);
+        self::assertSame($completionId, $secondCompletion['id'] ?? null);
+        self::assertSame(1, $this->countRows('course_completions'));
+    }
+
+    public function testSpaCancelEndpointCancelsEnrollment(): void
+    {
+        $context = $this->seedPublishedCourse('spa-cancel', true, 1);
+        $client = $this->client();
+        $this->login($client, 'spa-cancel-learner@example.com');
+        $enrollmentId = $this->enroll($client, $context['courseId']);
+
+        $client->request('POST', '/spa-api/v1/enrollments/'.$enrollmentId.'/cancel', [], [], $this->spaHeaders($client), '{}');
+        self::assertSame(200, $client->getResponse()->getStatusCode());
+        $workspace = $this->decodedSpaResponse($client);
+        self::assertSame('Enrollment cancelled.', $workspace['message'] ?? null);
+        $enrollment = $workspace['enrollment'] ?? null;
+        self::assertIsArray($enrollment);
+        self::assertSame('cancelled', $enrollment['status'] ?? null);
+        self::assertNotNull($enrollment['cancelledAt'] ?? null);
+        self::assertSame('cancelled', $this->enrollmentRow($enrollmentId)['status'] ?? null);
+    }
+
+    public function testSpaEndpointsIsolateForeignLearners(): void
+    {
+        $context = $this->seedPublishedCourse('spa-isolation', true, 1);
+        $otherLearnerId = $this->createVerifiedUser('spa-isolation-other@example.com', 'lms:learner');
+        $this->addMembershipDirect($context['organisationId'], $otherLearnerId);
+
+        $ownerClient = $this->client();
+        $this->login($ownerClient, 'spa-isolation-learner@example.com');
+        $enrollmentId = $this->enroll($ownerClient, $context['courseId']);
+        $lessonId = $context['requiredLessonIds'][0];
+
+        $otherClient = $this->client();
+        $this->login($otherClient, 'spa-isolation-other@example.com');
+
+        $otherClient->request('GET', '/spa-api/v1/enrollments/'.$enrollmentId);
+        self::assertSame(403, $otherClient->getResponse()->getStatusCode());
+
+        $otherClient->request(
+            'POST',
+            '/spa-api/v1/enrollments/'.$enrollmentId.'/lessons/'.$lessonId.'/progress',
+            [],
+            [],
+            $this->spaHeaders($otherClient),
+            '{"status":"completed"}',
+        );
+        self::assertSame(403, $otherClient->getResponse()->getStatusCode());
+
+        $otherClient->request('POST', '/spa-api/v1/enrollments/'.$enrollmentId.'/complete', [], [], $this->spaHeaders($otherClient), '{}');
+        self::assertSame(403, $otherClient->getResponse()->getStatusCode());
+
+        $otherClient->request('POST', '/spa-api/v1/enrollments/'.$enrollmentId.'/cancel', [], [], $this->spaHeaders($otherClient), '{}');
+        self::assertSame(403, $otherClient->getResponse()->getStatusCode());
+
+        self::assertSame('active', $this->enrollmentRow($enrollmentId)['status'] ?? null);
+        self::assertSame(0, $this->countRows('lesson_progress'));
+        self::assertSame(0, $this->countRows('course_completions'));
+    }
+
     protected function client(): KernelBrowser
     {
         self::ensureKernelShutdown();
@@ -912,6 +1133,66 @@ final class EnrollmentLearningFlowTest extends DatabaseWebTestCase
         self::assertNotNull($value);
 
         return $value;
+    }
+
+    /**
+     * @param array<string, string> $overrides
+     *
+     * @return array<string, string>
+     */
+    private function spaHeaders(KernelBrowser $client, array $overrides = []): array
+    {
+        return array_merge([
+            'CONTENT_TYPE' => 'application/json',
+            'HTTP_ORIGIN' => $this->appOrigin(),
+            'HTTP_SEC_FETCH_SITE' => 'same-origin',
+            'HTTP_X_CSRF_TOKEN' => $this->spaCsrfToken($client),
+        ], $overrides);
+    }
+
+    private function spaCsrfToken(KernelBrowser $client): string
+    {
+        $session = $client->getRequest()->getSession();
+        $token = bin2hex(random_bytes(16));
+        $session->set('_csrf/spa_api', $token);
+        $session->save();
+
+        return $token;
+    }
+
+    private function appOrigin(): string
+    {
+        $baseUrl = self::getContainer()->getParameter('app.base_url');
+        self::assertIsString($baseUrl);
+
+        $parts = parse_url($baseUrl);
+        self::assertIsArray($parts);
+        $scheme = $parts['scheme'] ?? null;
+        $host = $parts['host'] ?? null;
+        self::assertIsString($scheme);
+        self::assertIsString($host);
+
+        $origin = strtolower($scheme).'://'.$host;
+
+        if (isset($parts['port'])) {
+            $origin .= ':'.$parts['port'];
+        }
+
+        return $origin;
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function decodedSpaResponse(KernelBrowser $client): array
+    {
+        $content = $client->getResponse()->getContent();
+        self::assertIsString($content);
+
+        $data = json_decode($content, true, 512, \JSON_THROW_ON_ERROR);
+        self::assertIsArray($data);
+
+        return $data;
     }
 
     /**

@@ -12,7 +12,7 @@ use SovereignStack\Lms\Service\Enrollment\Command\RecordLessonProgressCommand;
 use SovereignStack\Lms\Service\Enrollment\Contract\EnrollmentCourseView;
 use SovereignStack\Lms\Service\Enrollment\Contract\EnrollmentCourseViewProviderInterface;
 use SovereignStack\Lms\Service\Enrollment\EnrollmentService;
-use SovereignStack\Lms\Service\Enrollment\Query\GetEnrollmentQuery;
+use SovereignStack\Lms\Service\Enrollment\EnrollmentWorkspaceQuery;
 use SovereignStack\Lms\Service\Enrollment\Query\ListEnrollmentsQuery;
 use SovereignStack\Lms\Service\Learning\LearningService;
 use SovereignStack\Lms\Support\Exception\ConflictException;
@@ -35,6 +35,7 @@ final class EnrollmentController extends AbstractController
         private readonly EnrollmentService $enrollments,
         private readonly LearningService $learning,
         private readonly EnrollmentCourseViewProviderInterface $content,
+        private readonly EnrollmentWorkspaceQuery $workspaces,
     ) {}
 
     #[Route('/enrollments', name: 'app_enrollments', methods: ['GET'])]
@@ -83,32 +84,24 @@ final class EnrollmentController extends AbstractController
         methods: ['GET'],
         requirements: ['enrollmentId' => self::ID_REQUIREMENT],
     )]
-    public function show(string $enrollmentId): Response
+    public function show(Request $request, string $enrollmentId): Response
     {
         try {
-            $enrollment = $this->enrollments->getEnrollment(new GetEnrollmentQuery($this->actorId(), $enrollmentId));
+            $workspace = $this->workspaces->forActorAndEnrollment($this->actorId(), $enrollmentId);
         } catch (ForbiddenException $exception) {
             throw new AccessDeniedHttpException('You are not allowed to view this enrollment.', $exception);
         } catch (NotFoundException $exception) {
             throw new NotFoundHttpException('The enrollment was not found.', $exception);
         }
 
-        $lessons = [];
-        foreach ($enrollment['lessonProgress'] as $progress) {
-            $lessons[$progress['lessonId']] = $progress;
-        }
-
-        $modulesProgress = [];
-        foreach ($enrollment['moduleProgress'] as $progress) {
-            $modulesProgress[$progress['courseModuleId']] = $progress;
-        }
-
-        $course = $this->courseContent($enrollment['courseId'], $enrollment['courseVersionId']);
+        $modules = $workspace['modules'];
 
         return $this->render('enrollment/show.html.twig', [
-            'enrollment' => $enrollment,
-            'course' => $course,
-            'modules' => $this->progressRows($course, $modulesProgress, $lessons),
+            'enrollment' => $workspace['enrollment'],
+            'course' => $workspace['course'],
+            'modules' => $modules,
+            'summary' => $workspace['summary'],
+            'selectedLessonId' => $this->selectedLessonId($request, $modules),
         ]);
     }
 
@@ -206,50 +199,26 @@ final class EnrollmentController extends AbstractController
     }
 
     /**
-     * @param array<string, array{courseModuleId: string, status: string, startedAt: null|string, completedAt: null|string, updatedAt: string}> $modulesProgress
-     * @param array<string, array{lessonId: string, status: string, startedAt: null|string, completedAt: null|string, updatedAt: string}>       $lessons
-     *
-     * @return list<array{
-     *     id: string,
-     *     title: string,
-     *     isRequired: bool,
-     *     status: string,
-     *     lessons: list<array{id: string, title: string, contentHtml: string, status: string}>
-     * }>
+     * @param list<array{lessons: list<array{id: string}>}> $modules
      */
-    private function progressRows(?EnrollmentCourseView $course, array $modulesProgress, array $lessons): array
+    private function selectedLessonId(Request $request, array $modules): string
     {
-        if (null === $course) {
-            return [];
-        }
+        $requested = $request->query->getString('lesson');
+        $first = '';
 
-        $rows = [];
-
-        foreach ($course->modules as $module) {
-            $moduleRow = $modulesProgress[$module['id']] ?? null;
-            $lessonRows = [];
-
+        foreach ($modules as $module) {
             foreach ($module['lessons'] as $lesson) {
-                $lessonRow = $lessons[$lesson['id']] ?? null;
+                if ('' === $first) {
+                    $first = $lesson['id'];
+                }
 
-                $lessonRows[] = [
-                    'id' => $lesson['id'],
-                    'title' => $lesson['title'],
-                    'contentHtml' => $lesson['contentHtml'],
-                    'status' => $lessonRow['status'] ?? 'not_started',
-                ];
+                if ($lesson['id'] === $requested) {
+                    return $requested;
+                }
             }
-
-            $rows[] = [
-                'id' => $module['id'],
-                'title' => $module['title'],
-                'isRequired' => $module['isRequired'],
-                'status' => $moduleRow['status'] ?? 'not_started',
-                'lessons' => $lessonRows,
-            ];
         }
 
-        return $rows;
+        return $first;
     }
 
     private function invalidCsrf(Request $request, string $tokenId): ?Response
