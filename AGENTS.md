@@ -23,6 +23,7 @@ Current programme status:
 - Root-layout relocation complete (`src/` removed; application code at project root; docs/scripts under `meta/`), PRs #43–#45; organisation UI permission/pattern fix PR #46.
 - PR #49 closes offboarded-organisation access through org-scoped role assignments: those assignments are effective only while the user has an active membership.
 - PR #50 adds the Codex handoff context and third-party UI references under `meta/external/`; reference assets stay out of runtime source.
+- Logout requires POST and a valid Symfony CSRF token; authenticated requests to the baseline `GET /logout` route return 405 without ending the session, preserving route parity.
 - Material Design 3 UI0 + UI1 complete; UI2–UI4 pending.
 - Hybrid SPA SPA-0 security guardrails merged (PR #47); SPA-1 learner workspace island merged (PR #48).
 - SPA-2 (Course Authoring Studio island) and SPA-3 (catalogue/organisation filtering & QA) pending.
@@ -199,7 +200,7 @@ Use credentials from `.env.local`; do not hardcode secrets. `pcntl` is required 
 Current expected baselines (code state merged through PR #49):
 - Unit + architecture: 416 tests.
 - Integration: 150 tests (includes route parity and MySQL/MariaDB migration checks).
-- Functional: 88 tests.
+- Functional: 89 tests.
 - PHPUnit deprecation notices are pre-existing (65 unit+arch, 27 integration, 9 functional) and are not failures.
 - CI matrix: **Integration Tests (MySQL 8.4)** and **Integration Tests (MariaDB 12.3)** plus **Static Analysis & Unit Tests**.
 - `ConfigFormatTest` enforces no config YAML; only `.github/workflows/ci.yml` is allowed.
@@ -281,7 +282,7 @@ UI verification tools when available (Kilo environment):
 - `SecurityHeadersSubscriber` (`Support/Http/SecurityHeadersSubscriber.php`):
   - Global CSP, `Referrer-Policy: strict-origin-when-cross-origin`, `no-referrer` on `/reset-password*` and `/verify/email*`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`; dev profiler paths skipped.
 - `ProblemDetailsFactory` now has `create(status, type, title, detail, instance, correlationId, extra)` used by both throwable mapping and SPA 401 helpers.
-- Auth/verification/reset/account/admin routes remain strict server-rendered MPA.
+- Auth/verification/reset/account/admin routes remain strict server-rendered MPA. Logout uses a CSRF-protected POST route; authenticated requests to the baseline `GET /logout` route return 405 without changing session state.
 - Role codes/seed: `ROLE_USER`, `ROLE_LMS_LEARNER`, `ROLE_LMS_INSTRUCTOR` etc via seeded roles (`lms:learner`, `lms:admin`, `lms:instructor`, `platform:admin`); create organisation requires `user.manage` (platform admin) and UI now hides management controls without permission (PR #46). `DBALRoleRepository` grants organisation-scoped roles and permissions only while an active membership exists; ending membership removes those grants immediately, while global roles remain effective (PR #49). Course instructor assignments remain independent course-level grants. Service checks always enforce permissions/tenant membership server-side.
 
 ### Hybrid SPA plan status
@@ -325,7 +326,7 @@ From `meta/docs/PRODUCTION-READINESS-TODO.md` and plan:
 - P0 remaining: named owners, deployment topology/secrets/TLS/HSTS/WAF/least privilege, HA/backups/PITR/restore, Messenger/outbox/scheduler supervision, observability/SLO/alerting, OWASP ASVS/SAST/DAST/SBOM/pen-test, browser E2E/a11y/visual regression/load/backup-rehearsal gates, local MariaDB 11.8.6 vs CI DB-lock flake root-cause, P0 exit review.
 - UI2 (organisation/admin templates), UI3, UI4 pending.
 - P1–P5 must not start before entry gates are agreed.
-- Auth/admin routes remain MPA forever in the current approved architecture; logout GET→POST CSRF hardening is an open P0 consideration.
+- Auth/admin routes remain MPA forever in the current approved architecture.
 - Some inherited PHPUnit deprecation notices exist; do not treat as failures.
 
 ### Outstanding task register

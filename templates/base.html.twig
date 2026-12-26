@@ -64,10 +64,13 @@
                             </a>
                         </li>
                         <li>
-                            <a class="m3-nav-link" href="{{ path('app_logout') }}">
-                                <span class="material-symbols-rounded" aria-hidden="true">&#xE9BA;</span>
-                                <span>Log out</span>
-                            </a>
+                            <form class="m3-nav-logout-form" method="post" action="{{ path('security_logout_post') }}">
+                                <input type="hidden" name="_csrf_token" value="{{ csrf_token('logout') }}">
+                                <button class="m3-nav-link m3-nav-link--button" type="submit">
+                                    <span class="material-symbols-rounded" aria-hidden="true">&#xE9BA;</span>
+                                    <span>Log out</span>
+                                </button>
+                            </form>
                         </li>
                     {% else %}
                         <li>

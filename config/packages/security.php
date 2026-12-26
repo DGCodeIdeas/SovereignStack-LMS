@@ -39,7 +39,10 @@ return [
                     'default_target_path' => 'app_dashboard',
                 ],
                 'logout' => [
-                    'path' => 'app_logout',
+                    'path' => 'security_logout_post',
+                    'enable_csrf' => true,
+                    'csrf_parameter' => '_csrf_token',
+                    'csrf_token_id' => 'logout',
                     'target' => 'app_login',
                 ],
                 'login_throttling' => [

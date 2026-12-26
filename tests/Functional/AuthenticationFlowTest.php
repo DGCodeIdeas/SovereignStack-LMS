@@ -56,6 +56,38 @@ final class AuthenticationFlowTest extends DatabaseWebTestCase
         self::assertStringContainsString('active', $this->content($client));
     }
 
+    public function testLogoutRequiresPostAndValidCsrfToken(): void
+    {
+        $client = $this->client();
+        $email = 'logout@example.com';
+
+        $this->register($client, $email);
+        $this->verifyEmail($client);
+        $this->login($client, $email, self::PASSWORD);
+
+        $client->request('GET', '/logout');
+        self::assertSame(405, $client->getResponse()->getStatusCode());
+
+        $crawler = $client->request('GET', '/account');
+        self::assertSame(200, $client->getResponse()->getStatusCode());
+        self::assertStringContainsString($email, $this->content($client));
+
+        $client->request('POST', '/logout');
+        self::assertSame(403, $client->getResponse()->getStatusCode());
+
+        $crawler = $client->request('GET', '/account');
+        self::assertSame(200, $client->getResponse()->getStatusCode());
+        $token = $this->csrfToken($crawler->filter('form[action="/logout"]'));
+
+        $client->request('POST', '/logout', ['_csrf_token' => $token]);
+        self::assertTrue($client->getResponse()->isRedirect());
+        self::assertStringEndsWith('/login', (string) $client->getResponse()->headers->get('Location'));
+
+        $client->request('GET', '/account');
+        self::assertTrue($client->getResponse()->isRedirect());
+        self::assertStringEndsWith('/login', (string) $client->getResponse()->headers->get('Location'));
+    }
+
     public function testUnverifiedUserCannotLogIn(): void
     {
         $email = 'unverified@example.com';
@@ -166,7 +198,7 @@ final class AuthenticationFlowTest extends DatabaseWebTestCase
             'current_password' => self::PASSWORD,
             'new_password' => self::NEW_PASSWORD,
             'new_password_confirmation' => self::NEW_PASSWORD,
-            '_csrf_token' => $this->csrfToken($crawler),
+            '_csrf_token' => $this->csrfToken($crawler->filter('form[action="/account/password"]')),
         ]);
 
         self::assertTrue($client->getResponse()->isRedirect());

@@ -79,7 +79,7 @@ idempotent.
 | Register | `GET/POST /register` | Validates email and password policy, hashes the password, creates user/profile, assigns `lms:learner`, issues a 24h verification token, sends the verification mail, and records `user.registered`. |
 | Verify email | `GET /verify/email/{token}` | Consumes the single-use verification token, moves the account from `pending_verification` to `active`, and records `user.email_verified`. |
 | Login | `GET/POST /login` | Symfony form login with CSRF. Only `active` users may authenticate; pending, suspended, and deactivated users are rejected with a user-facing message. Successful login resets failure counters and stamps the session. |
-| Logout | `GET /logout` | Invalidates the session and records `user.logged_out`. |
+| Logout | `POST /logout` (`security_logout_post`) | Requires a valid `logout` CSRF token, invalidates the session, and records `user.logged_out`. Authenticated requests to the baseline `GET /logout` route return 405 without changing session state; the route remains registered for parity. |
 | Request reset | `GET/POST /reset-password` | Accepts an email, silently returns for unknown or non-active accounts, issues a 1h reset token, and sends the reset mail. |
 | Reset password | `GET/POST /reset-password/{token}` | Consumes the single-use reset token, enforces the password policy, stores a new hash, and records `user.password_reset`. |
 | Change password | `GET/POST /account/password` | Requires the current password, enforces the password policy, stores a new hash, invalidates the current session, and records `user.password_changed`. |
@@ -117,9 +117,9 @@ record. The reset-request flow remains silent for unknown or inactive accounts.
   user provider. Public paths are login, registration, email verification,
   password reset, health, readiness, and static assets; everything else requires
   an authenticated user.
-- **CSRF:** registration, login, password reset, password change, organisation
-  creation, member addition, and membership ending all validate CSRF tokens.
-  Form login uses Symfony's CSRF integration.
+- **CSRF:** registration, login, logout, password reset, password change,
+  organisation creation, member addition, and membership ending all validate
+  CSRF tokens. Form login and logout use Symfony's CSRF integration.
 - **Login throttling:** `login_throttling` limits attempts to 5 per 15 minutes
   per client.
 - **Account lockout:** five consecutive failed logins lock the account for 15

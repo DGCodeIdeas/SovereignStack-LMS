@@ -16,9 +16,12 @@ P0-CFG C0–C4, UI0/UI1, SPA-0 and SPA-1 have been implemented. P0-CFG C4 remove
 the unused direct `symfony/yaml` dependency after clean-install/full-suite
 verification; `ConfigFormatTest` guards the project YAML rule. Current code
 makes organisation-scoped role permissions depend on active membership and adds Twig
-plus dev/test container linting to CI. The P0 operational, security and
-quality exit gate remains open; see the current [README](../../README.md) and
-[progress tracker](PRODUCTION-READINESS-TODO.md) for live status.
+plus dev/test container linting to CI. Logout now requires POST and a valid CSRF
+token; authenticated requests to the baseline GET route return 405 without
+changing session state. The P0 operational, security and quality exit gate
+remains open; see the current
+[README](../../README.md) and [progress tracker](PRODUCTION-READINESS-TODO.md)
+for live status.
 
 ---
 

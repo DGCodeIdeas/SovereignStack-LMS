@@ -46,6 +46,7 @@ Remaining P0 foundations next (P0-CFG C0–C4 complete). Current code makes orga
 - [x] Inventory current routes/controllers/services/templates/tests and deployment assets.
 - [x] Record decision basis and gap register in the production-readiness plan.
 - [x] Add CI linting for Twig templates and both test/dev service containers.
+- [x] Require POST plus a valid CSRF token for logout; authenticated GET requests to the baseline route return 405 without changing session state.
 - [ ] Assign named owners for SRE/Ops, Security, Privacy/Legal, Accessibility, Product/Instructional Design, Integrations and SStack Architecture.
 - [ ] Decide production topology for standalone staging (container/VM/systemd), environments, data residency, RPO/RTO and support model.
 - [ ] Harden deployment: secrets/KMS, TLS/HSTS/CSP/security headers, WAF/rate limits, least-privilege service accounts.
@@ -224,3 +225,4 @@ Rule: analyse and merge each previous eligible PR before pushing the next PR.
 | 2026-12-26 | Organisation-scoped role permissions now require active membership, so ending membership removes scoped access immediately in existing sessions; integration and functional regression coverage added. CI now lints Twig templates and both test/dev containers; cross-engine CI remains pending for this branch. |
 | 2026-12-26 | PR #49 merged after MySQL 8.4, MariaDB 12.3, and static/unit CI passed. |
 | 2026-12-26 | P0-CFG C4 completed: removed the unused direct `symfony/yaml` dependency and `lint:yaml config` CI step; `ConfigFormatTest` remains the project YAML guard. |
+| 2026-12-26 | Logout now requires POST and Symfony CSRF validation; authenticated GET `/logout` requests return 405 without ending the session, preserving route parity. |
