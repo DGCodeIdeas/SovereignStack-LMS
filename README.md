@@ -6,13 +6,14 @@
 
 ## Status
 
-**Gates 2A–2F, the temporary MVC + domain-derived cleanup migrations, the YAML-to-TOML configuration cutover, and the root-layout relocation are complete.** PRs #2–#44 are merged; PR #1 is closed as superseded by the merged foundation work.
+**Gates 2A–2F, the temporary MVC + domain-derived cleanup migrations, the YAML-to-TOML configuration cutover, and the root-layout relocation are complete.** PRs #2–#48 are merged; PR #1 is closed as superseded by the merged foundation work.
 
 - **Architecture:** feature-grouped MVC at the project root (`Controller`, `Service`, `Model`, `Repository`, `Security`, `Support`, `Command`, `Form`, `Integration/SStack`, `Kernel.php`); `src/` is removed, and documentation and local-server scripts live under `meta/`. Legacy domain/application/infrastructure/presentation and root `Shared` trees are removed.
 - **Configuration:** native Symfony PHP array configs plus `config/app.toml` (parsed with `internal/toml` 1.1.3); no config YAML remains. `.github/workflows/ci.yml` is the sole YAML platform exception.
 - **Organisation access:** organisation-scoped roles grant permissions only while the user has an active membership; global role assignments remain effective. Existing course-instructor assignments are separate course-level grants.
 - **Production readiness:** P0–P5 programme tracked in [`meta/docs/PRODUCTION-READINESS-PLAN.md`](meta/docs/PRODUCTION-READINESS-PLAN.md) and [`meta/docs/PRODUCTION-READINESS-TODO.md`](meta/docs/PRODUCTION-READINESS-TODO.md); **P0-CFG is complete**, while the remaining P0 operability/security/quality foundations are next. Target scope is an SStack-hosted interoperable enterprise LMS with WCAG 2.2 AA + FERPA/GDPR, SSO/SCIM and API/webhooks; commerce is deferred.
 - **UI:** Material Design 3 **UI0 + UI1 are implemented** (`public/assets/css/{tokens,material-symbols,base,components}.css` in light/dark mode, M3 top app bar with active state and skip link, severity-aware flash banners, centered auth/error cards, M3 fields/buttons/chips, and M3 token styling for shared tables/cards; `base.html.twig` no longer loads `app.css`), backed by multi-engine template research (`meta/docs/MATERIAL-DESIGN-TEMPLATE-RESEARCH.md`), reusable `.kilo/` skills/agents/commands/MCP/plugin, and UI2–UI4 template cleanups pending (`meta/docs/MATERIAL-DESIGN-UI-UX-MIGRATION.md`, `meta/docs/MATERIAL-DESIGN-TOKENS.md`).
+- **Hybrid SPA:** SPA-0 security/HTTP guardrails (PR #47) and SPA-1 learner workspace island (PR #48) are implemented; SPA-2 (Course Authoring Studio) and SPA-3 (catalogue/organisation filtering & QA) remain pending. No monolithic SPA, PWA manifest, service worker, or offline cache.
 - **Baseline:** tagged `mvc-baseline-2026-12-13`; migration history is in [`meta/docs/MVC-MIGRATION-TODO.md`](meta/docs/MVC-MIGRATION-TODO.md), [`meta/docs/TEMPORARY-MVC-MIGRATION-ARCHITECTURE.md`](meta/docs/TEMPORARY-MVC-MIGRATION-ARCHITECTURE.md), and [`meta/docs/SSTACK-MVC-SERVICE-MANIFEST.md`](meta/docs/SSTACK-MVC-SERVICE-MANIFEST.md).
 
 - **Specification version:** 2.1 (revised)
@@ -35,7 +36,7 @@
 | UUID generation | Symfony UID (`symfony/uid`), UUIDv7 |
 | Configuration | Native Symfony PHP array config + `config/app.toml` via `internal/toml` 1.1.3 (no config YAML) |
 | Rich-text editor | Sanitised HTML textarea; HugeRTE integration is a planned follow-up (not yet implemented) |
-| Frontend | Twig + owned Material Design 3 CSS (`public/assets/css/{tokens,material-symbols,base,components}.css`, light/dark, self-hosted Roboto/Material Symbols; UI0 + UI1 complete, UI2–UI4 template cleanup pending; no Bootstrap/JS) |
+| Frontend | Twig + owned Material Design 3 CSS (`public/assets/css/{tokens,material-symbols,base,components}.css`, light/dark, self-hosted Roboto/Material Symbols; UI0 + UI1 complete, UI2–UI4 template cleanup pending) + dependency-free ES module SPA islands (SPA-0/SPA-1 implemented); no Bootstrap or JS framework |
 | CI/CD | GitHub Actions (`.github/workflows/ci.yml`, sole remaining YAML) |
 
 ## Quick start

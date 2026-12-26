@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-12-26
 **Current branch:** `main`
-**Current HEAD:** `e575e84` (merge of PR #48; no open PRs at handoff)
+**Current HEAD:** local `main` after PR #48 merge `e575e84` plus handoff commits (`git log --oneline -5` is authoritative); no open PRs at handoff
 **Project root:** `/home/dgci/www/SovereignStack-LMS`
 
 This file is the canonical starting context for a contextless Codex session. Read it first, then read the linked project documents for the area you are changing.
@@ -20,12 +20,13 @@ It is **not yet production-certified** for the interoperable enterprise LMS scop
 
 Current programme status:
 
-- Root-layout relocation complete (`src/` removed; application code at project root; docs/scripts under `meta/`), PRs #43–#45.
+- Root-layout relocation complete (`src/` removed; application code at project root; docs/scripts under `meta/`), PRs #43–#45; organisation UI permission/pattern fix PR #46.
 - Material Design 3 UI0 + UI1 complete; UI2–UI4 pending.
 - Hybrid SPA SPA-0 security guardrails merged (PR #47); SPA-1 learner workspace island merged (PR #48).
 - SPA-2 (Course Authoring Studio island) and SPA-3 (catalogue/organisation filtering & QA) pending.
 - P0-CFG (YAML → native PHP config + TOML app settings) complete.
 - Remaining P0 operability/security/quality foundations are next; P1–P5 are gated and not yet started.
+- Local-only handoff commits after PR #48: `62a890c` (AGENTS.md + `meta/external/` reference material), `788388c` (`ConfigFormatTest` excludes third-party external YAML), plus this context update.
 
 The target production model is an SStack-hosted interoperable LMS with WCAG 2.2 AA, FERPA/GDPR, SSO/SCIM, and public API/webhooks. Commerce is deferred.
 
@@ -193,7 +194,7 @@ vendor/bin/phpunit --testsuite functional
 
 Use credentials from `.env.local`; do not hardcode secrets. `pcntl` is required for the admin concurrency integration test and is present in CI/local PHP 8.4; it is skipped where unavailable.
 
-Current expected baselines at HEAD `e575e84`:
+Current expected baselines (code state merged through PR #48):
 - Unit + architecture: 416 tests.
 - Integration: 149 tests (includes route parity and MySQL/MariaDB migration checks).
 - Functional: 87 tests.
@@ -211,6 +212,8 @@ Current expected baselines at HEAD `e575e84`:
   ```
 - If Composer autoload changed after a class move, run `composer dump-autoload --optimize` before reloading; stale workers can otherwise include an old classmap path (this happened after the `src/` move).
 - Local Apache runs `APP_ENV=dev`; it uses `.env.local` (`lms` DB). Functional tests use `lms_test`.
+- After the `meta/` relocation, run `./meta/scripts/lms-server enable` once to refresh the installed systemd unit's documentation path (`meta/docs/LOCAL-SERVER.md`); the Apache `DocumentRoot` is unchanged.
+- Local dev DB contains disposable demo data from browser verification (`Workspace Demo Course` courses/enrollments) and local learner/platform-admin test accounts. Credentials are not stored in this file or the repo; ask the user before using them.
 
 ---
 
@@ -323,6 +326,46 @@ From `meta/docs/PRODUCTION-READINESS-TODO.md` and plan:
 - Auth/admin routes remain MPA forever in the current approved architecture; logout GET→POST CSRF hardening is an open P0 consideration.
 - Some inherited PHPUnit deprecation notices exist; do not treat as failures.
 
+### Outstanding task register
+
+**SPA-1 follow-ups**
+- The plan mentions mounting the learner workspace island on `learning/show` as well as `enrollment/show`; it is currently only on `enrollment/show`. The `learning/show` course preview remains server-rendered.
+- Browser verification for SPA-1 was manual through Playwright MCP. There is no committed Playwright/Node E2E package or CI browser step; existing automated coverage is PHP functional. Adding browser E2E infrastructure requires an explicit decision because the project currently has no Node toolchain/build step.
+
+**SPA-2 — Course Authoring Studio island (not started)**
+- Read `meta/docs/HYBRID-SPA-ARCHITECTURE-PLAN.md` §7.1, §8 and SEC-10.
+- Add thin `/spa-api/v1/courses/{courseId}/...` BFF endpoints over `CourseAuthoringService`/`CoursePublishingService` for all 14 actions: update course metadata, assign instructor, submit, reject, publish, archive, new draft, module add/remove/reorder, lesson add/remove/reorder, and lesson content save.
+- Add a dependency-free M3 island on `templates/course/edit.html.twig` while preserving native forms, keyboard Up/Down reorder controls, dirty-draft `beforeunload`/lesson-switch guard, sanitized HTML preview via `DOMParser`, optimistic `versionId`/revision conflict handling (409 non-destructive warning without discarding unsaved textarea text), and zero web storage.
+- Required gates: functional + browser E2E for all 14 actions, XSS payload sanitization, concurrent publish 409, keyboard navigation, and UI craft/a11y checks.
+
+**SPA-3 — Catalogue/organisation filtering & QA (not started)**
+- Progressive client-assisted search/filter on `/learn/courses`, `/courses`, `/organisations/{id}/members`.
+- Full OWASP ASVS + WCAG 2.2 AA review for SPA regions and docs sync.
+- Could absorb the `learning/show` island/UX follow-up and any cross-location course preview improvements.
+
+**UI migration remaining**
+- UI2 — migrate organisation index/members and admin user index/show to M3 cards/filters/tables/chips/danger actions/pagination; preserve last-admin and permission behavior.
+- UI3 — migrate course index/new/edit, learning index/show, enrollment index/show and lesson prose to M3 layout/forms; keep route/form/CSRF contracts.
+- UI4 — remove legacy `app.css` classes/selectors, final accessibility/contrast/reduced-motion/zoom/dark-mode checks, update docs/README/screenshots/decision notes.
+
+**Production-readiness P0 remaining**
+- C4 optional `symfony/yaml` retention/tooling cleanup.
+- Named owners for SRE/Ops, Security, Privacy/Legal, Accessibility, Product/Instructional Design, Integrations and SStack Architecture.
+- Production topology and environments, secrets/KMS, TLS/HSTS/WAF/rate limits, least-privilege service accounts.
+- Data platform: DB HA/backup/PITR, restore drills, migration/rollback runbook, object storage, cache/session store, file backup.
+- Async platform: supervised Messenger consumers, mail queue/retry/dead-letter, outbox relay, scheduler ownership, failed-job alerting.
+- Observability: structured logs, metrics, tracing, error tracking, dashboards, SLOs/error budgets, alert routing, status page, incident/postmortem runbooks.
+- Security programme: OWASP ASVS 5.0.0 mapping, SAST/DAST/dependency/SBOM gates, pen test, vulnerability SLAs, audit-log export/SIEM.
+- Quality gates: automated browser E2E, automated accessibility, visual regression, load/smoke tests, backup/restore and rollback rehearsals.
+- Root-cause local MariaDB 11.8.6 vs CI combined-suite DB-lock flakiness; P0 exit review.
+- Open decisions from `PRODUCTION-READINESS-TODO.md`: phase owners/launch window/budget; topology/data residency/RPO-RTO/support model; SAML/OIDC/SCIM + MFA choice; standards certification scope (LTI/SCORM/xAPI/QTI); retention/legal holds/DSAR SLAs; accessibility ACR author/reviewer; commerce/entitlement ownership (deferred); ESPOKE/ISPOKE and host deployment model; UI design/accessibility review.
+
+**P1–P5 (gated; do not start before entry gates are agreed)**
+- P1 Teaching core (assessments to certificates), P2 Interoperability, P3 Identity/privacy/accessibility/localisation, P4 Analytics/support/operations maturity, P5 SStack adapter and hosted cutover. See `meta/docs/PRODUCTION-READINESS-PLAN.md` for exit gates.
+
+**Explicitly not approved**
+- Monolithic client-side SPA, JWT/bearer-token auth, client-side routing for auth/admin/token routes, and PWA manifest/service worker/offline caching. Do not add these without a new explicit user decision.
+
 ---
 
 ## 10. Known pitfalls and operational notes
@@ -339,6 +382,8 @@ From `meta/docs/PRODUCTION-READINESS-TODO.md` and plan:
 10. **No Node tooling in repo:** no `package.json`, no Playwright test package, no bundler. Vanilla ES modules are served directly; if adding automated browser tests, do not introduce a build step without user approval.
 11. **CI semantic:** `composer validate`, `composer audit`, no `doctrine/orm`, CS fixer dry run, PHPStan max, unit + architecture, `lint:yaml config`, `lint:container`; integration matrix runs migrations then integration + functional on MySQL 8.4 and MariaDB 12.3. Keep both green.
 12. **Local dev browser testing:** use `http://127.0.0.1:8082`; local accounts exist for learner/admin testing but credentials are not stored in the repo/AGENTS.md (ask user or inspect local setup without persisting secrets). Cache-bust CSS/JS query strings when changing assets (`?v=...`).
+13. **`meta/external/` YAML guard exception:** the committed third-party reference kit contains `genezio.yaml` and a nested `.github/workflows/main.yml`; `ConfigFormatTest::testCiWorkflowIsTheOnlyProjectYaml()` excludes `meta/external/` so `.github/workflows/ci.yml` remains the sole project YAML. Do not remove that exclusion or import these reference files into the app; the nested clone `.git` was removed before commit.
+14. **Maintained-doc sync:** `README.md`, `PRODUCTION-READINESS-TODO.md`, `HYBRID-SPA-ARCHITECTURE-PLAN.md`, `MATERIAL-DESIGN-UI-UX-MIGRATION.md`, and this file must be updated when implementation status changes; do not rewrite historical snapshot documents’ captured facts.
 
 ---
 
