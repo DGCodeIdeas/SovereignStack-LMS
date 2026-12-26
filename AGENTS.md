@@ -125,7 +125,7 @@ The target production model is an SStack-hosted interoperable LMS with WCAG 2.2 
 
 Notes:
 - `config/reference.php` is generated/ignored; do not edit or commit it.
-- `meta/external/` holds committed third-party UI reference material (Material Kit template and MDB5 UI kit zip; nested `.git` metadata removed). It is **not** canonical project source; do not import it into runtime code/templates or treat it as the owned M3 design system.
+- `meta/external/` holds committed third-party UI reference material (Material Kit template, MDB5 UI kit zip, and `mdb-ui-kit` source clone; nested `.git` metadata removed). It is **not** canonical project source; do not import it into runtime code/templates or treat it as the owned M3 design system.
 - `.kilo/` contains Kilo-specific skills/agents/commands; they are useful reference for M3 conventions but are not Codex instructions.
 
 ---
