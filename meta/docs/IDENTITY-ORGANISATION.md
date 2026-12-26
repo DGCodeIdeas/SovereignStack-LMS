@@ -222,7 +222,6 @@ Run these commands from the repository root:
 
 ```bash
 composer validate --strict --no-check-publish
-php bin/console lint:yaml config --parse-tags
 php bin/console lint:container --env=dev
 php bin/console lint:container --env=test
 vendor/bin/phpunit --testsuite unit

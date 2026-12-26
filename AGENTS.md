@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-12-26
 **Current branch:** `main`
-**Current HEAD:** check `git log --oneline -5` for current local state; this context was synced after PR #49 (`b7a8b9d`)
+**Current HEAD:** check `git log --oneline -5` for current local state and merge history
 **Project root:** `/home/dgci/www/SovereignStack-LMS`
 
 This file is the canonical starting context for a contextless Codex session. Read it first, then read the linked project documents for the area you are changing.
@@ -22,10 +22,11 @@ Current programme status:
 
 - Root-layout relocation complete (`src/` removed; application code at project root; docs/scripts under `meta/`), PRs #43–#45; organisation UI permission/pattern fix PR #46.
 - PR #49 closes offboarded-organisation access through org-scoped role assignments: those assignments are effective only while the user has an active membership.
+- PR #50 adds the Codex handoff context and third-party UI references under `meta/external/`; reference assets stay out of runtime source.
 - Material Design 3 UI0 + UI1 complete; UI2–UI4 pending.
 - Hybrid SPA SPA-0 security guardrails merged (PR #47); SPA-1 learner workspace island merged (PR #48).
 - SPA-2 (Course Authoring Studio island) and SPA-3 (catalogue/organisation filtering & QA) pending.
-- P0-CFG (YAML → native PHP config + TOML app settings) complete.
+- P0-CFG (C0–C4: YAML → native PHP config + TOML app settings, including removal of the unused YAML parser dependency) complete.
 - Remaining P0 operability/security/quality foundations are next; P1–P5 are gated and not yet started.
 - Codex handoff context is in this file; third-party UI references are retained under `meta/external/` and excluded from runtime source.
 
@@ -350,7 +351,6 @@ From `meta/docs/PRODUCTION-READINESS-TODO.md` and plan:
 - UI4 — remove legacy `app.css` classes/selectors, final accessibility/contrast/reduced-motion/zoom/dark-mode checks, update docs/README/screenshots/decision notes.
 
 **Production-readiness P0 remaining**
-- C4 optional `symfony/yaml` retention/tooling cleanup.
 - Named owners for SRE/Ops, Security, Privacy/Legal, Accessibility, Product/Instructional Design, Integrations and SStack Architecture.
 - Production topology and environments, secrets/KMS, TLS/HSTS/WAF/rate limits, least-privilege service accounts.
 - Data platform: DB HA/backup/PITR, restore drills, migration/rollback runbook, object storage, cache/session store, file backup.
@@ -381,7 +381,7 @@ From `meta/docs/PRODUCTION-READINESS-TODO.md` and plan:
 8. **`Organisation` spelling:** project code/docs use British `Organisation`; template paths and route names use `organisation`.
 9. **Local PHP secrets:** `.env.local` is untracked; never copy its `DATABASE_URL` into tracked docs/commits. Test DB must be `lms_test` to avoid clobbering local dev data.
 10. **No Node tooling in repo:** no `package.json`, no Playwright test package, no bundler. Vanilla ES modules are served directly; if adding automated browser tests, do not introduce a build step without user approval.
-11. **CI semantic:** `composer validate`, `composer audit`, no `doctrine/orm`, CS fixer dry run, PHPStan max, unit + architecture, `lint:yaml config`, `lint:container --env=test`, `lint:container --env=dev`, and `lint:twig templates --env=test`; integration matrix runs migrations then integration + functional on MySQL 8.4 and MariaDB 12.3. Keep both green.
+11. **CI semantic:** `composer validate`, `composer audit`, no `doctrine/orm`, CS fixer dry run, PHPStan max, unit + architecture, `ConfigFormatTest` for the YAML guard, `lint:container --env=test`, `lint:container --env=dev`, and `lint:twig templates --env=test`; integration matrix runs migrations then integration + functional on MySQL 8.4 and MariaDB 12.3. Keep both green.
 12. **Local dev browser testing:** use `http://127.0.0.1:8082`; local accounts exist for learner/admin testing but credentials are not stored in the repo/AGENTS.md (ask user or inspect local setup without persisting secrets). Cache-bust CSS/JS query strings when changing assets (`?v=...`).
 13. **`meta/external/` YAML guard exception:** the committed third-party reference kit contains `genezio.yaml` and a nested `.github/workflows/main.yml`; `ConfigFormatTest::testCiWorkflowIsTheOnlyProjectYaml()` excludes `meta/external/` so `.github/workflows/ci.yml` remains the sole project YAML. Do not remove that exclusion or import these reference files into the app; the nested clone `.git` was removed before commit.
 14. **Maintained-doc sync:** `README.md`, `PRODUCTION-READINESS-TODO.md`, `HYBRID-SPA-ARCHITECTURE-PLAN.md`, `MATERIAL-DESIGN-UI-UX-MIGRATION.md`, and this file must be updated when implementation status changes; do not rewrite historical snapshot documents’ captured facts.

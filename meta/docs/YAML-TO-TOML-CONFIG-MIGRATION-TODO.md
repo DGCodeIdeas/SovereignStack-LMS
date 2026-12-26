@@ -13,7 +13,7 @@ Status legend: `[ ]` not started · `[~]` in progress · `[x]` complete · `[!]`
 
 ## Current focus
 
-C3 merged (PR #35) — PHP/TOML configs are active in `config/`, all 12 YAML config files and `config_php/` are removed, and `ConfigFormatTest` guards the new format. Next: optional C4 cleanup. Programme tracking: `meta/docs/PRODUCTION-READINESS-PLAN.md` §6 (P0-CFG) and `meta/docs/PRODUCTION-READINESS-TODO.md`; this file remains the detailed config checklist.
+C3 merged (PR #35) and C4 cleanup complete — PHP/TOML configs are active in `config/`, all 12 YAML config files and `config_php/` are removed, the unused direct `symfony/yaml` dependency is removed, and `ConfigFormatTest` guards the format. Programme tracking: `meta/docs/PRODUCTION-READINESS-PLAN.md` §6 (P0-CFG) and `meta/docs/PRODUCTION-READINESS-TODO.md`; this file remains the detailed config checklist.
 
 ---
 
@@ -132,10 +132,10 @@ C3 merged (PR #35) — PHP/TOML configs are active in `config/`, all 12 YAML con
 
 ## PR C4 — Optional cleanup and docs
 
-- [ ] Decide `symfony/yaml` retention: keep through C3 (PHP array loader uses YAML internals); evaluate removal only with clean install + full suite in a separate change.
+- [x] Remove the unused direct `symfony/yaml` dependency after a clean Composer install and full test suite without the component.
 - [ ] Include `config/` PHP files in PHPStan/CS Fixer scope if desired.
-- [ ] Confirm `config/reference.php`/`config/bundles.php` unchanged or regenerated only if required.
-- [ ] Finalize docs and config-format conventions; open PR if changes are needed.
+- [x] Confirm `config/bundles.php` is unchanged; generated `config/reference.php` remains ignored.
+- [x] Finalize docs and config-format conventions; `ConfigFormatTest` remains the no-config-YAML guard and CI no longer invokes `lint:yaml config`.
 
 ---
 
@@ -158,7 +158,7 @@ C3 merged (PR #35) — PHP/TOML configs are active in `config/`, all 12 YAML con
 - [x] C1 — `feat: add TOML application config loader` (`internal/toml`, `AppConfig`, `config_php/app.toml`, tests) — PR #33
 - [x] C2 — `refactor: add PHP config equivalents and parity tests` (`config_php/*`, `ConfigPhpParityTest`) — PR #34
 - [x] C3 — `refactor: cut over config to native PHP and TOML` (move files, delete YAML, `ConfigFormatTest`) — PR #35
-- [ ] C4 — `docs: finalize YAML-to-TOML config migration` (optional cleanup/docs)
+- [x] C4 — remove unused YAML dependency and redundant lint step; document the completed config migration cleanup.
 
 Rule: analyse and merge each prior eligible PR before pushing the next PR.
 
@@ -172,7 +172,7 @@ Rule: analyse and merge each prior eligible PR before pushing the next PR.
 | `config_php/` staging directory name/layout | Engineering | Proposed; can be renamed during C1/C2 as long as paths match `config/` depth |
 | `AppConfig` location (`Support/Config/AppConfig.php`) | Engineering | Proposed; exclude from service autowiring or static-only |
 | `internal/toml` version constraint | Engineering | `^1.1` (1.1.3 verified metadata) |
-| `symfony/yaml` removal | Engineering | Defer until after C3 clean-install/full-suite verification |
+| `symfony/yaml` removal | Engineering | Removed after clean-install/full-suite verification; `ConfigFormatTest` is the active YAML guard |
 | Literal Symfony-config TOML | Owner/architecture | Out of scope per selected native PHP config option; Appendix C of plan covers rejected custom-loader path |
 | SStack reuse of `AppConfig` | SStack architecture authority | Future seam only; no SStack imports now |
 
@@ -187,3 +187,4 @@ Rule: analyse and merge each prior eligible PR before pushing the next PR.
 | 2026-12-24 | PR C2 implemented: all 12 YAML configs mirrored under `config_php/`; `ConfigPhpParityTest` 13 tests green; YAML remains active; next: PR C2 review/merge then C3 cutover. |
 | 2026-12-24 | PR C3 implemented: config cut over to PHP/TOML, 12 YAML configs deleted, `config_php/` removed, `ConfigFormatTest` + route parity/container/static/suites green locally; next: open PR C3. |
 | 2026-12-24 | PR C3 merged (#35): PHP/TOML configs active; C4 optional cleanup pending. |
+| 2026-12-26 | C4 completed in the follow-up config cleanup: `symfony/yaml` removed after clean-install/full-suite verification; redundant YAML lint removed, with `ConfigFormatTest` retained as the format guard. |

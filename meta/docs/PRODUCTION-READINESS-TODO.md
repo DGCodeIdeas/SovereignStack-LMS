@@ -13,7 +13,7 @@ Status legend: `[ ]` not started · `[~]` in progress · `[x]` complete · `[!]`
 
 ## Current focus
 
-Remaining P0 foundations next (config cutover C0–C3 complete, C4 optional). Current code makes organisation-scoped permissions conditional on active membership and adds Twig plus dev/test container linting to CI. Material Design 3 **UI0 + UI1 are implemented** (shell, auth/account & error templates live; reusable `.kilo/` UI skills/agents/commands/MCP/plugin active); UI2 (organisation/admin templates) is the next UI slice. The standalone build is a development/internal foundation until the P0 exit gate passes. Do not start P1–P5 implementation PRs until their entry gates are agreed.
+Remaining P0 foundations next (P0-CFG C0–C4 complete). Current code makes organisation-scoped permissions conditional on active membership and lints Twig templates plus dev/test service containers in CI. Material Design 3 **UI0 + UI1 are implemented** (shell, auth/account & error templates live; reusable `.kilo/` UI skills/agents/commands/MCP/plugin active); UI2 (organisation/admin templates) is the next UI slice. The standalone build is a development/internal foundation until the P0 exit gate passes. Do not start P1–P5 implementation PRs until their entry gates are agreed.
 
 ---
 
@@ -26,7 +26,7 @@ Remaining P0 foundations next (config cutover C0–C3 complete, C4 optional). Cu
 | Compliance bar | WCAG 2.2 AA + FERPA/GDPR education-privacy programme (counsel/DPO-owned) |
 | Enterprise must-haves | SSO/SCIM + public API/webhooks; commerce deferred to owning programme |
 | Proof rule | “Production-level” only after P0–P5 exit gates pass with evidence |
-| Configuration format | Native Symfony PHP config + `config/app.toml` via `internal/toml ^1.1`; C1–C3 cutover complete, C4 optional (see `meta/docs/YAML-TO-TOML-CONFIG-MIGRATION-TODO.md`) |
+| Configuration format | Native Symfony PHP config + `config/app.toml` via `internal/toml ^1.1`; C1–C4 complete, including removal of the unused direct `symfony/yaml` dependency (see `meta/docs/YAML-TO-TOML-CONFIG-MIGRATION-TODO.md`) |
 | UI programme | **Approved Material Design 3 migration**: owned M3 token CSS + Twig refresh, selective Expressive, light+dark via `prefers-color-scheme` from `#2457c5`, self-hosted Roboto/Material Symbols; **UI0 + UI1 implemented**, UI2–UI4 pending (see `meta/docs/MATERIAL-DESIGN-UI-UX-MIGRATION.md`, `meta/docs/MATERIAL-DESIGN-TOKENS.md`, `meta/docs/MATERIAL-DESIGN-TEMPLATE-RESEARCH.md`) |
 | PR rule | Analyse and merge previous eligible PRs before pushing the next PR |
 
@@ -41,7 +41,7 @@ Remaining P0 foundations next (config cutover C0–C3 complete, C4 optional). Cu
 - [x] C2: PHP config equivalents under `config_php/` (8 packages, services, services_test, routes, test route) + `ConfigPhpParityTest` (13 tests / 64 assertions green; YAML still active).
 - [x] C3: atomic cutover — moved configs into `config/`, deleted the 12 YAML files and `config_php/`, added `ConfigFormatTest`; `.github/workflows/ci.yml` remains the sole YAML exception.
 - [x] C3 verification: `RouteParityTest`, container lint, PHPStan/CS, Composer audit, integration + functional passed locally; CI green on MySQL 8.4/MariaDB 12.3 (PR #35).
-- [ ] C4 (optional): `symfony/yaml` retention decision and tooling/path cleanup.
+- [x] C4: removed the unused direct `symfony/yaml` dependency after the PHP/TOML cutover; `ConfigFormatTest` remains the format guard and the redundant `lint:yaml config` CI step is removed.
 
 - [x] Inventory current routes/controllers/services/templates/tests and deployment assets.
 - [x] Record decision basis and gap register in the production-readiness plan.
@@ -163,7 +163,7 @@ Remaining P0 foundations next (config cutover C0–C3 complete, C4 optional). Cu
 - [x] CFG-C1 — `feat: add TOML application config loader` (`internal/toml`, `AppConfig`, `config_php/app.toml`) — PR #33
 - [x] CFG-C2 — `refactor: add PHP config equivalents and parity tests` (`config_php/*`, `ConfigPhpParityTest`) — PR #34
 - [x] CFG-C3 — `refactor: cut over config to native PHP and TOML` (move files, delete YAML, `ConfigFormatTest`) — PR #35
-- [ ] CFG-C4 — `docs: finalize YAML-to-TOML config migration` (optional cleanup)
+- [x] CFG-C4 — remove unused `symfony/yaml` dependency and redundant config YAML lint; document the completed cleanup.
 - [ ] P0-a — deployment/secrets/backup foundation
 - [ ] P0-b — async mail/outbox + observability
 - [ ] P0-c — security/quality gates (e2e, a11y, load, restore)
@@ -201,7 +201,7 @@ Rule: analyse and merge each previous eligible PR before pushing the next PR.
 | Accessibility target evidence (ACR author/reviewer) | Accessibility Lead | Pending P3 |
 | Commerce/entitlement ownership | Product + SStack Authority | Deferred from LMS plan |
 | ESPOKE/ISPOKE and host deployment model | SStack Architecture Authority | Pending P5 |
-| Config staging/`AppConfig` details and `symfony/yaml` retention | Engineering | Resolved for C1–C3 (`config_php/` staging removed; `Support/Config/AppConfig.php` schema implemented); `symfony/yaml` retention decision pending C4 |
+| Config staging/`AppConfig` details and `symfony/yaml` retention | Engineering | Resolved for C1–C4: `config_php/` staging removed, `Support/Config/AppConfig.php` schema implemented, and unused direct YAML dependency removed after clean-install/full-suite verification |
 | Material UI owners/assets (Designer/Accessibility reviewer, font/icon source and licenses) | Design/UX + Accessibility | UI0 assets resolved (self-hosted Roboto OFL + Material Symbols Apache-2.0 subset); design/accessibility review pending UI2–UI4 |
 
 ---
@@ -222,3 +222,5 @@ Rule: analyse and merge each previous eligible PR before pushing the next PR.
 | 2026-12-26 | SPA-0 security and HTTP guardrails implemented: `/spa-api/` JSON 401 entry point/session revocation, JSON/same-origin/CSRF mutation guard, no-store authenticated/API caching, CSP/Referrer/nosniff/DENY headers; SPA-1–SPA-3 pending. |
 | 2026-12-26 | SPA-1 learner workspace island implemented: `/spa-api/v1/enrollments/**` BFF endpoints, shared workspace query, progressive lesson player with deep-linked lesson selection, async progress/complete/cancel, 409 reload flow, and server-rendered fallback; SPA-2–SPA-3 pending. |
 | 2026-12-26 | Organisation-scoped role permissions now require active membership, so ending membership removes scoped access immediately in existing sessions; integration and functional regression coverage added. CI now lints Twig templates and both test/dev containers; cross-engine CI remains pending for this branch. |
+| 2026-12-26 | PR #49 merged after MySQL 8.4, MariaDB 12.3, and static/unit CI passed. |
+| 2026-12-26 | P0-CFG C4 completed: removed the unused direct `symfony/yaml` dependency and `lint:yaml config` CI step; `ConfigFormatTest` remains the project YAML guard. |
