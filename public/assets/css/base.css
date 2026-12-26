@@ -73,6 +73,10 @@
     :where(button, input, select, textarea):disabled {
         cursor: not-allowed;
     }
+
+    [hidden] {
+        display: none !important;
+    }
 }
 
 @layer base {
@@ -217,6 +221,12 @@
         line-height: 1.65;
     }
 
+    .learner-workspace__layout {
+        display: grid;
+        gap: var(--m3-space-5);
+        align-items: start;
+    }
+
     @media (max-width: 599px) {
         .m3-main {
             padding-block: var(--m3-space-5) var(--m3-space-12);
@@ -234,6 +244,10 @@
     @media (min-width: 840px) {
         .m3-container {
             width: min(100% - 2 * var(--m3-space-8), 76rem);
+        }
+
+        .learner-workspace__layout {
+            grid-template-columns: minmax(14rem, 19rem) minmax(0, 1fr);
         }
     }
 }

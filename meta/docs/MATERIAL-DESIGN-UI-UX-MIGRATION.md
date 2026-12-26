@@ -10,7 +10,7 @@
 | Status | UI0 (PR #39) + UI1 (PR #40 + PR #41 visible M3 cutover, research & `.kilo/` tooling) implemented: M3 tokens, base/components CSS, shell, auth/account & error templates active (`app.css` unlinked); UI2–UI4 cleanup/QA pending |
 | Design tokens | `meta/docs/MATERIAL-DESIGN-TOKENS.md` (token source, contrast results, font/icon licenses and PUA map) |
 | Template research | `meta/docs/MATERIAL-DESIGN-TEMPLATE-RESEARCH.md` (multi-engine template comparison & synthesis) |
-| Hybrid SPA plan | `meta/docs/HYBRID-SPA-ARCHITECTURE-PLAN.md` (SPA-0 security guardrails implemented; selective SPA islands SPA-1–SPA-3 pending) |
+| Hybrid SPA plan | `meta/docs/HYBRID-SPA-ARCHITECTURE-PLAN.md` (SPA-0 guardrails and SPA-1 learner workspace island implemented; selective SPA islands SPA-2–SPA-3 pending) |
 | Programme tracking | Fused into `meta/docs/PRODUCTION-READINESS-PLAN.md` §6 (UI programme) and `meta/docs/PRODUCTION-READINESS-TODO.md`; this file remains the detailed UI design |
 
 ---

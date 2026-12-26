@@ -140,8 +140,8 @@ final class VersionPinnedLearningTest extends DatabaseWebTestCase
         self::assertStringContainsString('Version one second marker.', $pinned);
         self::assertStringNotContainsString('Version two content marker.', $pinned);
         self::assertStringNotContainsString('Version two lesson', $pinned);
-        self::assertStringNotContainsString('<script', $pinned);
         self::assertStringNotContainsString('alert("v1")', $pinned);
+        self::assertStringNotContainsString('<script>alert', $pinned);
         self::assertStringContainsString('completed', $pinned);
 
         $this->recordProgress($client, $enrollmentId, $lessonB, 'completed');

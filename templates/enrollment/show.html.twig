@@ -1,137 +1,193 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Enrollment - SovereignStack LMS{% endblock %}
+{% block title %}{{ course ? course.title : enrollment.courseId }} - SovereignStack LMS{% endblock %}
 
 {% block body %}
-    <h1>{{ course ? course.title : enrollment.courseId }}</h1>
+    <div id="learner-workspace"
+         class="m3-stack learner-workspace"
+         data-learner-workspace
+         data-api-base="{{ path('spa_enrollment_show', {enrollmentId: enrollment.id}) }}"
+         data-csrf-token="{{ csrf_token('spa_api') }}"
+         data-enrollment-status="{{ enrollment.status }}"
+         data-selected-lesson="{{ selectedLessonId }}">
+        <div class="m3-page-header">
+            <div>
+                <p class="m3-supporting-text">Enrollment</p>
+                <h1>{{ course ? course.title : enrollment.courseId }}</h1>
+            </div>
+            <div class="m3-page-actions">
+                <span class="m3-chip m3-chip--active" data-enrollment-status-label>{{ enrollment.status }}</span>
+                <a class="m3-button m3-button--outlined" href="{{ path('app_enrollments') }}">
+                    <span class="material-symbols-rounded" aria-hidden="true">&#xE5C4;</span>
+                    My enrollments
+                </a>
+            </div>
+        </div>
 
-    <section class="m3-card">
-        <h2>Enrollment details</h2>
+        <div class="m3-banner m3-banner--info" data-workspace-banner role="status" hidden>
+            <span class="material-symbols-rounded m3-banner__icon" aria-hidden="true" data-workspace-banner-icon>&#xE88E;</span>
+            <div class="m3-banner__body" data-workspace-banner-body></div>
+            <button type="button" class="m3-button m3-button--text" data-workspace-reload hidden>Reload latest</button>
+        </div>
 
-        <dl>
-            <dt>Course</dt>
-            <dd>{{ course ? course.title : enrollment.courseId }}</dd>
-            <dt>Course version</dt>
-            <dd>{{ enrollment.courseVersionId }}</dd>
-            <dt>Status</dt>
-            <dd>{{ enrollment.status }}</dd>
-            <dt>Enrolled</dt>
-            <dd>{{ enrollment.enrolledAt }}</dd>
-            <dt>Completed</dt>
-            <dd>{{ enrollment.completedAt ?? '—' }}</dd>
-            <dt>Cancelled</dt>
-            <dd>{{ enrollment.cancelledAt ?? '—' }}</dd>
-        </dl>
+        <section class="m3-card" aria-labelledby="lesson-progress-heading">
+            <div class="m3-page-header m3-page-header--stacked">
+                <div>
+                    <h2 id="lesson-progress-heading">Lesson progress</h2>
+                    <p class="m3-supporting-text" data-progress-summary>{{ summary.completedLessons }} of {{ summary.totalLessons }} lessons completed</p>
+                </div>
+            </div>
 
-        {% if enrollment.completion is not null %}
-            <p class="m3-chip">
-                Course completion recorded at {{ enrollment.completion.completedAt }}
-            </p>
-        {% endif %}
-    </section>
+            {% if modules is empty %}
+                <p class="m3-supporting-text">No lesson content has been published for this enrollment yet.</p>
+            {% else %}
+                <div class="learner-workspace__layout">
+                    <nav class="learner-workspace__nav" aria-label="Course lessons">
+                        <h3>Lessons</h3>
+                        {% for module in modules %}
+                            <section class="learner-workspace__module" aria-labelledby="module-title-{{ module.id }}">
+                                <h4 id="module-title-{{ module.id }}">
+                                    {{ module.title }}
+                                    <span class="m3-chip">{{ module.isRequired ? 'Required' : 'Optional' }}</span>
+                                </h4>
+                                <p class="m3-supporting-text" data-module-status="{{ module.id }}">Status: {{ module.status }}</p>
 
-    <section class="m3-card">
-        <h2>Lesson progress</h2>
-
-        {% if modules is not empty %}
-            <table>
-                <caption>Module and lesson progress</caption>
-                <thead>
-                    <tr>
-                        <th scope="col">Module</th>
-                        <th scope="col">Requirement</th>
-                        <th scope="col">Module status</th>
-                        <th scope="col">Lesson</th>
-                        <th scope="col">Lesson status</th>
-                        <th scope="col">Actions</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for module in modules %}
-                        {% for lesson in module.lessons %}
-                            <tr>
-                                <td>{{ module.title }}</td>
-                                <td>{{ module.isRequired ? 'Required' : 'Optional' }}</td>
-                                <td>{{ module.status }}</td>
-                                <td>
-                                    <strong>{{ lesson.title }}</strong>
-                                    {% if lesson.contentHtml is not empty %}
-                                        {# contentHtml is sanitised in the course read model before it reaches this view. #}
-                                        <div class="lesson-content">{{ lesson.contentHtml|raw }}</div>
-                                    {% else %}
-                                        <p class="m3-supporting-text">No content has been published for this lesson yet.</p>
-                                    {% endif %}
-                                </td>
-                                <td>{{ lesson.status }}</td>
-                                <td>
-                                    {% if enrollment.status == 'active' %}
-                                        <form method="post" action="{{ path('app_lesson_progress', {enrollmentId: enrollment.id, lessonId: lesson.id}) }}">
-                                            <input type="hidden" name="_csrf_token" value="{{ csrf_token('lesson_progress') }}">
-                                            <button type="submit" name="status" value="in_progress">Mark {{ lesson.title }} in progress</button>
-                                            <button type="submit" name="status" value="completed">Mark {{ lesson.title }} completed</button>
-                                        </form>
-                                    {% else %}
-                                        <span>—</span>
-                                    {% endif %}
-                                </td>
-                            </tr>
+                                {% if module.lessons is empty %}
+                                    <p class="m3-supporting-text">This module has no lessons.</p>
+                                {% else %}
+                                    <ul class="learner-workspace__lesson-list" role="list">
+                                        {% for lesson in module.lessons %}
+                                            <li>
+                                                <a class="learner-workspace__lesson-link"
+                                                   href="{{ path('app_enrollment_show', {enrollmentId: enrollment.id, lesson: lesson.id}) }}"
+                                                   data-lesson-link="{{ lesson.id }}"
+                                                   {% if lesson.id == selectedLessonId %}aria-current="page"{% endif %}>
+                                                    <span class="learner-workspace__lesson-title">{{ lesson.title }}</span>
+                                                    <span class="m3-chip learner-workspace__status-chip" data-lesson-status-chip="{{ lesson.id }}">{{ lesson.status }}</span>
+                                                </a>
+                                            </li>
+                                        {% endfor %}
+                                    </ul>
+                                {% endif %}
+                            </section>
                         {% endfor %}
-                        {% if module.lessons is empty %}
-                            <tr>
-                                <td>{{ module.title }}</td>
-                                <td>{{ module.isRequired ? 'Required' : 'Optional' }}</td>
-                                <td>{{ module.status }}</td>
-                                <td colspan="3">This module has no lessons.</td>
-                            </tr>
-                        {% endif %}
-                    {% endfor %}
-                </tbody>
-            </table>
-        {% elseif enrollment.lessonProgress is not empty or enrollment.moduleProgress is not empty %}
-            <table>
-                <caption>Recorded progress identifiers</caption>
-                <thead>
-                    <tr>
-                        <th scope="col">Kind</th>
-                        <th scope="col">Identifier</th>
-                        <th scope="col">Status</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for progress in enrollment.moduleProgress %}
-                        <tr>
-                            <td>Module</td>
-                            <td>{{ progress.courseModuleId }}</td>
-                            <td>{{ progress.status }}</td>
-                        </tr>
-                    {% endfor %}
-                    {% for progress in enrollment.lessonProgress %}
-                        <tr>
-                            <td>Lesson</td>
-                            <td>{{ progress.lessonId }}</td>
-                            <td>{{ progress.status }}</td>
-                        </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
-        {% else %}
-            <p>No lesson progress has been recorded yet.</p>
-        {% endif %}
-    </section>
+                    </nav>
 
-    {% if enrollment.status == 'active' %}
-        <section class="m3-card">
-            <h2>Course actions</h2>
+                    <div class="learner-workspace__player" data-lesson-player>
+                        {% for module in modules %}
+                            {% for lesson in module.lessons %}
+                                <article id="lesson-panel-{{ lesson.id }}"
+                                         class="learner-workspace__panel"
+                                         data-lesson-panel="{{ lesson.id }}"
+                                         aria-labelledby="lesson-title-{{ lesson.id }}"
+                                         {% if lesson.id != selectedLessonId %}hidden{% endif %}>
+                                    <p class="m3-supporting-text">{{ module.title }}</p>
 
-            <form method="post" action="{{ path('app_complete_enrollment', {enrollmentId: enrollment.id}) }}">
-                <input type="hidden" name="_csrf_token" value="{{ csrf_token('complete_enrollment') }}">
-                <button type="submit">Complete course</button>
-            </form>
+                                    <div class="m3-page-header m3-page-header--stacked learner-workspace__panel-header">
+                                        <h2 id="lesson-title-{{ lesson.id }}" tabindex="-1" data-lesson-title>{{ lesson.title }}</h2>
+                                        <span class="m3-chip" data-lesson-status-chip="{{ lesson.id }}">{{ lesson.status }}</span>
+                                    </div>
 
-            <form method="post" action="{{ path('app_cancel_enrollment', {enrollmentId: enrollment.id}) }}">
-                <input type="hidden" name="_csrf_token" value="{{ csrf_token('cancel_enrollment') }}">
-                <button type="submit">Cancel enrollment</button>
-            </form>
+                                    <div class="lesson-content" data-lesson-content>
+                                        {% if lesson.contentHtml is not empty %}
+                                            {# contentHtml is sanitised in the course read model before it reaches this view. #}
+                                            {{ lesson.contentHtml|raw }}
+                                        {% else %}
+                                            <p class="m3-supporting-text">No content has been published for this lesson yet.</p>
+                                        {% endif %}
+                                    </div>
+
+                                    {% if enrollment.status == 'active' %}
+                                        <div class="m3-form-actions" data-progress-actions="{{ lesson.id }}">
+                                            <form method="post"
+                                                  action="{{ path('app_lesson_progress', {enrollmentId: enrollment.id, lessonId: lesson.id}) }}"
+                                                  data-progress-form="in_progress">
+                                                <input type="hidden" name="_csrf_token" value="{{ csrf_token('lesson_progress') }}">
+                                                <button type="submit" name="status" value="in_progress" class="m3-button m3-button--tonal">
+                                                    <span class="material-symbols-rounded" aria-hidden="true">&#xF047;</span>
+                                                    Mark in progress
+                                                </button>
+                                            </form>
+                                            <form method="post"
+                                                  action="{{ path('app_lesson_progress', {enrollmentId: enrollment.id, lessonId: lesson.id}) }}"
+                                                  data-progress-form="completed">
+                                                <input type="hidden" name="_csrf_token" value="{{ csrf_token('lesson_progress') }}">
+                                                <button type="submit" name="status" value="completed" class="m3-button">
+                                                    <span class="material-symbols-rounded" aria-hidden="true">&#xF0BE;</span>
+                                                    Mark completed
+                                                </button>
+                                            </form>
+                                        </div>
+                                    {% endif %}
+                                </article>
+                            {% endfor %}
+                        {% endfor %}
+                    </div>
+                </div>
+            {% endif %}
         </section>
-    {% endif %}
+
+        <section class="m3-card" aria-labelledby="enrollment-details-heading">
+            <h2 id="enrollment-details-heading">Enrollment details</h2>
+
+            <dl class="m3-key-value-list">
+                <div>
+                    <dt>Course</dt>
+                    <dd>{{ course ? course.title : enrollment.courseId }}</dd>
+                </div>
+                <div>
+                    <dt>Course version</dt>
+                    <dd>{{ enrollment.courseVersionId }}</dd>
+                </div>
+                <div>
+                    <dt>Status</dt>
+                    <dd data-enrollment-status-text>{{ enrollment.status }}</dd>
+                </div>
+                <div>
+                    <dt>Enrolled</dt>
+                    <dd>{{ enrollment.enrolledAt }}</dd>
+                </div>
+                <div>
+                    <dt>Completed</dt>
+                    <dd data-enrollment-completed-at>{{ enrollment.completedAt ?? '—' }}</dd>
+                </div>
+                <div>
+                    <dt>Cancelled</dt>
+                    <dd data-enrollment-cancelled-at>{{ enrollment.cancelledAt ?? '—' }}</dd>
+                </div>
+            </dl>
+
+            <p class="m3-chip" data-completion-chip {% if enrollment.completion is null %}hidden{% endif %}>
+                {% if enrollment.completion is not null %}Course completion recorded at {{ enrollment.completion.completedAt }}{% endif %}
+            </p>
+        </section>
+
+        {% if enrollment.status == 'active' %}
+            <section class="m3-card" aria-labelledby="course-actions-heading" data-enrollment-actions>
+                <h2 id="course-actions-heading">Course actions</h2>
+
+                <div class="m3-form-actions">
+                    <form method="post" action="{{ path('app_complete_enrollment', {enrollmentId: enrollment.id}) }}" data-complete-form>
+                        <input type="hidden" name="_csrf_token" value="{{ csrf_token('complete_enrollment') }}">
+                        <button type="submit" class="m3-button">
+                            <span class="material-symbols-rounded" aria-hidden="true">&#xF0BE;</span>
+                            Complete course
+                        </button>
+                    </form>
+
+                    <form method="post" action="{{ path('app_cancel_enrollment', {enrollmentId: enrollment.id}) }}" data-cancel-form>
+                        <input type="hidden" name="_csrf_token" value="{{ csrf_token('cancel_enrollment') }}">
+                        <button type="submit" class="m3-button m3-button--outlined">
+                            <span class="material-symbols-rounded" aria-hidden="true">&#xE5CD;</span>
+                            Cancel enrollment
+                        </button>
+                    </form>
+                </div>
+            </section>
+        {% endif %}
+    </div>
+{% endblock %}
+
+{% block scripts %}
+    <script type="module" src="/assets/js/islands/learner-workspace.js?v=20261226-spa1"></script>
 {% endblock %}
