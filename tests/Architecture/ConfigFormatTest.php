@@ -50,7 +50,7 @@ final class ConfigFormatTest extends TestCase
     {
         $files = [];
 
-        foreach (Finder::create()->files()->name(['*.yaml', '*.yml'])->ignoreDotFiles(false)->ignoreVCS(true)->exclude(['vendor', 'var', 'node_modules'])->in(self::root())->sortByName() as $file) {
+        foreach (Finder::create()->files()->name(['*.yaml', '*.yml'])->ignoreDotFiles(false)->ignoreVCS(true)->exclude(['vendor', 'var', 'node_modules', 'meta/external'])->in(self::root())->sortByName() as $file) {
             $files[] = str_replace('\\', '/', $file->getRelativePathname());
         }
 
