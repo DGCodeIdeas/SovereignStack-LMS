@@ -185,7 +185,11 @@ record. The reset-request flow remains silent for unknown or inactive accounts.
 - Roles can be global (`organisation_id IS NULL`) or organisation-scoped.
 - `PermissionChecker` asks `RoleRepositoryInterface` for permissions. With a
   scope, it grants permissions from both global assignments and assignments for
-  that organisation. It never grants permissions from another organisation.
+  that organisation. Organisation-scoped roles are effective only while the
+  user has an active membership there. Ended memberships stop granting scoped
+  permissions immediately; the stored role assignment remains and becomes
+  effective again if that membership is reactivated. It never grants
+  permissions from another organisation.
 - `lms:learner` is assigned globally at registration.
 - Creating an organisation requires the global `user.manage` permission and
   creates an active membership for the creator.
@@ -195,7 +199,9 @@ record. The reset-request flow remains silent for unknown or inactive accounts.
   organisations where the current user has an active membership.
 - Cross-organisation access is denied by the permission checker. Functional
   tests cover a learner requesting another organisation's members (403) and an
-  organisation-scoped administrator listing only their own organisation.
+  organisation-scoped administrator listing only their own organisation. They
+  also cover an existing administrator session losing scoped permissions as
+  soon as membership ends.
 
 ## Presentation routes
 

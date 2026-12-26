@@ -4,13 +4,16 @@
 **Baseline:** `main` at `c2a0a8a` (merge of PR #40)
 **Tracker started:** 2026-12-23
 
+The baseline above is historical. Current implementation status is recorded in
+the root [`README.md`](../../README.md) and the progress log below.
+
 Status legend: `[ ]` not started · `[~]` in progress · `[x]` complete · `[!]` blocked
 
 ---
 
 ## Current focus
 
-Remaining P0 foundations next (config cutover C0–C3 complete, C4 optional). Material Design 3 **UI0 + UI1 are implemented** (shell, auth/account & error templates live; reusable `.kilo/` UI skills/agents/commands/MCP/plugin active); UI2 (organisation/admin templates) is the next UI slice. The standalone build is a development/internal foundation until the P0 exit gate passes. Do not start P1–P5 implementation PRs until their entry gates are agreed.
+Remaining P0 foundations next (config cutover C0–C3 complete, C4 optional). Current code makes organisation-scoped permissions conditional on active membership and adds Twig plus dev/test container linting to CI. Material Design 3 **UI0 + UI1 are implemented** (shell, auth/account & error templates live; reusable `.kilo/` UI skills/agents/commands/MCP/plugin active); UI2 (organisation/admin templates) is the next UI slice. The standalone build is a development/internal foundation until the P0 exit gate passes. Do not start P1–P5 implementation PRs until their entry gates are agreed.
 
 ---
 
@@ -42,6 +45,7 @@ Remaining P0 foundations next (config cutover C0–C3 complete, C4 optional). Ma
 
 - [x] Inventory current routes/controllers/services/templates/tests and deployment assets.
 - [x] Record decision basis and gap register in the production-readiness plan.
+- [x] Add CI linting for Twig templates and both test/dev service containers.
 - [ ] Assign named owners for SRE/Ops, Security, Privacy/Legal, Accessibility, Product/Instructional Design, Integrations and SStack Architecture.
 - [ ] Decide production topology for standalone staging (container/VM/systemd), environments, data residency, RPO/RTO and support model.
 - [ ] Harden deployment: secrets/KMS, TLS/HSTS/CSP/security headers, WAF/rate limits, least-privilege service accounts.
@@ -189,6 +193,7 @@ Rule: analyse and merge each previous eligible PR before pushing the next PR.
 | Item | Owner | Status |
 |---|---|---|
 | Named phase owners and launch window/budget | Repository owner | Pending at programme kickoff |
+| Browser E2E tooling and CI runner (the repository has no Node toolchain) | Engineering + Product | Pending an explicit tooling decision |
 | Production topology, data residency, RPO/RTO and support model | SRE + Legal/DPO | Pending P0 |
 | Identity provider choice (SAML/OIDC/SCIM) and MFA policy | Security + SStack Authority | Pending P3 |
 | Standards certification scope (which LTI/SCORM/xAPI/QTI profiles are promised) | Product + Integrations | Pending P2 entry |
@@ -197,7 +202,7 @@ Rule: analyse and merge each previous eligible PR before pushing the next PR.
 | Commerce/entitlement ownership | Product + SStack Authority | Deferred from LMS plan |
 | ESPOKE/ISPOKE and host deployment model | SStack Architecture Authority | Pending P5 |
 | Config staging/`AppConfig` details and `symfony/yaml` retention | Engineering | Resolved for C1–C3 (`config_php/` staging removed; `Support/Config/AppConfig.php` schema implemented); `symfony/yaml` retention decision pending C4 |
-| Material UI owners/assets (Designer/Accessibility reviewer, font/icon source and licenses) | Design/UX + Accessibility | UI0 assets resolved (self-hosted Roboto OFL + Material Symbols Apache-2.0 subset); design/accessibility review pending UI1 |
+| Material UI owners/assets (Designer/Accessibility reviewer, font/icon source and licenses) | Design/UX + Accessibility | UI0 assets resolved (self-hosted Roboto OFL + Material Symbols Apache-2.0 subset); design/accessibility review pending UI2–UI4 |
 
 ---
 
@@ -216,3 +221,4 @@ Rule: analyse and merge each previous eligible PR before pushing the next PR.
 | 2026-12-25 | Root layout relocation merged (PR #43): application code moved from `src/` to the project root; `docs/` and `scripts/` moved under `meta/` (PR #44) with current paths/links updated. |
 | 2026-12-26 | SPA-0 security and HTTP guardrails implemented: `/spa-api/` JSON 401 entry point/session revocation, JSON/same-origin/CSRF mutation guard, no-store authenticated/API caching, CSP/Referrer/nosniff/DENY headers; SPA-1–SPA-3 pending. |
 | 2026-12-26 | SPA-1 learner workspace island implemented: `/spa-api/v1/enrollments/**` BFF endpoints, shared workspace query, progressive lesson player with deep-linked lesson selection, async progress/complete/cancel, 409 reload flow, and server-rendered fallback; SPA-2–SPA-3 pending. |
+| 2026-12-26 | Organisation-scoped role permissions now require active membership, so ending membership removes scoped access immediately in existing sessions; integration and functional regression coverage added. CI now lints Twig templates and both test/dev containers; cross-engine CI remains pending for this branch. |

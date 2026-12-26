@@ -135,6 +135,8 @@ to the problem responses above.
 | `vendor/bin/phpunit --testsuite architecture` | Dependency and boundary rules |
 | `vendor/bin/phpunit --testsuite integration` | DBAL/migrations (requires `DATABASE_URL`) |
 | `vendor/bin/phpunit --testsuite functional` | HTTP kernel + problem responses (requires `DATABASE_URL`) |
+| `php bin/console lint:twig templates --env=test` | Twig template syntax and references |
+| `php bin/console lint:container --env=dev` | Development service-container wiring |
 
 Both **MySQL 8.4** and **MariaDB 12.3** are mandatory targets. CI runs the
 integration and functional suites against both engines in a matrix; neither

@@ -48,7 +48,7 @@ All methods accept typed inputs (`Service/<Feature>/Command` or `Query`) and ret
 
 | Service | Methods | Notes |
 |---|---|---|
-| `Service\Organisation\OrganisationService` | `create`, `addMembership`, `endMembership`, `listMembers`, `listForActor`, `organisationDetail` | Actor permission checks at the service boundary; transactional write + audit; organisation-scoped queries. |
+| `Service\Organisation\OrganisationService` | `create`, `addMembership`, `endMembership`, `listMembers`, `listForActor`, `organisationDetail` | Actor permission checks at the service boundary; transactional write + audit; organisation-scoped queries. Ending membership immediately removes the user's effective organisation-scoped role permissions. |
 
 ### Course
 
@@ -75,7 +75,7 @@ All methods accept typed inputs (`Service/<Feature>/Command` or `Query`) and ret
 | Audit / outbox | `Support\Audit\*`, `Support\Outbox\*` | Transactional audit row and outbox event; outbox delivery is a separate later capability. |
 | Mail | `Support\Mail\AccountMailerInterface`, `SymfonyAccountMailer` | Verification/reset mail after commit; transport failure logged, not rolled back. |
 | Storage | `Support\Storage\FileStorageInterface`, `LocalFileStorage` | Private local storage with opaque keys and validation. |
-| Identity/security | `Security\PermissionChecker`, `Security\Identity\*`, `Security\SecurityUserAwareInterface` | RBAC checks, Symfony user provider/password hasher, session revocation subscribers. |
+| Identity/security | `Security\PermissionChecker`, `Security\Identity\*`, `Security\SecurityUserAwareInterface` | RBAC checks; organisation-scoped roles require active membership; Symfony user provider/password hasher and session revocation subscribers. |
 | HTTP problem responses | `Support\Http\ProblemDetailsFactory`, `ProblemResponseListener` | RFC 7807 responses; no internal leakage. |
 | Console | `Command\Identity\BootstrapPlatformAdminCommand` | Bootstrap platform admin only. |
 | Messenger prototypes | `Support\Messenger\*` | Prototype async/failing message handlers; not part of the LMS business contract. |
@@ -155,7 +155,7 @@ No placeholder interfaces or SStack-specific code are added now.
 | Route parity | `RouteParityTest` against `meta/docs/migration-baseline/routes.csv` (49 routes) |
 | Static analysis | `composer static-analysis` (PHPStan max) |
 | Style | `composer cs-check` |
-| Container/config format | `php bin/console lint:container`, `ConfigFormatTest` (no config YAML), `RouteParityTest` |
+| Container/config format | `php bin/console lint:container --env=test`, `php bin/console lint:container --env=dev`, `php bin/console lint:twig templates --env=test`, `ConfigFormatTest` (no config YAML), `RouteParityTest` |
 | Dependency audit | `composer audit` clean |
 | No legacy trees | `MvcDependencyRulesTest::testLegacyLayerTreesAreGone` |
 | No contracts/bus/ORM | `ModuleBoundariesTest` + `MvcDependencyRulesTest` |

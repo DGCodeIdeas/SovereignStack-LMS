@@ -82,6 +82,11 @@ child set with no duplicates.
   one owner (`courses.owner_user_id`).
 - `CourseAccessPolicy` grants edit to the owner, an assigned instructor, or an
   administrator holding `user.manage` scoped to the course organisation.
+- A course-instructor assignment is a direct course-level grant and may be used
+  for an instructor who is not an organisation member. Ending an organisation
+  membership therefore removes organisation-scoped role permissions, while an
+  explicit instructor assignment remains effective until its own effective
+  window ends or the assignment is removed.
 - Creating a course requires `course.create` scoped to the target organisation.
 - Listing requires `course.update` or `user.manage` scoped to the organisation.
 - Publishing, rejecting and archiving require `user.manage` scoped to the
