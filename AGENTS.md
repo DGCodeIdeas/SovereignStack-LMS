@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-12-26
 **Current branch:** `main`
-**Current HEAD:** local `main` after PR #48 merge `e575e84` plus handoff commits (`git log --oneline -5` is authoritative); no open PRs at handoff
+**Current HEAD:** check `git log --oneline -5` for current local state; this context was synced after PR #49 (`b7a8b9d`)
 **Project root:** `/home/dgci/www/SovereignStack-LMS`
 
 This file is the canonical starting context for a contextless Codex session. Read it first, then read the linked project documents for the area you are changing.
@@ -21,12 +21,13 @@ It is **not yet production-certified** for the interoperable enterprise LMS scop
 Current programme status:
 
 - Root-layout relocation complete (`src/` removed; application code at project root; docs/scripts under `meta/`), PRs #43–#45; organisation UI permission/pattern fix PR #46.
+- PR #49 closes offboarded-organisation access through org-scoped role assignments: those assignments are effective only while the user has an active membership.
 - Material Design 3 UI0 + UI1 complete; UI2–UI4 pending.
 - Hybrid SPA SPA-0 security guardrails merged (PR #47); SPA-1 learner workspace island merged (PR #48).
 - SPA-2 (Course Authoring Studio island) and SPA-3 (catalogue/organisation filtering & QA) pending.
 - P0-CFG (YAML → native PHP config + TOML app settings) complete.
 - Remaining P0 operability/security/quality foundations are next; P1–P5 are gated and not yet started.
-- Local-only handoff commits after PR #48: `62a890c` (AGENTS.md + `meta/external/` reference material), `788388c` (`ConfigFormatTest` excludes third-party external YAML), plus this context update.
+- Codex handoff context is in this file; third-party UI references are retained under `meta/external/` and excluded from runtime source.
 
 The target production model is an SStack-hosted interoperable LMS with WCAG 2.2 AA, FERPA/GDPR, SSO/SCIM, and public API/webhooks. Commerce is deferred.
 
@@ -194,10 +195,10 @@ vendor/bin/phpunit --testsuite functional
 
 Use credentials from `.env.local`; do not hardcode secrets. `pcntl` is required for the admin concurrency integration test and is present in CI/local PHP 8.4; it is skipped where unavailable.
 
-Current expected baselines (code state merged through PR #48):
+Current expected baselines (code state merged through PR #49):
 - Unit + architecture: 416 tests.
-- Integration: 149 tests (includes route parity and MySQL/MariaDB migration checks).
-- Functional: 87 tests.
+- Integration: 150 tests (includes route parity and MySQL/MariaDB migration checks).
+- Functional: 88 tests.
 - PHPUnit deprecation notices are pre-existing (65 unit+arch, 27 integration, 9 functional) and are not failures.
 - CI matrix: **Integration Tests (MySQL 8.4)** and **Integration Tests (MariaDB 12.3)** plus **Static Analysis & Unit Tests**.
 - `ConfigFormatTest` enforces no config YAML; only `.github/workflows/ci.yml` is allowed.
@@ -280,7 +281,7 @@ UI verification tools when available (Kilo environment):
   - Global CSP, `Referrer-Policy: strict-origin-when-cross-origin`, `no-referrer` on `/reset-password*` and `/verify/email*`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`; dev profiler paths skipped.
 - `ProblemDetailsFactory` now has `create(status, type, title, detail, instance, correlationId, extra)` used by both throwable mapping and SPA 401 helpers.
 - Auth/verification/reset/account/admin routes remain strict server-rendered MPA.
-- Role codes/seed: `ROLE_USER`, `ROLE_LMS_LEARNER`, `ROLE_LMS_INSTRUCTOR` etc via seeded roles (`lms:learner`, `lms:admin`, `lms:instructor`, `platform:admin`); create organisation requires `user.manage` (platform admin) and UI now hides management controls without permission (PR #46). Service checks always enforce permissions/tenant membership server-side.
+- Role codes/seed: `ROLE_USER`, `ROLE_LMS_LEARNER`, `ROLE_LMS_INSTRUCTOR` etc via seeded roles (`lms:learner`, `lms:admin`, `lms:instructor`, `platform:admin`); create organisation requires `user.manage` (platform admin) and UI now hides management controls without permission (PR #46). `DBALRoleRepository` grants organisation-scoped roles and permissions only while an active membership exists; ending membership removes those grants immediately, while global roles remain effective (PR #49). Course instructor assignments remain independent course-level grants. Service checks always enforce permissions/tenant membership server-side.
 
 ### Hybrid SPA plan status
 Approved plan: `meta/docs/HYBRID-SPA-ARCHITECTURE-PLAN.md` (SS-LMS-SPA-ARCH-001). It deliberately rejects a monolithic SPA/PWA. There is **no PWA manifest, service worker, offline cache, client-side router, or Course Studio island yet.**
@@ -380,7 +381,7 @@ From `meta/docs/PRODUCTION-READINESS-TODO.md` and plan:
 8. **`Organisation` spelling:** project code/docs use British `Organisation`; template paths and route names use `organisation`.
 9. **Local PHP secrets:** `.env.local` is untracked; never copy its `DATABASE_URL` into tracked docs/commits. Test DB must be `lms_test` to avoid clobbering local dev data.
 10. **No Node tooling in repo:** no `package.json`, no Playwright test package, no bundler. Vanilla ES modules are served directly; if adding automated browser tests, do not introduce a build step without user approval.
-11. **CI semantic:** `composer validate`, `composer audit`, no `doctrine/orm`, CS fixer dry run, PHPStan max, unit + architecture, `lint:yaml config`, `lint:container`; integration matrix runs migrations then integration + functional on MySQL 8.4 and MariaDB 12.3. Keep both green.
+11. **CI semantic:** `composer validate`, `composer audit`, no `doctrine/orm`, CS fixer dry run, PHPStan max, unit + architecture, `lint:yaml config`, `lint:container --env=test`, `lint:container --env=dev`, and `lint:twig templates --env=test`; integration matrix runs migrations then integration + functional on MySQL 8.4 and MariaDB 12.3. Keep both green.
 12. **Local dev browser testing:** use `http://127.0.0.1:8082`; local accounts exist for learner/admin testing but credentials are not stored in the repo/AGENTS.md (ask user or inspect local setup without persisting secrets). Cache-bust CSS/JS query strings when changing assets (`?v=...`).
 13. **`meta/external/` YAML guard exception:** the committed third-party reference kit contains `genezio.yaml` and a nested `.github/workflows/main.yml`; `ConfigFormatTest::testCiWorkflowIsTheOnlyProjectYaml()` excludes `meta/external/` so `.github/workflows/ci.yml` remains the sole project YAML. Do not remove that exclusion or import these reference files into the app; the nested clone `.git` was removed before commit.
 14. **Maintained-doc sync:** `README.md`, `PRODUCTION-READINESS-TODO.md`, `HYBRID-SPA-ARCHITECTURE-PLAN.md`, `MATERIAL-DESIGN-UI-UX-MIGRATION.md`, and this file must be updated when implementation status changes; do not rewrite historical snapshot documents’ captured facts.
