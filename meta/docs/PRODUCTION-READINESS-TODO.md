@@ -13,7 +13,7 @@ Status legend: `[ ]` not started · `[~]` in progress · `[x]` complete · `[!]`
 
 ## Current focus
 
-Remaining P0 foundations next (P0-CFG C0–C4 complete). Current code makes organisation-scoped permissions conditional on active membership and lints Twig templates plus dev/test service containers in CI. Material Design 3 **UI0 + UI1 are implemented** (shell, auth/account & error templates live; reusable `.kilo/` UI skills/agents/commands/MCP/plugin active); UI2 (organisation/admin templates) is the next UI slice. The standalone build is a development/internal foundation until the P0 exit gate passes. Do not start P1–P5 implementation PRs until their entry gates are agreed.
+Remaining P0 foundations next (P0-CFG C0–C4 complete). Current code makes organisation-scoped permissions conditional on active membership and lints Twig templates plus dev/test service containers in CI. Material Design 3 **UI0 + UI1 are implemented** (shell, auth/account & error templates live; reusable `.kilo/` UI skills/agents/commands/MCP/plugin active); UI2 (organisation/admin templates) is the next UI slice. A mobile-first LMS and installable PWA proposal is documented, with implementation approval pending; see [MOBILE-FIRST-PWA-TRANSFORMATION-PLAN.md](MOBILE-FIRST-PWA-TRANSFORMATION-PLAN.md). The standalone build is a development/internal foundation until the P0 exit gate passes. Do not start P1–P5 implementation PRs until their entry gates are agreed.
 
 ---
 
@@ -204,6 +204,7 @@ Rule: analyse and merge each previous eligible PR before pushing the next PR.
 | ESPOKE/ISPOKE and host deployment model | SStack Architecture Authority | Pending P5 |
 | Config staging/`AppConfig` details and `symfony/yaml` retention | Engineering | Resolved for C1–C4: `config_php/` staging removed, `Support/Config/AppConfig.php` schema implemented, and unused direct YAML dependency removed after clean-install/full-suite verification |
 | Material UI owners/assets (Designer/Accessibility reviewer, font/icon source and licenses) | Design/UX + Accessibility | UI0 assets resolved (self-hosted Roboto OFL + Material Symbols Apache-2.0 subset); design/accessibility review pending UI2–UI4 |
+| Mobile device/browser floor, role-task parity, and PWA/offline scope | Product + Engineering + Accessibility + Privacy/Security | Mobile-first proposal documented; target-user research and implementation decision pending |
 
 ---
 
@@ -224,5 +225,6 @@ Rule: analyse and merge each previous eligible PR before pushing the next PR.
 | 2026-12-26 | SPA-1 learner workspace island implemented: `/spa-api/v1/enrollments/**` BFF endpoints, shared workspace query, progressive lesson player with deep-linked lesson selection, async progress/complete/cancel, 409 reload flow, and server-rendered fallback; SPA-2–SPA-3 pending. |
 | 2026-12-26 | Organisation-scoped role permissions now require active membership, so ending membership removes scoped access immediately in existing sessions; integration and functional regression coverage added. CI now lints Twig templates and both test/dev containers; cross-engine CI remains pending for this branch. |
 | 2026-12-26 | PR #49 merged after MySQL 8.4, MariaDB 12.3, and static/unit CI passed. |
+| 2026-12-26 | Mobile-first LMS and installable PWA transformation proposal documented for small-phone, low-data, and intermittent-connectivity use; it does not approve implementation, service-worker caching, or offline learning. |
 | 2026-12-26 | P0-CFG C4 completed: removed the unused direct `symfony/yaml` dependency and `lint:yaml config` CI step; `ConfigFormatTest` remains the project YAML guard. |
 | 2026-12-26 | Logout now requires POST and Symfony CSRF validation; authenticated GET `/logout` requests return 405 without ending the session, preserving route parity. |

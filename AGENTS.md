@@ -27,6 +27,7 @@ Current programme status:
 - Material Design 3 UI0 + UI1 complete; UI2–UI4 pending.
 - Hybrid SPA SPA-0 security guardrails merged (PR #47); SPA-1 learner workspace island merged (PR #48).
 - SPA-2 (Course Authoring Studio island) and SPA-3 (catalogue/organisation filtering & QA) pending.
+- A mobile-first, installable PWA transformation proposal is documented in `meta/docs/MOBILE-FIRST-PWA-TRANSFORMATION-PLAN.md`; implementation approval is pending.
 - P0-CFG (C0–C4: YAML → native PHP config + TOML app settings, including removal of the unused YAML parser dependency) complete.
 - Remaining P0 operability/security/quality foundations are next; P1–P5 are gated and not yet started.
 - Codex handoff context is in this file; third-party UI references are retained under `meta/external/` and excluded from runtime source.
@@ -60,7 +61,7 @@ The target production model is an SStack-hosted interoperable LMS with WCAG 2.2 
 ### UI and security
 - The frontend is Twig + owned Material Design 3 CSS. **No React/Vue/Bootstrap/Tailwind, no external CDNs, no build step required.**
 - Do not convert auth, verification, password-reset, account-password, or platform-admin routes into client-side SPA routes.
-- **Do not implement a monolithic SPA or PWA.** The approved direction is the selective hybrid MPA + SPA islands architecture in `meta/docs/HYBRID-SPA-ARCHITECTURE-PLAN.md`. No JWT/bearer tokens; keep the Symfony `HttpOnly`, `SameSite=Lax` cookie session.
+- **Do not implement a monolithic SPA.** Continue the selective hybrid MPA + SPA islands architecture in `meta/docs/HYBRID-SPA-ARCHITECTURE-PLAN.md`. PWA implementation is not yet approved and must follow `meta/docs/MOBILE-FIRST-PWA-TRANSFORMATION-PLAN.md` after the required decisions and gates. No JWT/bearer tokens; keep the Symfony `HttpOnly`, `SameSite=Lax` cookie session.
 - No user/course/enrollment data, grades, drafts, or CSRF tokens in `localStorage`, `sessionStorage`, `IndexedDB`, or Service Worker cache.
 - All non-HTML fields written from JS must use `textContent`/DOM nodes, never `innerHTML` interpolation. Sanitized lesson HTML may be parsed with `DOMParser`; server-side sanitization remains mandatory.
 - Respect the strict CSP emitted by `SecurityHeadersSubscriber`:
@@ -241,6 +242,7 @@ Authoritative docs:
 - `meta/docs/MATERIAL-DESIGN-TOKENS.md` — tokens, contrast, self-hosted assets, PUA icon map.
 - `meta/docs/MATERIAL-DESIGN-TEMPLATE-RESEARCH.md` — research/design synthesis.
 - `meta/docs/HYBRID-SPA-ARCHITECTURE-PLAN.md` — SPA/security architecture.
+- `meta/docs/MOBILE-FIRST-PWA-TRANSFORMATION-PLAN.md` — small-phone UX, low-data resilience, and optional PWA proposal; implementation approval pending.
 
 Current shipped design:
 - CSS layers: `public/assets/css/{tokens,material-symbols,base,components}.css`; zero-build; no raw hex in components (use `--md-sys-*` / `--m3-*` tokens); light/dark via `prefers-color-scheme`.
@@ -286,7 +288,7 @@ UI verification tools when available (Kilo environment):
 - Role codes/seed: `ROLE_USER`, `ROLE_LMS_LEARNER`, `ROLE_LMS_INSTRUCTOR` etc via seeded roles (`lms:learner`, `lms:admin`, `lms:instructor`, `platform:admin`); create organisation requires `user.manage` (platform admin) and UI now hides management controls without permission (PR #46). `DBALRoleRepository` grants organisation-scoped roles and permissions only while an active membership exists; ending membership removes those grants immediately, while global roles remain effective (PR #49). Course instructor assignments remain independent course-level grants. Service checks always enforce permissions/tenant membership server-side.
 
 ### Hybrid SPA plan status
-Approved plan: `meta/docs/HYBRID-SPA-ARCHITECTURE-PLAN.md` (SS-LMS-SPA-ARCH-001). It deliberately rejects a monolithic SPA/PWA. There is **no PWA manifest, service worker, offline cache, client-side router, or Course Studio island yet.**
+Approved plan: `meta/docs/HYBRID-SPA-ARCHITECTURE-PLAN.md` (SS-LMS-SPA-ARCH-001). It rejects a monolithic SPA. There is **no PWA manifest, service worker, offline cache, client-side router, or Course Studio island yet.** The separate [mobile-first PWA transformation proposal](meta/docs/MOBILE-FIRST-PWA-TRANSFORMATION-PLAN.md) treats installability as a possible enhancement over this architecture; implementation approval and product decisions remain pending.
 
 Implemented:
 - **SPA-0 (PR #47):** security/HTTP guardrails above: session JSON 401, `/spa-api/` firewall entry point, JSON/same-origin/CSRF mutation guard, no-store, CSP/referrer/nosniff/DENY; 13 functional tests + test-only probe route.
@@ -315,7 +317,7 @@ Implemented:
 ### Remaining SPA phases
 - **SPA-2 Course Authoring Studio Island** (not started): add `/spa-api/v1/courses/**` BFF over `CourseAuthoringService`/`CoursePublishingService` and M3 island on `templates/course/edit.html.twig`. 14 mutation actions: update, instructor assign, submit, reject, publish, archive, new draft, module add/remove/reorder, lesson add/remove/reorder, lesson content save. Preserve keyboard Up/Down reorder buttons, native form fallback, dirty-draft `beforeunload`/switch guard, sanitized preview via DOMParser, `versionId`/optimistic revision checks, 409 non-destructive warning, no web storage. Read plan §8/SEC-10 for details and required gates.
 - **SPA-3 Catalogue/Organisation filtering & QA** (not started): progressive search/filter on `/learn/courses`, `/courses`, `/organisations/{id}/members`; full OWASP ASVS + WCAG 2.2 AA review; docs sync.
-- **PWA**: not part of the approved plan; do not add manifest/service worker/offline caching without a new explicit user decision.
+- **PWA**: a mobile-first installable PWA and shell-only offline proposal is documented, but implementation is not approved. Do not add a manifest, service worker, or offline caching until the proposal’s product, security, privacy, accessibility, and delivery decisions are explicitly approved.
 
 ---
 
@@ -366,7 +368,7 @@ From `meta/docs/PRODUCTION-READINESS-TODO.md` and plan:
 - P1 Teaching core (assessments to certificates), P2 Interoperability, P3 Identity/privacy/accessibility/localisation, P4 Analytics/support/operations maturity, P5 SStack adapter and hosted cutover. See `meta/docs/PRODUCTION-READINESS-PLAN.md` for exit gates.
 
 **Explicitly not approved**
-- Monolithic client-side SPA, JWT/bearer-token auth, client-side routing for auth/admin/token routes, and PWA manifest/service worker/offline caching. Do not add these without a new explicit user decision.
+- Monolithic client-side SPA, JWT/bearer-token auth, and client-side routing for auth/admin/token routes remain unapproved. PWA manifest, service worker, and offline-cache implementation also remain unapproved pending review of the mobile-first PWA proposal and an explicit implementation decision.
 
 ---
 
