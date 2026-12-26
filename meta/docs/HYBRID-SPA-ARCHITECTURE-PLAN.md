@@ -7,7 +7,7 @@
 | Date | 2026-12-24 |
 | Baseline | `main` at `9f0175b` (merge of PR #41, post-MVC/config/UI1 cleanups) |
 | Scope | Selective transformation of SovereignStack-LMS into a hybrid MPA + SPA islands architecture where UX improves without weakening security, accessibility, or SStack portability |
-| Status | Proposed; no SPA endpoints or client-side router implemented yet |
+| Status | SPA-0 security & HTTP guardrails implemented; SPA-1–SPA-3 pending; no SPA islands or client-side router implemented yet |
 | Related documents | `meta/docs/SSTACK-MVC-SERVICE-MANIFEST.md`, `meta/docs/PRODUCTION-READINESS-PLAN.md`, `meta/docs/MATERIAL-DESIGN-UI-UX-MIGRATION.md`, `meta/docs/IDENTITY-ORGANISATION.md` |
 
 ---
@@ -237,6 +237,8 @@ Implement incrementally; **analyse and merge each previous eligible PR before pu
 | **SPA-1 — Learner Workspace Island** | Add `/spa-api/v1/enrollments/**` thin BFF controller over `EnrollmentService`/`LearningService` + lightweight M3 lesson-player/progress ES island on `enrollment/show` & `learning/show`. Keep existing MPA routes working. | All existing 68 functional tests + `RouteParityTest` pass; Playwright E2E tests for lesson switching, progress marking, `409 Conflict` banner, `401` revoked-session redirect, `403` foreign-learner isolation, keyboard focus, and `390px`/`1280px` dark/light layouts. |
 | **SPA-2 — Course Authoring Studio Island** | Add `/spa-api/v1/courses/**` thin BFF controller over `CourseAuthoringService`/`CoursePublishingService` + Course Studio M3 island on `course/edit`. Keep keyboard Up/Down reorder buttons; dirty-draft guard; server-sanitized HTML preview. | Functional + Playwright E2E tests for all 14 authoring/lifecycle actions, XSS payload sanitization verification, concurrent publish `409` handling, keyboard navigation, and `ui-craft-mcp` checks. |
 | **SPA-3 — Catalogue/Organisation filtering & QA** | Progressive search/filter on `/learn/courses`, `/courses`, `/organisations/{id}/members` + full OWASP ASVS & WCAG 2.2 AA review for SPA regions + docs sync. | Full PHPUnit suite (MySQL 8.4 + MariaDB 12.3), Playwright E2E, `DesignTokensTest`, `ConfigFormatTest`, `RouteParityTest`, PHPStan max, CS Fixer. |
+
+**Implementation progress (2026-12-26):** **SPA-0** security and HTTP guardrails are implemented: a dedicated `/spa-api/` session firewall entry point returns `401 application/problem+json`, revoked SPA sessions return JSON 401 instead of redirects, `SpaMutationGuardSubscriber` enforces same-origin (`Sec-Fetch-Site` / configured `APP_BASE_URL` `Origin`), `application/json`, and `X-CSRF-Token`, `NoStoreResponseSubscriber` marks authenticated/SPA responses `no-store, private` + `Vary: Cookie`, and `SecurityHeadersSubscriber` sets CSP, `Referrer-Policy`, `nosniff`, and `DENY`. **SPA-1–SPA-3 remain pending.**
 
 ---
 

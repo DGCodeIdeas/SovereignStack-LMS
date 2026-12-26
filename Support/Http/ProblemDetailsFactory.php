@@ -38,21 +38,49 @@ final readonly class ProblemDetailsFactory
     public function fromThrowable(\Throwable $exception, string $correlationId, string $instance): JsonResponse
     {
         $problem = $this->map($exception);
+        $extra = [];
 
+        if ($exception instanceof ValidationException) {
+            $extra['errors'] = $exception->errors();
+        }
+
+        return $this->create(
+            $problem['status'],
+            $problem['type'],
+            $problem['title'],
+            $problem['detail'],
+            $instance,
+            $correlationId,
+            $extra,
+        );
+    }
+
+    /**
+     * @param array<string, mixed> $extra
+     */
+    public function create(
+        int $status,
+        string $type,
+        string $title,
+        string $detail,
+        string $instance,
+        string $correlationId,
+        array $extra = [],
+    ): JsonResponse {
         $payload = [
-            'type' => self::TYPE_BASE.$problem['type'],
-            'title' => $problem['title'],
-            'status' => $problem['status'],
-            'detail' => $problem['detail'],
+            'type' => self::TYPE_BASE.$type,
+            'title' => $title,
+            'status' => $status,
+            'detail' => $detail,
             'instance' => $instance,
             'correlation_id' => $correlationId,
         ];
 
-        if ($exception instanceof ValidationException) {
-            $payload['errors'] = $exception->errors();
+        foreach ($extra as $key => $value) {
+            $payload[$key] = $value;
         }
 
-        $response = new JsonResponse($payload, $problem['status']);
+        $response = new JsonResponse($payload, $status);
         $response->headers->set('Content-Type', self::CONTENT_TYPE);
 
         return $response;

@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use SovereignStack\Lms\Security\SpaAuthenticationEntryPoint;
+
 return [
     'security' => [
         'password_hashers' => [
@@ -17,6 +19,13 @@ return [
             'dev' => [
                 'pattern' => '^/(_(profiler|wdt)|css|images|js)/',
                 'security' => false,
+            ],
+            'spa_api' => [
+                'pattern' => '^/spa-api/',
+                'lazy' => true,
+                'provider' => 'app_user_provider',
+                'context' => 'main',
+                'entry_point' => SpaAuthenticationEntryPoint::class,
             ],
             'main' => [
                 'lazy' => true,
@@ -48,6 +57,7 @@ return [
             ['path' => '^/verify/email', 'roles' => 'PUBLIC_ACCESS'],
             ['path' => '^/reset-password', 'roles' => 'PUBLIC_ACCESS'],
             ['path' => '^/assets', 'roles' => 'PUBLIC_ACCESS'],
+            ['path' => '^/spa-api/', 'roles' => 'ROLE_USER'],
             ['path' => '^/', 'roles' => 'ROLE_USER'],
         ],
     ],

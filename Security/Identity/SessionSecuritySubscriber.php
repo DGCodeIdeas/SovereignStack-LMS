@@ -7,8 +7,13 @@ namespace SovereignStack\Lms\Security\Identity;
 use SovereignStack\Lms\Model\Identity\Enum\UserStatus;
 use SovereignStack\Lms\Support\Audit\AuditLoggerInterface;
 use SovereignStack\Lms\Support\Clock\ClockInterface;
+use SovereignStack\Lms\Support\Correlation\CorrelationIdSubscriber;
+use SovereignStack\Lms\Support\Http\ProblemDetailsFactory;
+use SovereignStack\Lms\Support\Identifier\UuidGeneratorInterface;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\HttpFoundation\RedirectResponse;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\Session\SessionInterface;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
 use Symfony\Component\HttpKernel\KernelEvents;
@@ -32,6 +37,8 @@ final readonly class SessionSecuritySubscriber implements EventSubscriberInterfa
         private TokenStorageInterface $tokenStorage,
         private AuditLoggerInterface $audit,
         private ClockInterface $clock,
+        private ProblemDetailsFactory $problems,
+        private UuidGeneratorInterface $uuidGenerator,
     ) {}
 
     /**
@@ -83,7 +90,41 @@ final readonly class SessionSecuritySubscriber implements EventSubscriberInterfa
             ['reason' => $reason],
         );
 
-        $event->setResponse(new RedirectResponse('/login'));
+        $event->setResponse($this->revocationResponse($request, $reason));
+    }
+
+    private function revocationResponse(Request $request, string $reason): Response
+    {
+        if (!str_starts_with($request->getPathInfo(), '/spa-api/')) {
+            return new RedirectResponse('/login');
+        }
+
+        $response = $this->problems->create(
+            Response::HTTP_UNAUTHORIZED,
+            'session-revoked',
+            'Unauthorized',
+            'Your session is no longer valid. Please sign in again.',
+            $request->getPathInfo(),
+            $this->correlationId($request),
+            ['reason' => $reason],
+        );
+        $response->headers->set('X-Auth-Redirect', '/login');
+
+        return $response;
+    }
+
+    private function correlationId(Request $request): string
+    {
+        $correlationId = $request->attributes->get(CorrelationIdSubscriber::ATTRIBUTE);
+
+        if (\is_string($correlationId) && '' !== $correlationId) {
+            return $correlationId;
+        }
+
+        $correlationId = $this->uuidGenerator->generate();
+        $request->attributes->set(CorrelationIdSubscriber::ATTRIBUTE, $correlationId);
+
+        return $correlationId;
     }
 
     private function isSkipped(string $path): bool
