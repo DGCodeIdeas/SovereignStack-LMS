@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | SS-LMS-STATUS-001 |
-| Version | 0.4 — initial snapshot, glossary, agent-neutral handoff, and project-wide glossary expansion |
+| Version | 0.5 — documentation suite: PROJECT-OVERVIEW, USER-GUIDE, TECHNICAL-MANUAL, AI-AGENT-GUIDE, GLOSSARY; updated AGENTS.md/README/README links |
 | Date | 2026-12-26 |
 | Code baseline | `main` at `166fdbf` (merge of PR #53); no open PRs at snapshot |
 | Purpose | Single maintained view of finished, current, and unfinished work |
@@ -61,9 +61,9 @@ Current code and CI are green on MySQL 8.4 and MariaDB 12.3. The latest verified
 | Item | State | Next action |
 |---|---|---|
 | Mobile-first PWA transformation plan v0.3 | Uncommitted working-tree expansion | Review, then commit with the status document or as a separate docs PR. |
-| Multi-audience documentation suite | Uncommitted new files: `PROJECT-OVERVIEW.md`, `USER-GUIDE.md`, `TECHNICAL-MANUAL.md`, `AI-AGENT-GUIDE.md`; updated `README.md`, `meta/docs/README.md`, `AGENTS.md`, `PROJECT-STATUS.md`, `GLOSSARY.md` | Commit with docs suite; keep status and glossary synchronized. |
 | Project status document | Uncommitted new file | Commit and link from maintained indexes. |
 | Project glossary | Uncommitted new file | Commit and link from maintained indexes; keep synchronized when terminology changes. |
+| README/docs/tracker links for the status, glossary, and expanded mobile proposal | Uncommitted working-tree edits | Include in the same docs commit. |
 
 ---
 
@@ -231,5 +231,5 @@ See [`GLOSSARY.md`](GLOSSARY.md) for maintained project-wide definitions coverin
 | 2026-12-26 | Initial project status snapshot: finished foundation through PR #53, current P0/UI/SPA/mobile state, unfinished P0–P5 work, open decisions, verification baseline, and next actions. |
 | 2026-12-26 | Added the maintained glossary and linked it from this status document and the documentation indexes. |
 | 2026-12-26 | Generalized `AGENTS.md` from a Codex-specific handoff to tool-agnostic guidance for local, cloud, IDE, read-only, and human-directed agents; clarified conditional tooling and privacy boundaries. |
-| 2026-12-27 | Expanded `GLOSSARY.md` to project-wide scope covering configuration, domains, shared infrastructure, local operations, testing guards, migration history, and production-readiness/interoperability terminology. |
-| 2026-12-27 | Added multi-audience documentation suite: `PROJECT-OVERVIEW.md`, `USER-GUIDE.md`, `TECHNICAL-MANUAL.md`, `AI-AGENT-GUIDE.md`; updated `README.md`, `meta/docs/README.md`, `AGENTS.md`, `PROJECT-STATUS.md`, `GLOSSARY.md`. Docs remain uncommitted. |
+| 2026-12-27 | Expanded `GLOSSARY.md` to project-wide scope covering configuration, domains, shared infrastructure, local operations, testing guards, migration history, and production readiness/interoperability terminology. |
+| 2026-12-27 | Added multi-audience documentation suite: `PROJECT-OVERVIEW.md`, `USER-GUIDE.md`, `TECHNICAL-MANUAL.md`, `AI-AGENT-GUIDE.md`; updated `README.md`, `AGENTS.md`, `meta/docs/README.md` links; governance docs `CHANGELOG.md`, `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, `SECURITY.md` added. |
