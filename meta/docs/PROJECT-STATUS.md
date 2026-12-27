@@ -61,9 +61,9 @@ Current code and CI are green on MySQL 8.4 and MariaDB 12.3. The latest verified
 | Item | State | Next action |
 |---|---|---|
 | Mobile-first PWA transformation plan v0.3 | Uncommitted working-tree expansion | Review, then commit with the status document or as a separate docs PR. |
+| Multi-audience documentation suite | Uncommitted new files: `PROJECT-OVERVIEW.md`, `USER-GUIDE.md`, `TECHNICAL-MANUAL.md`, `AI-AGENT-GUIDE.md`; updated `README.md`, `meta/docs/README.md`, `AGENTS.md`, `PROJECT-STATUS.md`, `GLOSSARY.md` | Commit with docs suite; keep status and glossary synchronized. |
 | Project status document | Uncommitted new file | Commit and link from maintained indexes. |
 | Project glossary | Uncommitted new file | Commit and link from maintained indexes; keep synchronized when terminology changes. |
-| README/docs/tracker links for the status, glossary, and expanded mobile proposal | Uncommitted working-tree edits | Include in the same docs commit. |
 
 ---
 
@@ -232,3 +232,4 @@ See [`GLOSSARY.md`](GLOSSARY.md) for maintained project-wide definitions coverin
 | 2026-12-26 | Added the maintained glossary and linked it from this status document and the documentation indexes. |
 | 2026-12-26 | Generalized `AGENTS.md` from a Codex-specific handoff to tool-agnostic guidance for local, cloud, IDE, read-only, and human-directed agents; clarified conditional tooling and privacy boundaries. |
 | 2026-12-27 | Expanded `GLOSSARY.md` to project-wide scope covering configuration, domains, shared infrastructure, local operations, testing guards, migration history, and production-readiness/interoperability terminology. |
+| 2026-12-27 | Added multi-audience documentation suite: `PROJECT-OVERVIEW.md`, `USER-GUIDE.md`, `TECHNICAL-MANUAL.md`, `AI-AGENT-GUIDE.md`; updated `README.md`, `meta/docs/README.md`, `AGENTS.md`, `PROJECT-STATUS.md`, `GLOSSARY.md`. Docs remain uncommitted. |

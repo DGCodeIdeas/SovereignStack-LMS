@@ -45,6 +45,7 @@ Current programme status:
 - A mobile-first, app-like installable PWA transformation proposal and external UI reference audit are documented in `meta/docs/MOBILE-FIRST-PWA-TRANSFORMATION-PLAN.md`; implementation approval is pending.
 - Maintained project status: `meta/docs/PROJECT-STATUS.md` records finished work, current focus, unfinished P0–P5/SPA/UI/mobile work, verification baseline, and open decisions.
 - Maintained glossary: `meta/docs/GLOSSARY.md` defines project-wide terms across architecture, configuration, local operations, domains, security, UI/UX, SPA/PWA, testing, migration history, and production readiness.
+- Documentation home: `meta/docs/README.md` maps all docs; multi-audience handbooks are `PROJECT-OVERVIEW.md`, `USER-GUIDE.md`, `TECHNICAL-MANUAL.md`, and `AI-AGENT-GUIDE.md`.
 - P0-CFG (C0–C4: YAML → native PHP config + TOML app settings, including removal of the unused YAML parser dependency) complete.
 - Remaining P0 operability/security/quality foundations are next; P1–P5 are gated and not yet started.
 - Agent handoff context is in this file; third-party UI references are retained under `meta/external/` and excluded from runtime source.
@@ -413,18 +414,23 @@ From `meta/docs/PRODUCTION-READINESS-TODO.md` and plan:
 
 Start with:
 1. `README.md` — top-level status, commands, doc index.
-2. `meta/docs/PROJECT-STATUS.md` — maintained finished/current/unfinished work snapshot.
-3. `meta/docs/GLOSSARY.md` — maintained project terminology.
-4. `meta/docs/HYBRID-SPA-ARCHITECTURE-PLAN.md` — if touching SPA/JS/SPA API/security.
-5. `meta/docs/PRODUCTION-READINESS-PLAN.md` + `PRODUCTION-READINESS-TODO.md` — if touching P0/P1+ scope.
-6. `meta/docs/MATERIAL-DESIGN-UI-UX-MIGRATION.md` + `MATERIAL-DESIGN-TOKENS.md` — if touching templates/CSS.
-7. Domain docs:
+2. `meta/docs/README.md` — documentation home by audience and topic.
+3. `meta/docs/PROJECT-OVERVIEW.md` — plain-language scope, users, capabilities, gaps, and roadmap.
+4. `meta/docs/USER-GUIDE.md` — role-based user flows and troubleshooting (when touching user-facing behavior).
+5. `meta/docs/TECHNICAL-MANUAL.md` — complete technical reference (setup, config, architecture, domains, routes, security, UI, testing, operations).
+6. `meta/docs/AI-AGENT-GUIDE.md` — agent task playbooks, verification matrix, pitfalls, and handoff template.
+7. `meta/docs/PROJECT-STATUS.md` — maintained finished/current/unfinished work snapshot.
+8. `meta/docs/GLOSSARY.md` — maintained project terminology.
+9. `meta/docs/HYBRID-SPA-ARCHITECTURE-PLAN.md` — if touching SPA/JS/SPA API/security.
+10. `meta/docs/PRODUCTION-READINESS-PLAN.md` + `PRODUCTION-READINESS-TODO.md` — if touching P0/P1+ scope.
+11. `meta/docs/MATERIAL-DESIGN-UI-UX-MIGRATION.md` + `MATERIAL-DESIGN-TOKENS.md` — if touching templates/CSS.
+12. Domain docs:
    - `meta/docs/IDENTITY-ORGANISATION.md`
    - `meta/docs/COURSE-CONTENT.md`
    - `meta/docs/ENROLLMENT-LEARNING.md`
    - `meta/docs/SHARED-INFRASTRUCTURE.md`
    - `meta/docs/SSTACK-MVC-SERVICE-MANIFEST.md`
-8. Migration/history (read-only context, historical paths preserved):
+13. Migration/history (read-only context, historical paths preserved):
    - `meta/docs/MVC-MIGRATION-TODO.md`
    - `meta/docs/TEMPORARY-MVC-MIGRATION-ARCHITECTURE.md`
    - `meta/docs/migration-baseline/BASELINE.md`
@@ -438,7 +444,7 @@ When a document and current code disagree, verify against code/tests first and u
 ## 12. First actions for any agent session
 
 1. Run `git status --short`, `git log --oneline -5`, and (`if available`) `gh pr list --state open` to detect uncommitted work/open PRs. Do not discard uncommitted user or agent work.
-2. Read `README.md`, `meta/docs/PROJECT-STATUS.md`, `meta/docs/GLOSSARY.md`, and the relevant doc(s) above for the requested task.
+2. Read `README.md`, `meta/docs/PROJECT-STATUS.md`, `meta/docs/GLOSSARY.md`, and the relevant doc(s) above for the requested task (including the overview/user/technical/agent guides as applicable).
 3. Check architecture tests and existing test patterns before editing.
 4. For UI/JS work: follow M3 tokens/CSP/no-build constraints; run Twig lint, unit/architecture/functional, and browser/manual viewport checks when tooling is available.
 5. For PHP work: keep thin controllers and service-level policy; update docs/trackers; run full local checks when the environment permits.

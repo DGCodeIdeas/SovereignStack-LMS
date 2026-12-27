@@ -98,8 +98,13 @@ Both **MySQL 8.4** and **MariaDB 12.3** are mandatory targets. Integration tests
 
 The complete architecture specification and supporting deliverables are in [`meta/docs/`](meta/docs/) (see also [`meta/README.md`](meta/README.md) and [`meta/docs/README.md`](meta/docs/README.md)):
 
+- [`meta/docs/PROJECT-OVERVIEW.md`](meta/docs/PROJECT-OVERVIEW.md) — Plain-language project overview for non-technical and new readers: purpose, users, capabilities, gaps, architecture, status, and roadmap
+- [`meta/docs/USER-GUIDE.md`](meta/docs/USER-GUIDE.md) — Role-based guide for learners, instructors/authors, organisation admins, platform admins, and troubleshooting
+- [`meta/docs/TECHNICAL-MANUAL.md`](meta/docs/TECHNICAL-MANUAL.md) — Complete technical reference: stack, layout, setup, configuration, architecture, domains, routes/BFF, security, UI/SPA, database, testing/CI, operations, and contribution workflow
+- [`meta/docs/AI-AGENT-GUIDE.md`](meta/docs/AI-AGENT-GUIDE.md) — AI-agent operating manual: reading order, environment fallback, invariants, task playbooks, verification matrix, pitfalls, and handoff template
 - [`meta/docs/PROJECT-STATUS.md`](meta/docs/PROJECT-STATUS.md) — Maintained project status snapshot: finished work, current focus, unfinished work, verification baseline, open decisions, and next actions
 - [`meta/docs/GLOSSARY.md`](meta/docs/GLOSSARY.md) — Project-wide glossary covering architecture, configuration, domains, local operations, security, UI/UX, SPA/PWA, testing, migration, and production-readiness terms
+- [`meta/docs/README.md`](meta/docs/README.md) — Documentation home organized by audience and topic
 - [`meta/docs/SHARED-INFRASTRUCTURE.md`](meta/docs/SHARED-INFRASTRUCTURE.md) — Support infrastructure: transactions, error codes, problem responses, correlation IDs, file storage
 - [`meta/docs/IDENTITY-ORGANISATION.md`](meta/docs/IDENTITY-ORGANISATION.md) — Identity and organisation: schema, RBAC seed catalogue, authentication, tokens, security, and organisation isolation
 - [`meta/docs/COURSE-CONTENT.md`](meta/docs/COURSE-CONTENT.md) — Course content: schema, lifecycle, version immutability, ordering, authorisation, sanitisation and presentation routes

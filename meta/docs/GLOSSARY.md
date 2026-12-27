@@ -152,11 +152,12 @@
 | **`Role` / `Permission`** | Role definition and permission code record; seeded with fixed UUIDs for environment-stable RBAC identity. |
 | **RBAC** | Role-based access control checked server-side through `PermissionChecker` and role repository. |
 | **Role codes** | `platform:admin`, `lms:admin`, `lms:instructor`, `lms:learner`. |
-| **`platform:admin`** | Global-only platform administrator role; all 19 permissions; cannot be assigned organisation-scoped. |
-| **`lms:admin`** | LMS administrator role; all 19 permissions; may be scoped/global per assignment rules. |
+| **`platform:admin`** | Global-only platform administrator role; all 20 permissions; cannot be assigned organisation-scoped. |
+| **`lms:admin`** | LMS administrator role; all 20 permissions; may be scoped/global per assignment rules. |
 | **`lms:instructor`** | Instructor role with course authoring/listing/archive, enrollment/progress view-any, member view, and file permissions. |
 | **`lms:learner`** | Learner role; self-enrollment/cancel/view, self-progress record/view, and file download; assigned globally on registration. |
-| **Permission codes** | `course.create`, `course.update`, `course.publish`, `course.archive`, `enrollment.create`, `enrollment.cancel.self`, `enrollment.cancel.other`, `enrollment.view.self`, `enrollment.view.any`, `progress.record.self`, `progress.view.self`, `progress.view.any`, `organisation.members.view`, `organisation.members.manage`, `user.roles.assign`, `user.manage`, `audit.view`, `file.upload`, `file.download`. |
+| **Permission codes** | `course.create`, `course.update`, `course.publish`, `course.archive`, `course.view`, `enrollment.create`, `enrollment.cancel.self`, `enrollment.cancel.other`, `enrollment.view.self`, `enrollment.view.any`, `progress.record.self`, `progress.view.self`, `progress.view.any`, `organisation.members.view`, `organisation.members.manage`, `user.roles.assign`, `user.manage`, `audit.view`, `file.upload`, `file.download`. |
+| **`course.view`** | Permission to view learner course catalogue/preview content; mapped to platform/admin/instructor/learner roles. |
 | **`user.manage`** | Global/platform permission for organisation creation and user administration; also used by scoped organisation administrators for administrative operations. |
 | **`organisation.members.view`** | Permission to view organisation membership within the matching organisation scope. |
 | **`organisation.members.manage`** | Permission to add members and end memberships within the organisation scope. |
