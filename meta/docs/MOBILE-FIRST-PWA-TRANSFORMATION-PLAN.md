@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | SS-LMS-MOBILE-PWA-001 |
-| Version | 0.1 — product and architecture proposal |
+| Version | 0.3 — small-phone evidence, app-shell specification, and expanded reference audit |
 | Date | 2026-12-26 |
-| Baseline | SovereignStack-LMS after PR #52; Twig + owned Material Design 3 CSS; SPA-0 and SPA-1 implemented |
+| Baseline | SovereignStack-LMS after PR #53; Twig + owned Material Design 3 CSS; SPA-0 and SPA-1 implemented |
 | Scope | Transform the LMS experience so learners and staff can complete essential work from small, low-cost smartphones, with an optional installable PWA experience |
 | Status | Requested design proposal; implementation approval and product decisions are pending |
 | Related documents | [Hybrid SPA Architecture Plan](HYBRID-SPA-ARCHITECTURE-PLAN.md), [Material Design UI/UX Migration](MATERIAL-DESIGN-UI-UX-MIGRATION.md), [Material Design Tokens](MATERIAL-DESIGN-TOKENS.md), [Production Readiness Plan](PRODUCTION-READINESS-PLAN.md), [Production Readiness Tracker](PRODUCTION-READINESS-TODO.md) |
@@ -75,9 +75,11 @@ Do not make the assumption that every user has a smartphone, reliable data, or a
 
 ### 4.2 Viewport and orientation targets
 
-- Design and manually inspect at 320px, 360px, and 390px viewport widths, plus 768px and 1280px.
-- Research common user devices before selecting a supported minimum viewport. Evaluate 240px and 280px widths where target hardware can be identified.
+- Treat 320 CSS pixels as the contractual WCAG 2.2 reflow baseline: essential content and operations must remain usable at 320px and at 400% zoom.
+- Treat 240px and 280px as first-class stress cases for the M1 shell and every screen-to-screen transformation. The user population may include low-cost phones narrower than the common 320–390px range, so 240/280 must be tested before a mobile-first release.
+- Also inspect 360px and 390px portrait, plus 768px and 1280px. Treat 240–280 as “must remain graceful and usable” for essential tasks; use product research and real devices to decide whether this is a contractual floor or a documented graceful-degradation tier.
 - Meet WCAG 2.2 AA reflow expectations at 320 CSS pixels and at 400% zoom; preserve meaningful content and operations without two-dimensional scrolling except where the criterion allows it.
+- Never let a fixed-width badge or adjacent control shrink a lesson/course title into a narrow vertical column. At narrow widths, stack title and status text vertically and let the title take the full remaining row width.
 - Support portrait first and landscape where the task benefits from it. No essential operation may depend on landscape-only use.
 - Use CSS safe-area insets for persistent controls where the browser exposes them, and keep the page usable when those values are absent.
 
@@ -92,10 +94,10 @@ Do not make the assumption that every user has a smartphone, reliable data, or a
 
 ### 5.1 Navigation
 
-The navigation pattern should be selected after a mobile task study. Candidate pattern:
+Validate this app-shell starting pattern through a mobile task study:
 
 - A compact top app bar with page title, back/navigation affordance, and a small number of global actions.
-- A bottom navigation bar only if research shows three or four stable, high-frequency destinations. Keep it out of forms and content areas where it consumes needed vertical space.
+- A persistent four-destination learner bottom navigation with labels and icons for Home, My learning, Explore, and Account. Test fit and reach on the narrowest target devices; fall back to a compact labeled menu if the bar crowds content or the keyboard.
 - A navigation drawer or dedicated menu for lower-frequency destinations, with accessible focus management and a visible close action.
 - Contextual course navigation in the learner workspace, collapsible on small screens but discoverable and usable with assistive technology.
 - Role and permission changes must update available server-rendered links on the next server response; the client must not create a security boundary.
@@ -106,11 +108,47 @@ All navigation choices need an explicit active-page label, predictable browser b
 
 At narrow widths, pages should use a single primary column. Convert repeated desktop sidebars into in-flow sections, disclosures, or compact navigation. Use sticky positioning only when it does not cover focused fields, browser controls, banners, or the on-screen keyboard.
 
+For 240–320px, apply a stricter “content never becomes a sliver” rule:
+
+- Use one primary column and do not let two interactive/text blocks compete horizontally.
+- Put long titles on their own row and let them occupy the full available width.
+- Stack secondary status chips below titles rather than beside them when the combined minimum widths would crowd the title.
+- Give every interactive row a minimum 44px hit area and enough surrounding spacing, even when its visible text wraps.
+- Avoid vertical/wrapped sliver text caused by fixed-width badges; if a status label is long, shorten it visually with an accessible full label or move it to a second row.
+- Keep primary progress and submit actions near the current content and out of the reach/tap-shadow penalty zone where possible.
+
 Keep headings, labels, progress, and primary actions near the content they describe. Avoid layouts that force a learner to scroll past a large hero, decorative image, or dashboard chart before reaching the next lesson.
 
 ### 5.3 Density and plain language
 
 Use short labels and direct instructions. State what is saved, what still needs a network connection, and what will happen after an action. Avoid abbreviations that only make sense to staff. Prefer a concise lesson outline and progress summary over ornamental dashboards on a small screen.
+
+### 5.4 App-like continuity and interaction
+
+“App-like” should describe how connected and predictable the experience feels, not just whether a browser offers an install button. A user should feel that the LMS is one coherent learning tool from the first tap through lesson completion.
+
+Starting design recommendation for learner screens:
+
+- Keep a stable app bar with the LMS identity, current destination or course, and a small number of contextual actions.
+- Keep a persistent four-destination learner bottom navigation: Home, My learning, Explore, and Account, with text labels and icons. Validate fit at 320px and on researched 240–280px devices. If the bar crowds the smallest target devices, use a compact labeled menu while preserving the same stable destinations.
+- Keep course and lesson navigation inside the learning context. Do not stack a second persistent bar over the global bar; give the lesson player a clear previous/next control and an accessible course outline.
+- Account for device safe areas, short viewports, browser chrome, and the on-screen keyboard. Persistent navigation must not cover focused fields, submit controls, lesson controls, or validation messages.
+- Use the same shell and interaction vocabulary on installed and browser launches. Keep the server-rendered auth and account flows visually consistent while leaving them as MPA routes.
+
+For frequent learner actions, use the existing progressive islands to avoid unnecessary full-page resets. Preserve real URLs, deep links, browser back/forward, and server-rendered HTML fallback. The course journey should retain context when the learner opens a course, switches lessons, marks progress, returns to the course list, or resumes after leaving the tab.
+
+| Interaction | Expected app-like response | Required integrity |
+|---|---|---|
+| Open a destination | Show the selected destination immediately and retain a stable app shell | URL and browser history remain correct |
+| Switch lesson | Update the lesson in place, move focus to its heading, preserve useful reading position, and keep course context | Lesson URL can be shared; server HTML remains the fallback |
+| Submit progress or a form | Show immediate pressed/busy feedback and prevent duplicate taps | Do not call an action saved until the server confirms it |
+| Receive a server conflict | Keep the current context and entered draft text; explain the conflict and offer a safe refresh/retry path | Never discard unsaved content silently |
+| Lose connection | Show a clear connection state without clearing the whole screen or inventing a success state | Do not silently queue personalized mutations |
+| Return with browser Back/Forward | Restore the expected destination, selected lesson, and sensible scroll/focus position | Do not rely on private data persisted in web storage |
+
+Use subtle, short transitions only when they clarify a state change. Respect reduced motion and avoid delaying content or actions for an animation. Use brief accessible confirmation for completed actions and persistent inline/banner errors for unresolved problems; do not make a toast the only record of a failure. Keep every transition usable with keyboard, screen reader, touch, and reduced motion.
+
+The existing SPA-1 lesson switching, focus movement, scroll memory, URL update, server-confirmed progress, and 409/401 handling are the strongest current foundation for this feel. Extend that interaction contract to catalogue filtering and authoring only when each island keeps native forms and server authority.
 
 ## 6. Core workflow requirements
 
@@ -260,13 +298,23 @@ The performance budget should be measured on current project pages before it bec
 
 The Core Web Vitals values are current web.dev “good” thresholds, not a guarantee of good access for a particular region. The byte budgets are proposed project targets and must be validated against a measured baseline, hosting behavior, fonts, localization, and actual course content before adoption.
 
-Prefer server-rendered first paint, small dependency-free modules, self-hosted assets, explicit image dimensions, and no unnecessary dashboard chart or animation. Avoid adding a framework or build step solely to meet the PWA label.
+Prefer server-rendered first paint, small dependency-free modules, self-hosted assets, explicit image dimensions, and no unnecessary dashboard chart or animation.
+
+Current owned-asset baseline at PR #53:
+
+| Asset family | Raw on disk | gzip -9 |
+|---|---:|---:|
+| Four owned CSS files (`tokens`, `material-symbols`, `base`, `components`) | 41.5 KB | 7.7 KB |
+| Two current SPA modules (`spa-api.js` + `learner-workspace.js`) | 16.0 KB | 4.0 KB |
+
+The learner workspace page also serialized to about 22.5 KB of DOM HTML in a 240px smoke test. These are small compared with the retained third-party bundles, but they are not a network-transfer guarantee; route-level compression, caching, fonts, and content still need to be measured. Avoid adding a framework or build step solely to meet the PWA label.
 
 ## 12. UI component and content rules
 
 - Use the owned Material Design 3 tokens and components. Do not add a second design system.
 - Keep controls at the project’s 44px minimum touch target and 48px for forms/auth.
 - Use CSS Grid/Flexbox with content-driven breakpoints; avoid device-name breakpoints.
+- In any row that combines a title and status/action, use `min-width: 0`, allow the title to wrap horizontally, and place the status on a new row when the minimum widths would crowd it. Do not allow a badge to force long text into a narrow vertical column.
 - Keep field labels visible; placeholders are examples, not labels.
 - Put error text in the reading and focus order near the affected field.
 - Use progressive disclosure for secondary detail while keeping the disclosure label and state accessible.
@@ -281,8 +329,8 @@ This sequence is a proposal for planning. It does not supersede the existing UI2
 | Phase | Outcome | Dependencies and exit evidence |
 |---|---|---|
 | M0 — Audience and access discovery | Confirm target devices, languages, connectivity, shared-device use, role tasks, and whether feature phones or non-web access must be supported | User research; device/browser inventory; representative bandwidth profile; named product, accessibility, and privacy owners |
-| M1 — Mobile design system and shell | Establish narrow-screen navigation, typography, spacing, safe areas, responsive tables/cards, forms, banners, and offline/network messaging patterns | UI owner and accessibility review; screenshots at 320/360/390/768/1280; no hidden essential action |
-| M2 — Learner mobile journeys | Refine home, catalogue, course overview, lesson player, progress, and completion for small screens | SPA-1 regression; SPA-3 decisions; server form fallback; responsive and assistive-technology evidence |
+| M1 — Mobile design system and shell | Establish a stable app bar and learner navigation, narrow-screen typography/spacing, safe areas, responsive lists, forms, banners, and network states; fix the current title/status sliver defect on very small phones | UI owner and accessibility review; screenshots/smoke tests at 240/280/320/360/390/768/1280; no hidden essential action; shell remains coherent across routes |
+| M2 — Learner mobile journeys | Make home, catalogue, course overview, lesson player, progress, and completion feel continuous on small screens | SPA-1 regression; SPA-3 decisions; deep links/history; server form fallback; responsive and assistive-technology evidence |
 | M3 — Low-data and interruption handling | Add explicit request states, safe retry/reload patterns, measured asset budgets, media/data guidance, and network-failure UX | Baseline performance report; no false success state; no silent mutation queue |
 | M4 — Installability and shell-only offline | Add manifest and, if separately approved, a tightly scoped worker and generic offline page | Product/security/privacy approval; HTTPS; CSP and cache tests; static allowlist; logout/session-revocation verification |
 | M5 — Mobile staff workflows | Deliver agreed instructor, organisation, and admin tasks, including authoring reorder and safe conflict handling | SPA-2/UI2/UI3 design; role-task parity statement; functional and browser evidence at small widths |
@@ -304,7 +352,7 @@ For each phase, test the key flows at these widths and conditions:
 
 | Dimension | Minimum evidence |
 |---|---|
-| Width | 320, 360, 390, 768, and 1280 CSS pixels; portrait plus representative landscape; investigate 240/280 where target devices justify |
+| Width | 240, 280, 320, 360, 390, 768, and 1280 CSS pixels; portrait plus representative landscape. Treat 320 as the accessibility/release baseline and 240/280 as the small-phone stress tier. |
 | Zoom and text | 200% and 400% browser zoom; enlarged system text; no clipped action or inaccessible content |
 | Theme | Light, dark, and forced-colors/high-contrast where supported |
 | Input | Touch, keyboard only, switch/assistive input where available; no hover-only controls |
@@ -323,6 +371,8 @@ A browser E2E harness is not currently present. The project must make an explici
 A release may claim mobile-first readiness only when all of the following are evidenced:
 
 - Every named essential learner task can be completed at 320px without a desktop-only control or horizontal page scrolling.
+- At 240px and 280px, every essential task either remains usable or has a pre-agreed graceful-degradation path; no title/status row is squeezed into a vertical sliver and no essential control is hidden.
+- The learner shell and active destination remain visually consistent across core routes; high-frequency lesson and progress actions avoid unnecessary full-page resets while retaining URL, Back/Forward, and server-rendered fallback behavior.
 - Small-screen forms support password managers, autofill, correct input types, screen readers, and visible server validation errors.
 - Main learner journeys have a documented phone-first information hierarchy and no essential action relies on hover, drag, or multi-touch.
 - Progress and other mutations show server-confirmed state; timeouts do not claim success and safe recovery is documented.
@@ -340,6 +390,7 @@ A release may claim mobile-first readiness only when all of the following are ev
 |---|---|
 | A PWA label is mistaken for offline access to lessons | Explain the shell-only boundary in product copy and install guidance; require separate approval for content downloads |
 | Desktop layouts are merely compressed onto a phone | Reorder tasks for the narrow viewport, test real flows with target users, and redesign dense lists and authoring controls |
+| Fixed-width badges squeeze long titles into vertical slivers | Stack title/status rows on narrow screens; use `min-width: 0`; smoke-test 240/280/320 with long and translated titles |
 | Small screen hides actions or context | Use explicit labels, responsive cards, accessible disclosures, and task-based acceptance checks |
 | Unstable network causes duplicate or false progress state | Distinguish unknown outcomes from server rejection; use idempotency where supported; reload authoritative state before retry |
 | Service worker shows stale authenticated data | Cache only an explicit public static allowlist; never cache navigations or APIs; test logout and account switching |
@@ -355,7 +406,7 @@ A release may claim mobile-first readiness only when all of the following are ev
 |---|---|---|
 | Supported devices and browser versions | Research actual learner devices; publish minimum supported browser/OS versions | Product + Engineering |
 | Narrowest supported viewport | WCAG 320px baseline; investigate 240/280px based on field research | Product + Accessibility |
-| Mobile navigation | Validate compact top bar and optional 3–4 destination bottom nav with users | Design + Accessibility |
+| Mobile navigation | Start with a compact top bar and four labeled learner destinations; verify reach, clarity, keyboard behavior, and fit with users | Design + Accessibility |
 | Offline scope | Public static shell only; personalized learning stays network-only in first release | Product + Security + Privacy |
 | Staff task parity | Name essential instructor, organisation, and admin phone tasks before UI work | Product + role owners |
 | PWA installation | Optional; no install gate, no repeated prompt, browser use remains complete | Product |
@@ -378,8 +429,119 @@ A release may claim mobile-first readiness only when all of the following are ev
 
 ---
 
+## 19. Audit of retained UI references
+
+This audit treats everything under meta/external as third-party reference material. It is not runtime source and does not change the owned Material Design 3 system.
+
+### 19.1 Inventory and provenance
+
+The folder contains 694 files and occupies about 19 MB on disk. The zip and source checkout intentionally double-count the same MDB release.
+
+| Reference | Files | On disk | Contents | Finding |
+|---|---:|---:|---|---|
+| [meta/external/material-kit](../external/material-kit/README.md) | 294 | 12 MB | Creative Tim Material Kit showcase/theme: 185 SCSS files, 26 HTML pages, 22 JPGs, 20 JS files, 14 SVGs, fonts/images/maps, docs, and package metadata | Bootstrap-based marketing/component kit, not an LMS or mobile app |
+| [meta/external/mdb-ui-kit](../external/mdb-ui-kit/README.md) | 399 | 5.5 MB | MDB Standard UI Kit Free 9.4.0 source checkout: 234 SCSS files, 127 JS files, 29 source maps, two compiled CSS variants, one starter HTML page, package/license metadata | Component mechanics reference, not a product information architecture |
+| [MDB5-STANDARD-UI-KIT-Free-9.4.0.zip](../external/MDB5-STANDARD-UI-KIT-Free-9.4.0.zip) | 397 archive entries | 1.1 MB | Same MDB 9.4.0 release payload as the checkout | Provenance snapshot; not an additional design direction |
+
+A content comparison found that 396 of the archive’s 397 files match the source checkout byte for byte. The only differing common file is package metadata; the checkout additionally has README.md and .gitignore. The ZIP and checkout should therefore be read as two copies of the same MDB reference release. The archive can establish provenance; it does not provide a second independent design direction.
+
+The Creative Tim folder has a naming/version mismatch: its README calls it Material Kit 2, the demo and component documentation call it Material Kit 3, package metadata reports 3.0.4, and the changelog/CSS documentation refers to 3.1.0 and Bootstrap 5.3.3. Its changelog describes the theme as Material Design 2. Treat exact version claims from that folder cautiously; it is not the project’s owned Material Design 3 system.
+
+Static scan findings:
+
+- 0 manifest references and 0 service-worker references.
+- 27 HTML files have viewport metadata, but viewport support is not a small-phone usability or accessibility claim.
+- 51 inline style attributes and 69 inline event-handler attributes are present. The strict project CSP forbids importing those patterns.
+- 128 remote script references and 294 remote stylesheet references appear across retained demos, including Google Fonts, FontAwesome, Google Maps, Creative Tim demos/docs, Bootstrap docs, and MDBootstrap. None may enter runtime.
+- 1 Google Maps API key is repeated in 20 demo HTML files. Treat it as third-party sample content; do not copy or use it.
+- Material Kit’s largest demo media is about 0.9 MB (`bg5.jpg`), with several 0.5 MB or larger images. MDB’s minified CSS is about 372 KB and its ES module bundle is about 259 KB, with source maps up to about 549 KB. Material Kit’s minified theme CSS is about 432 KB. These sizes are raw on disk, not route-transfer sizes, but they reinforce that either full kit is unsuitable as an owned small-phone runtime.
+- The reference folder retains upstream YAML/YML metadata under `meta/external`. Those are third-party reference files, not active project configuration; the project YAML guard excludes the reference folder.
+
+### 19.1.1 Component and interaction inventory
+
+Material Kit’s HTML pages cover navigation, inputs/forms, alerts, modals, tooltips/popovers, buttons, dropdowns, badges, breadcrumbs, progress bars, toggles, avatars, typography, features, and hero sections. Its optional plugins include Choices, Flatpickr, Moment, Prism, Rellax, and Tilt. These show hierarchy and familiar component states, but not an LMS task flow.
+
+MDB’s free source modules include alert, button, carousel, collapse, dropdown, input, modal, popover, range, ripple, scrollspy, tab, toast, and tooltip. Its auto-initialization is selector-driven through `data-mdb-*` attributes. This is useful for studying interaction mechanics, but the project should keep explicit, accessible progressive-enhancement hooks instead of a broad framework/auto-init layer.
+
+Useful reference behaviors to adapt are state visibility, compact navigation, form affordances, progress/badge feedback, tabs/disclosures, and limited-layer overlays. Reject wholesale shell/component adoption because it would conflict with the owned M3 token system, zero-build rule, CSP, and performance goals.
+
+### 19.2 What each reference contains
+
+The [Creative Tim reference](../external/material-kit/README.md) includes a [presentation page](../external/material-kit/presentation.html), a component showcase and pages for about, author, contact, and sign-in. The component pages cover navigation, inputs/forms, alerts, modals, tooltips/popovers, buttons, dropdowns, badges, breadcrumbs, progress bars, toggles, avatars, typography, features, and hero sections. The assets include multiple photography and illustration files, logo and shape SVGs, Nucleo icon fonts, Bootstrap-related JavaScript, and optional plugins such as Choices, Flatpickr, Moment, Prism, Rellax, and Tilt.
+
+Its examples use Bootstrap 5 responsive grid and collapsed top navigation. The visual direction uses a large title, strong color surfaces, cards, imagery, and layered sections. Those patterns can help establish hierarchy and responsive breakpoints. The pages are promotional and component demos; they do not show a learner home, course catalogue, lesson player, progress flow, course outline, or instructor workflow. The retained files do not include a web app manifest or service worker.
+
+The [MDB README](../external/mdb-ui-kit/README.md) and 9.4.0 source contain Bootstrap-oriented SCSS and JavaScript, compiled left-to-right and RTL CSS, source maps, and free component modules including alerts, buttons, carousel, collapse, dropdown, input, modal, offcanvas, popover, range, ripple, scrollspy, tabs, toast, and tooltip. Its documentation also points to drawer, offcanvas, side-navbar, search, table filtering, and page-transition examples. The kit is useful for studying component states and interaction mechanics, but its distribution is not a product information architecture.
+
+The retained compiled theme files are also large: Material Kit’s minified theme CSS is about 432 KB; MDB’s minified CSS is about 372 KB, with separate 256 KB ES-module and 124 KB UMD JavaScript bundles. These are raw on-disk sizes, not measured route-transfer sizes, but they reinforce that importing either full kit would needlessly burden small devices.
+
+Neither reference proves small-phone usability, WCAG 2.2 AA conformance, low-end device performance, data-budget compliance, or LMS workflow correctness. A viewport meta tag and responsive Bootstrap classes are not evidence of those outcomes.
+
+### 19.3 Patterns worth adapting
+
+| Reference pattern | Why it helps a fluid app feel | LMS adaptation |
+|---|---|---|
+| Collapsed navigation and drawer/offcanvas examples | Compact access to destinations while leaving lesson content room | Stable labeled learner navigation plus a focused secondary course outline; make focus, close, and back behavior explicit |
+| Tabs and segmented content patterns | Keep closely related information together without sending the learner through unrelated pages | Use for same-context views such as course overview/resources only when the controls expose selected state and remain deep-linkable where needed |
+| Progress bars and status badges | Make course state visible at a glance | Pair progress visuals with text, counts, and server-confirmed lesson state; never rely on color alone |
+| Toast, alert, and loading states | Acknowledge actions without resetting the entire screen | Immediate busy state for a tap, accessible confirmation after server success, persistent banner for conflict/failure |
+| Form controls and validation examples | Reduce uncertainty during mobile entry | Keep native form semantics, visible labels, server errors, autocomplete, and large controls |
+| Cards and responsive grid examples | Organize course summaries at narrow widths | Use compact course cards with title, progress, and Continue; avoid marketing-style mosaics and image-heavy card grids |
+| Breadcrumb and pagination examples | Orient users and bound large collections | Use clear course context and server pagination; avoid long breadcrumb trails on a phone |
+
+### 19.4 Patterns and assets to reject
+
+- Do not import either Bootstrap/MDB package, their CSS/JavaScript, compiled bundles, source maps, icon fonts, or theme assets into runtime. The repo requires owned M3 CSS, vanilla modules, zero build requirement, self-hosted fonts, and strict CSP.
+- Do not copy the large hero sections, marketing photo backgrounds, dense showcase grids, multi-level hover menus, dashboard counters, or decorative animation as the learner home. They spend screen height, bandwidth, and CPU without helping the next learning task.
+- Do not treat the included sign-in example as an auth implementation. Preserve the project’s MPA, CSRF, session, and account flows.
+- Do not treat an offcanvas or modal demo as automatically accessible or suitable for a course outline. Audit focus movement, escape/close behavior, screen-reader announcements, tap targets, and on-screen keyboard interaction.
+- Do not treat responsive CSS or a web app icon as PWA support. Neither reference includes an app manifest or service-worker architecture.
+- The HTML demos load remote fonts, icons, images, social links, and other third-party resources. Several reference pages contain inline styles or event handlers; the main showcase contains many inline handlers. The Material Kit pages also contain a hardcoded third-party Maps demo credential. Do not copy any of these integrations or credential values into this project.
+- MIT licensing identifies the reference kit license but does not make a Bootstrap dependency, a third-party runtime, or an unreviewed asset appropriate for this project.
+
+### 19.5 Product decision from the audit
+
+The strongest reference lesson is component behavior and hierarchy, not the template shell. The LMS should feel like a small, task-focused learning app with a stable labeled shell, app-like continuity through high-frequency learner tasks, quick server-backed feedback, and compact content-first screens. Build those behaviors with the existing M3 tokens, Twig, and focused islands. Keep URL navigation and native forms as the dependable fallback, and keep authentication and sensitive account operations server-rendered.
+
+The small-phone evidence moves one requirement above preference: a 320px no-overflow test is necessary but insufficient. At 240–320px, title/status/action rows must preserve readable text measure and effective target shape. Otherwise the learner sees a technically responsive page that still feels broken.
+
+### 19.6 Audit method and limits
+
+The audit classified every file under `meta/external`, reviewed both READMEs, licenses, package metadata and the Material Kit changelog, compared every shared ZIP/source file, inventoried the HTML/component and SCSS/JavaScript families, and checked the retained pages for remote dependencies, inline handlers/styles, hardcoded credentials, and PWA markers. It also extracted common component selectors, breakpoint mixins, free component modules, and auto-init selector maps.
+
+Static totals for the combined retained folder:
+
+| Signal | Count | Interpretation |
+|---|---:|---|
+| Inline event-handler attributes | 69 | Incompatible with the project’s strict CSP pattern |
+| Inline `style=` attributes | 51 | Opposes owned-token styling and CSP discipline |
+| Remote script references | 128 | Third-party runtime/CDN dependency; reject in runtime |
+| Remote stylesheet references | 294 | Third-party fonts/themes/docs; reject in runtime |
+| Manifest references | 0 | Neither reference is an installable PWA example |
+| Service-worker references | 0 | Neither reference is an offline architecture example |
+| Viewport metadata | 27 files | Necessary but far from sufficient for small-phone UX |
+
+### 19.7 Small-phone Playwright evidence
+
+Playwright MCP smoke tests were run against locally served reference pages and the current learner workspace. These are directional UX probes, not repeatable CI evidence or an accessibility conformance review.
+
+| Target and viewport | Observed result | Transformation lesson |
+|---|---|---|
+| Material Kit presentation, 240x640 | No horizontal overflow; hamburger toggle about 53x45; body text 16px and h1 about 27.84px; long marketing page with many sections/links | The collapsed nav and type hierarchy are useful cues, but the page is promotional and spends vertical space on marketing rather than learner tasks |
+| Material Kit sign-in, 240x640 | No horizontal overflow; email/password about 183x40; sign-in button 182x40; remember-me checkbox about 30x15; inputs/labels use 14px; no autocomplete attributes; FontAwesome returned 403 and Google Maps warned about non-async loading | Do not copy the auth UI. Use 48px form controls, visible labels, autocomplete/inputmode, and no third-party runtime |
+| MDB starter `index.html`, 240x640 | Only a short welcome card and tutorial button; no component gallery or PWA behavior | MDB’s value is component mechanics, not an app shell or product IA |
+| Current LMS learner workspace, 240x640 | No horizontal overflow (document scroll width about 225px), one-column layout about 171px, nav not sticky, four local CSS/JS asset requests, DOM serialized about 22.5 KB; but lesson rows became 498/354/378px tall. The status chip occupied 87px, squeezing the lesson title to about 12px, so text wrapped into a vertical sliver | The current page is technically reflow-safe but fails the “fluid app” test on very small phones. Lesson rows need title-first stacked status chips and explicit `min-width: 0` |
+| Current LMS learner workspace, 280x640 | No overflow; one-column layout 191px; lesson link 157x186, title 32x168, status chip 87x32 | Same defect persists at 280px |
+| Current LMS learner workspace, 320x640 | No overflow; one-column layout 231px; lesson link 197x90, title 72x72, status chip 87x32 | The WCAG 320px baseline can pass overflow while still producing poor reading ergonomics; target-size alone is not enough |
+
+These findings raise the mobile floor from “no sideways scroll” to “no squeezed sliver text, stable reading measure, visible state, and comfortable action rows.” The first mobile implementation milestone should include a regression test for long lesson titles plus status chips at 240/280/320.
+
+The screenshot tool previously timed out while waiting for the reference page’s external fonts. This audit is not a pixel-by-pixel review of every demo page and does not establish accessibility or performance conformance. Its findings are sufficient to classify the contents and extract design guidance; any implementation still needs real LMS screens, target devices, and full accessibility/performance verification.
+
 ## Change record
 
 | Date | Change |
 |---|---|
 | 2026-12-26 | Initial mobile-first product, responsive UX, resilience, installability, shell-only offline, security, accessibility, performance, rollout, and verification proposal. |
+| 2026-12-26 | Added the retained external UI reference audit and explicit app-like shell, continuity, navigation, and interaction requirements. |
+| 2026-12-26 | Version 0.3: expanded the external inventory/risk audit and added Playwright evidence from Material Kit, MDB, and the current learner workspace at 240–320px. Added the small-phone stress tier, measured asset baseline, title/status row rules, and remediation criteria. |

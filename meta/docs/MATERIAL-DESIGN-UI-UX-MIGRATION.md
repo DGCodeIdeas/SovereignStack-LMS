@@ -18,7 +18,7 @@
 
 ## Current mobile/PWA note
 
-A separate [mobile-first LMS and installable PWA proposal](MOBILE-FIRST-PWA-TRANSFORMATION-PLAN.md) sets small phones as a primary design target. The existing UI0–UI4 migration has not yet completed the responsive and accessibility verification described there; PWA and offline implementation remain unapproved.
+A separate [mobile-first LMS and installable PWA proposal](MOBILE-FIRST-PWA-TRANSFORMATION-PLAN.md) sets small phones as a primary design target and audits the retained external UI references for app-like interaction patterns. The existing UI0–UI4 migration has not yet completed the responsive and accessibility verification described there; PWA and offline implementation remain unapproved.
 
 ## 1. Decision summary
 

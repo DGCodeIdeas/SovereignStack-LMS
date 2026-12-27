@@ -14,7 +14,7 @@
 
 ## Current mobile/PWA proposal
 
-A separate [mobile-first LMS and installable PWA transformation plan](MOBILE-FIRST-PWA-TRANSFORMATION-PLAN.md) now documents small-phone requirements and a possible installable, shell-only offline layer. It does not replace this approved hybrid MPA + SPA islands architecture or authorize a PWA implementation.
+A separate [mobile-first LMS and installable PWA transformation plan](MOBILE-FIRST-PWA-TRANSFORMATION-PLAN.md) now documents small-phone requirements, app-like shell continuity, and a possible installable, shell-only offline layer. It does not replace this approved hybrid MPA + SPA islands architecture or authorize a PWA implementation.
 
 ## 1. Executive decision
 

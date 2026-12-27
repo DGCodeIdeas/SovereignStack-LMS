@@ -1,11 +1,26 @@
-# AGENTS.md — SovereignStack-LMS Context Initialization
+# AGENTS.md — SovereignStack-LMS Agent Context Initialization
 
 **Last updated:** 2026-12-26
 **Current branch:** `main`
 **Current HEAD:** check `git log --oneline -5` for current local state and merge history
 **Project root:** `/home/dgci/www/SovereignStack-LMS`
 
-This file is the canonical starting context for a contextless Codex session. Read it first, then read the linked project documents for the area you are changing.
+This file is the canonical starting context for any coding agent working in this repository, whether local CLI, IDE-integrated, cloud-hosted, or human-directed. Read it first, then read the linked project documents for the area you are changing.
+
+---
+
+## Agent compatibility and environment assumptions
+
+- **Tool-agnostic rules:** the project rules below apply to every agent regardless of vendor or runtime. Tool-specific configuration folders (for example `.kilo/`, IDE agent settings, or MCP servers) are optional references and must not override this file or the project docs.
+- **Inspect before assuming tools:** check for the tools you need (`php`, Composer, `vendor/`, MySQL/MariaDB, `git`, `gh`, browser automation, MCP servers, network). If a tool is unavailable, state the limitation, use the best safe fallback (usually read-only inspection or existing tests/static checks), and do not claim checks you did not run.
+- **Cloud or remote agents:** rely on tracked repository files and `composer.json`/`composer.lock`; do not assume local untracked files, a preinstalled `vendor/` directory, local databases, Apache/systemd, or `gh` authentication. Run `composer install` only if package installation and network access are permitted. Do not read, print, or exfiltrate `.env.local`, local credentials, or local test accounts. Do not attempt local system administration; report the required operator steps instead.
+- **Local agents:** you may use the local test database, Apache instance, and browser tooling when available, but never copy secrets into tracked files, documentation, commits, or chat output. Use `pkexec` and never `sudo` for the local server helper. Keep test data in `lms_test`; do not clobber the local `lms` development database unless the task requires local browser seeding and the user approves it.
+- **Browser automation is optional:** Playwright or other browser tooling may be provided through MCP, a local package, or not at all. If you use it, follow the viewport/accessibility/security checks below. If you cannot use a browser, rely on PHP functional tests and static inspection and explicitly state that browser verification was not performed.
+- **GitHub/PR tooling is conditional:** use branches, PRs, CI, and merge workflow when `gh`/push access is available. If the agent is offline, read-only, or lacks push permission, create local commits or a patch/diff and report exactly what remains for a human maintainer; never invent PR numbers, CI results, or merge states.
+- **Respect permission boundaries:** never commit unless the current user/task explicitly asks for a commit; never push, merge, force-push, alter remotes, or change credentials without authorization. The standing project workflow (branch → verify → PR → CI → merge) applies only when the user has authorized that workflow or asks for it.
+- **No-shell or read-only agents:** if you cannot execute commands, use repository file/search tools, report the exact verification commands a human or future agent should run, and do not fabricate test, CI, or browser results.
+- **Use the current working tree as the source of truth:** check `git status --short` and `git diff` first. The working tree may contain uncommitted documentation or user work; do not discard it. `meta/docs/PROJECT-STATUS.md` records the last verified snapshot, not an excuse to skip a fresh check.
+- **Keep the architecture portable:** avoid introducing agent-specific runtime dependencies, local absolute paths, personal accounts, cloud secrets, or vendor-locked conventions into application code. Use project-owned CSS/JS, Symfony/Twig/DBAL, and native PHP tooling.
 
 ---
 
@@ -22,15 +37,17 @@ Current programme status:
 
 - Root-layout relocation complete (`src/` removed; application code at project root; docs/scripts under `meta/`), PRs #43–#45; organisation UI permission/pattern fix PR #46.
 - PR #49 closes offboarded-organisation access through org-scoped role assignments: those assignments are effective only while the user has an active membership.
-- PR #50 adds the Codex handoff context and third-party UI references under `meta/external/`; reference assets stay out of runtime source.
+- PR #50 adds the agent handoff context and third-party UI references under `meta/external/`; reference assets stay out of runtime source.
 - Logout requires POST and a valid Symfony CSRF token; authenticated requests to the baseline `GET /logout` route return 405 without ending the session, preserving route parity.
 - Material Design 3 UI0 + UI1 complete; UI2–UI4 pending.
 - Hybrid SPA SPA-0 security guardrails merged (PR #47); SPA-1 learner workspace island merged (PR #48).
 - SPA-2 (Course Authoring Studio island) and SPA-3 (catalogue/organisation filtering & QA) pending.
-- A mobile-first, installable PWA transformation proposal is documented in `meta/docs/MOBILE-FIRST-PWA-TRANSFORMATION-PLAN.md`; implementation approval is pending.
+- A mobile-first, app-like installable PWA transformation proposal and external UI reference audit are documented in `meta/docs/MOBILE-FIRST-PWA-TRANSFORMATION-PLAN.md`; implementation approval is pending.
+- Maintained project status: `meta/docs/PROJECT-STATUS.md` records finished work, current focus, unfinished P0–P5/SPA/UI/mobile work, verification baseline, and open decisions.
+- Maintained glossary: `meta/docs/GLOSSARY.md` defines project-wide terms across architecture, configuration, local operations, domains, security, UI/UX, SPA/PWA, testing, migration history, and production readiness.
 - P0-CFG (C0–C4: YAML → native PHP config + TOML app settings, including removal of the unused YAML parser dependency) complete.
 - Remaining P0 operability/security/quality foundations are next; P1–P5 are gated and not yet started.
-- Codex handoff context is in this file; third-party UI references are retained under `meta/external/` and excluded from runtime source.
+- Agent handoff context is in this file; third-party UI references are retained under `meta/external/` and excluded from runtime source.
 
 The target production model is an SStack-hosted interoperable LMS with WCAG 2.2 AA, FERPA/GDPR, SSO/SCIM, and public API/webhooks. Commerce is deferred.
 
@@ -130,7 +147,7 @@ The target production model is an SStack-hosted interoperable LMS with WCAG 2.2 
 Notes:
 - `config/reference.php` is generated/ignored; do not edit or commit it.
 - `meta/external/` holds committed third-party UI reference material (Material Kit template, MDB5 UI kit zip, and `mdb-ui-kit` source clone; nested `.git` metadata removed). It is **not** canonical project source; do not import it into runtime code/templates or treat it as the owned M3 design system.
-- `.kilo/` contains Kilo-specific skills/agents/commands; they are useful reference for M3 conventions but are not Codex instructions.
+- `.kilo/` contains Kilo-specific skills/agents/commands; they are useful reference for M3 conventions but are not authoritative instructions for other agents.
 
 ---
 
@@ -242,7 +259,7 @@ Authoritative docs:
 - `meta/docs/MATERIAL-DESIGN-TOKENS.md` — tokens, contrast, self-hosted assets, PUA icon map.
 - `meta/docs/MATERIAL-DESIGN-TEMPLATE-RESEARCH.md` — research/design synthesis.
 - `meta/docs/HYBRID-SPA-ARCHITECTURE-PLAN.md` — SPA/security architecture.
-- `meta/docs/MOBILE-FIRST-PWA-TRANSFORMATION-PLAN.md` — small-phone UX, low-data resilience, and optional PWA proposal; implementation approval pending.
+- `meta/docs/MOBILE-FIRST-PWA-TRANSFORMATION-PLAN.md` — app-like mobile continuity, small-phone UX, low-data resilience, external UI reference audit, and optional PWA proposal; implementation approval pending.
 
 Current shipped design:
 - CSS layers: `public/assets/css/{tokens,material-symbols,base,components}.css`; zero-build; no raw hex in components (use `--md-sys-*` / `--m3-*` tokens); light/dark via `prefers-color-scheme`.
@@ -253,10 +270,11 @@ Current shipped design:
 - UI touch targets: minimum 44px (48px in forms/auth); respect `prefers-reduced-motion`; focus-visible rings.
 - Do not add inline style/script; CSP forbids it. Prefer server-rendered progress enhancement with native forms and optional `data-*` island hooks.
 
-UI verification tools when available (Kilo environment):
+UI verification tools when available in your environment (for example MCP browser/UI tools or local scripts):
 - `ui_detect_antipatterns`, `ui_a11y_audit_twig`, `ui_contrast_audit`, `ui_craft_check`.
-- Required local checks: `php bin/console lint:twig templates --env=test`, unit/architecture/functional, and for UI changes inspect 1280px + 390px and light/dark token contrast.
+- Required checks when running locally: `php bin/console lint:twig templates --env=test`, unit/architecture/functional, and for UI changes inspect 1280px + 390px plus 240/280/320px small-phone stress widths and light/dark token contrast.
 - `DesignTokensTest` guards token light/dark pairs, WCAG AA contrast, local assets, base template links/skip link, and components token-only CSS.
+- If the environment lacks browser/UI tooling, say so explicitly and rely on PHP functional tests, Twig/contrast checks, and static inspection; do not claim visual verification you did not perform.
 
 ---
 
@@ -310,7 +328,7 @@ Implemented:
     - `public/assets/js/islands/learner-workspace.js` — fetches workspace on init; lesson switching with `history.pushState` + focus/heading + per-lesson scroll memory; intercepts progress/complete/cancel; disables buttons + `aria-busy`; 409 shows warning banner with “Reload latest” button; 401 hard redirects to `/login`; clears in-memory state on `pagehide`; no web storage; uses `DOMParser` for sanitized lesson HTML and `textContent` for all other fields.
   - CSS: workspace rules in `base.css` (layout/grid at 840px) and `components.css`; light/dark tokens only.
   - Tests: 5 new functional methods in `tests/Functional/EnrollmentLearningFlowTest.php` covering workspace payload, deep-link island markup, progress + malformed input, idempotent complete, cancel, foreign-learner isolation.
-  - Browser verification was completed via Playwright MCP (not a repo Node test harness): lesson switch/focus, progress, complete, 409 banner + reload, 401 redirect, 390px no overflow, 1280px two-column sticky nav. The plan wording mentions `learning/show` as well, but the SPA-1 island is currently mounted only on `enrollment/show`; the course preview `learning/show` remains server-rendered (consider as follow-up/SPA-3 UX).
+  - Browser verification was completed through Playwright browser automation (not a committed repo Node test harness): lesson switch/focus, progress, complete, 409 banner + reload, 401 redirect, 390px no overflow, 1280px two-column sticky nav. The plan wording mentions `learning/show` as well, but the SPA-1 island is currently mounted only on `enrollment/show`; the course preview `learning/show` remains server-rendered (consider as follow-up/SPA-3 UX).
   - Docs updated: `HYBRID-SPA-ARCHITECTURE-PLAN.md`, `MATERIAL-DESIGN-UI-UX-MIGRATION.md`, `PRODUCTION-READINESS-TODO.md`, `README.md`.
   - Local dev DB was seeded during verification with `Workspace Demo Course` demo courses/enrollments for the local learner account; not canonical fixtures.
 
@@ -335,7 +353,7 @@ From `meta/docs/PRODUCTION-READINESS-TODO.md` and plan:
 
 **SPA-1 follow-ups**
 - The plan mentions mounting the learner workspace island on `learning/show` as well as `enrollment/show`; it is currently only on `enrollment/show`. The `learning/show` course preview remains server-rendered.
-- Browser verification for SPA-1 was manual through Playwright MCP. There is no committed Playwright/Node E2E package or CI browser step; existing automated coverage is PHP functional. Adding browser E2E infrastructure requires an explicit decision because the project currently has no Node toolchain/build step.
+- Browser verification for SPA-1 was manual through Playwright browser automation. There is no committed Playwright/Node E2E package or CI browser step; existing automated coverage is PHP functional. Adding browser E2E infrastructure requires an explicit decision because the project currently has no Node toolchain/build step.
 
 **SPA-2 — Course Authoring Studio island (not started)**
 - Read `meta/docs/HYBRID-SPA-ARCHITECTURE-PLAN.md` §7.1, §8 and SEC-10.
@@ -395,16 +413,18 @@ From `meta/docs/PRODUCTION-READINESS-TODO.md` and plan:
 
 Start with:
 1. `README.md` — top-level status, commands, doc index.
-2. `meta/docs/HYBRID-SPA-ARCHITECTURE-PLAN.md` — if touching SPA/JS/SPA API/security.
-3. `meta/docs/PRODUCTION-READINESS-PLAN.md` + `PRODUCTION-READINESS-TODO.md` — if touching P0/P1+ scope.
-4. `meta/docs/MATERIAL-DESIGN-UI-UX-MIGRATION.md` + `MATERIAL-DESIGN-TOKENS.md` — if touching templates/CSS.
-5. Domain docs:
+2. `meta/docs/PROJECT-STATUS.md` — maintained finished/current/unfinished work snapshot.
+3. `meta/docs/GLOSSARY.md` — maintained project terminology.
+4. `meta/docs/HYBRID-SPA-ARCHITECTURE-PLAN.md` — if touching SPA/JS/SPA API/security.
+5. `meta/docs/PRODUCTION-READINESS-PLAN.md` + `PRODUCTION-READINESS-TODO.md` — if touching P0/P1+ scope.
+6. `meta/docs/MATERIAL-DESIGN-UI-UX-MIGRATION.md` + `MATERIAL-DESIGN-TOKENS.md` — if touching templates/CSS.
+7. Domain docs:
    - `meta/docs/IDENTITY-ORGANISATION.md`
    - `meta/docs/COURSE-CONTENT.md`
    - `meta/docs/ENROLLMENT-LEARNING.md`
    - `meta/docs/SHARED-INFRASTRUCTURE.md`
    - `meta/docs/SSTACK-MVC-SERVICE-MANIFEST.md`
-6. Migration/history (read-only context, historical paths preserved):
+8. Migration/history (read-only context, historical paths preserved):
    - `meta/docs/MVC-MIGRATION-TODO.md`
    - `meta/docs/TEMPORARY-MVC-MIGRATION-ARCHITECTURE.md`
    - `meta/docs/migration-baseline/BASELINE.md`
@@ -415,11 +435,11 @@ When a document and current code disagree, verify against code/tests first and u
 
 ---
 
-## 12. First actions for a new Codex session
+## 12. First actions for any agent session
 
-1. Run `git status --short`, `git log --oneline -5`, and `gh pr list --state open` (if `gh` available) to detect uncommitted work/open PRs.
-2. Read `README.md` and the relevant doc(s) above for the requested task.
+1. Run `git status --short`, `git log --oneline -5`, and (`if available`) `gh pr list --state open` to detect uncommitted work/open PRs. Do not discard uncommitted user or agent work.
+2. Read `README.md`, `meta/docs/PROJECT-STATUS.md`, `meta/docs/GLOSSARY.md`, and the relevant doc(s) above for the requested task.
 3. Check architecture tests and existing test patterns before editing.
-4. For UI/JS work: follow M3 tokens/CSP/no-build constraints; run Twig lint, unit/architecture/functional, and browser/manual viewport checks.
-5. For PHP work: keep thin controllers and service-level policy; update docs/trackers; run full local checks.
-6. Branch, commit with conventional prefix, push PR, wait for both CI database jobs + quality job, merge when eligible, and update README/trackers with merged state.
+4. For UI/JS work: follow M3 tokens/CSP/no-build constraints; run Twig lint, unit/architecture/functional, and browser/manual viewport checks when tooling is available.
+5. For PHP work: keep thin controllers and service-level policy; update docs/trackers; run full local checks when the environment permits.
+6. If the user authorizes the PR workflow and `gh`/push access is available, create a branch, commit with a conventional prefix, push a PR, wait for both CI database jobs + quality job, merge when eligible, and update README/trackers with the merged state. If not, leave local commits or a patch/diff, state which checks ran, and report what remains for a maintainer.

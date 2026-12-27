@@ -226,5 +226,8 @@ Rule: analyse and merge each previous eligible PR before pushing the next PR.
 | 2026-12-26 | Organisation-scoped role permissions now require active membership, so ending membership removes scoped access immediately in existing sessions; integration and functional regression coverage added. CI now lints Twig templates and both test/dev containers; cross-engine CI remains pending for this branch. |
 | 2026-12-26 | PR #49 merged after MySQL 8.4, MariaDB 12.3, and static/unit CI passed. |
 | 2026-12-26 | Mobile-first LMS and installable PWA transformation proposal documented for small-phone, low-data, and intermittent-connectivity use; it does not approve implementation, service-worker caching, or offline learning. |
+| 2026-12-26 | Audited all retained material-kit and MDB references; the mobile proposal now defines a stable app-like shell and continuity behavior using owned M3 and focused islands, without importing third-party runtime assets. |
+| 2026-12-26 | Added maintained `meta/docs/PROJECT-STATUS.md`: finished work through PR #53, current P0/UI/SPA/mobile state, unfinished P0–P5 work, open decisions, verification baseline, and next actions. |
+| 2026-12-26 | Added maintained `meta/docs/GLOSSARY.md` for architecture, security, UI/UX, SPA/PWA, testing, and production-readiness terminology. |
 | 2026-12-26 | P0-CFG C4 completed: removed the unused direct `symfony/yaml` dependency and `lint:yaml config` CI step; `ConfigFormatTest` remains the project YAML guard. |
 | 2026-12-26 | Logout now requires POST and Symfony CSRF validation; authenticated GET `/logout` requests return 405 without ending the session, preserving route parity. |
