@@ -1,0 +1,48 @@
+# SovereignStack-LMS — Code Owners
+
+# Code ownership for the SovereignStack-LMS repository.
+# This file tells GitHub which teams or individuals should review changes to
+# specific files or directories. Owners are automatically requested for review
+# when a pull request touches files they own.
+
+# Global owners — notified on any change to the repository
+@sovereignstack-architecture @dgci
+
+# Core application code
+/Controller/ @dgci @lms-backend-lead
+/Model/ @dgci @lms-backend-lead
+/Repository/ @dgci @lms-backend-lead
+/Security/ @dgci @lms-security-lead
+/Service/ @dgci @lms-service-lead
+/Support/ @dgci @lms-support-lead
+/Command/ @dgci @lms-cli-lead
+/Form/ @dgci @lms-ui-lead
+/Integration/SStack/ @dgci @sstack-architecture-lead
+/Kernel.php @dgci @lms-architecture-lead
+
+# Configuration
+/config/ @dgci @lms-config-lead
+/config/packages/ @dgci @lms-config-lead
+/config/routes/ @dgci @lms-routing-lead
+
+# Frontend
+/public/assets/ @dgci @lms-frontend-lead
+/templates/ @dgci @lms-ui-lead
+
+# Tests
+/tests/ @dgci @lms-qa-lead
+
+# Documentation and meta
+/meta/ @dgci @lms-docs-lead
+meta/docs/PROJECT-STATUS.md @dgci @lms-product-lead
+meta/docs/HYBRID-SPA-ARCHITECTURE-PLAN.md @dgci @lms-spa-lead
+meta/docs/MOBILE-FIRST-PWA-TRANSFORMATION-PLAN.md @dgci @lms-mobile-lead
+
+# Security-sensitive paths
+Security/ @dgci @lms-security-lead
+config/packages/security.php @dgci @lms-security-lead
+Security/ @dgci @lms-security-lead
+
+# Never touch without explicit review
+migrations/ @dgci @lms-dba-lead
+config/app.toml @dgci @lms-config-lead

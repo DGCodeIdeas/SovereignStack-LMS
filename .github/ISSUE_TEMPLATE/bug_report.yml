@@ -1,0 +1,72 @@
+name: Bug Report
+description: Report a bug or unexpected behavior in SovereignStack-LMS
+title: "[Bug] "
+labels: ["bug"]
+assignees: []
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Before submitting
+
+        - [ ] I have searched existing issues for this problem
+        - [ ] I have read the user guide and technical manual
+        - [ ] I am using a supported database (MySQL 8.4 or MariaDB 12.3)
+
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Your environment details
+      placeholder: "PHP 8.4, Symfony 7.4, MySQL 8.4, Apache"
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the bug clearly and concisely
+      placeholder: "When I click 'Submit for review' on a draft course, I get a 500 error..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Steps to reproduce the behavior
+      placeholder: |
+        1. Go to '/courses/new'
+        2. Enter title 'My Course'
+        3. Click 'Create draft course'
+        4. See error
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What you expected to happen
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: What actually happened
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error messages and logs
+      description: Paste any error messages, stack traces, or log output
+      placeholder: |
+        [2026-12-27 10:00:00] ERROR: ...
+    validations:
+      false
