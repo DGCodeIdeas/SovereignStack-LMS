@@ -761,4 +761,21 @@
             gap: var(--m3-space-1);
         }
     }
+
+    /* Very small viewports (240-320px, the M1 regression band): the
+       fixed-width status chip would otherwise squeeze the lesson title into
+       an unreadable vertical sliver, so stack the link and give the title
+       the full row width. */
+    @media (max-width: 359px) {
+        .learner-workspace__lesson-link {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: var(--m3-space-2);
+        }
+
+        .learner-workspace__status-chip {
+            max-width: 100%;
+            overflow-wrap: anywhere;
+        }
+    }
 }
