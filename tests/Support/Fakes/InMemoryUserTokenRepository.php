@@ -17,6 +17,11 @@ final class InMemoryUserTokenRepository implements UserTokenRepositoryInterface
      */
     private array $tokens = [];
 
+    /**
+     * @var array<string, bool>
+     */
+    private array $persistedConsumed = [];
+
     public function replaceActiveForPurpose(UserId $userId, TokenPurpose $purpose, UserToken $token): void
     {
         foreach ($this->tokens as $hash => $stored) {
@@ -26,6 +31,7 @@ final class InMemoryUserTokenRepository implements UserTokenRepositoryInterface
         }
 
         $this->tokens[$token->tokenHash()] = $token;
+        $this->persistedConsumed[$token->tokenHash()] = $token->isConsumed();
     }
 
     public function findByHash(string $tokenHash): ?UserToken
@@ -35,13 +41,14 @@ final class InMemoryUserTokenRepository implements UserTokenRepositoryInterface
 
     public function markConsumed(UserToken $token): void
     {
-        $stored = $this->tokens[$token->tokenHash()] ?? null;
+        $hash = $token->tokenHash();
 
-        if (null !== $stored && $stored->isConsumed()) {
+        if ($this->persistedConsumed[$hash] ?? false) {
             throw TokenInvalidException::alreadyConsumed();
         }
 
-        $this->tokens[$token->tokenHash()] = $token;
+        $this->tokens[$hash] = $token;
+        $this->persistedConsumed[$hash] = $token->isConsumed();
     }
 
     public function deleteExpired(\DateTimeImmutable $before): int
@@ -50,7 +57,7 @@ final class InMemoryUserTokenRepository implements UserTokenRepositoryInterface
 
         foreach ($this->tokens as $hash => $stored) {
             if ($stored->expiresAt() < $before && !$stored->isConsumed()) {
-                unset($this->tokens[$hash]);
+                unset($this->tokens[$hash], $this->persistedConsumed[$hash]);
                 ++$deleted;
             }
         }
