@@ -38,7 +38,7 @@ Remaining P0 foundations next (P0-CFG C0–C4 complete). Current code makes orga
 
 - [x] C0 research/baseline in `meta/docs/YAML-TO-TOML-CONFIG-MIGRATION-TODO.md` (inventory, Symfony loader findings, parser evaluation, plan + tracker).
 - [x] C1: `internal/toml ^1.1` (1.1.3), `AppConfig` loader + `config_php/app.toml`, validation unit tests (11 tests), service exclusion and static/container/audit checks.
-- [x] C2: PHP config equivalents under `config_php/` (8 packages, services, services_test, routes, test route) + `ConfigPhpParityTest` (13 tests / 64 assertions green; YAML still active).
+- [x] C2: PHP config equivalents under `config_php/` (8 packages, services, routes, test route) + `ConfigPhpParityTest` (13 tests / 64 assertions green; YAML still active).
 - [x] C3: atomic cutover — moved configs into `config/`, deleted the 12 YAML files and `config_php/`, added `ConfigFormatTest`; `.github/workflows/ci.yml` remains the sole YAML exception.
 - [x] C3 verification: `RouteParityTest`, container lint, PHPStan/CS, Composer audit, integration + functional passed locally; CI green on MySQL 8.4/MariaDB 12.3 (PR #35).
 - [x] C4: removed the unused direct `symfony/yaml` dependency after the PHP/TOML cutover; `ConfigFormatTest` remains the format guard and the redundant `lint:yaml config` CI step is removed.
@@ -47,6 +47,7 @@ Remaining P0 foundations next (P0-CFG C0–C4 complete). Current code makes orga
 - [x] Record decision basis and gap register in the production-readiness plan.
 - [x] Add CI linting for Twig templates and both test/dev service containers.
 - [x] Require POST plus a valid CSRF token for logout; authenticated GET requests to the baseline route return 405 without changing session state.
+- [x] Make single-use token consumption atomic at the storage boundary: `DBALUserTokenRepository::markConsumed` updates only unconsumed rows and rejects a concurrent second consumer with `TokenInvalidException` (fail-closed). Integration race-window and unit coverage added; found by an independent static review (2026-12-28).
 - [ ] Assign named owners for SRE/Ops, Security, Privacy/Legal, Accessibility, Product/Instructional Design, Integrations and SStack Architecture.
 - [ ] Decide production topology for standalone staging (container/VM/systemd), environments, data residency, RPO/RTO and support model.
 - [ ] Harden deployment: secrets/KMS, TLS/HSTS/CSP/security headers, WAF/rate limits, least-privilege service accounts.
@@ -85,7 +86,7 @@ Remaining P0 foundations next (P0-CFG C0–C4 complete). Current code makes orga
 - [ ] Webhooks: signed enrolment/completion/grade/certificate/user events, retry/dead-letter/replay, event catalogue and docs.
 - [ ] LTI 1.3 / Advantage: deployments, OIDC/JWT launches, resource links, context/role claims, NRPS/AGS/Deep Linking (as scoped), conformance fixtures.
 - [ ] Learning records: xAPI/cMI5 statement production and LRS forwarding/storage, actor/privacy rules and profiles.
-- [ ] Content/assessment exchange: SCORM runtime/import, QTI import/render/score/results, H5P, Common Cartridge import/export.
+- [ ] Content/assessment exchange: SCORM runtime/import, QTI/QTI import/render/score/results, H5P, Common Cartridge import/export.
 - [ ] SIS/standards data: OneRoster/SIS exchange, Caliper events, warehouse exports with schema contracts.
 - [ ] P2 exit gate review (reference-tool/LRS conformance fixtures per promised standard).
 
