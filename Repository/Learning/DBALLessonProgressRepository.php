@@ -63,7 +63,15 @@ final readonly class DBALLessonProgressRepository implements LessonProgressRepos
                 );
             }
         } catch (UniqueConstraintViolationException $exception) {
-            throw $exception;
+            // Two concurrent requests both saw "no progress row" and both
+            // inserted. Surface this as a domain conflict so LearningService's
+            // retry loop re-reads the row and settles on the update path
+            // instead of the request failing with a 500.
+            throw ProgressConflictException::concurrentInsert(
+                $progress->enrollmentId(),
+                $progress->lessonId(),
+                $exception,
+            );
         }
     }
 

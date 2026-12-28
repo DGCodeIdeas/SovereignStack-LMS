@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace SovereignStack\Lms\Repository\Learning;
 
 use Doctrine\DBAL\Connection;
+use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 use SovereignStack\Lms\Model\Learning\Entity\ModuleProgress;
 use SovereignStack\Lms\Model\Learning\Enum\ProgressStatus;
 use SovereignStack\Lms\Model\Learning\Exception\ProgressConflictException;
@@ -21,41 +22,52 @@ final readonly class DBALModuleProgressRepository implements ModuleProgressRepos
         $isNew = null === $this->findById($progress->id());
         $now = DateTimeCodec::toDatabase($progress->updatedAt());
 
-        if ($isNew) {
-            $this->connection->insert('module_progress', [
-                'id' => $progress->id()->value(),
-                'enrollment_id' => $progress->enrollmentId(),
-                'course_module_id' => $progress->courseModuleId(),
-                'status' => $progress->status()->value,
-                'started_at' => DateTimeCodec::toDatabaseNullable($progress->startedAt()),
-                'completed_at' => DateTimeCodec::toDatabaseNullable($progress->completedAt()),
-                'updated_at' => $now,
-                'version' => $progress->version(),
-            ]);
+        try {
+            if ($isNew) {
+                $this->connection->insert('module_progress', [
+                    'id' => $progress->id()->value(),
+                    'enrollment_id' => $progress->enrollmentId(),
+                    'course_module_id' => $progress->courseModuleId(),
+                    'status' => $progress->status()->value,
+                    'started_at' => DateTimeCodec::toDatabaseNullable($progress->startedAt()),
+                    'completed_at' => DateTimeCodec::toDatabaseNullable($progress->completedAt()),
+                    'updated_at' => $now,
+                    'version' => $progress->version(),
+                ]);
 
-            return;
-        }
+                return;
+            }
 
-        $updated = $this->connection->update(
-            'module_progress',
-            [
-                'status' => $progress->status()->value,
-                'started_at' => DateTimeCodec::toDatabaseNullable($progress->startedAt()),
-                'completed_at' => DateTimeCodec::toDatabaseNullable($progress->completedAt()),
-                'updated_at' => $now,
-                'version' => $progress->version() + 1,
-            ],
-            [
-                'id' => $progress->id()->value(),
-                'version' => $progress->version(),
-            ],
-        );
+            $updated = $this->connection->update(
+                'module_progress',
+                [
+                    'status' => $progress->status()->value,
+                    'started_at' => DateTimeCodec::toDatabaseNullable($progress->startedAt()),
+                    'completed_at' => DateTimeCodec::toDatabaseNullable($progress->completedAt()),
+                    'updated_at' => $now,
+                    'version' => $progress->version() + 1,
+                ],
+                [
+                    'id' => $progress->id()->value(),
+                    'version' => $progress->version(),
+                ],
+            );
 
-        if (1 !== $updated) {
-            throw ProgressConflictException::versionMismatch(
-                $progress->id()->value(),
-                $progress->version(),
-                $progress->version(),
+            if (1 !== $updated) {
+                throw ProgressConflictException::versionMismatch(
+                    $progress->id()->value(),
+                    $progress->version(),
+                    $progress->version(),
+                );
+            }
+        } catch (UniqueConstraintViolationException $exception) {
+            // A concurrent request created the same (enrollment, module)
+            // progress row: surface it as a domain conflict so the service's
+            // retry loop settles on the update path instead of a 500.
+            throw ProgressConflictException::concurrentInsert(
+                $progress->enrollmentId(),
+                $progress->courseModuleId(),
+                $exception,
             );
         }
     }

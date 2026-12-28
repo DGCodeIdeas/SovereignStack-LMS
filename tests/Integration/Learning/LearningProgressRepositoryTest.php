@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace SovereignStack\Lms\Tests\Integration\Learning;
 
-use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 use SovereignStack\Lms\Model\Learning\Entity\LessonProgress;
 use SovereignStack\Lms\Model\Learning\Entity\ModuleProgress;
 use SovereignStack\Lms\Model\Learning\Enum\ProgressStatus;
@@ -132,7 +131,9 @@ final class LearningProgressRepositoryTest extends DatabaseIntegrationTestCase
         $repository = $this->moduleRepository();
         $repository->save($this->moduleProgress($enrollmentId, $content['moduleId']));
 
-        $this->expectException(UniqueConstraintViolationException::class);
+        // The repository translates the unique constraint violation into a
+        // domain conflict so LearningService's retry loop can handle it.
+        $this->expectException(ProgressConflictException::class);
 
         $repository->save($this->moduleProgress($enrollmentId, $content['moduleId']));
     }
@@ -286,7 +287,9 @@ final class LearningProgressRepositoryTest extends DatabaseIntegrationTestCase
         $repository = $this->lessonRepository();
         $repository->save($this->lessonProgress($enrollmentId, $content['lessonId']));
 
-        $this->expectException(UniqueConstraintViolationException::class);
+        // The repository translates the unique constraint violation into a
+        // domain conflict so LearningService's retry loop can handle it.
+        $this->expectException(ProgressConflictException::class);
 
         $repository->save($this->lessonProgress($enrollmentId, $content['lessonId']));
     }
