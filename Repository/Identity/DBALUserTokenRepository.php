@@ -7,6 +7,7 @@ namespace SovereignStack\Lms\Repository\Identity;
 use Doctrine\DBAL\Connection;
 use SovereignStack\Lms\Model\Identity\Entity\UserToken;
 use SovereignStack\Lms\Model\Identity\Enum\TokenPurpose;
+use SovereignStack\Lms\Model\Identity\Exception\TokenInvalidException;
 use SovereignStack\Lms\Model\Identity\ValueObject\UserId;
 use SovereignStack\Lms\Support\Clock\ClockInterface;
 use SovereignStack\Lms\Support\Database\DatabaseValue;
@@ -69,11 +70,17 @@ final readonly class DBALUserTokenRepository implements UserTokenRepositoryInter
 
     public function markConsumed(UserToken $token): void
     {
-        $this->connection->update(
-            'user_tokens',
-            ['consumed_at' => DateTimeCodec::toDatabaseNullable($token->consumedAt())],
-            ['id' => $token->id()],
+        $affected = (int) $this->connection->executeStatement(
+            'UPDATE user_tokens SET consumed_at = :consumed_at WHERE id = :id AND consumed_at IS NULL',
+            [
+                'consumed_at' => DateTimeCodec::toDatabaseNullable($token->consumedAt()),
+                'id' => $token->id(),
+            ],
         );
+
+        if (0 === $affected) {
+            throw TokenInvalidException::alreadyConsumed();
+        }
     }
 
     public function deleteExpired(\DateTimeImmutable $before): int

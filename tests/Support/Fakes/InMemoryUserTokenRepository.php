@@ -6,6 +6,7 @@ namespace SovereignStack\Lms\Tests\Support\Fakes;
 
 use SovereignStack\Lms\Model\Identity\Entity\UserToken;
 use SovereignStack\Lms\Model\Identity\Enum\TokenPurpose;
+use SovereignStack\Lms\Model\Identity\Exception\TokenInvalidException;
 use SovereignStack\Lms\Model\Identity\ValueObject\UserId;
 use SovereignStack\Lms\Repository\Identity\UserTokenRepositoryInterface;
 
@@ -34,6 +35,12 @@ final class InMemoryUserTokenRepository implements UserTokenRepositoryInterface
 
     public function markConsumed(UserToken $token): void
     {
+        $stored = $this->tokens[$token->tokenHash()] ?? null;
+
+        if (null !== $stored && $stored->isConsumed()) {
+            throw TokenInvalidException::alreadyConsumed();
+        }
+
         $this->tokens[$token->tokenHash()] = $token;
     }
 
