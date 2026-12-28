@@ -13,6 +13,7 @@ interface UserTokenRepositoryInterface
     public function replaceActiveForPurpose(UserId $userId, TokenPurpose $purpose, UserToken $token): void;
 
     public function findByHash(string $tokenHash): ?UserToken;
+
     /**
      * @throws \SovereignStack\Lms\Model\Identity\Exception\TokenInvalidException when the stored token row has already been consumed
      */
