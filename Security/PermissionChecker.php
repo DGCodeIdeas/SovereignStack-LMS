@@ -11,8 +11,20 @@ use SovereignStack\Lms\Repository\Identity\RoleRepositoryInterface;
 use SovereignStack\Lms\Service\Identity\Contract\PermissionCheckerInterface;
 use SovereignStack\Lms\Support\Exception\ForbiddenException;
 
-final readonly class PermissionChecker implements PermissionCheckerInterface
+final class PermissionChecker implements PermissionCheckerInterface
 {
+    /**
+     * Grants are memoized per (user, organisation) pair for the lifetime of
+     * this instance. Under PHP-FPM the service container is rebuilt for every
+     * request, so the cache is request-scoped and repeated can()/require()
+     * calls within one request cost a single database round trip instead of
+     * one each. Invalid identifiers are never cached; they return false
+     * directly without hitting the repository.
+     *
+     * @var array<string, list<PermissionCode>>
+     */
+    private array $grantedPermissions = [];
+
     public function __construct(
         private RoleRepositoryInterface $roles,
     ) {}
@@ -29,7 +41,7 @@ final readonly class PermissionChecker implements PermissionCheckerInterface
             return false;
         }
 
-        foreach ($this->roles->permissionsForUser($user, $organisation) as $granted) {
+        foreach ($this->permissionsFor($user, $organisation) as $granted) {
             if ($granted->equals($code)) {
                 return true;
             }
@@ -43,5 +55,15 @@ final readonly class PermissionChecker implements PermissionCheckerInterface
         if (!$this->can($userId, $permission, $organisationId)) {
             throw new ForbiddenException();
         }
+    }
+
+    /**
+     * @return list<PermissionCode>
+     */
+    private function permissionsFor(UserId $user, ?OrganisationIdReference $organisation): array
+    {
+        $cacheKey = $user->value() . '|' . (null === $organisation ? '' : $organisation->value());
+
+        return $this->grantedPermissions[$cacheKey] ??= $this->roles->permissionsForUser($user, $organisation);
     }
 }
