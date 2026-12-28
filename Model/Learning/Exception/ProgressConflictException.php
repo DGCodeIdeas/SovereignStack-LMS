@@ -17,4 +17,16 @@ final class ProgressConflictException extends ConflictException
     {
         return new self(sprintf('Progress "%s" changed while it was being updated (expected version %d, found %d).', $id, $expected, $actual));
     }
+
+    public static function concurrentInsert(string $enrollmentId, string $targetId, ?\Throwable $previous = null): self
+    {
+        return new self(
+            sprintf(
+                'Progress for enrollment "%s" and "%s" was created by a concurrent request.',
+                $enrollmentId,
+                $targetId,
+            ),
+            $previous,
+        );
+    }
 }
