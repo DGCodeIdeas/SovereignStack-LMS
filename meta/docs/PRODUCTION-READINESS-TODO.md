@@ -47,6 +47,7 @@ Remaining P0 foundations next (P0-CFG C0–C4 complete). Current code makes orga
 - [x] Record decision basis and gap register in the production-readiness plan.
 - [x] Add CI linting for Twig templates and both test/dev service containers.
 - [x] Require POST plus a valid CSRF token for logout; authenticated GET requests to the baseline route return 405 without changing session state.
+- [x] Make single-use token consumption atomic at the storage boundary: `DBALUserTokenRepository::markConsumed` updates only unconsumed rows and rejects a concurrent second consumer with `TokenInvalidException` (fail-closed). Integration race-window and unit coverage added; found by an independent static review (2026-12-28).
 - [ ] Assign named owners for SRE/Ops, Security, Privacy/Legal, Accessibility, Product/Instructional Design, Integrations and SStack Architecture.
 - [ ] Decide production topology for standalone staging (container/VM/systemd), environments, data residency, RPO/RTO and support model.
 - [ ] Harden deployment: secrets/KMS, TLS/HSTS/CSP/security headers, WAF/rate limits, least-privilege service accounts.

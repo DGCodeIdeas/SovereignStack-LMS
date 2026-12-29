@@ -6,6 +6,7 @@ namespace SovereignStack\Lms\Tests\Integration\Identity;
 
 use SovereignStack\Lms\Model\Identity\Entity\UserToken;
 use SovereignStack\Lms\Model\Identity\Enum\TokenPurpose;
+use SovereignStack\Lms\Model\Identity\Exception\TokenInvalidException;
 use SovereignStack\Lms\Model\Identity\ValueObject\UserId;
 use SovereignStack\Lms\Repository\Identity\DBALUserTokenRepository;
 use SovereignStack\Lms\Support\Clock\SystemClock;
@@ -72,6 +73,32 @@ final class UserTokenRepositoryTest extends DatabaseIntegrationTestCase
         self::assertNotNull($loaded);
         self::assertTrue($loaded->isConsumed());
         self::assertEquals($this->now->modify('+5 minutes'), $loaded->consumedAt());
+    }
+
+    public function testMarkConsumedRejectsConcurrentSecondConsumer(): void
+    {
+        $repository = $this->repository();
+        $userId = UserId::fromString($this->insertUser('race@example.com'));
+
+        $token = $this->token($userId, 'race');
+        $repository->replaceActiveForPurpose($userId, TokenPurpose::EMAIL_VERIFICATION, $token);
+
+        $token->consume($this->now->modify('+5 minutes'));
+        $repository->markConsumed($token);
+
+        $stale = UserToken::restore(
+            $token->id(),
+            $userId,
+            TokenPurpose::EMAIL_VERIFICATION,
+            $token->tokenHash(),
+            $this->now->modify('+1 day'),
+            null,
+            $this->now,
+        );
+
+        $this->expectException(TokenInvalidException::class);
+
+        $repository->markConsumed($stale);
     }
 
     public function testExpiredTokensAreFoundButReportedExpired(): void
